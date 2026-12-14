@@ -106,7 +106,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       var types = Array.isArray(m.types) && m.types.length ? m.types : ['一般'];
       var p = passiveOf(types);
       return {
-        id: 't_' + i,
+        id: 't_' + i, level: m.level, growth: m.growth, injury: m.injury,
         nick: String(m.nick || m['昵称'] || m.species || m['物种'] || ('伙伴' + (i + 1))),
         species: String(m.species || m['物种'] || m.nick || '异兽'),
         stage: String(m.stage || m['阶段'] || '成长期'),
@@ -163,6 +163,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
   }
 
   // 创建一局全新全随机野外微肉鸽
+  var runSerial = 0;
   function createRun(spec, team, opts) {
     spec = spec && typeof spec === 'object' ? spec : {};
     opts = opts && typeof opts === 'object' ? opts : {};
@@ -316,9 +317,11 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     var nTeam = normTeam(team);
     var run = {
       version: 1,
+      runId: Date.now().toString(36) + '-' + (++runSerial).toString(36),
+      seed: opts.seed, season: opts.season || spec['季节'] || spec.season || null,
       zone: String(spec['区域'] || spec.zone || '野外生态区'),
       terrain: String(spec['地形'] || spec.terrain || 'lake'),
-      slot: String(spec['时段'] || spec.slot || '白天'),
+      slot: String(opts.slot || spec['时段'] || spec.slot || '白天'),
       specialties: specsRaw,
       mutator: mut,
       nodes: nodes,
@@ -620,6 +623,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
 
   function buildWildSummary(run) {
     var payload = {
+      '结算ID': ['wild', run.runId || run.zone, run.seed || 0, run.visited.length, Object.keys(run.bag).length].join('-'),
       '区域': run.zone,
       '地形': run.terrain,
       '本局玩法': run.mutator.name,
@@ -722,7 +726,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       } catch (e) {}
     }
     if (!run || !Array.isArray(run.nodes)) {
-      run = E.createRun(spec, opts.team || [], { seed: opts.seed, mutatorId: opts.mutatorId });
+      run = E.createRun(spec, opts.team || [], { season: opts.season, slot: opts.slot, seed: opts.seed, mutatorId: opts.mutatorId });
     }
 
     function persist() {
@@ -984,10 +988,11 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
         drawTameDrawer(n.id);
       } else if (n.type === 'battle' || n.type === 'boss') {
         // 优先无缝拉起外部真实 UI-1 对战台；若无外部回调则平滑回落抽屉迷你交锋
-        if (typeof opts.launchBattle === 'function') {
+        var launch = opts.onBattle || opts.launchBattle;
+        if (typeof launch === 'function') {
           var bSpec = E.buildBattleSetup(run, n);
           setToast('⚔️ 正在原地拉起 WT-v7 对战台…');
-          opts.launchBattle(bSpec, function (res) {
+          launch(bSpec, function (res) {
             var ar = E.applyBattleResult(run, n.id, res);
             renderHud();
             if (ar.won) {
@@ -1001,7 +1006,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
               E.markCleared(run, n.id);
               renderHud(); closeDrawer(); checkAutoEnd();
             }
-          });
+          }, run.team);
         } else {
           var isBoss = n.type === 'boss';
           activeBattle = { node: n, name: n.title, hp: isBoss ? 110 : 80, max: isBoss ? 110 : 80, msg: '敌方摆出迎战架势！' };
@@ -1030,7 +1035,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       if (el.hasAttribute('data-w-drx')) { closeDrawer(); return; }
       if (el.hasAttribute('data-w-exit')) { openSummary(); return; }
       if (el.hasAttribute('data-w-reroll')) {
-        run = E.createRun(spec, opts.team || [], { avoidMutator: run.mutator.id });
+        run = E.createRun(spec, opts.team || [], { season: opts.season, slot: opts.slot, avoidMutator: run.mutator.id });
         closeDrawer(); renderHud(); renderMap();
         setToast('🎲 已重新生成随机路网与玩法：【' + run.mutator.name + '】');
         return;

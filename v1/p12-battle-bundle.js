@@ -52,6 +52,7 @@ window.P12_BATTLE_CSS="/* ======================================================
         'Lv': f['Lv'] == null ? null : +f['Lv'],
         '经验': f['经验'] == null ? 0 : +f['经验'],
         '成长': f['成长'] == null ? 0 : +f['成长'],
+        '羁绊': f['羁绊'] == null ? null : +f['羁绊'],
         '疲劳': f['疲劳'] == null ? 0 : +f['疲劳'],
         '伤势': String(f['伤势'] || '无'), '暴走': f['暴走'] === true,
         '属性': arr(f['属性']).map(function (t) { return String(t).replace(/属性$/, ''); }),
@@ -855,8 +856,8 @@ window.P12_BATTLE_CSS="/* ======================================================
     st.field = st.field || { name: '空地', types: st.fieldTypes || [], lend: [], changes: [] };
     st.field.terrain = terrainOf(st.field);
     var rules = st.rules || {};
-    if (rules['道具']) noteOnce(st, '本版常规道具未开放，野生对战可投球。');
-    st.rules = Object.assign({}, rules, { '换兽': true, '道具': false, '对方只数': st.foeTeam.length });
+    var item = rules.item == null ? rules['道具'] !== false : rules.item !== false;
+    st.rules = Object.assign({}, rules, { '换兽': true, '道具': item, item: item, '对方只数': st.foeTeam.length });
     var me = phaseRank(st.me.stage), foe = phaseRank(st.foe.stage);
     st.phaseLocked = me != null && foe != null && foe - me >= 2;
     if (st.phaseLocked && !st.foe.down) {
@@ -942,7 +943,7 @@ window.P12_BATTLE_CSS="/* ======================================================
       hp: hp == null ? 100 : clamp(+hp, 0, 100), maxHp: 100,
       injury: (enemy ? b['伤势'] : b.injury) || '无',
       fatigue: clamp(+(enemy ? b['疲劳'] : b.fatigue) || 0, 0, 100),
-      bond: clamp(+(enemy ? b['羁绊'] : b.bond) || 0, 0, 100), bondTier: b.bondTier || '',
+      bond: enemy && b['羁绊'] == null ? null : clamp(+(enemy ? b['羁绊'] : b.bond) || 0, 0, 100), bondTier: b.bondTier || '',
       moves: (moves && moves.length ? moves : ['撞击', '硬撞', '防守']).map(function (m, i) { return normMove(m, i, types); }),
       storage: (b.storage || []).map(function (m, i) { return normMove(m, i, types); }),
       style: b['打法'] || '稳守', rampaging: !!b['暴走'],
@@ -953,6 +954,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     f.startHp = f.hp; f.startFatigue = f.fatigue; f.startLevel = f.level; f.startExp = f.exp; f.startGrowth = f.growth;
     return f;
   };
+  var battleSerial = 0;
   var init = function (spec, myTeam, opts) {
     var o = opts || {}, rawFoes = spec['对方'] || [];
     if (!myTeam || !myTeam.length) throw new Error('我方没有可出战的异兽');
@@ -965,13 +967,15 @@ window.P12_BATTLE_CSS="/* ======================================================
       v: 2, name: spec['名称'] || '对战', kind: spec['场合'] || '切磋', mode: spec['性质'] || '比试',
       field: { name: field['名'] || '空地', terrain: terrainOf(field), types: (field['标签'] || []).map(String), lend: field['可借'] || [], changes: field['变化'] || [] },
       rules: Object.assign({}, spec['规则'] || {}), round: 1, over: false, result: null,
+      effectiveTurns: 0,
+      settlementId: ['bat', spec['名称'], meTeam[mi].nick, foeTeam[fi].nick, Date.now(), ++battleSerial].join('-'),
       syncUsed: false, cmdLeft: 3, items: [], key: [], log: [],
       grit: 20, gritRevives: 0, gritPending: null, enableGritQte: !!o.enableGritQte,
       tamerIn: false, foeTamerIn: false, tamerStep: 'move', tamerBuff: null, tamerHurt: '无',
       meTeam: meTeam, foeTeam: foeTeam, meIndex: mi, foeIndex: fi, me: meTeam[mi], foe: foeTeam[fi],
       teamSize: myTeam.length,
       wild: spec['野生'] === true || foeTeam.every(function (b) { return b.trainer === '野生'; }),
-      bag: (o.bag || []).map(function (b) { return { name: String(b.name || ''), qty: Math.max(0, Math.floor(+b.qty || 0)) }; }),
+      bag: (o.bag || []).map(function (b) { return { name: String(b.name || ''), qty: b.qty == null ? null : Math.max(0, Math.floor(+b.qty || 0)) }; }),
       hitMod: { me: 0, foe: 0 }, nextFirst: null, rnd: o.rnd || Math.random
     };
     st.fieldTypes = st.field.types;
@@ -997,15 +1001,30 @@ window.P12_BATTLE_CSS="/* ======================================================
     else if (/环境/.test(name)) base = o.environmentMatch ? 0.9 : 0.4;
     else if (/维生/.test(name)) base = o.seriousInjury ? 0.9 : 0.5;
     else if (/镇压/.test(name)) base = o.rampaging ? 0.9 : 0.5;
+    else if (/高级/.test(name)) base = 0.75;
     else if (/普通|契约球/.test(name)) base = 0.5;
     else return 0;
     var lv = clamp(1 - (levelOf(o.foeLevel) - levelOf(o.myLevel)) / 50, 0.3, 1.2);
     return clamp(base * (1 - clamp(+o.hp || 0, 0, 100) / 100) * lv * (+o.fatigue >= 50 ? 1.2 : 1), 0, 0.95);
   };
 
+  var recoveryEffect = function (name) {
+    if (/满血药|全复药|全回复|秘制回复/.test(name)) return { hp: 100, fatigue: 40, cure: true };
+    if (/高效回复喷雾|强效回复喷雾|高级伤药|好伤药|高级回复/.test(name)) return { hp: 60, fatigue: 20 };
+    if (/基础回复喷雾|回复喷雾|普通伤药|伤药/.test(name)) return { hp: 30, fatigue: 10 };
+    if (/状态清解剂|清解剂|解毒药|万能药|活力碎片/.test(name)) return { hp: 10, fatigue: 15, cure: true };
+    if (/急救包|绷带|医疗包|止血/.test(name)) return { hp: 25, fatigue: 0, cure: true };
+    return null;
+  };
+  var consume = function (st, item) {
+    item.qty = item.qty == null ? 0 : item.qty - 1;
+    st.items.push(item.name);
+  };
+
   var settleTeams = function (st) {
     var living = function (team) { return team.findIndex(function (b) { return b.hp > 0; }); };
     var mi = living(st.meTeam), fi = living(st.foeTeam);
+    if (mi < 0 && fi < 0) { st.over = true; st.result = '平局'; return; }
     if (mi < 0 || fi < 0) { st.over = true; st.result = mi < 0 ? '负' : '胜'; return; }
     if (st.me.hp <= 0) { st.meIndex = mi; st.me = st.meTeam[mi]; st.log.push({ round: st.round, kind: 'switch', text: '我方换上 ' + st.me.nick }); }
     if (st.foe.hp <= 0) { st.foeIndex = fi; st.foe = st.foeTeam[fi]; st.log.push({ round: st.round, kind: 'switch', text: '对方换上 ' + st.foe.nick }); }
@@ -1147,7 +1166,16 @@ window.P12_BATTLE_CSS="/* ======================================================
       return st;
     }
     if (a.kind === 'item') {
-      st.log.push({ round: st.round, kind: 'warn', text: '本版不开放常规道具，野生战请使用投球' }); return st;
+      var item = st.bag.find(function (b) { return b.name === a.name && (b.qty == null || b.qty > 0); });
+      var effect = item && recoveryEffect(item.name);
+      if (!st.rules || st.rules.item === false || !effect) {
+        st.log.push({ round: st.round, kind: 'warn', text: '背包里没有战中可用回复药品' }); return st;
+      }
+      st.me.hp = clamp(st.me.hp + effect.hp, 0, 100);
+      st.me.fatigue = clamp(st.me.fatigue - effect.fatigue, 0, 100);
+      if (effect.cure) st.me.injury = '无';
+      consume(st, item);
+      st.log.push({ round: st.round, kind: 'item', text: item.name });
     }
     if (a.kind === 'switch') {
       var index = +a.index, next = st.meTeam[index];
@@ -1158,13 +1186,13 @@ window.P12_BATTLE_CSS="/* ======================================================
       st.log.push({ round: st.round, kind: 'switch', text: '我方主动换上 ' + next.nick });
     }
     if (a.kind === 'ball') {
-      var ball = st.bag.find(function (b) { return b.name === a.name && b.qty > 0; });
-      if (!st.wild || !ball || !/球/.test(ball.name) || /夺契|长眠/.test(ball.name) || !/普通|契约球|大型|环境|维生|镇压/.test(ball.name)) {
+      var ball = st.bag.find(function (b) { return b.name === a.name && (b.qty == null || b.qty > 0); });
+      if (!st.wild || !ball || !/球/.test(ball.name) || /夺契|长眠/.test(ball.name) || !/普通|高级|契约球|大型|环境|维生|镇压/.test(ball.name)) {
         st.log.push({ round: st.round, kind: 'warn', text: '本场无法使用这枚球' }); return st;
       }
       var match = [['水','水'],['火','火'],['寒','冰'],['沙','地面']].some(function (p) { return ball.name.indexOf(p[0]) >= 0 && st.fieldTypes.indexOf(p[1]) >= 0; });
       var rate = captureRate({ ball: ball.name, hp: st.foe.hp, myLevel: st.me.level, foeLevel: st.foe.level, fatigue: st.foe.fatigue, seriousInjury: /重伤|濒死/.test(st.foe.injury) || st.foe.hp < 30, rampaging: st.foe.rampaging, environmentMatch: match });
-      ball.qty--; st.items.push(ball.name);
+      consume(st, ball);
       var success = rnd() < rate;
       st.log.push({ round: st.round, kind: 'ball', text: ball.name + (success ? '：结契成功' : '：对方挣脱，球已损毁') });
       if (success) {
@@ -1195,7 +1223,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     // 口令
     var cmdPending = null;
     if (a.kind === 'command') {
-      if (st.me.bond < 40) { st.log.push({ round: st.round, kind: 'warn', text: '羁绊不到 40，口令使不动' }); return st; }
+      if (st.me.bond < 15) { st.log.push({ round: st.round, kind: 'warn', text: '羁绊不到 15，口令使不动' }); return st; }
       if (st.cmdLeft <= 0) { st.log.push({ round: st.round, kind: 'warn', text: '这场的口令用完了' }); return st; }
       st.cmdLeft--;
       var lendInfo = (st.field.lend || []).map(function (x) { return String(x); }).find(function (x) { return x.indexOf(a.lend || '') === 0; }) || '';
@@ -1279,7 +1307,10 @@ window.P12_BATTLE_CSS="/* ======================================================
     if (!st.over) settleTeams(st);
     if (!st.over && st.tamerIn) st.tamerStep = 'buff';
     if (!st.over && (acted.me || acted.foe || a.kind === 'switch' || a.kind === 'ball')) st.round++;
-    if (st.over && !st.result) st.result = st.foe.hp <= 0 ? '胜' : '负';
+    if (st.over && !st.result) {
+      var draw = st.meTeam.every(function (b) { return b.hp <= 0; }) && st.foeTeam.every(function (b) { return b.hp <= 0; });
+      st.result = draw ? '平局' : (st.foe.hp <= 0 ? '胜' : '负');
+    }
     if (st.over) st.log.push({ round: st.round, kind: 'end', text: '对战结束：' + st.result });
     return st;
   };
@@ -1303,8 +1334,8 @@ window.P12_BATTLE_CSS="/* ======================================================
     var atk = who === 'me' ? st.me : st.foe;
     var def = who === 'me' ? st.foe : st.me;
     var guardOther = (who === 'me' ? st.foe : st.me).guard;
-    // 违令（只查我方，羁绊说话）
-    if (who === 'me' && rnd() < misfits(atk.bond)) {
+    var mayDisobey = who === 'me' || (canTamerJoin(st) && atk.bond != null && atk.bond < 40);
+    if (mayDisobey && rnd() < misfits(atk.bond)) {
       var roll = rnd();
       if (roll < 0.34) {
         var strong = atk.moves.slice().sort(function (x, y) { return (POWER[y.tier] || 0) - (POWER[x.tier] || 0); })[0];
@@ -1322,6 +1353,10 @@ window.P12_BATTLE_CSS="/* ======================================================
       }
     }
 
+    if (st.lastExchange !== st.round) {
+      st.lastExchange = st.round;
+      st.effectiveTurns = (st.effectiveTurns || 0) + 1;
+    }
     var cost = (who === 'me' && atk.gritBoost) ? 0 : (COST[mv.tier] || 5);
     atk.hp = clamp(atk.hp - cost, hpFloor(st, who), 100);
 
@@ -1411,18 +1446,19 @@ window.P12_BATTLE_CSS="/* ======================================================
     // 首次地形效果必须出现在战报，仍保持最多3条关键。
     if (st.terrainEvent) key = [st.terrainEvent.text].concat(key.filter(function (x) { return x !== st.terrainEvent.text; }).slice(-2));
     var won = /^胜/.test(st.result || ''), surrendered = /认输/.test(st.result || '');
+    var rewarded = st.over && st.result !== '逃脱' && !(surrendered && (st.effectiveTurns || 0) < 2);
     function account(b, i, enemy) {
       var entered = b.entered == null ? i === 0 : b.entered, opponents = enemy ? my : foes;
-      var victory = enemy ? !won : won;
+      var victory = st.result !== '平局' && (enemy ? !won : won);
       var factor = victory ? 15 : (surrendered && !enemy ? 2 : 5);
       var exp = 0, ranks = phaseRank(b.stage), faced = b.faced || [0], defeated = b.defeated || [];
-      if (entered && st.over && st.result !== '逃脱') faced.forEach(function (index) {
+      if (entered && rewarded) faced.forEach(function (index) {
         var foe = opponents[index]; if (!foe) return;
         var higher = phaseRank(foe.stage), multiplier = ranks != null && higher === ranks + 1 ? 1.5 : 1;
         exp += (levelOf(foe.startLevel == null ? foe.level : foe.startLevel) * factor + (defeated.indexOf(index) >= 0 ? levelOf(foe.startLevel == null ? foe.level : foe.startLevel) * 5 : 0)) * multiplier;
       });
       exp = Math.floor(exp);
-      var growth = entered && st.over && st.result !== '逃脱' ? (victory ? 4 : 2) : 0;
+      var growth = entered && rewarded ? (victory ? 4 : 2) : 0;
       var startGrowth = b.startGrowth == null ? +b.growth || 0 : b.startGrowth;
       var growthEnd = clamp(startGrowth + growth, 0, 100);
       var startLevel = b.startLevel == null ? levelOf(b.level) : b.startLevel;
@@ -1430,10 +1466,10 @@ window.P12_BATTLE_CSS="/* ======================================================
       var hpStart = b.startHp == null ? (enemy ? prior.foeHp : prior.meHp) : b.startHp;
       if (hpStart == null) hpStart = b.maxHp;
       var fatigueStart = b.startFatigue == null ? (!enemy && prior.fatigue != null ? prior.fatigue : 0) : b.startFatigue;
-      var injury = b.hp < 30 ? '重伤' : (b.hp < 70 ? '轻伤' : '无');
+      var injury = !entered ? (b.injury || '无') : b.hp < 30 ? '重伤' : (b.hp < 70 ? '轻伤' : '无');
       var injuries = ['无','轻伤','重伤','濒死'];
       if (injuries.indexOf(b.injury) > injuries.indexOf(injury)) injury = b.injury;
-      var bond = (entered && st.over ? (victory ? 2 : 1) : 0) + (!enemy ? (+b.bondBonus || 0) : 0);
+      var bond = entered && rewarded ? (victory ? 2 : 1) + (enemy ? 0 : (+b.bondBonus || 0)) : 0;
       return {
         '队伍位置': b.sourceIndex == null ? i : b.sourceIndex, '昵称': b.nick, '物种': b.species || b.nick, '阶段': b.stage, '出场': entered,
         '体力': hpStart + '→' + b.hp, '伤势': injury, '疲劳': '+' + Math.max(0, b.fatigue - fatigueStart), '疲劳终值': b.fatigue,
@@ -1446,9 +1482,9 @@ window.P12_BATTLE_CSS="/* ======================================================
     var accounts = my.map(function (b, i) { return account(b, i, false); });
     var upgrades = accounts.filter(function (b) { return b['Lv'] > b['战前Lv']; }).map(function (b) { return { '异兽': b['昵称'], '从': b['战前Lv'], '到': b['Lv'] }; });
     var out = {
-      '名称': st.name, '结果': st.result || '负', '回合': Math.max(1, st.round - (st.over ? 0 : 1)), '关键': key, '地形': terrainOf(st.field),
+      '结算ID': st.settlementId, '名称': st.name, '结果': st.result || '负', '回合': Math.max(1, st.round - (st.over ? 0 : 1)), '关键': key, '地形': terrainOf(st.field),
       '我方': accounts, '对方': foes.map(function (b, i) { return account(b, i, true); }),
-      '同调': !!st.syncUsed, '道具': st.items.slice(), '背包': (st.bag || []).map(function (b) { return { name: b.name, qty: b.qty }; }),
+      '同调': !!st.syncUsed, '道具': st.items.slice(), '背包': (st.bag || []).map(function (b) { return { name: b.name, qty: b.qty == null ? null : b.qty }; }),
       '升级': upgrades, '升级块': upgrades.map(function (b) { return '[升级]' + JSON.stringify(b) + '[/升级]'; }),
       '结契': st.capture ? '成功' : '无', '新异兽': st.capture ? Object.assign({}, st.capture) : null,
       '备注': (st.notes || []).slice()
@@ -1468,7 +1504,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     init: init, act: act, report: report, toBlock: toBlock,
     canTamerJoin: canTamerJoin, canGritQte: canGritQte, gritSpec: gritSpec, gritRevive: gritRevive, gritFail: gritFail,
     levelCap: levelCap, advanceLevel: advanceLevel, evolutionReady: evolutionReady, afterEvolution: afterEvolution,
-    captureRate: captureRate, reorderTeam: reorderTeam,
+    recoveryEffect: recoveryEffect, captureRate: captureRate, reorderTeam: reorderTeam,
     chart: null, // 由装载方塞 type-chart
     setChart: function (c) { api.chart = c; }
   };
@@ -1908,6 +1944,7 @@ window.P12_BATTLE_CSS="/* ======================================================
             ? '<button type="button" class="tamer-join-btn' + (st.tamerIn ? ' active' : '') + '" data-p12tamer="join">' + (st.tamerIn ? '★ 共斗中' : '👊 驯兽师上阵') + '</button>'
             : '<span class="v7-formal-lock" title="道馆与联赛等正规赛事严禁驯兽师踏入战圈">⚖ 正规赛禁入场</span>') +
           ((st.meTeam && st.meTeam.length > 1) ? '<button type="button" data-p12side="switch">换兽</button>' : '') +
+          (st.rules && st.rules.item !== false ? '<button type="button" data-p12side="item">道具</button>' : '') +
           (st.wild ? '<button type="button" data-p12side="ball">投球</button>' : '') +
           '<button type="button" data-p12side="surrender">认输</button>' +
         '</div>' +
@@ -1948,7 +1985,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     var r = st.report || { '结果': st.result || '负', '回合': st.round };
     var res = String(r['结果'] || '');
     var win = /^胜/.test(res);
-    var ttl = win ? '胜！' : (res === '负（认输）' ? '认输' : (res === '逃脱' ? '撤了' : '负'));
+    var ttl = res === '平局' ? '平局' : win ? '胜！' : (res === '负（认输）' ? '认输' : (res === '逃脱' ? '撤了' : '负'));
     var keys = (r['关键'] && r['关键'].length) ? r['关键'] : ['完成本场交锋'];
     var rows = (r['我方'] && r['我方'].length) ? r['我方'] : [{}];
     var me0 = rows[0] || {}, foe0 = ((r['对方'] && r['对方'][0]) || {});
@@ -1981,7 +2018,7 @@ window.P12_BATTLE_CSS="/* ======================================================
           '<div class="win">' +
             '<div class="ttl">' + esc(ttl) + '</div>' +
             '<div class="v7-vp-rounds"><b>ROUND ' + esc(r['回合'] || 1) + '</b><small>' +
-              esc((me0['昵称'] || '我方') + ' ' + (win ? '胜' : '对') + ' ' + (foe0['物种'] || '对手') + ' · ' + (r['名称'] || st.name || '对战')) +
+              esc((me0['昵称'] || '我方') + ' ' + (res === '平局' ? '平局' : win ? '胜' : '对') + ' ' + (foe0['物种'] || '对手') + ' · ' + (r['名称'] || st.name || '对战')) +
             '</small></div>' +
           '</div>' +
         '</div>' +
@@ -2033,7 +2070,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     var doc = host.doc;
     var old = host.el.querySelector('.p12b-sub');
     if (old) old.remove();
-    if (!kind || kind === 'item') return;
+    if (!kind || (kind === 'item' && (!st.rules || st.rules.item === false))) return;
     var box = doc.createElement('div');
     box.className = 'p12b-sub';
     var html = '';
@@ -2054,11 +2091,17 @@ window.P12_BATTLE_CSS="/* ======================================================
           esc(b.nick || b.species) + '（体力 ' + hp + '%' + (hp <= 0 ? ' · 倒下' : '') + '）</div>';
       }).join('');
       html = '<b>换谁上（主动换兽占一回合）</b>' + (rows || '<div>没有替补</div>');
-    } else if (kind === 'ball') {
-      var balls = (st.bag || []).filter(function (x) { return x && x.name && x.qty > 0; });
-      html = '<b>投球（占一回合 · 对方越虚弱越容易）</b>' + (balls.length ? balls.map(function (x) {
-        return '<div data-p12ball="' + esc(x.name) + '" style="margin-top:6px;padding:4px 8px;border:1.5px solid #cbd5e1;cursor:pointer">' + esc(x.name) + ' ×' + x.qty + '</div>';
-      }).join('') : '<div style="color:#64748b">背包里没有可用的球</div>');
+    } else if (kind === 'ball' || kind === 'item') {
+      var throwing = kind === 'ball';
+      var choices = (st.bag || []).filter(function (x) {
+        if (!x || !x.name || !(x.qty == null || x.qty > 0)) return false;
+        return throwing ? /球/.test(x.name) && !/夺契|长眠/.test(x.name) && /普通|高级|契约球|大型|环境|维生|镇压/.test(x.name)
+          : !!root.P12BattleEngine.recoveryEffect(x.name);
+      });
+      var empty = throwing ? '背包里没有可用的契约球' : '背包里没有战中可用回复药品';
+      html = (throwing ? '<b>投球（占一回合 · 对方越虚弱越容易）</b>' : '<b>道具</b>') + (choices.length ? choices.map(function (x) {
+        return '<div data-p12' + kind + '="' + esc(x.name) + '" style="margin-top:6px;padding:4px 8px;border:1.5px solid #cbd5e1;cursor:pointer">' + esc(x.name) + (x.qty == null ? '' : ' ×' + x.qty) + '</div>';
+      }).join('') : '<div style="color:#64748b">' + empty + '</div>');
     }
     box.innerHTML = '<button type="button" class="b-sub-close" data-p12subclose="1">返回对战</button>' + html;
     host.el.querySelector('.b-stage').appendChild(box);
@@ -2383,7 +2426,7 @@ window.P12_BATTLE_CSS="/* ======================================================
         var item = t.closest('[data-p12item]');
         if (item) {
           var box3 = host.el.querySelector('.p12b-sub'); if (box3) box3.remove();
-          cbs.onAct && cbs.onAct({ kind: 'item', name: item.getAttribute('data-p12item'), heal: 30 });
+          cbs.onAct && cbs.onAct({ kind: 'item', name: item.getAttribute('data-p12item') });
           return;
         }
         var ball = t.closest('[data-p12ball]');

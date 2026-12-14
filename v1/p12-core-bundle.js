@@ -117,6 +117,11 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     var B = body(text);
     var blk = pickBlock(B);
     var r = { ok: false, closed: false, blocks: 0, fields: {}, missing: [], warnings: [] };
+    var scenes = Array.from(B.matchAll(/(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)\][ \t*]*/g));
+    if (scenes.length) {
+      var sp = scenes[scenes.length - 1].slice(1).map(function (v) { return v.trim() || null; });
+      r.fields.scene = { time: sp[0], slot: sp[1], place: sp[2], type: sp[3] };
+    }
     if (!blk) { r.missing.push('status'); return r; }
     r.closed = blk.closed; r.blocks = blk.count;
     if (!blk.closed) r.warnings.push('没有 </status> 结尾');
@@ -172,10 +177,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     var KNOWN = ['驯兽师', '出战队伍', '队伍', '随行其他', '在场', '好感', '背包', '履历', '进度', '命运', '难度', '日程', '讯息'];
     Object.keys(S).forEach(function (k) { if (KNOWN.indexOf(k) < 0) r.warnings.push('AI 自加的段：【' + k + '】'); });
     ['驯兽师', '出战队伍', '在场', '背包', '日程', '讯息'].forEach(function (k) { if (!S[k] && !(k === '出战队伍' && S['队伍'])) r.missing.push(k); });
-    var sm = B.match(/\[场景[|｜]([^\]\n]*)\]/g);
-    if (sm) { var sp = sm[sm.length - 1].slice(4, -1).split(/[|｜]/);
-      if (/｜/.test(sm[sm.length - 1])) r.warnings.push('场景行用了全角竖线（世界动态读不到这一行）'); F.scene = { time: sp[0] || null, slot: sp[1] || null, place: sp[2] || null, type: sp[3] || null }; }
-    else r.missing.push('场景行');
+    if (!F.scene) r.missing.push('场景行');
     r.ok = !!(F.name || (F.team && F.team.length));
     return r;
   }
@@ -961,6 +963,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     }
     var opt = target.closest('.wt-strip, .wt-opt, .v7-opt-btn, .wt-choice');
     if (!opt) return false;
+    var hook = getHook && getHook();
+    if (hook && hook.allowFloor && !hook.allowFloor(opt)) return true;
     var m = opt.querySelector && opt.querySelector('.m');
     var txt = ((m ? m.textContent : opt.textContent) || '').trim()
       .replace(/^(?:[1-9][.、]|[①②③④])\s*/, '')
@@ -1180,17 +1184,17 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var SCHEMA_KEYS = [
     'name', 'license', 'badges', 'rank', 'funds', 'fundsNum', 'injury', 'difficulty',
     'team', 'others', 'present', 'favor', 'bag', 'schedule', 'messages', 'record',
-    'dexCount', 'moveDex', 'scene'
+    'dexCount', 'moveDex', 'scene', '_settledIds'
   ];
 
   // 协会标准补给站目录（仅含通用合法常备物资，金额明码标价，即买即算）
   var SHOP_CATALOG = [
-    { id: 'spray_basic', name: '基础回复喷雾', price: 200, desc: '恢复单只异兽 30% 体力，疲劳 -10' },
+    { id: 'spray_basic', name: '基础回复喷雾', price: 150, desc: '恢复单只异兽 30% 体力，疲劳 -10' },
     { id: 'spray_high', name: '高效回复喷雾', price: 600, desc: '恢复单只异兽 60% 体力，疲劳 -20' },
     { id: 'remedy', name: '状态清解剂', price: 300, desc: '解除异兽异常伤势，疲劳 -15' },
     { id: 'energy_cube', name: '异兽能量方块', price: 150, desc: '体力 +15%，疲劳 -25，羁绊 +2' },
-    { id: 'ball_normal', name: '普通契约球', price: 300, desc: '野外结契或替换备球（战斗界面可用）' },
-    { id: 'ball_great', name: '高级契约球', price: 800, desc: '较高捕捉加成契约球' },
+    { id: 'ball_normal', name: '普通契约球', price: 18000, desc: '野外结契或替换备球（战斗界面可用）' },
+    { id: 'ball_great', name: '高级契约球', price: 45000, desc: '较高捕捉加成契约球' },
     { id: 'medkit', name: '便携急救包', price: 250, desc: '优先包扎驯兽师伤势，也可救治异兽' }
   ];
 
@@ -1317,20 +1321,14 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   function scopeOf(st) {
     var c = (st && st.currentCharacter) || {};
     var who = String(c.uuid || c.name || 'card');
-    var br = (st && st.currentStoryBranch && st.currentStoryBranch.id) || 'main';
+    var branch = st && (st.currentStoryBranch || (st.storyRouteMap && st.storyRouteMap.activeBranchId));
+    var br = (branch && typeof branch === 'object' ? branch.id : branch) || 'main';
     return who + '|' + br;
   }
 
   function currentTurn(st) {
     var h = (st && Array.isArray(st.chatHistory)) ? st.chatHistory : [];
-    var n = 0;
-    for (var i = 0; i < h.length; i++) {
-      var m = h[i];
-      if (!m || m.role !== 'assistant' || m.id === 'first' || m.isOpening) continue;
-      if (i === 0) continue; // 第一条通常是开场白
-      n++;
-    }
-    return n;
+    return h.filter(function (m) { return m && m.role === 'user'; }).length;
   }
 
   function hasUsefulState(vs) {
@@ -1371,6 +1369,17 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return null;
   }
 
+  function uniqueMessages(list) {
+    var seen = new Set();
+    return list.filter(function (m) {
+      if (!m) return false;
+      var key = m.from + ':' + m.text;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(-30);
+  }
+
   function sanitizeBaseToSchema(baseState) {
     var out = {};
     if (!baseState || typeof baseState !== 'object') return out;
@@ -1383,7 +1392,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     // 清理团队内部非 schema 字段并规范化招式/仓库为字符串数组，保证严格通过 RP-Hub 校验
     if (Array.isArray(out.team)) {
       var teamAllowed = {
-        nick: 1, species: 1, stage: 1, types: 1, where: 1, hp: 1, injury: 1,
+        nick: 1, species: 1, stage: 1, types: 1, where: 1, hasBall: 1, hp: 1, injury: 1,
         fatigue: 1, bond: 1, bondTier: 1, growth: 1, training: 1, moves: 1,
         storage: 1, level: 1, exp: 1, expNeed: 1, bottleneck: 1
       };
@@ -1398,6 +1407,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
         return nb;
       });
     }
+    if (Array.isArray(out.messages)) out.messages = uniqueMessages(out.messages);
     if (Array.isArray(out.favor)) {
       out.favor = out.favor.map(normFavorItem).filter(Boolean);
     }
@@ -1471,15 +1481,31 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       mergedPatch[k] = clone(patch[k]);
     });
 
+    if (Array.isArray(mergedPatch.messages)) mergedPatch.messages = uniqueMessages(mergedPatch.messages);
+    else if (tpl.variableState && Array.isArray(tpl.variableState.messages)) {
+      var messages = uniqueMessages(tpl.variableState.messages);
+      if (messages.length !== tpl.variableState.messages.length) mergedPatch.messages = messages;
+    }
     var turn = currentTurn(st);
     var utils = root.RPHubUiTemplateUtils;
     var res;
     if (utils && typeof utils.applyUiTemplateUpdateListToTemplate === 'function') {
+      // Internal keys are outside the host schema. Keep their undo baseline on the same log entry.
+      var ids = mergedPatch._settledIds;
+      var priorIds = (tpl.variableState && tpl.variableState._settledIds) || [];
+      delete mergedPatch._settledIds;
       res = utils.applyUiTemplateUpdateListToTemplate(
         tpl,
         [{ id: tpl.id, variables: mergedPatch }],
         { model: '', turn: turn, source: SOURCE_TAG }
       );
+      if (res && (res.error || res.ok === false)) return { ok: false, reason: res.reason || res.error };
+      if (res && res.changed && ids && tpl.changeLog && tpl.changeLog[0] && tpl.changeLog[0].changes) {
+        tpl.variableState._settledIds = ids;
+        tpl.changeLog[0].changes._settledIds = { from: priorIds, to: clone(ids) };
+      } else if (res && ids) {
+        res = localApplyUpdate(tpl, { _settledIds: ids }, turn);
+      } else if (tpl.variableState && priorIds.length) tpl.variableState._settledIds = priorIds;
     } else {
       res = localApplyUpdate(tpl, mergedPatch, turn);
     }
@@ -1511,6 +1537,53 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     cur[parts[parts.length - 1]] = val;
   }
 
+  function canRestore(entry) {
+    var keys = Object.keys(entry.changes || {});
+    return keys.length > 0 && keys.every(function (k) {
+      var ch = entry.changes[k];
+      return k && !/(^|\.)(__proto__|prototype|constructor)(\.|$)/.test(k) &&
+        ch && Object.prototype.hasOwnProperty.call(ch, 'from') && ch.from !== undefined;
+    });
+  }
+
+  function restoreChanges(state, entry) {
+    Object.keys(entry.changes).forEach(function (k) {
+      var from = clone(entry.changes[k].from);
+      if (k === '$root') state = from || {};
+      else setByDotPath(state, k, from);
+    });
+    return state;
+  }
+
+  function rollbackToTurn(st, targetTurn, baseline) {
+    var tpl = findTemplate(st);
+    if (!tpl || !Number.isInteger(targetTurn) || targetTurn < 0) return { ok: false };
+    var log = Array.isArray(tpl.changeLog) ? tpl.changeLog : [];
+    var future = log.filter(function (c) { return c.turn > targetTurn; });
+    var precise = future.length && future.every(function (c) { return c.source === SOURCE_TAG && canRestore(c); });
+    var state = clone(tpl.variableState || {});
+    if (precise) {
+      future.forEach(function (c) { state = restoreChanges(state, c); });
+    }
+    var newerScene = baseline && baseline.scene && state.scene && state.scene.time && baseline.scene.time &&
+      state.scene.time !== baseline.scene.time;
+    if (!precise || newerScene || (baseline !== undefined && !hasUsefulState(state))) {
+      if (baseline === undefined) return { ok: false, reason: '缺少回退基线，无法撤销' };
+      var ids = state._settledIds;
+      if (!precise) {
+        var last = log.find(function (c) { return c.turn <= targetTurn && c.changes && c.changes._settledIds; });
+        ids = last && last.changes._settledIds.to;
+      }
+      state = sanitizeBaseToSchema(baseline);
+      if (Array.isArray(ids)) state._settledIds = clone(ids);
+    }
+    tpl.changeLog = log.filter(function (c) { return !(c.turn > targetTurn); });
+    tpl.variableState = state;
+    touchCharacterUiTemplates(st);
+    broadcastSnapshot(st, state);
+    return { ok: true, state: state };
+  }
+
   function undoLast(st) {
     var tpl = findTemplate(st);
     if (!tpl || !Array.isArray(tpl.changeLog) || !tpl.changeLog.length) {
@@ -1520,18 +1593,9 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (!latest || latest.source !== SOURCE_TAG) {
       return { ok: false, reason: '最新一条变更来自 AI 或系统，不支持手环单步撤销' };
     }
+    if (!canRestore(latest)) return { ok: false, reason: '缺少回退基线，无法撤销' };
+    tpl.variableState = restoreChanges(clone(tpl.variableState || {}), latest);
     tpl.changeLog.shift();
-    if (!tpl.variableState || typeof tpl.variableState !== 'object') tpl.variableState = {};
-    var changes = latest.changes || {};
-    Object.keys(changes).forEach(function (k) {
-      var ch = changes[k];
-      if (!ch || !Object.prototype.hasOwnProperty.call(ch, 'from')) return;
-      if (k === '$root') {
-        tpl.variableState = clone(ch.from || {});
-      } else {
-        setByDotPath(tpl.variableState, k, clone(ch.from === undefined ? null : ch.from));
-      }
-    });
     touchCharacterUiTemplates(st);
     broadcastSnapshot(st, tpl.variableState);
     return { ok: true, summary: latest._label || '最近一次手环修改', state: tpl.variableState };
@@ -1545,7 +1609,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
 
   function workingState(st, baseState) {
     var tpl = findTemplate(st);
-    if (tpl && hasUsefulState(tpl.variableState)) return sanitizeBaseToSchema(tpl.variableState);
+    if (tpl && (hasUsefulState(tpl.variableState) || (tpl.variableState && tpl.variableState._settledIds))) return sanitizeBaseToSchema(tpl.variableState);
     return sanitizeBaseToSchema(baseState || {});
   }
 
@@ -1558,6 +1622,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (!(idx > 0 && idx < team.length)) return { ok: false, reason: '无效队伍索引' };
     var picked = team.splice(idx, 1)[0];
     team.unshift(picked);
+    if (/球内|球中/.test(picked.where)) picked.hasBall = true;
     if (!picked.where || picked.where === '球内' || picked.where === '球中') picked.where = '在外';
     return commit(st, { team: team }, '将「' + (picked.nick || picked.species) + '」设为首发', { baseState: baseState });
   }
@@ -1569,6 +1634,10 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (!(idx >= 0 && idx < team.length)) return { ok: false, reason: '无效队伍索引' };
     var b = team[idx];
     var inBall = /球内|球中/.test(String(b.where || ''));
+    if (!inBall && b.hasBall !== true && !(cur.bag || []).some(function (x) {
+      return x && /球/.test(x.name) && !/夺契|长眠/.test(x.name) && (x.qty == null || x.qty > 0);
+    })) return { ok: false, reason: '背包里没有可用契约球，无法收回球内' };
+    b.hasBall = true;
     b.where = inBall ? '在外' : '球内';
     return commit(st, { team: team }, (b.nick || b.species) + ' → ' + b.where, { baseState: baseState });
   }
@@ -1746,18 +1815,69 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return commit(st, { difficulty: d }, '切换难度 → ' + d, { baseState: baseState });
   }
 
-  // 对战结束后立刻把我方队伍数值和消耗背包同步进 UI 变量（不用等下一轮 AI 抄状态栏）
+  function stableSettlementKey(prefix, obj) {
+    if (obj['结算ID'] != null && obj['结算ID'] !== '') return prefix + ':' + obj['结算ID'];
+    var fields = prefix === 'bat'
+      ? ['名称','回合','结果','我方','对方','道具','背包','新异兽','驯兽师参战']
+      : ['区域','地形','已探格数','剩余行动力','队伍残余','背包变动','新结契'];
+    var str = JSON.stringify(fields.map(function (k) { return obj[k]; }), function (_, value) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+      var sorted = Object.create(null);
+      Object.keys(value).sort().forEach(function (k) { sorted[k] = value[k]; });
+      return sorted;
+    });
+    var hash = 2166136261;
+    for (var i = 0; i < str.length; i++) hash = Math.imul(hash ^ str.charCodeAt(i), 16777619);
+    return prefix + ':legacy:' + str.length + '-' + (hash >>> 0).toString(36);
+  }
+
+  function settlement(cur, prefix, obj) {
+    var key = stableSettlementKey(prefix, obj);
+    var ids = Array.isArray(cur._settledIds) ? cur._settledIds : [];
+    if (ids.indexOf(key) >= 0) return { ok: true, duplicate: true,
+      summary: prefix === 'bat' ? '该战报已同步，无需重复入账' : '该野外结算已同步，无需重复入账' };
+    return { ids: ids.concat(key).slice(-100) };
+  }
+
+  function addPartner(cur, patch, team, raw, hasBall) {
+    if (!raw) return;
+    var b = typeof raw === 'string' ? { species: raw } : raw;
+    var species = b['物种'] || b.species || b['异兽'] || b['昵称'] || b.nick;
+    if (!species) return;
+    var others = patch.others || (Array.isArray(cur.others) ? cur.others : []);
+    if (!hasBall && team.concat(others).some(function (m) {
+      return m && (m.species || m.name || m.nick || m) === species;
+    })) return;
+    var types = b['属性'] || b.types, moves = b['招式'] || b.moves;
+    var member = {
+      nick: b['异兽'] || b['昵称'] || b.nick || species, species: species,
+      stage: b['阶段'] || b.stage || null, types: Array.isArray(types) ? types : [],
+      where: hasBall ? '球内' : '在外', hasBall: hasBall,
+      level: +b.Lv || +b.level || 1, hp: b['体力'] == null ? 100 : clamp(b['体力'], 0, 100),
+      injury: b['伤势'] || '无', fatigue: 0, exp: 0, growth: +b['成长'] || 0,
+      bond: +b['羁绊'] || 0, moves: Array.isArray(moves) ? moves.map(normMoveStr) : [], storage: []
+    };
+    if (team.length < 6) { team.push(member); patch.team = team; }
+    else patch.others = others.concat([Object.assign({ name: member.nick }, member)]);
+  }
+
   function syncBattleResult(st, baseState, rep) {
     if (!rep || typeof rep !== 'object') return { ok: false, reason: '无战报对象' };
     if (getHostStatus(st).locked) return { ok: false, locked: true };
     var cur = workingState(st, baseState);
     var team = Array.isArray(cur.team) ? clone(cur.team) : [];
     var patch = {};
+    var lock = settlement(cur, 'bat', rep);
+    if (lock.duplicate) return lock;
     var mine = Array.isArray(rep['我方']) ? rep['我方'] : [];
     if (team.length && mine.length) {
       mine.forEach(function (acc, i) {
+        if (!acc || acc['出场'] === false) return;
         var idx = acc['队伍位置'] != null ? Number(acc['队伍位置']) : i;
-        var dst = team[idx] || team.find(function (b) { return b.nick === acc['昵称']; });
+        var dst = team[idx];
+        if (acc['昵称'] && (!dst || dst.nick !== acc['昵称'])) {
+          dst = team.find(function (b) { return b.nick === acc['昵称']; }) || dst;
+        }
         if (!dst) return;
         var hpM = String(acc['体力'] || '').match(/→\s*(\d+)/);
         if (hpM) dst.hp = clamp(hpM[1], 0, 100);
@@ -1773,13 +1893,26 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       patch.team = team;
     }
     if (Array.isArray(rep['背包'])) {
-      patch.bag = rep['背包'].filter(function (x) { return x && x.name && (x.qty == null || Number(x.qty) > 0); })
-        .map(function (x) { return { name: String(x.name), qty: x.qty == null ? null : Number(x.qty) }; });
+      var singles = (cur.bag || []).filter(function (x) { return x && x.name && x.qty == null; });
+      patch.bag = [];
+      rep['背包'].forEach(function (x) {
+        if (!x || !x.name) return;
+        var i = singles.findIndex(function (old) { return old.name === x.name; });
+        var original = i >= 0 && x.qty == null ? singles.splice(i, 1)[0] : {};
+        if (x.qty == null || +x.qty > 0) patch.bag.push(Object.assign(original, x, { qty: x.qty == null ? null : +x.qty }));
+      });
+      (Array.isArray(rep['道具']) ? rep['道具'] : []).forEach(function (name) {
+        var i = singles.findIndex(function (old) { return old.name === name; });
+        if (i >= 0) singles.splice(i, 1);
+      });
+      patch.bag = patch.bag.concat(singles);
     }
+    if (rep['结契'] === '成功') addPartner(cur, patch, team, rep['新异兽'], true);
     if (rep['驯兽师参战'] && rep['驯兽师参战']['驯兽师挂彩'] && rep['驯兽师参战']['驯兽师挂彩'] !== '无') {
       patch.injury = String(rep['驯兽师参战']['驯兽师挂彩']);
     }
     if (!Object.keys(patch).length) return { ok: false, reason: '战报无可同步字段' };
+    patch._settledIds = lock.ids;
     return commit(st, patch, '战报实时同步（' + (rep['结果'] || '已结束') + '）', { baseState: baseState });
   }
 
@@ -1789,6 +1922,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (getHostStatus(st).locked) return { ok: false, locked: true };
     var cur = workingState(st, baseState);
     var patch = {};
+    var lock = settlement(cur, 'wild', payload);
+    if (lock.duplicate) return lock;
     var remain = Array.isArray(payload['队伍残余']) ? payload['队伍残余'] : [];
     var team = Array.isArray(cur.team) ? clone(cur.team) : [];
     if (team.length && remain.length) {
@@ -1800,6 +1935,9 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       });
       patch.team = team;
     }
+    if (Array.isArray(payload['新结契'])) payload['新结契'].forEach(function (raw) {
+      addPartner(cur, patch, team, raw, false);
+    });
     var loot = payload['背包变动'];
     if (loot && typeof loot === 'object') {
       var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
@@ -1813,6 +1951,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       patch.bag = bag.filter(function (x) { return x && (x.qty == null || x.qty > 0); });
     }
     if (!Object.keys(patch).length) return { ok: false, reason: '无可同步字段' };
+    patch._settledIds = lock.ids;
     return commit(st, patch, '野外探险实时同步（' + (payload['区域'] || '收获已入袋') + '）', { baseState: baseState });
   }
 
@@ -1826,6 +1965,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     enableUiTemplate: enableUiTemplate,
     commit: commit,
     undoLast: undoLast,
+    rollbackToTurn: rollbackToTurn,
+    uniqueMessages: uniqueMessages,
     recentLogs: recentLogs,
     setLead: setLead,
     toggleWhere: toggleWhere,
@@ -2044,6 +2185,14 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return h;
   }
 
+  var evoLevels = { '幼年期': 10, '幼年期Ⅰ': 10, '幼年期Ⅱ': 10, '成长期': 20, '成熟期': 40, '完全体': 65, '究极体': null };
+  function evoHintText(b) {
+    if (+b.growth < 100) return b.growth + '/100';
+    var minLv = evoLevels[b.stage];
+    if (!minLv) return '100/100 · 高阶上限';
+    return (+b.level || 0) < minLv ? '100/100 · 待Lv' + minLv : '100/100 · 待契机进化';
+  }
+
   function renderTeam(ctx) {
     var s = ctx.viewState();
     if (!s) return ctx.empty(ctx.hasParser ? '还没读到 AI 回复里的 <status>。装钩子后下一轮自动读。' : '正文解析器没装上，手环读不了 <status>。');
@@ -2111,7 +2260,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
           '<div class="v7-seg-lbl"><span>EXP 经验' + (b.level != null ? ' · Lv ' + b.level + (cap ? '/' + cap : '') : '') + '</span><b' + (b.bottleneck ? ' style="color:var(--hot)"' : '') + '>' +
             (b.bottleneck ? '瓶颈突破待定' : (b.expNeed && b.exp != null ? b.exp + '/' + b.expNeed : '—')) + '</b></div>' +
           ctx.segs12(expPct, 'exp') +
-          (b.growth != null ? '<div class="v7-seg-lbl"><span>GROWTH 成长</span><b>' + b.growth + '/100' + (+b.growth >= 100 ? ' 可进化!' : '') + '</b></div>' + ctx.segs12(grwVal, 'grw') : '') +
+          (b.growth != null ? '<div class="v7-seg-lbl"><span>GROWTH 成长</span><b>' + evoHintText(b) + '</b></div>' + ctx.segs12(grwVal, 'grw') : '') +
           '<div class="v7-b-meta">' +
             (b.fatigue != null ? '<span>疲劳 ' + b.fatigue + '</span>' : '') +
             (b.training ? '<span>训练·' + ctx.esc(b.training) + '</span>' : '') +
@@ -2530,6 +2679,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     getProseTier: getProseTier,
     applyProseTier: applyProseTier,
     renderDrawer: renderDrawer,
+    evoHintText: evoHintText,
     renderTeam: renderTeam,
     renderBag: renderBag,
     renderSch: renderSch,
@@ -2581,7 +2731,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var LS = 'p12hook:';
   var load = function (k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var save = function (k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
-  var DEF_SPRITE_URL = 'https://42ddc630.wanxiangdengta.pages.dev/file/1796265084204_p12-sprites.json';
+  var DEF_SPRITE_URL = 'https://42ddc630.wanxiangdengta.pages.dev/file/1797235150718_p12-sprites.json';
   var savedCfg = load('cfg', {});
   // 老存档一旦开关过手环抽屉就会把旧版默认 spriteUrl 存进 localStorage；升级卡版本时自动跟进新官方清单地址（用户主动清空或填外站地址则保留）。
   if (savedCfg && typeof savedCfg.spriteUrl === 'string' && /wanxiangdengta\.pages\.dev\/file\/\d+_p12-sprites\.json$/.test(savedCfg.spriteUrl) && savedCfg.spriteUrl !== DEF_SPRITE_URL) {
@@ -2616,18 +2766,32 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var origFetch = window.fetch;
 
   // ---------- 场景行 ----------
-  var SCENE_RE = /\[场景\|([^|\]\n]*)\|([^|\]\n]*)\|([^|\]\n]*)\|([^|\]\n]*)\]/g;
+  var SCENE_RE = /(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)\][ \t*]*/g;
   var parseScene = function (messages) {
     for (var i = messages.length - 1; i >= 0; i--) {
       var m = messages[i];
       if (m.role === 'system' || typeof m.content !== 'string') continue;
-      var all = msgBody(m).match(SCENE_RE);
-      if (all && all.length) {
-        var p = all[all.length - 1].slice(1, -1).split('|');
-        return { raw: all[all.length - 1], time: p[1], seg: p[2], chain: p[3].split('·'), type: p[4] };
+      var all = Array.from(msgBody(m).matchAll(SCENE_RE));
+      if (all.length) {
+        var p = all[all.length - 1].slice(1).map(function (x) { return x.trim(); });
+        return { raw: '[场景|' + p.join('|') + ']', time: p[0], seg: p[1], chain: p[2].split('·'), type: p[3] };
       }
     }
     return null;
+  };
+
+  // Only touch assistant metadata on the parsed request copy.
+  var prunePromptHistory = function (messages) {
+    var latest = true, changed = false;
+    for (var i = messages.length - 1; i >= 0; i--) {
+      var m = messages[i];
+      if (m.role !== 'assistant' || typeof m.content !== 'string' || !m.content.trim()) continue;
+      if (latest) { latest = false; continue; }
+      var body = m.content.replace(SCENE_RE, function (line) { return line[0] === '\n' ? '\n' : ''; })
+        .replace(/^[ \t*]*【在场】[^\r\n<]*/gm, '');
+      if (body !== m.content) { m.content = body; changed = true; }
+    }
+    return changed;
   };
 
   // ---------- 池子：传闻 / 事件 / 野外遭遇（同一条引擎：只认场景行、抽 N 条、带冷却） ----------
@@ -2875,7 +3039,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     var scene = parseScene(msgs);
     if (!scene) { out.skip = '没有场景行'; return out; }
     out.scene = scene.raw;
-    var month = +(String(scene.time || '').match(/-(\d{2})-/)[1] || 0);
+    var month = +(String(scene.time || '').match(/-(\d{1,2})-/) || [])[1];
     var season = SEASON_OF(month), slot = String(scene.seg || '');
     out.season = season; out.slot = slot;
 
@@ -3035,6 +3199,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
           o[n] = t === 'n' ? uiNum(x) : (t === 'l' ? uiLst(x) : uiTxt(x));
         });
         if (k === 'team') {
+          if (typeof item.hasBall === 'boolean') o.hasBall = item.hasBall;
           if (o.hp != null && (o.hp < 0 || o.hp > 100)) o.hp = null;
           if (!item.bottleneck || o.bottleneck === 'false' || o.bottleneck === '0') o.bottleneck = null;
           if (!o.nick && !o.species) return null;
@@ -3046,6 +3211,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
         if (k === 'messages' && !o.text) return null;
         return o;
       }).filter(Boolean);
+      if (k === 'messages' && window.P12InstantVars && window.P12InstantVars.uniqueMessages) out[k] = window.P12InstantVars.uniqueMessages(out[k]);
     });
     if (Object.prototype.hasOwnProperty.call(f, 'record')) {
       var r = f.record;
@@ -3076,10 +3242,11 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   };
   var uiAdopt = function (o, how) {
     if (!o || typeof o !== 'object') return false;
+    if (tplScope && tplScope !== scope()) syncTemplateScope();
     if (o.version != null && +o.version !== UIS.ver) { UIS.src = 'badver'; return false; }
     if (!uiScopeOk(o.scope)) { UIS.scope = o.scope == null ? null : String(o.scope); uiDrop('scope'); return false; }
     var seq = +o.seq, sc = String(o.scope).trim();
-    if (isFinite(seq) && seq <= UIS.seq && sc === String(UIS.scope)) return false; // 同一个 seq 只处理一次
+    if (UIS.src !== 'cache' && !o.forceRefresh && isFinite(seq) && seq <= UIS.seq && sc === String(UIS.scope)) return false; // 同一个 seq 只处理一次
     if (o.ready === false) {
       UIS.scope = sc; if (isFinite(seq)) UIS.seq = seq;
       uiDrop('notready'); return true;
@@ -3091,6 +3258,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     UIS.fields = out; UIS.ready = true; UIS.scope = sc;
     UIS.seq = isFinite(seq) ? seq : UIS.seq + 1; UIS.at = new Date().toLocaleTimeString();
     UIS.src = how || 'ui'; uiDirty = true;
+    if (how === 'event' && tplScope === scope()) cacheTemplate();
     try { save(UIS.key, { scope: UIS.scope, seq: UIS.seq, at: UIS.at, fields: out }); } catch (e) {}
     return true;
   };
@@ -3099,7 +3267,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     [window, window.parent, window.top].forEach(function (w) {
       var o = null;
       try { o = w && w.P12UiState; } catch (e) { o = null; }
-      if (o && seen.indexOf(o) < 0) { seen.push(o); uiAdopt(o, 'window'); }
+      if (o && uiScopeOk(o.scope) && seen.indexOf(o) < 0) { seen.push(o); uiAdopt(o, 'window'); }
     });
   };
   var uiEvent = function (ev) {
@@ -3122,7 +3290,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   })();
   // 手环取数：UI 发布了就用它的整份快照，没有（或 ready=false、scope 不对）就退回钩子自己的账本。
   var viewState = function () {
-    if (UIS.ready && UIS.fields) {
+    if (UIS.ready && UIS.fields && uiScopeOk(UIS.scope)) {
       var o = {}, f = UIS.fields;
       UI_KEYS.forEach(function (k) { o[k] = f[k]; });
       o.t = turnNo(); o.at = UIS.at || ''; o.fromUI = true;
@@ -3474,7 +3642,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       injury: f.injury || null,          // 驯兽师本人伤势（异兽的伤势在各兽行上）
       team: (f.team || []).map(function (b) {
         return {
-          nick: b.nick, species: b.species, stage: b.stage, types: b.types || [], hp: b.hp,
+          nick: b.nick, species: b.species, stage: b.stage, types: b.types || [], hp: b.hp, where: b.where,
           injury: b.injury || null, fatigue: b.fatigue, bond: b.bond, bondTier: b.bondTier || null,
           growth: b.growth, training: b.training || null, moves: b.moves || [], storage: b.storage || [],
           // 等级/经验/瓶颈必须一起进账本，否则手环队伍页和引擎都读不到（2026-11-14 接线时补）
@@ -3493,38 +3661,99 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     };
   };
 
+  var tplScope = '', trackedTpl = null, tplSnapshot = '';
+  var cacheTemplate = function () {
+    if (!trackedTpl || !tplScope) return;
+    var data = { variableState: trackedTpl.variableState || {}, changeLog: trackedTpl.changeLog || [] };
+    var json = JSON.stringify(data);
+    if (json !== tplSnapshot) { save('tplState:' + tplScope, data); tplSnapshot = json; }
+  };
+  var syncTemplateScope = function () {
+    var sc = scope(), iv = window.P12InstantVars;
+    var tpl = iv && iv.findTemplate ? iv.findTemplate(st) : null;
+    if (tplScope === sc && tpl === trackedTpl) return;
+    var switched = tplScope && sc !== tplScope;
+    var reused = tpl === trackedTpl;
+    if (switched) {
+      cacheTemplate();
+      tplScope = sc;
+      UIS.seq = -1; UIS.scope = null; uiDrop('scope');
+    }
+    var cached = load('tplState:' + sc, null);
+    if (tpl && (switched || (!tplScope && cached && !Object.keys(tpl.variableState || {}).length))) {
+      if (cached || reused) {
+        tpl.variableState = cached ? cached.variableState : {};
+        tpl.changeLog = cached ? cached.changeLog : [];
+      }
+      if (tpl.variableState && tpl.variableState.name) {
+        uiAdopt({ scope: sc, fields: tpl.variableState, seq: 0 }, 'cache');
+      }
+    }
+    trackedTpl = tpl; tplScope = sc; tplSnapshot = '';
+    cacheTemplate();
+  };
+  var rollbackTemplate = function (turn, rec) {
+    var iv = window.P12InstantVars;
+    if (!iv || !iv.rollbackToTurn || !trackedTpl) return;
+    iv.rollbackToTurn(st, turn, rec || {});
+    UIS.fields = null;
+    uiAdopt({ scope: scope(), fields: trackedTpl.variableState, ready: !!trackedTpl.variableState.name,
+      seq: UIS.seq + 1, forceRefresh: true }, 'rollback');
+    cacheTemplate();
+  };
+
+  var lastSeenTurn = 0;
   var ingSig = '';
   var ingScope = '';
   var ingest = function (force) {
-    if (!PARSER || !H.alive) return null;
+    if (!H.alive) return null;
+    syncTemplateScope();
+    batSyncScope();
+    if (!PARSER) return null;
     var h = st.chatHistory || [];
-    if (!h.length) return null;
     // 换了分支／角色：手上的 H.state 属于上一局，先从新 scope 自己的账本里捡回最后一条，绝不跨局沿用。
     var sc = scope();
     if (sc !== ingScope) {
       ingScope = sc;
       var mine = load(scopeK('led'), []) || [];
       H.state = mine.length ? mine[mine.length - 1] : null;
+      lastSeenTurn = H.state ? H.state.t : 0;
       H.dex = load(scopeK('dex'), []) || [];
+      ingSig = '';
+    }
+    var turn = turnNo(), deleted = turn < lastSeenTurn;
+    lastSeenTurn = turn;
+    if (deleted) {
+      ['cool:', 'coolE:', 'coolN:', 'coolW:'].forEach(function (prefix) {
+        save(prefix + sc, pruneT(load(prefix + sc, []), turn));
+      });
+      var kept = (load(scopeK('led'), []) || []).filter(function (x) { return x.t <= turn; });
+      H.state = kept[kept.length - 1] || null;
+      save(scopeK('led'), kept);
       ingSig = '';
     }
     var idx = -1;
     for (var i = h.length - 1; i >= 0; i--) {
       if (h[i] && h[i].role === 'assistant' && typeof h[i].content === 'string' && h[i].content) { idx = i; break; }
     }
-    if (idx < 0) return null;
+    if (idx < 0) {
+      if (deleted) rollbackTemplate(turn, H.state);
+      return null;
+    }
     var raw = h[idx].content, txt = bodyText(raw);
     var sig = scope() + '|' + h.length + '|' + (h[idx].id || '') + '|' + raw.length + '|' + hash32(raw);
     if (!force && sig === ingSig) return H.state;
     ingSig = sig;
+    if (!deleted) cacheTemplate();
 
-    var turn = turnNo(), thisT = turnOf(h, idx), at = new Date().toLocaleTimeString();
+    var thisT = turnOf(h, idx), at = new Date().toLocaleTimeString();
     var r = PARSER.parse(txt);
     // 还没开始玩（开头 PV / 开场消息）：读不出 <status> 就不记账，免得手环停在一堆空记录上。
     if (turn === 0 && !r.ok) {
       save(scopeK('led'), []);
       save(scopeK('dex'), []);
       H.state = null; H.dex = [];
+      if (deleted) rollbackTemplate(turn, null);
       return null;
     }
     var list = pruneT(load(scopeK('led'), []), turn).filter(function (x) { return x.t !== thisT; });
@@ -3543,6 +3772,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     list = list.slice(-LED_MAX);
     save(scopeK('led'), list);
     H.state = list[list.length - 1];
+    if (deleted) rollbackTemplate(turn, rec);
 
     // 图鉴卡：删楼撤掉被删那几轮；同一轮重生成时整轮重记。
     var cards = parseCards(txt);
@@ -4320,6 +4550,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       try {
         var body = JSON.parse(opt.body);
         if (Array.isArray(body.messages)) {
+          touched = prunePromptHistory(body.messages);
           doRumors(body, rec);
           if (rec.block !== undefined) touched = true;
           doEvents(body, rec);
@@ -5264,7 +5495,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
           '<div class="v7-seg-lbl"><span>EXP 经验' + (b.level != null ? ' · Lv ' + b.level + (cap ? '/' + cap : '') : '') + '</span><b' + (b.bottleneck ? ' style="color:var(--hot)"' : '') + '>' +
             (b.bottleneck ? '瓶颈突破待定' : (b.expNeed && b.exp != null ? b.exp + '/' + b.expNeed : '—')) + '</b></div>' +
           segs12(expPct, 'exp') +
-          (b.growth != null ? '<div class="v7-seg-lbl"><span>GROWTH 成长</span><b>' + b.growth + '/100' + (+b.growth >= 100 ? ' 可进化!' : '') + '</b></div>' + segs12(grwVal, 'grw') : '') +
+          (b.growth != null ? '<div class="v7-seg-lbl"><span>GROWTH 成长</span><b>' + b.growth + '/100' + '</b></div>' + segs12(grwVal, 'grw') : '') +
           '<div class="v7-b-meta">' +
             (b.fatigue != null ? '<span>疲劳 ' + b.fatigue + '</span>' : '') +
             (b.training ? '<span>训练·' + esc(b.training) + '</span>' : '') +
@@ -5689,6 +5920,31 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     h += '</div>';
     return h;
   };
+  H.isLatestFloor = function (msgIndex) {
+    var n = (st.chatHistory || []).length;
+    return Number.isInteger(msgIndex) && msgIndex >= 0 && msgIndex >= n - 2 && msgIndex < n;
+  };
+  var staleFloor = function () {
+    v3Toast('旧楼层仅供回看，请到最新楼层操作', false, true);
+    return false;
+  };
+  H.allowFloor = function (el) {
+    var floor = el && el.closest && el.closest('[data-msg-index],[data-message-index],[data-chat-index],[data-message-id],[data-msg-id]');
+    if (!floor) {
+      var row = el && el.closest && el.closest('[data-role="assistant"],[data-role="user"]');
+      if (!row) return true;
+      var rows = document.querySelectorAll('[data-role="assistant"],[data-role="user"]');
+      var pos = Array.prototype.indexOf.call(rows, row);
+      if (pos >= 0 && pos >= rows.length - 2) return true;
+      return staleFloor();
+    }
+    var index = floor.getAttribute('data-msg-index') || floor.getAttribute('data-message-index') || floor.getAttribute('data-chat-index');
+    if (index == null) {
+      var id = floor.getAttribute('data-message-id') || floor.getAttribute('data-msg-id');
+      index = (st.chatHistory || []).findIndex(function (m) { return m && m.id != null && String(m.id) === id; });
+    }
+    return H.isLatestFloor(+index) || staleFloor();
+  };
   var v3ToastTimer = null;
   var v3Toast = function (msg, canUndo, isErr) {
     try {
@@ -5700,9 +5956,11 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       t.className = 'p12-toast' + (isErr ? ' err' : '');
       t.innerHTML = '<span>' + esc(msg || '') + '</span>' +
         (canUndo ? '<button type="button" data-toast-undo="1">↩ 撤销</button>' : '');
+      var toastScope = scope(), toastFloor = (st.chatHistory || []).length - 1;
       t.addEventListener('click', function (ev) {
         var ub = ev.target && ev.target.closest ? ev.target.closest('[data-toast-undo]') : null;
         if (!ub || !window.P12InstantVars) return;
+        if (toastScope !== scope() || (toastFloor >= 0 && !H.isLatestFloor(toastFloor))) return staleFloor();
         var ur = window.P12InstantVars.undoLast(st);
         t.remove();
         if (ur && ur.ok) { v3Toast('↩ 已撤销：' + ur.summary, false, false); render(); }
@@ -6122,6 +6380,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   H.blockSay = { fill: fillInput };
   try {
     document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-p12say],[data-p12evo-edit]') && !H.allowFloor(ev.target)) return;
       var evoEd = ev.target && ev.target.closest && ev.target.closest('[data-p12evo-edit]');
       if (evoEd) {
         var eNick = evoEd.getAttribute('data-p12evo-edit') || '';
@@ -6358,6 +6617,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   onE(box, 'click', function (ev) {
     var pick = function (attr) { return ev.target.closest ? ev.target.closest('[' + attr + ']') : null; };
     var ivEl = pick('data-iv');
+    if (ivEl && tplScope !== scope()) return staleFloor();
+    if (ivEl && !H.allowFloor(ivEl)) return;
     if (ivEl && window.P12WristbandV3 && window.P12WristbandV3.handleAction(ivEl, v3Ctx())) return;
     var kel = pick('data-k');
     var k = kel ? kel.getAttribute('data-k') : (ev.target.getAttribute && ev.target.getAttribute('data-k'));
@@ -6446,6 +6707,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     psSaveCfg(nx2, false);
   });
   onE(box, 'change', function (ev) {
+    if (tplScope !== scope()) return staleFloor();
+    if (!H.allowFloor(ev.target)) return;
     if (window.P12WristbandV3 && window.P12WristbandV3.handleChange(ev.target, v3Ctx())) return;
     if (ev.target && ev.target.getAttribute && ev.target.hasAttribute && ev.target.hasAttribute('data-pfile')) {
       psUpload(ev.target.files && ev.target.files[0]);
@@ -6501,6 +6764,16 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     H.battleBg = { of: bgForField, ids: function () { return Object.keys((window.P12BattleEngine || {}).TERRAIN || {}); } };
   }
   var BAT = batRecord({ key: null, state: null, opened: false, before: null });
+  var batScope = scope();
+  var batSyncScope = function () {
+    if (batScope === scope()) return;
+    batScope = scope();
+    BAT = batRecord({ key: null, state: null, opened: false, before: null });
+    if (batView && batView.close) batView.close();
+    var entry = document.getElementById && document.getElementById('p12-battle-entry');
+    if (entry) entry.remove();
+    batLoad();
+  };
   var batKey = function () { return 'battle:' + scope(); };
   var batFlipKey = function () { return 'flips:' + scope(); };
   var batFlipOf = function (species) {
@@ -6537,6 +6810,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (c && c.key && c.state) {
       var migrate = !c.state.report && !!c.report;
       BAT = batRecord(c);
+      var s = BAT.state;
+      if (s.meTeam && s.foeTeam) { s.me = s.meTeam[s.meIndex]; s.foe = s.foeTeam[s.foeIndex]; }
       if (migrate) batSave();
       batDot();
     }
@@ -6572,14 +6847,14 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     } catch (e) {}
   };
   var batOnAct = function (action) {
-    if (!BAT.state || BAT.state.over) return;
+    if (scope() !== batScope || !BAT.state || BAT.state.over) return;
     if (!BAT.before) BAT.before = { meHp: BAT.state.me.hp, foeHp: BAT.state.foe.hp, fatigue: BAT.state.me.fatigue };
     batEngine.act(BAT.state, action);
     if (BAT.state.over) BAT.state.report = batEngine.report(BAT.state, BAT.before);
     batSave(); batView.rerender(BAT.state); batDot();
   };
   var batOnOrder = function (from, to) {
-    if (!BAT.state || !batEngine.reorderTeam) return;
+    if (scope() !== batScope || !BAT.state || !batEngine.reorderTeam) return;
     var order = (BAT.state.meTeam || []).map(function (_, i) { return i; });
     if (from == null || to == null || from === to) return;
     if (!(from >= 0 && from < order.length) || !(to >= 0 && to < order.length)) return;
@@ -6590,16 +6865,19 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     }
   };
   var batOnClose = function () {
-    if (!BAT.state) return;
+    if (scope() !== batScope || !BAT.state) return;
     BAT.opened = false;
     batSave(); batDot();
   };
   var batOnSend = function (rep) {
-    if (!rep || !window.P12BattleParse) return;
+    if (scope() !== batScope || !rep || !window.P12BattleParse) return;
+    if (BAT.msgIndex != null && !H.isLatestFloor(BAT.msgIndex)) {
+      return staleFloor();
+    }
     if (window.P12InstantVars) {
       try {
         var bSync = window.P12InstantVars.syncBattleResult(st, viewState(), rep);
-        if (bSync && bSync.ok) v3Toast('✓ ' + bSync.summary, true);
+        if (bSync && bSync.ok) v3Toast(bSync.duplicate ? bSync.summary : '✓ ' + bSync.summary, !bSync.duplicate);
       } catch (e) {}
     }
     var text = window.P12BattleParse.toReport(rep);
@@ -6611,8 +6889,13 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     try { batView.close(); } catch (e) {}
     batOnClose();
   };
+  var battleArt = function (name, side, beast) {
+    if (typeof creatureChain !== 'function') return null;
+    var list = creatureChain(name, beast && beast.types, (side === 'me' || side === 'mvp') ? beast : null);
+    return list.length ? { url: list[0].url, mode: list[0].mode, candidates: list } : null;
+  };
   var batOpen = function () {
-    if (!batReady() || !BAT.state) return;
+    if (scope() !== batScope || !batReady() || !BAT.state) return;
     if (!BAT.opened) { BAT.opened = true; batSave(); }
     var vs = typeof viewState === 'function' ? viewState() : null;
     var pName = (vs && vs.name) || (st && st.user && st.user.name) || '驯兽师';
@@ -6621,11 +6904,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       playerName: pName,
       team: batTeamList(), bg: bgForField(BAT.state.field),
       // 完整队员身份取图；NPC按物种清单，不从队员同物种覆盖猜配。
-      artOf: function (name, side, beast) {
-        if (typeof creatureChain !== 'function') return null;
-        var list = creatureChain(name, beast && beast.types, (side === 'me' || side === 'mvp') ? beast : null);
-        return list.length ? { url: list[0].url, mode: list[0].mode, candidates: list } : null;
-      },
+      artOf: battleArt,
       tamerArtOf: batTamerArt,
       flipOf: batFlipOf,
       onFlipToggle: batFlipToggle,
@@ -6641,6 +6920,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   };
   // 同一条回复里的块只建一次局；换回复就换新局（旧局进度按 scope 存着，刷新能接着打）
   var batSync = function () {
+    batSyncScope();
     if (!batReady()) return;
     batDot(); // Restore saved entry even if the latest message is not a new build.
     var m = batMsg();
@@ -6653,26 +6933,73 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (!team.length) return;
     var bag = (viewState() && viewState().bag) || [];
     var state = batEngine.init(parsed.spec, team, { bag: bag, enableGritQte: true });
-    BAT = batRecord({ key: key, state: state, opened: true, before: { meHp: state.me.hp, foeHp: state.foe.hp, fatigue: state.me.fatigue } });
+    BAT = batRecord({ key: key, msgIndex: st.chatHistory.indexOf(m), state: state, opened: true, before: { meHp: state.me.hp, foeHp: state.foe.hp, fatigue: state.me.fatigue } });
     batSave(); batDot(); batOpen();
   };
 
+  var wildBattle = function (spec, doneCb, team) {
+    var E = window.P12BattleEngine, view = window.P12BattleView;
+    var origin = scope(), finished = false;
+    if (!E || !view) return;
+    var state = E.init(spec, team, { enableGritQte: true });
+    var finish = function () {
+      if (finished || origin !== scope()) return;
+      finished = true;
+      if (!state.over) E.act(state, { kind: 'surrender' });
+      view.close();
+      doneCb({ result: state.result, won: /^胜/.test(state.result),
+        teamHp: state.meTeam.map(function (b) { return b.hp; }) });
+    };
+    var callbacks = {
+      onAct: function (action) {
+        if (finished || state.over || origin !== scope()) return;
+        E.act(state, action);
+        if (state.over) state.report = E.report(state);
+        view.rerender(state);
+      },
+      onSend: finish, onClose: finish
+    };
+    view.open(document, state, Object.assign({
+      team: team, enableGritQte: true, bg: bgForField(state.field),
+      playerName: (viewState() || {}).name, tamerArtOf: batTamerArt, flipOf: batFlipOf,
+      onFlipToggle: batFlipToggle, artOf: battleArt
+    }, callbacks));
+    if (view.bind) view.bind(document, callbacks);
+  };
+  var wildRetryAt = 0;
   var wildPaint = function () {
     if (st && st.isGenerating) return;
     var folds = document.querySelectorAll('.wt-battle-fold[data-p12-fold="wild"]');
     if (!folds.length) return;
     if (!window.P12WildView || typeof window.P12WildView.mountWild !== 'function') {
-      if (typeof window.__p12CloudLoad === 'function' && !window.__p12WildLoading) {
+      if (typeof window.__p12CloudLoad === 'function' && !window.__p12WildLoading && Date.now() >= wildRetryAt) {
         window.__p12WildLoading = true;
-        window.__p12CloudLoad('p12-wild-bundle.js', function () { window.__p12WildLoading = false; try { wildPaint(); } catch (e) {} });
+        var settled = false;
+        var complete = function (ok) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          window.__p12WildLoading = false;
+          if (ok && H.alive && window.P12WildView && typeof window.P12WildView.mountWild === 'function') wildPaint();
+          else wildRetryAt = Date.now() + 10000;
+        };
+        var timeout = setTimeout(function () { complete(false); }, 10000);
+        try { window.__p12CloudLoad('p12-wild-bundle.js', function () { complete(true); }, function () { complete(false); }); }
+        catch (e) { complete(false); }
       }
       return;
     }
     var vs = typeof viewState === 'function' ? viewState() : null;
     var team = vs && Array.isArray(vs.team) ? vs.team : [];
+    var scene = (vs && vs.scene) || {};
+    var month = +scene.m || +(String(scene.time || '').match(/[-年/](\d{1,2})[-月/]/) || [])[1];
+    var season = month >= 1 && month <= 12 ? SEASON_OF(month) : null;
+    var origin = scope();
     for (var i = 0; i < folds.length; i++) {
-      var d = folds[i];
-      if (d.getAttribute('data-p12-wild-mounted')) continue;
+      let d = folds[i];
+      var mounted = d.getAttribute('data-p12-wild-mounted');
+      if (mounted === origin) continue;
+      if (mounted && d.nextElementSibling && d.nextElementSibling.className === 'p12-wild-host') d.nextElementSibling.remove();
       var raw = d.querySelector('.wt-raw');
       if (!raw) continue;
       var spec = null;
@@ -6681,20 +7008,24 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
         spec = typeof repairJson === 'function' ? JSON.parse(repairJson(txt)) : JSON.parse(txt);
       } catch (e) { continue; }
       if (!spec || typeof spec !== 'object') continue;
-      d.setAttribute('data-p12-wild-mounted', '1');
+      d.setAttribute('data-p12-wild-mounted', origin);
       var host = document.createElement('div');
       host.className = 'p12-wild-host';
       d.insertAdjacentElement('afterend', host);
       var key = 'wild:' + scope() + ':' + i + ':' + String(spec['区域'] || '');
       try {
         window.P12WildView.mountWild(host, spec, {
-          team: team,
+          team: team, season: season, slot: scene.slot || scene.seg,
+          onBattle: window.P12BattleEngine && window.P12BattleView ? function (battleSpec, doneCb, runTeam) {
+            if (origin === scope() && H.allowFloor(d)) wildBattle(battleSpec, doneCb, runTeam || team);
+          } : null,
           saveKey: LS + key,
           onFinish: function (capsule, payload) {
+            if (origin !== scope() || !H.allowFloor(d)) return;
             if (window.P12InstantVars && payload) {
               try {
                 var wSync = window.P12InstantVars.syncWildResult(st, viewState(), payload);
-                if (wSync && wSync.ok) v3Toast('✓ ' + wSync.summary, true);
+                if (wSync && wSync.ok) v3Toast(wSync.duplicate ? wSync.summary : '✓ ' + wSync.summary, !wSync.duplicate);
               } catch (e) {}
             }
             if (typeof fillInput === 'function') fillInput(capsule);
@@ -6704,7 +7035,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     }
   };
   if (typeof H !== 'undefined' && H) {
-    H.wild = { paint: wildPaint };
+    H.wild = Object.assign(H.wild || {}, { paint: wildPaint });
   }
 
   var prosePaint = function () {
@@ -6727,7 +7058,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     if (!H.alive) return;
     if (!onCard()) { H.stop('换卡'); return; }
     psSyncScope(); // 换分支先清玩家图缓存，避免本轮对战接线读到上一存档。
-    if (st.isGenerating) return; // 正在流式生成，等落地再读
+    if (st.isGenerating) { syncTemplateScope(); batSyncScope(); return; }
     var before = H.state, rec = null;
     try { rec = ingest(); } catch (e) { H.ingestErr = String(e && e.message || e); }
     try { batSync(); } catch (e) { H.battleErr = String(e && e.message || e); }
