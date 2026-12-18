@@ -14,7 +14,7 @@ window.P12_ART_ASSETS={"battle-forest":"https://42ddc630.wanxiangdengta.pages.de
 ;
 window.P12_SPRITE_DIRS={"360":"N","DeepSeek":"N","Kimi":"N","千问":"N","豆包":"N","文心":"N","MiMo":"N","RWKV":"N","阶跃":"N","智谱":"N","海螺":"N","元宝":"N","雪玉蚕":"L","冻土狼":"L","白泽":"N","冰绡茧":"L","机械光环蝶":"R","雪原鬃熊":"L","铁甲刃鳄":"L","云渊苍龙":"R","墨竹熊仔":"L","沙绳仔":"L","霓裳蛾":"N","覆浪巨鲸":"L","灰缫蛾":"L","趴蝮岩石兽":"L","镜钢武姬":"N","青细噬虫蛇":"R","霜角白鹿":"L","苍翎鸮":"R","迅捷电光鼠":"L","黄纹甜针蜂":"L","果浆雀":"R","翻土穿山甲":"L","金背锦鲤兽":"L","潮汐巨鳍兽":"L","翠羽岩鹰":"L","幽林香蕈怪":"L","金刚甲虫":"L","霜壳龟":"R","黑羽酱香鸭":"R","琉璃雀":"L","白猿":"R","海潮犬":"L","守卫獒":"L","甲鳞穿山兽":"L","绒毛松鼠":"R","红爪湿地水獭":"L","疾风狼":"L","刻冰狐":"L","柴火精":"L","霜鬃雪狼":"L","银羽雀":"R","点金画灵雀":"L","踏浪海豹":"R","铁角盘羊":"L","岩鳞巨蜥":"L","抚林灵象":"L","丝织蝶":"L","云锦雀":"L","素绢蛾":"R","辨角黑羊":"L","白翎海雕":"L","碧叶蝉":"L","古刹听经石龟":"R","巡夜纸灵妖":"L","金纹巨角鹿":"L","墨鳞锦鲤":"R","杭白菊清露雀":"L","磁针偶":"L","嗅灵獾":"R","导向发条蜂":"L","白绒灵蚕":"L","竹节猿":"R","金瞳狸":"L","嗅金獾":"R","冻霜灵狼":"L","裂岩地甲龙":"L","白石灵音雀":"R","紫砂红泥龟":"L","青霜草织蚕":"L","赤羽穿云隼":"R","高原狂风藏獒":"L","荧光岩壁蝾":"R","七彩拂面蝶":"L","青甲巨骨鲵":"L","冰晶彩溪鳟":"L","青角泥水牯":"L","镇水铁背鳌":"R","绒毛踏雪雪鸡":"L","金冠斑纹啸天犬":"R","白顶岩壁雕":"L","钢拳石猿":"L","重装智核机神":"L","绿鳞巨藤巨蜥":"L","高原雪原绒尾犬":"L","灵犀七彩蛙":"L","银鳞鳡鱼":"R","暗影斗犬":"L","改装齿轮犬":"L","回音鸣蝉":"L","火膛穿甲獾":"L","九节接骨木妖":"R","伊犁烈鬃金马":"L","白鹳苍鹤":"R","霜爪猞猁":"L","暗影贼猫":"R","斑腹巨鲵":"R","柴火暖胃犬":"L","赤焰松鼠":"L","苍藤游水蛇":"L","赤焰灶头雀":"R","沧浪灵龟":"L","赤铜打壶雀":"L","靛蓝蜡染蝶":"L","砥柱巨龟":"L","古墨残卷魂":"R","焊铁螳螂":"L","晶刺水母":"L","九死还魂草灵":"L","定流银甲鱼":"L","冷泉雪兔":"L","卤水黑晶兽":"L","缝纫布偶熊":"R","暖炕土泥猪":"L","踏浪青背蟾":"L","扫帚毛刺猬":"L","霜角雪牦牛":"L","绒毛沙狐":"L","威烈黑背獒":"L","微火烤肉獾":"R","转碟巧猴":"L","陶甲重卫":"L","风语隐纹燕":"L","彩羽灵锦雀":"L","白羽划水鹅":"L","律心明镜独角兽":"L","碧潮海音螺":"R","碧羽青竹雀":"R","糖霜暖绒蜂":"L","磁流涡轮飞蝠":"R","疾影灵狐":"L","茯苓药香貂":"L","裂空逆鳞蜥":"L","太湖叠石甲龟":"L","影织雀":"R","碧纹翡翠蜥":"R","电脉红冠雀":"L","高空金眼隼":"L","光影幻镜蝶":"L","红顶灶火雀":"R","金翎天山雕":"R","巡风砂雕":"L","铁背巨雪猿":"R","铁甲碎骨鳄":"L","狂暴钢牙鬃犬":"L","铜嘴通语八哥":"R","嵩岳罗汉猿":"L","裂风雪隼":"L","铁线伏虎犬":"R","熔岩泥傀儡":"L","灵角金斑羚":"R","青斑金丝雀":"L","铁臂金刚猿":"L","灵啄铁木雀":"L","雷速滑行犬":"L","熔火焊斑蜥":"L","紫绒幻音短毛猫":"R","影爪潜行猞猁":"L","七彩绒光蚕":"L","镇宅狮":"R","王可可":"L","肌肉金轮":"L","妲己":"L","真香饭仔":"L","芝士雪豹":"R","法外狂徒张三":"R","肥宅快乐兽":"R","铁铲灵":"R","留影冰镜":"L","苍蓝猿王":"L","幽冥灵猫":"L","邪眸白虎":"L","香肠兽":"L","白月兰灵":"L","鲨齿":"L","裁纸剪灵":"L","暖香壶灵":"L","御剪灵":"L","风缎剑灵":"L","纸梅灯灵":"L","潘达":"R","黄浦巨鲇":"R","橙光重炮":"L","汉墓陶甲兽":"L","冰晶凤雏":"L","青花瓷麟":"L","穿堂风雀":"L","震地巨猿":"L","萨姆":"L","焊锡蛛":"L","碧脉藤蔓精":"L","雪极熊":"L","磁力齿轮球":"R","白娘子":"L","治愈水波水母":"L","卷角褐岩羊":"L","巨鳌蟹":"R","磁灵机":"R","金刚岩石壁虎":"R","油锅狸":"L","素纹水游蛇":"L","糯米灵":"L","火吻蜥":"R","金毛醒狮":"L","皮影影木灵":"L","破浪青甲龟":"L","白霜驼":"L","金桔蜜蜂":"R","彩墨灵蝶":"L","甘草白眉猫":"R","青黛布灵妖":"L","黑鳍巡游鲨":"R","暗夜猎手":"L","脑波蝶":"L","猎风犬":"L","影光蝶":"L","灵羽雀":"R","金光斗猿":"L","碧翠螳螂":"R","苇莺水雉":"L","幻影蝶":"L","苍山雪青崖鹰":"R","白顶长颈鹭":"R","轮回朱雀":"L","定影蝠":"R","竹叶青尾鸠":"R","雪域霜角羚":"R","厚皮长角水牛":"L","泥铠赤腹螯":"L","负重铁角驴":"R","岩脊角羊":"L","浮萍绿背蛙":"L","珠峰踏冰铁角牦牛":"R","踏雪岩羊":"L","重岩穿山甲":"L","草鱼跳跳灵":"R","赤臂石猿":"L","碧木巨猿":"R","锻压钢骨熊":"R","黑斑松岩豹":"R","穿云岩燕":"L","红柳掘土穿山兽":"L","彩翎翠孔雀":"R","气泡水母":"L","锦鳞獭":"R","五香灵嗅狸":"R","紫青蜈蚣":"R","七彩灵香麝":"R","巨钳搬山蟹":"L","尖吻白鲟":"L","斑纹竹叶青":"L","刺蓬沙跳鼠":"L","夯土青背穿山兽":"L","冷凝白霜狐":"L","节拍低音蛙":"R","破浪白鳍豚":"L","青瓷凝乳蛙":"L","发条铜齿雀":"L","烈风黑柴犬":"L","青金石晶蝶":"L","铜壶沸泉雀":"R","铁壁青铜兽":"R","铜线织网蛛":"L","铁爪夜蝠":"R","铁脊穿山甲":"R","闸门沉水蟹":"L","中岳金刚凿":"L","细尾沙狐":"R","铁甲裂地蜥":"R","裂地穿山巨甲兽":"L","踏浪白鳍豚":"R","黑鳍刺豚":"R","烘炉暖气幼兽":"L","五彩经纬蚕":"L","裂波青甲巨鳍鲨":"R","霜甲残耳雪豹":"L","蜂巢微巡雀":"R","镇魂青铜偶":"R","磁锁潜水齿鳄":"L","幽魂啼夜蝠":"L","跃水跳跳蛙":"L","巡林雪獒":"R","凝露白鹤":"L","澜沧浪爪獭":"L","嗅金穿岩犬":"L","晶核凝露蝶":"R","五雷符灵":"L","骚猪皮皮虾":"L","奇门阵灵":"L","绿影潜水巨蜥":"R","胶囊机灵":"L","焚天金炎":"L","像素机灵":"L","翠鳞药蛇":"R","银鬃枪灵":"L","桃木剑灵":"R","玉衡雷印":"R","千机伞灵":"L","鱼丸":"L","沉江巨鳗":"L","凌渊巨鲟":"R","云纹小龙":"R","梅花镖灵":"R","炽尾熔岩犬":"L","警觉长耳狸":"L","裂岩沙蜥":"L","铁羽岩鹰":"L","千两茶叶精":"R","干风沙蜥":"R","青石佛光兽":"L","踏沙双峰驼":"L","润木长吻獭":"L","密林古藤蟒":"L","天子拔地笋":"L","雪绒小尾松鼠":"R","温水水蛭":"L","巨铠海龟":"L","雪斑斑头雁":"R","闸口铁臂蟹":"L","银线飞梭雀":"L","铜轴鸣笛雀":"R","金背正骨灵猿":"L","长喙黑脸琵鹭":"R","裂谷金丝猿":"R","松烟石精":"L","紫藤松鼠":"L","潜影暗鼬":"L","潮汐巨蜥":"R","激流箭燕":"R","酱泥厚甲蟹":"L","窥天灵隼":"L","青囊药灵草":"R","铁砂掌狒狒":"R","锚链海象":"L","墨甲看门獒":"L","墨甲铁掌熊":"R","清弦鸣水鹤":"L","青丝锦织蚕":"R","声波银蝶":"L","磁极合金球":"R","五彩描金雀":"L","冰晶海葵幼妖":"L","铁线影蛛":"L","幽蓝幻网蛛":"L","铁甲撞岩犀":"L","翠甲藤蔓蜥":"L","太极阴阳獬":"R","翠脉灵雀":"L","浮水青颈鸭":"R","钢角巨竹牛":"L","褐顶盘角羚":"L","花岗岩绝壁雕":"L","金瞳影刃豹":"R","锦翎翻江猿":"L","刻冰白狐":"L","衔香青背竹叶蛇":"R","镇宅傩面猿":"L","太湖潜波藻怪":"L","巡波海燕":"R","破浪海雕":"R","紫砂穿山鼠":"L","竹梢青羽鹰":"L","重踏披甲熊":"L","珊瑚愈伤水母":"L","熔金火甲蜥":"L","青甲水影鹭":"L","玄武青砖精":"L","盘根锦鳞蟒":"L","潜泥沙蟒":"L","林梢雀":"R","重装铁角搬运兽":"R","铁掌竹熊":"L","纸鸢雀":"L","藏狙柜":"L","锤背犰狳":"L","鎏金领航隼":"L","帝血战猴":"R","潮汐海灵":"L","百万贴吧网友":"L","金光炁灵":"L","桃溪花仙":"L","紫电刀灵":"L","钢刃剑灵":"L","青莲火灵":"L","风吟鹤":"L","蓝银皇":"L","九宝琉璃塔":"L","渊虹":"R","式神":"L","霜铃刀灵":"L","溯音迅刀":"L","金角龙灵":"L","炽棋火灵":"R","灵药藤":"L","豆宝宝":"N","晚秋喵":"N","零一":"N","星河晶灵":"L","言灵蝶":"L","星尘棒灵":"R","绽红花刃":"L","梅香生灵":"L","万象偶灵":"L","月华镜灵":"L","木鸢":"R","槐芽守护灵":"L","妖刀剑灵":"R","术杖灵":"R","钢甲螳螂":"L","铜芯啮鼠":"L","金鬃烈马":"L","青翼雨燕":"L","__sil:normal":"R","__sil:fire":"L","__sil:water":"R","__sil:grass":"L","__sil:electric":"L","__sil:ice":"L","__sil:fighting":"N","__sil:poison":"N","__sil:ground":"L","__sil:flying":"R","__sil:psychic":"R","__sil:bug":"L","__sil:rock":"R","__sil:ghost":"N","__sil:dragon":"L","__sil:dark":"L","__sil:steel":"R","__sil:fairy":"N","__sil:machine":"L","__sil:erosion":"L","__sil:bloodlust":"N"};
 ;
-window.P12_PROSE_V7_CSS="/* ==========================================================================\n   WT-v7 · 明亮少年漫机能风 · 平时流式正文套件与全玩法媒介卡片样式表\n   设计铁律：\n   1) 向《晓之夜歌》看齐：流式自适应容器 width:100%，随页面平滑伸缩，零死宽死高！\n   2) 废除整页城市照片糊字背景！城市与地形实景收纳进顶栏右侧 15° 斜切天际线微视窗。\n   3) 统一全卡陶瓷亮白 (#FFFFFF) × 深海藏青 (#1B2340) × 朝阳橙 (#FF6B2B) × 晴空青 (#00C2FF)。\n   ========================================================================== */\n:root {\n  --wt-navy: #1b2340;\n  --wt-navy-2: #263259;\n  --wt-paper: #fcfdff;\n  --wt-ceramic: #ffffff;\n  --wt-ceramic-2: #f2f7fe;\n  --wt-ice: #cfe0f5;\n  --wt-sun: #ff6b2b;\n  --wt-sky: #1da1f2;\n  --wt-cyan: #00c2ff;\n  --wt-mint: #10b981;\n  --wt-gold: #ffb800;\n  --wt-hot: #ff2e55;\n  --wt-ink: #1b2340;\n  --wt-muted: #52607a;\n  --wt-sans: \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --wt-mono: \"Bahnschrift\", \"DIN Alternate\", \"JetBrains Mono\", Consolas, monospace;\n}\n\n/* 宿主气泡流式解放：随聊天窗自然变大变小，绝不硬锁 1280px 套 900px */\n.centered-message-shell:has(.p12-page-seed),\n.centered-message-shell:has(.wt-story),\n.centered-message-shell:has(.wt-reg) {\n  width: min(96%, 980px) !important;\n  max-width: min(96%, 980px) !important;\n  margin-left: auto !important;\n  margin-right: auto !important;\n  padding-left: 0 !important;\n  padding-right: 0 !important;\n  background: transparent !important;\n  box-shadow: none !important;\n  border: 0 !important;\n}\n.centered-message-shell:has(.p12-page-seed) .message-content-wrapper,\n.centered-message-shell:has(.wt-story) .message-content-wrapper {\n  background: transparent !important;\n  padding: 0 !important;\n  margin: 0 0 18px !important;\n  border: 0 !important;\n  box-shadow: none !important;\n  max-width: none !important;\n  width: 100% !important;\n}\n.markdown-body:has(.p12-page-seed),\n.markdown-body:has(.wt-story) {\n  background: transparent !important;\n  padding: 0 !important;\n  margin: 0 !important;\n}\n.markdown-body .p12-page-seed,\n.markdown-body [data-p12-merged-empty=\"1\"] {\n  display: none !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  border: 0 !important;\n  height: 0 !important;\n}\n.markdown-body div:has(> iframe[style*=\"display: none\"]),\n.markdown-body div:has(> iframe[style*=\"display:none\"]) {\n  margin: 0 !important;\n  padding: 0 !important;\n  border: 0 !important;\n  min-height: 0 !important;\n  height: 0 !important;\n  overflow: hidden !important;\n}\n\n/* ==================== 1. 玩家开场登记折叠卡：ITA 见习执照数字通行证 ==================== */\n.markdown-body details.wt-reg {\n  width: min(640px, 100%);\n  margin: 8px 0 12px auto;\n  background: linear-gradient(125deg, #ffffff 0%, #eaf4ff 64%, #fff3e6 100%);\n  border: 2.5px solid var(--wt-navy);\n  border-left: 7px solid var(--wt-sun);\n  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.14);\n  font-family: var(--wt-sans);\n  overflow: hidden;\n}\n.markdown-body details.wt-reg > summary {\n  list-style: none;\n  cursor: pointer;\n  padding: 11px 16px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  color: var(--wt-navy);\n}\n.markdown-body details.wt-reg > summary::-webkit-details-marker { display: none; }\n.markdown-body .v7-id-chip {\n  width: 42px;\n  height: 42px;\n  background: var(--wt-navy);\n  color: var(--wt-gold);\n  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);\n  display: grid;\n  place-items: center;\n  font: 900 11px/1.05 var(--wt-mono);\n  text-align: center;\n  flex: none;\n}\n.markdown-body .v7-id-body { flex: 1; min-width: 0; }\n.markdown-body .v7-id-kicker {\n  display: block;\n  font: 900 9.5px/1 var(--wt-mono);\n  letter-spacing: 0.16em;\n  color: var(--wt-sky);\n}\n.markdown-body .v7-id-row {\n  margin-top: 4px;\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.markdown-body .v7-id-row strong {\n  font-size: 16px;\n  font-weight: 900;\n  color: var(--wt-navy);\n}\n.markdown-body .v7-id-tag {\n  background: var(--wt-navy);\n  color: #fff;\n  font-size: 11px;\n  font-weight: 800;\n  padding: 2px 8px;\n  transform: skewX(-10deg);\n}\n.markdown-body .v7-id-tag.sun { background: var(--wt-sun); }\n.markdown-body .v7-id-more {\n  font: 800 11px/1 var(--wt-sans);\n  color: var(--wt-muted);\n  white-space: nowrap;\n}\n.markdown-body details.wt-reg > pre {\n  margin: 0 !important;\n  padding: 12px 16px !important;\n  border-top: 1.5px dashed var(--wt-ice);\n  background: rgba(255, 255, 255, 0.85) !important;\n  color: var(--wt-ink) !important;\n  font: 12px/1.65 var(--wt-mono) !important;\n  white-space: pre-wrap !important;\n}\n\n/* ==================== 2. 流式正文阅读纸页 (.wt-story) ==================== */\n.markdown-body .wt-story {\n  container-type: inline-size;\n  width: 100%;\n  background: var(--wt-paper) !important;\n  background-image: none !important;\n  color: var(--wt-ink);\n  font: 16px/1.95 var(--wt-sans);\n  border: 2.5px solid var(--wt-navy);\n  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));\n  box-shadow: 0 16px 40px rgba(27, 35, 64, 0.11);\n  padding: 0 0 clamp(16px, 2.5vw, 26px);\n  overflow: hidden;\n  overflow-wrap: anywhere;\n}\n.markdown-body .wt-story::before {\n  content: \"\";\n  display: block;\n  height: 5px;\n  background: linear-gradient(90deg, var(--wt-navy) 0 35%, var(--wt-sky) 35% 70%, var(--wt-sun) 70% 100%);\n}\n.markdown-body .wt-story * {\n  box-sizing: border-box;\n}\n/* 约束外部预设可能注入的裸 HTML 面板不爆框 */\n.markdown-body .wt-story > div:not(.wt-scene):not(.wt-place-card):not(.wt-next):not(.p12-blk) {\n  max-width: calc(100% - clamp(28px, 6vw, 64px));\n  margin-left: auto;\n  margin-right: auto;\n}\n.markdown-body .wt-story > p,\n.markdown-body .wt-story > ul,\n.markdown-body .wt-story > ol,\n.markdown-body .wt-story > blockquote,\n.markdown-body .wt-story > hr.wt-break {\n  margin-left: clamp(16px, 4vw, 38px) !important;\n  margin-right: clamp(16px, 4vw, 38px) !important;\n}\n.markdown-body .wt-story > p {\n  margin-top: 0 !important;\n  margin-bottom: 1.05em !important;\n  text-indent: 0;\n  color: #1e293b;\n}\n.markdown-body .wt-story > p:first-of-type {\n  margin-top: 18px !important;\n}\n\n/* 对白与心理描写 */\n.markdown-body .wt-quote {\n  color: #0f3d6e !important;\n  background: linear-gradient(transparent 64%, rgba(0, 194, 255, 0.2) 64%) !important;\n  font-weight: 700 !important;\n  padding: 0 1px !important;\n}\n.markdown-body .wt-thought {\n  display: block;\n  margin: 10px 0;\n  padding: 8px 14px;\n  background: var(--wt-ceramic-2);\n  border-left: 4px solid var(--wt-sky);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);\n  color: var(--wt-muted);\n  font-style: normal;\n  font-size: 14.5px;\n  line-height: 1.75;\n}\n.markdown-body hr.wt-break {\n  border: 0 !important;\n  height: 2px !important;\n  background: linear-gradient(90deg, transparent, var(--wt-ice) 20%, var(--wt-sun) 50%, var(--wt-ice) 80%, transparent) !important;\n  margin-top: 20px !important;\n  margin-bottom: 20px !important;\n}\n\n/* ==================== 3. 番剧切角场景顶栏 + 右侧 15° 斜切城市实景微视窗 ==================== */\n.markdown-body .wt-scene.v7-scene-bar {\n  scroll-margin-top: 56px;\n  position: relative;\n  background: #ffffff !important;\n  border-bottom: 2px solid var(--wt-ice) !important;\n  min-height: 98px;\n  display: grid !important;\n  grid-template-columns: minmax(0, 1fr) clamp(180px, 31cqw, 290px);\n  margin: 0 0 16px 0 !important;\n  padding: 0 !important;\n  color: var(--wt-navy) !important;\n  overflow: hidden;\n}\n.markdown-body .v7-sb-left {\n  padding: clamp(12px, 2vw, 16px) clamp(16px, 3.5vw, 32px);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 7px;\n  min-width: 0;\n}\n.markdown-body .v7-sb-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.markdown-body .v7-ep-tag {\n  background: var(--wt-sun);\n  color: #fff !important;\n  font: 900 11px/1.1 var(--wt-sans);\n  padding: 3px 9px;\n  transform: skewX(-12deg);\n  letter-spacing: 0.06em;\n}\n.markdown-body .v7-time-tag {\n  background: var(--wt-navy) !important;\n  color: #fff !important;\n  font: 800 11.5px/1.1 var(--wt-mono);\n  padding: 3px 9px !important;\n}\n.markdown-body .v7-weather-tag {\n  background: var(--wt-ceramic-2);\n  border: 1.5px solid var(--wt-ice);\n  color: var(--wt-muted) !important;\n  font: 800 11.5px/1.1 var(--wt-sans) !important;\n  padding: 2px 9px;\n}\n.markdown-body .v7-sb-title-row {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n}\n.markdown-body .v7-sb-place {\n  margin: 0 !important;\n  font: 900 clamp(20px, 2.8cqw, 25px)/1.2 var(--wt-sans) !important;\n  color: var(--wt-navy) !important;\n  transform: none !important;\n}\n.markdown-body .v7-sb-place::after { display: none !important; }\n.markdown-body .v7-sb-crumb {\n  font: 800 12px/1.3 var(--wt-sans);\n  color: var(--wt-sky) !important;\n}\n.markdown-body .v7-sb-present {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.markdown-body .v7-sb-present:empty { display: none; }\n.markdown-body .v7-who-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  background: var(--wt-ceramic-2);\n  border: 1.5px solid var(--wt-navy);\n  padding: 2px 9px 2px 3px;\n  border-radius: 999px;\n  font: 800 11.5px/1.2 var(--wt-sans);\n  color: var(--wt-navy);\n}\n.markdown-body .v7-who-pill .who-av {\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background-color: #dbeafe;\n  background-size: cover;\n  background-position: center;\n  border: 1px solid var(--wt-navy);\n  display: inline-grid;\n  place-items: center;\n  font-size: 10px;\n  font-weight: 900;\n  color: var(--wt-navy);\n  flex: none;\n}\n.markdown-body .v7-sb-citywin {\n  position: relative;\n  clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);\n  border-left: 4px solid var(--wt-sun);\n  background:\n    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.7), transparent 55%),\n    linear-gradient(135deg, #bfe4ff 0%, #7dd3fc 52%, #38bdf8 100%);\n  background-size: cover;\n  background-position: center;\n  overflow: hidden;\n}\n.markdown-body .v7-sb-citywin span {\n  position: absolute;\n  right: 8px;\n  bottom: 7px;\n  background: rgba(27, 35, 64, 0.84);\n  color: #fff;\n  font: 900 9.5px/1 var(--wt-mono);\n  padding: 3px 7px;\n  letter-spacing: 0.08em;\n}\n\n/* ==================== 4. 通用面板基座 (.wt-panel) ==================== */\n.markdown-body .wt-story > .wt-panel,\n.markdown-body .wt-story > .wt-dex,\n.markdown-body .wt-story > .p12-blk {\n  margin: 16px clamp(14px, 4vw, 38px) !important;\n  max-width: none !important;\n}\n.markdown-body .wt-panel {\n  background: #ffffff !important;\n  border: 2.5px solid var(--wt-navy) !important;\n  border-radius: 0 !important;\n  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);\n  box-shadow: 5px 5px 0 rgba(27, 35, 64, 0.13) !important;\n  padding: 0 !important;\n  overflow: hidden;\n}\n.markdown-body .wt-panel > header,\n.markdown-body .wt-panel > summary {\n  list-style: none;\n  background: var(--wt-navy);\n  color: #fff !important;\n  padding: 9px 15px;\n  font: 900 13px/1.2 var(--wt-sans);\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  cursor: pointer;\n}\n.markdown-body .wt-panel > summary::-webkit-details-marker { display: none; }\n.markdown-body .wt-panel .wt-raw {\n  padding: 13px 16px;\n  margin: 0 !important;\n  white-space: pre-wrap;\n  font-size: 13.8px;\n  line-height: 1.78;\n  color: var(--wt-ink);\n}\n\n/* ==================== 5. <快讯> 零生图「记者目击抓拍合成照」现代杂志画报 ==================== */\n.markdown-body .wt-news {\n  border-left: 6px solid var(--wt-sun) !important;\n}\n.markdown-body .wt-news > summary {\n  background: var(--wt-navy);\n  border-bottom: 2px solid var(--wt-sun);\n}\n.markdown-body .v7-mag-brand {\n  font: 900 13px/1 var(--wt-mono);\n  letter-spacing: 0.12em;\n  color: #fff;\n}\n.markdown-body .wt-news .wt-news-tag {\n  background: var(--wt-sun);\n  color: #fff;\n  padding: 2px 8px;\n  font: 900 10.5px/1.1 var(--wt-sans);\n  transform: skewX(-10deg);\n  white-space: nowrap;\n  flex: none;\n}\n.markdown-body .v7-mag-fold {\n  margin-left: auto;\n  font: 700 11px/1 var(--wt-sans);\n  color: #cbd5e1;\n  white-space: nowrap;\n  flex: none;\n}\n.markdown-body .v7-news-body {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.markdown-body .v7-news-body.has-shot {\n  grid-template-columns: clamp(190px, 34cqw, 265px) minmax(0, 1fr);\n}\n.markdown-body .v7-news-shot {\n  position: relative;\n  min-height: 176px;\n  background-color: #141a33;\n  background-size: cover;\n  background-position: center;\n  border-right: 2px solid var(--wt-navy);\n  overflow: hidden;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.markdown-body .v7-news-shot[hidden] { display: none !important; }\n.markdown-body .v7-news-shot::before {\n  content: \"\";\n  position: absolute;\n  inset: 10px;\n  border: 1.5px dashed rgba(255, 255, 255, 0.65);\n  pointer-events: none;\n  z-index: 3;\n}\n.markdown-body .v7-news-shot .rec-badge {\n  position: absolute;\n  left: 14px;\n  top: 13px;\n  z-index: 4;\n  background: rgba(255, 46, 85, 0.92);\n  color: #fff;\n  padding: 2px 7px;\n  font: 900 9.5px/1.1 var(--wt-mono);\n  letter-spacing: 0.08em;\n}\n.markdown-body .v7-news-shot img.snap-beast {\n  position: relative;\n  z-index: 2;\n  width: 124px;\n  height: 124px;\n  object-fit: contain;\n  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.52)) contrast(1.04);\n  transform: rotate(-2deg);\n}\n.markdown-body .v7-news-shot .snap-cap {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  z-index: 4;\n  background: linear-gradient(180deg, transparent, rgba(20, 26, 51, 0.92));\n  color: #f8fafc;\n  padding: 16px 12px 7px;\n  font: 800 10.5px/1.25 var(--wt-sans);\n}\n.markdown-body .v7-news-list {\n  columns: 1 !important;\n  padding: 13px 16px !important;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.markdown-body .wt-news-date {\n  font: 900 11px/1 var(--wt-mono);\n  color: var(--wt-muted);\n  letter-spacing: 0.1em;\n  border-bottom: 1px dashed var(--wt-ice);\n  padding-bottom: 5px;\n}\n.markdown-body .wt-news-item {\n  padding: 8px 11px;\n  background: var(--wt-ceramic-2);\n  border-left: 4px solid var(--wt-sky);\n}\n.markdown-body .wt-news-item:nth-of-type(2n) { border-left-color: var(--wt-sun); }\n.markdown-body .wt-news-category {\n  display: inline-block;\n  font: 900 10.5px/1 var(--wt-sans);\n  color: #fff;\n  background: var(--wt-navy);\n  padding: 2px 7px;\n  margin-right: 7px;\n  transform: skewX(-10deg);\n}\n.markdown-body .wt-news-item p {\n  display: inline;\n  margin: 0 !important;\n  font-size: 13.5px;\n  font-weight: 700;\n  line-height: 1.65;\n  color: var(--wt-ink);\n}\n\n/* ==================== 6. <图鉴> 流式双栏装甲芯片卡（0 固定高度，0 死边距！） ==================== */\n.markdown-body .wt-dex {\n  position: relative !important;\n  height: auto !important;\n  min-height: 156px;\n  background: #ffffff !important;\n  border: 2.5px solid var(--wt-navy) !important;\n  border-radius: 0 !important;\n  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.15) !important;\n  display: grid !important;\n  grid-template-columns: 164px minmax(0, 1fr);\n  overflow: hidden;\n}\n.markdown-body .v7-dex-stage {\n  position: relative;\n  background:\n    linear-gradient(rgba(29, 161, 242, 0.09) 1px, transparent 1px),\n    linear-gradient(90deg, rgba(29, 161, 242, 0.09) 1px, transparent 1px),\n    radial-gradient(circle at 50% 58%, #d8f1ff 0%, #f4f9ff 72%);\n  background-size: 16px 16px, 16px 16px, 100% 100%;\n  border-right: 2px solid var(--wt-ice);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 14px;\n  min-height: 152px;\n}\n.markdown-body .v7-dex-disc {\n  position: absolute;\n  bottom: 14px;\n  width: 118px;\n  height: 28px;\n  border-radius: 50%;\n  background: radial-gradient(ellipse at center, #ffffff 0%, #00c2ff 68%, transparent 75%);\n  pointer-events: none;\n}\n.markdown-body .wt-dex .wt-dex-art {\n  position: relative !important;\n  left: auto !important;\n  top: auto !important;\n  z-index: 2;\n  width: 118px !important;\n  height: 118px !important;\n  border-radius: 0 !important;\n  background-color: transparent !important;\n  background-size: contain !important;\n  background-repeat: no-repeat !important;\n  background-position: center bottom !important;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  filter: drop-shadow(0 8px 10px rgba(27, 35, 64, 0.26));\n}\n.markdown-body .wt-dex .wt-dex-info {\n  position: relative !important;\n  right: auto !important;\n  top: auto !important;\n  transform: none !important;\n  width: auto !important;\n  padding: 13px 16px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 6px;\n  min-width: 0;\n}\n.markdown-body .wt-dex .wt-dex-newb {\n  position: static !important;\n  align-self: flex-start;\n  background: var(--wt-sun);\n  color: #fff !important;\n  font: 900 10px/1 var(--wt-mono) !important;\n  padding: 3px 8px;\n  transform: skewX(-12deg);\n  letter-spacing: 0.08em;\n}\n.markdown-body .v7-dex-headrow {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.markdown-body .wt-dex .wt-dex-nm {\n  font: 900 20px/1.2 var(--wt-sans) !important;\n  color: var(--wt-navy);\n}\n.markdown-body .wt-dex .wt-types {\n  display: inline-flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n.markdown-body .wt-dex .wt-types img {\n  width: 20px;\n  height: 20px;\n  object-fit: contain;\n}\n.markdown-body .wt-dex .wt-dex-st {\n  margin: 0 !important;\n  font: 700 13px/1.6 var(--wt-sans) !important;\n  color: var(--wt-muted);\n}\n.markdown-body .v7-dex-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding-top: 6px;\n  border-top: 1.5px dashed var(--wt-ice);\n  font: 800 11.5px/1.2 var(--wt-sans);\n  color: var(--wt-sky);\n}\n.markdown-body .wt-dex .wt-dex-more {\n  margin: 0 !important;\n  font: 900 11.5px/1 var(--wt-sans) !important;\n  color: var(--wt-sun);\n  cursor: pointer;\n}\n/* JS 尚未填充时先展示原文兜底，填充后隐藏 .wt-raw */\n.markdown-body .wt-dex[data-p12-filled=\"1\"] .wt-raw { display: none !important; }\n.markdown-body .wt-dex:not([data-p12-filled=\"1\"]) .wt-raw {\n  grid-column: 1 / -1;\n  padding: 10px 14px;\n  border-top: 1px dashed var(--wt-ice);\n  font-size: 13px;\n}\n\n/* ==================== 7. 都市小玩法 6 大媒介卡片 ==================== */\n/* 委托板 / 接取 / 完成 */\n.markdown-body .v7-bounty-board > header {\n  background: var(--wt-navy);\n  border-bottom: 2px solid var(--wt-gold);\n}\n.markdown-body .v7-bounty-board > header::before {\n  content: \"BOUNTY //\";\n  background: var(--wt-sun);\n  color: #fff;\n  font: 900 10.5px/1 var(--wt-mono);\n  padding: 3px 7px;\n  transform: skewX(-10deg);\n}\n.markdown-body .v7-bb-ticket {\n  margin: 8px 0;\n  padding: 9px 12px;\n  background: #f8fbff;\n  border: 1.5px solid var(--wt-ice);\n  border-left: 4px solid var(--wt-sun);\n}\n/* 竞拍灯牌 */\n.markdown-body .v7-auction-card > header {\n  background: linear-gradient(90deg, #1b2340, #7c2d12);\n  border-bottom: 2px solid var(--wt-gold);\n}\n.markdown-body .v7-auction-card > header::before {\n  content: \"AUCTION //\";\n  background: var(--wt-gold);\n  color: var(--wt-navy);\n  font: 900 10.5px/1 var(--wt-mono);\n  padding: 3px 7px;\n  transform: skewX(-10deg);\n}\n/* 暗巷黑市终端 */\n.markdown-body .v7-blackmarket-card {\n  background: #13192e !important;\n  border-color: #7c3aed !important;\n  border-left: 6px solid #a855f7 !important;\n}\n.markdown-body .v7-blackmarket-card > header {\n  background: #0d1222;\n  color: #e9d5ff !important;\n  border-bottom: 1.5px solid rgba(168, 85, 247, 0.45);\n}\n.markdown-body .v7-blackmarket-card > header::before {\n  content: \"DARKNET //\";\n  background: #9333ea;\n  color: #fff;\n  font: 900 10.5px/1 var(--wt-mono);\n  padding: 3px 7px;\n  transform: skewX(-10deg);\n}\n.markdown-body .v7-blackmarket-card .wt-raw {\n  color: #e2e8f0 !important;\n}\n.markdown-body .v7-blackmarket-card .wt-quote {\n  color: #f0abfc !important;\n  background: rgba(168, 85, 247, 0.22) !important;\n}\n/* 潮玩盲盒舱 */\n.markdown-body .v7-blindbox-card {\n  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 55%, #fff7ed 100%) !important;\n  border-left: 6px solid var(--wt-gold) !important;\n}\n.markdown-body .v7-blindbox-card > header::before {\n  content: \"CAPSULE //\";\n  background: var(--wt-sky);\n  color: #fff;\n  font: 900 10.5px/1 var(--wt-mono);\n  padding: 3px 7px;\n  transform: skewX(-10deg);\n}\n.markdown-body .v7-ssr-orb {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  margin: 0 0 8px;\n  padding: 4px 12px;\n  background: var(--wt-navy);\n  color: var(--wt-gold);\n  font: 900 11.5px/1.1 var(--wt-mono);\n  transform: skewX(-10deg);\n}\n/* <手机> 频道卡片 */\n.markdown-body .wt-phone > header {\n  background: linear-gradient(90deg, var(--wt-navy), #1e3a8a);\n}\n.markdown-body .wt-phone-tabs {\n  padding: 12px 14px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.markdown-body .wt-phone-tab { display: contents; }\n.markdown-body .wt-phone-tab input { position: absolute; opacity: 0; pointer-events: none; }\n.markdown-body .wt-phone-label {\n  padding: 5px 12px;\n  border: 1.5px solid var(--wt-navy);\n  background: var(--wt-ceramic-2);\n  color: var(--wt-navy);\n  font: 800 12px/1.1 var(--wt-sans);\n  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);\n  cursor: pointer;\n}\n.markdown-body .wt-phone-page {\n  display: none;\n  flex-basis: 100%;\n  order: 2;\n  margin-top: 6px !important;\n  padding: 11px 14px !important;\n  background: #f8fbff;\n  border: 1.5px solid var(--wt-ice);\n  border-left: 4px solid var(--wt-sky);\n}\n.markdown-body .wt-phone-tab:has(input:checked) .wt-phone-label {\n  background: var(--wt-sun);\n  border-color: var(--wt-navy);\n  color: #fff;\n}\n.markdown-body .wt-phone-tab:has(input:checked) .wt-phone-page {\n  display: block;\n}\n/* <抉择> 关键分岔卡 */\n.markdown-body .wt-decision {\n  border-left: 6px solid var(--wt-gold) !important;\n  background: linear-gradient(180deg, #fffdf7, #ffffff) !important;\n}\n.markdown-body .wt-decision > header {\n  background: var(--wt-navy);\n  color: var(--wt-gold) !important;\n}\n.markdown-body .wt-choice {\n  display: block;\n  width: 100%;\n  margin: 8px 0 0;\n  padding: 10px 14px;\n  background: #ffffff;\n  border: 2px solid var(--wt-navy);\n  border-left: 6px solid var(--wt-gold);\n  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);\n  font: 800 14px/1.5 var(--wt-sans);\n  color: var(--wt-navy);\n  text-align: left;\n  cursor: pointer;\n  box-shadow: 3px 3px 0 rgba(27, 35, 64, 0.14);\n  transition: transform 0.13s;\n}\n.markdown-body .wt-choice:hover {\n  transform: translateX(4px);\n  border-left-color: var(--wt-sun);\n}\n\n/* ==================== 8. 番剧 NEXT // 三色切角行动指令条（彻底隐藏假输入框！） ==================== */\n.markdown-body .wt-dock {\n  display: none !important;\n}\n.markdown-body .wt-next {\n  margin: 18px 0 0 !important;\n  max-width: none !important;\n  background: linear-gradient(180deg, #f0f6ff 0%, #e5effc 100%);\n  border-top: 2px solid var(--wt-navy);\n  padding: 15px clamp(16px, 4vw, 38px) 18px;\n}\n.markdown-body .v7-next-hd {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 10px;\n}\n.markdown-body .v7-next-hd b {\n  font: 900 14.5px/1 var(--wt-mono);\n  letter-spacing: 0.08em;\n  color: var(--wt-navy);\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.markdown-body .v7-next-hd b em {\n  background: var(--wt-navy);\n  color: var(--wt-gold);\n  padding: 3px 8px;\n  font-style: normal;\n  transform: skewX(-12deg);\n}\n.markdown-body .v7-next-hd span {\n  font: 700 12px/1.2 var(--wt-sans);\n  color: var(--wt-muted);\n}\n.markdown-body .v7-opt-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.markdown-body .wt-strip.wt-opt {\n  --oc: var(--wt-sky);\n  width: 100%;\n  margin: 0 !important;\n  background: #ffffff;\n  border: 2px solid var(--wt-navy);\n  border-left: 7px solid var(--oc);\n  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);\n  padding: 10px 15px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  transform: none !important;\n  box-shadow: 4px 4px 0 rgba(27, 35, 64, 0.13);\n  cursor: pointer;\n  text-align: left;\n  transition: transform 0.14s, box-shadow 0.14s;\n}\n.markdown-body .wt-strip.wt-opt > * { transform: none !important; }\n.markdown-body .wt-strip.wt-opt::before { display: none !important; }\n.markdown-body .wt-strip.wt-opt:nth-of-type(2),\n.markdown-body .wt-strip.wt-opt[data-p12-label=\"冒险\"] {\n  --oc: var(--wt-hot);\n}\n.markdown-body .wt-strip.wt-opt:nth-of-type(3),\n.markdown-body .wt-strip.wt-opt[data-p12-label=\"意外\"],\n.markdown-body .wt-strip.wt-opt[data-p12-label=\"出人意料\"] {\n  --oc: #f59e0b;\n}\n.markdown-body .wt-strip.wt-opt:hover {\n  transform: translateX(5px) !important;\n  box-shadow: 6px 6px 0 var(--oc);\n}\n.markdown-body .wt-strip.wt-opt .k {\n  width: auto !important;\n  background: var(--oc);\n  color: #fff !important;\n  font: 900 11.5px/1 var(--wt-sans) !important;\n  font-style: normal !important;\n  padding: 4px 9px;\n  transform: skewX(-12deg) !important;\n  flex: none;\n}\n.markdown-body .wt-strip.wt-opt .m {\n  font: 800 14.5px/1.45 var(--wt-sans) !important;\n  color: var(--wt-navy);\n  flex: 1;\n}\n\n/* ==================== 9. 底部机能状态摘要与折叠条 (.wt-status / .wt-progress / .wt-roster) ==================== */\n.markdown-body .wt-status.v7-status-strip {\n  margin: 12px clamp(14px, 4vw, 38px) 0 !important;\n  border: 2px solid var(--wt-navy) !important;\n  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  box-shadow: none !important;\n}\n.markdown-body .wt-status.v7-status-strip > summary {\n  background: var(--wt-navy);\n  color: #fff !important;\n  padding: 8px 16px;\n  font: 800 12px/1.2 var(--wt-mono);\n  flex-wrap: wrap;\n  gap: 14px;\n}\n.markdown-body .wt-status.v7-status-strip > summary b { color: var(--wt-gold); }\n.markdown-body .v7-st-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--wt-mint);\n  box-shadow: 0 0 8px var(--wt-mint);\n  display: inline-block;\n}\n.markdown-body .v7-st-more {\n  margin-left: auto;\n  font: 700 11px/1 var(--wt-sans);\n  color: #93c5fd;\n}\n.markdown-body .wt-progress > summary,\n.markdown-body .wt-roster > summary,\n.markdown-body .wt-battle-fold > summary {\n  background: var(--wt-ceramic-2) !important;\n  color: var(--wt-navy) !important;\n  border-left: 5px solid var(--wt-sky);\n  font-size: 12.5px;\n}\n\n/* 窄屏 / 手机竖屏流式折叠 */\n@media (max-width: 680px) {\n  .centered-message-shell:has(.p12-page-seed),\n  .centered-message-shell:has(.wt-story) {\n    width: 100% !important;\n    max-width: 100% !important;\n  }\n  .markdown-body .wt-story {\n    clip-path: none;\n    border-left: 0;\n    border-right: 0;\n    font-size: 15.5px;\n  }\n  .markdown-body .wt-scene.v7-scene-bar {\n    grid-template-columns: 1fr;\n  }\n  .markdown-body .v7-sb-citywin {\n    height: 68px;\n    clip-path: none;\n    border-left: 0;\n    border-top: 2px solid var(--wt-sun);\n  }\n  .markdown-body .v7-news-body.has-shot {\n    grid-template-columns: 1fr;\n  }\n  .markdown-body .v7-news-shot {\n    border-right: 0;\n    border-bottom: 2px solid var(--wt-navy);\n    min-height: 156px;\n  }\n  .markdown-body .wt-dex {\n    grid-template-columns: 1fr;\n  }\n  .markdown-body .v7-dex-stage {\n    border-right: 0;\n    border-bottom: 2px solid var(--wt-ice);\n    min-height: 132px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .markdown-body .wt-story * { animation: none !important; transition: none !important; }\n}\n";
+window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, -apple-system, sans-serif;\n  --font-serif: \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Songti SC\", STSong, Georgia, serif;\n  --font-num: \"DIN Alternate\", \"Bahnschrift\", \"Segoe UI\", system-ui, sans-serif;\n  --font-mono: ui-monospace, \"Cascadia Code\", \"SF Mono\", Consolas, monospace;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);\n  font-family: var(--font-sans);\n}\n.p12-story, .p12-story *, .p12-story *::before, .p12-story *::after { box-sizing: border-box; }\n.p12-story [hidden] { display: none !important; }\n.p12-story .tabular { font-family: var(--font-num); font-variant-numeric: tabular-nums; }\n.p12-story .ico { flex: none; display: inline-block; vertical-align: middle; }\n.p12-story :where(button) { font: inherit; color: inherit; }\n.p12-story :where(button:disabled) { opacity: 0.45; cursor: not-allowed; }\n.p12-story :where(figure, p, h3) { margin: 0; }\n/* ==========================================================================\n   P12 正则美化样式（v0.4 升级版）：\n   1. 晴空冰蓝边晕 + 明净冰瓷白纸心（亮度舒适通透，支持无衬线/明朝切换）\n   2. 020 高定 15° 斜切实景微视窗场景顶栏 + 在场人物圆头像胶囊 + 2026 年份与天气\n   3. 030 三大正文符号（“对白”/「」 + *心理* + --- 分隔线）\n   4. 029 五阶进化图鉴原地 3D 翻卡 + 悬赏真撕票偏落动效\n   ========================================================================== */\n\n.p12-story {\n  --story-bg: linear-gradient(180deg, #F1F8FF 0%, #FAFDFF 14%, #FCFEFF 82%, #F3F9FF 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(125, 211, 252, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(148, 197, 248, 0.08), transparent 70%);\n  --story-card: #FFFFFF;\n  --story-card-2: #EEF5FC;\n  --story-navy: #16223C;\n  --story-navy-ink: #F2F7FD;\n  --story-ink: #1C2942;\n  --story-ink-2: #465B7D;\n  --story-ink-3: #687C9E;\n  --story-line: rgba(27, 49, 88, 0.14);\n  --story-line-strong: rgba(27, 49, 88, 0.25);\n  --story-accent: #0F9D8A;\n  --story-accent-ink: #07695B;\n  --story-accent-soft: rgba(15, 157, 138, 0.12);\n  --story-gold: #B9730B;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #128761;\n  --story-warn: #C2740B;\n  --story-danger: #C93545;\n  --story-odd: #6D46C9;\n  --story-bite: #FAFDFF;\n  --prose-font: var(--font-sans);\n\n  position: relative;\n  isolation: isolate;\n  container-type: inline-size;\n  container-name: story;\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  overflow-x: clip;\n  padding: clamp(16px, 3cqi, 30px);\n  border-radius: 16px;\n  background: var(--story-glow), var(--story-bg);\n  border: 1px solid rgba(56, 145, 218, 0.22);\n  box-shadow: 0 10px 28px -14px rgba(22, 48, 92, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.96);\n  color: var(--story-ink);\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(14px, 2.4cqi, 22px);\n}\n.p12-story > * { min-width: 0; max-width: 100%; }\n\n.p12-story[data-theme=\"night\"] {\n  --story-bg: linear-gradient(180deg, #131E36 0%, #0E172A 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(45, 212, 191, 0.08), transparent 70%);\n  --story-card: #182542;\n  --story-card-2: #203054;\n  --story-navy: #0B1221;\n  --story-navy-ink: #EEF4FC;\n  --story-ink: #EEF4FC;\n  --story-ink-2: #A6B8D6;\n  --story-ink-3: #7D93B8;\n  --story-line: rgba(148, 179, 224, 0.18);\n  --story-line-strong: rgba(148, 179, 224, 0.34);\n  --story-accent: #2DD4BF;\n  --story-accent-ink: #5EEAD4;\n  --story-accent-soft: rgba(45, 212, 191, 0.15);\n  --story-gold: #F4BE4A;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #34D399;\n  --story-warn: #FBBF24;\n  --story-danger: #F87171;\n  --story-odd: #A78BFA;\n  --story-bite: #111B31;\n  border-color: var(--story-line);\n  box-shadow: 0 16px 36px -14px rgba(3, 6, 14, 0.6), inset 0 1px 0 rgba(148, 179, 224, 0.12);\n}\n\n.p12-story[data-prose-font=\"serif\"] { --prose-font: var(--font-serif); }\n[data-prose-font=\"kaiti\"] .p12-story { --prose-font: \"Kaiti SC\", \"STKaiti\", \"KaiTi\", \"DFKai-SB\", serif; }\n[data-prose-font=\"platform\"] .p12-story { --prose-font: system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; }\n\n[data-region=\"jp-tk\"] .p12-story { --story-accent: #D63A49; --story-accent-ink: #A82230; --story-accent-soft: rgba(214, 58, 73, 0.12); }\n[data-theme=\"night\"][data-region=\"jp-tk\"] .p12-story { --story-accent: #FB7185; --story-accent-ink: #FDA4AF; --story-accent-soft: rgba(251, 113, 133, 0.16); }\n[data-region=\"ch-gv\"] .p12-story { --story-accent: #1E7BD2; --story-accent-ink: #145B9E; --story-accent-soft: rgba(30, 123, 210, 0.12); }\n[data-theme=\"night\"][data-region=\"ch-gv\"] .p12-story { --story-accent: #38BDF8; --story-accent-ink: #7DD3FC; --story-accent-soft: rgba(56, 189, 248, 0.16); }\n\n.p12-raw-block {\n  margin: 0;\n  padding: 12px 14px;\n  border-radius: 10px;\n  background: var(--story-navy);\n  color: #D9E5F7;\n  border: 1px dashed rgba(148, 179, 224, 0.35);\n  font: 400 12.5px/1.65 var(--font-mono);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n.p12-raw-tag {\n  display: inline-block;\n  margin-bottom: 6px;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: rgba(244, 190, 74, 0.18);\n  color: #F4BE4A;\n  font: 700 11px/1.2 var(--font-sans);\n}\n\n.p12-attr {\n  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px;\n  border-radius: 99px; font-size: 12px; font-weight: 700;\n  color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent);\n  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);\n}\n[data-theme=\"night\"] .p12-attr {\n  color: color-mix(in srgb, var(--tone) 68%, #fff);\n  background: color-mix(in srgb, var(--tone) 22%, transparent);\n}\n\n\n/* =========================================================================\n   020 · 高定赛事转播顶栏（15°斜切实景微视窗 + 完整年份天气 + 在场圆头像胶囊）\n   ========================================================================= */\n.wt-scene-broadcast {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(190px, 31cqi, 260px);\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-bottom: 2.5px solid var(--story-accent);\n  box-shadow: 0 8px 20px -10px rgba(22, 42, 82, 0.16);\n  overflow: hidden;\n  min-height: 78px;\n}\n\n.wt-sb-left {\n  padding: 11px 15px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 5px;\n  min-width: 0;\n}\n.wt-sb-badges {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-country-chip {\n  padding: 2px 10px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);\n}\n.wt-chip-soft {\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n\n.wt-sb-title {\n  font-size: clamp(16px, 2.3cqi, 19.5px);\n  font-weight: 800;\n  color: var(--story-ink);\n  line-height: 1.25;\n}\n\n.wt-sb-bottom {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 12px;\n}\n.wt-sb-crumb {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--story-ink-2);\n}\n.wt-sb-present {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-who-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px 2px 3px;\n  border-radius: 99px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink);\n}\n.wt-who-pill img {\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n}\n.wt-who-av-txt, .p12-dlg-avatar-txt {\n  display: inline-grid;\n  place-items: center;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #0EA5E9, #1D4ED8);\n  color: #FFFFFF;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.wt-who-av-txt { width: 19px; height: 19px; font-size: 11px; }\n.p12-dlg-avatar-txt { width: 34px; height: 34px; font-size: 14px; }\n.wt-sb-more { position: relative; }\n.wt-sb-more summary {\n  list-style: none;\n  cursor: pointer;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n}\n.wt-sb-more summary::-webkit-details-marker { display: none; }\n.wt-sb-more-pop {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 6px;\n}\n.wt-sb-citywin.is-ambient-win {\n  background: linear-gradient(145deg, #1E3A68 0%, #10203F 100%);\n}\n\n/* 右侧 15° 斜切城市实景微视窗（同高不占屏） */\n.wt-sb-citywin {\n  position: relative;\n  background-size: cover;\n  background-position: center;\n  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);\n  padding: 10px 13px 10px 28px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: flex-end;\n  text-align: right;\n  color: #FFFFFF;\n}\n.wt-sb-citywin::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 24px;\n  background: var(--story-accent);\n  clip-path: polygon(21px 0, 24px 0, 3px 100%, 0 100%);\n  z-index: 2;\n}\n.wt-sb-citywin-scrim {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(155deg, rgba(16, 26, 48, 0.34) 0%, rgba(12, 20, 40, 0.86) 100%);\n  z-index: 0;\n}\n.wt-sb-win-meta {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  justify-items: end;\n  gap: 4px;\n}\n.wt-win-tag {\n  font: 800 11px/1 var(--font-num);\n  letter-spacing: 0.08em;\n  color: rgba(255, 255, 255, 0.82);\n}\n.wt-win-date {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #FFFFFF;\n  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);\n}\n.wt-win-weather {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: rgba(15, 23, 42, 0.72);\n  border: 1px solid rgba(125, 211, 252, 0.45);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: #BAE6FD;\n}\n\n\n/* =========================================================================\n   030 · 正文纸面与完整 7 类正文符号（对白 / 淡雾心理 / 传音 / 重音 / 铭牌 / 书名 / 分隔线）\n   ========================================================================= */\n.p12-prose-wrap {\n  width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.p12-prose-wrap.has-cutin {\n  max-width: 820px;\n  margin-inline: auto;\n  grid-template-columns: minmax(0, 1fr) clamp(148px, 23cqi, 200px);\n  gap: clamp(14px, 2.5cqi, 24px);\n  align-items: end;\n}\n\n.p12-prose-col {\n  width: 100%;\n  min-width: 0;\n  max-width: 66ch;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(11px, 1.8cqi, 16px);\n  font-family: var(--prose-font);\n  overflow-wrap: anywhere;\n}\n.p12-prose-wrap.has-cutin .p12-prose-col { margin-inline: 0; }\n\n.p12-story > p, .p12-p {\n  margin: 0;\n  font-size: calc(clamp(15px, 1.85cqi, 16.5px) * var(--prose-scale, 1));\n  font-weight: 400;\n  letter-spacing: 0.02em;\n  line-height: 1.92;\n  color: var(--prose-text-color, var(--story-ink));\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n\n/* 符号 1：“...” / 「...」 对白轻润高亮 */\n.wt-quote {\n  color: var(--prose-quote-color, #0B4D7A);\n  background: rgba(14, 165, 233, 0.065);\n  font-weight: 600;\n  padding: 1px 3px;\n  border-radius: 4px;\n}\n[data-theme=\"night\"] .wt-quote {\n  color: var(--prose-quote-color, #8AD8FD);\n  background: rgba(56, 189, 248, 0.11);\n}\n\n/* 符号 2：*...* 二游淡雾思绪风心理独白（整行无框无引号 + 行内微雾） */\n.wt-thought {\n  display: block;\n  position: relative;\n  display: block;\n  margin: 4px 0;\n  padding: 9px clamp(16px, 3cqi, 26px);\n  border: 0;\n  border-radius: 0;\n  background: linear-gradient(90deg, transparent 0%, rgba(186, 224, 252, 0.22) 16%, rgba(186, 224, 252, 0.24) 84%, transparent 100%);\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  font-size: calc(clamp(14px, 1.7cqi, 15px) * var(--prose-scale, 1));\n  line-height: 1.84;\n  letter-spacing: 0.03em;\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n[data-theme=\"night\"] .wt-thought {\n  background: linear-gradient(90deg, transparent 0%, rgba(148, 184, 232, 0.11) 16%, rgba(148, 184, 232, 0.13) 84%, transparent 100%);\n  color: var(--prose-thought-color, #9FB5D6);\n}\n.wt-thought::before {\n  content: '∘◦';\n  display: inline-block;\n  margin-right: 8px;\n  font-style: normal;\n  font-weight: 600;\n  letter-spacing: 1px;\n  color: color-mix(in srgb, var(--story-accent) 64%, var(--story-ink-3));\n  opacity: 0.8;\n}\n.wt-thought-inline {\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: linear-gradient(90deg, transparent, rgba(186, 224, 252, 0.24) 16%, rgba(186, 224, 252, 0.24) 84%, transparent);\n}\n[data-theme=\"night\"] .wt-thought-inline {\n  color: var(--prose-thought-color, #9FB5D6);\n  background: linear-gradient(90deg, transparent, rgba(148, 184, 232, 0.14) 16%, rgba(148, 184, 232, 0.14) 84%, transparent);\n}\n\n/* 符号 3：『...』 传音 / 广播 / 嵌套转述 */\n.wt-echo {\n  color: #0E6E78;\n  font-weight: 500;\n  padding: 0 2px;\n  border-bottom: 1px dotted color-mix(in srgb, var(--story-accent) 55%, transparent);\n}\n[data-theme=\"night\"] .wt-echo {\n  color: #5EEAD4;\n  border-bottom-color: rgba(94, 234, 212, 0.45);\n}\n\n/* 符号 4：**...** 重要动作 / 招式 / 物件重音 */\n.wt-strong {\n  font-weight: 800;\n  color: #12264A;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.34) 72%);\n  padding: 0 2px;\n  border-radius: 2px;\n}\n[data-theme=\"night\"] .wt-strong {\n  font-weight: 800;\n  color: #F8FAFC;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.28) 72%);\n}\n\n/* 符号 5：【...】 牌匾 / 告示 / 铭牌微标 */\n.wt-plaque {\n  display: inline;\n  padding: 1px 5px;\n  margin: 0 1px;\n  border-radius: 4px;\n  background: rgba(22, 34, 60, 0.055);\n  border: 1px solid rgba(27, 49, 88, 0.14);\n  color: var(--prose-term-color, #243A61);\n  font-size: 0.92em;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n[data-theme=\"night\"] .wt-plaque {\n  background: rgba(148, 179, 224, 0.12);\n  border-color: rgba(148, 179, 224, 0.24);\n  color: var(--prose-term-color, #DCE9FC);\n}\n\n/* 符号 6：《...》 书名 / 报道 / 官方文件 */\n.wt-title {\n  color: var(--prose-term-color, #1D5587);\n  font-weight: 600;\n  letter-spacing: 0.015em;\n  text-decoration: underline dotted rgba(29, 85, 135, 0.36);\n  text-underline-offset: 4px;\n}\n[data-theme=\"night\"] .wt-title {\n  color: #93C5FD;\n  text-decoration-color: rgba(147, 197, 253, 0.42);\n}\n\n/* 符号 7：--- 段落分隔线 */\n.wt-break {\n  position: relative;\n  border: 0;\n  height: 14px;\n  margin: 4px 0;\n  background: linear-gradient(90deg, transparent 5%, var(--story-line-strong) 50%, transparent 95%) center / 100% 1px no-repeat;\n}\n.wt-break::after {\n  content: '◆';\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  padding: 0 8px;\n  font-size: 11px;\n  color: var(--story-accent);\n  background: #FBFEFF;\n}\n[data-theme=\"night\"] .wt-break::after {\n  background: #101A2F;\n}\n\n.p12-dlg,\n.p12-story .p12-dlg {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 4px 13px;\n  align-items: start;\n  padding: 2px 0;\n  width: 100%;\n  height: auto;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  box-shadow: none;\n  vertical-align: baseline;\n  margin-right: 0;\n}\n.p12-dlg > div { min-width: 0; }\n.p12-dlg-avatar {\n  width: clamp(36px, 4.8cqi, 42px);\n  height: clamp(36px, 4.8cqi, 42px);\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  border: 2px solid #FFFFFF;\n  box-shadow: 0 2px 10px color-mix(in srgb, var(--story-accent) 28%, transparent);\n  margin-top: 2px;\n}\n.p12-dlg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }\n.p12-dlg-head strong { font-size: 13.5px; font-weight: 800; color: var(--story-accent-ink); }\n.p12-dlg-head span { font-size: 11.5px; color: var(--story-ink-3); }\n.p12-dlg-text { margin: 0; font-size: clamp(15px, 1.85cqi, 16.5px); line-height: 1.86; overflow-wrap: anywhere; word-break: break-word; }\n\n.p12-cutin { display: flex; flex-direction: column; align-items: center; pointer-events: none; margin-bottom: -6px; }\n.p12-cutin img {\n  width: 100%; height: clamp(220px, 32cqi, 290px); object-fit: contain; object-position: bottom center;\n  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.24));\n  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n}\n.p12-cutin-tag {\n  margin-top: -10px; padding: 3px 10px; border-radius: 99px;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 11.5px; font-weight: 700;\n}\n\n\n/* =========================================================================\n   029-A · 异兽图鉴收藏卡（五阶进化体分色特效 + 真原地 3D 翻卡）\n   ========================================================================= */\n.p12-dex-wrap { display: grid; justify-items: center; gap: 14px; padding-top: 34px; }\n.p12-dex-scene { width: 100%; max-width: min(440px, 100%); perspective: 1200px; }\n.p12-dex-card { position: relative; transform-style: preserve-3d; transition: transform 580ms var(--ease-snap); cursor: pointer; }\n.p12-dex-card.is-flipped { transform: rotateY(180deg); }\n\n.p12-dex-face {\n  position: relative;\n  backface-visibility: hidden;\n  -webkit-backface-visibility: hidden;\n  border-radius: 18px;\n  padding: 14px clamp(18px, 4cqi, 24px) clamp(16px, 3.5cqi, 22px);\n  background: var(--story-card);\n  border: 2px solid var(--evo-border, var(--story-line-strong));\n  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22);\n}\n.p12-dex-back {\n  position: absolute; inset: 0; transform: rotateY(180deg);\n  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 4cqi, 26px);\n}\n\n.p12-dex-card[data-stage=\"stage1\"] { --evo-border: #38BDF8; --evo-tint: rgba(56, 189, 248, 0.14); --evo-tag-bg: #0284C7; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage2\"] { --evo-border: #10B981; --evo-tint: rgba(16, 185, 129, 0.15); --evo-tag-bg: #0D9488; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] { --evo-border: #2563EB; --evo-tint: rgba(37, 99, 235, 0.16); --evo-tag-bg: #1D4ED8; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-face { box-shadow: 0 18px 38px -12px rgba(37, 99, 235, 0.30); }\n.p12-dex-card[data-stage=\"stage4\"] { --evo-border: #7C3AED; --evo-tint: rgba(124, 58, 237, 0.18); --evo-tag-bg: #6D28D9; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-face {\n  background: linear-gradient(150deg, var(--story-card) 0%, color-mix(in srgb, #7C3AED 12%, var(--story-card)) 100%);\n  box-shadow: 0 20px 42px -12px rgba(109, 40, 217, 0.34);\n}\n.p12-dex-card[data-stage=\"stage5\"] { --evo-border: #D98A15; --evo-tint: rgba(244, 190, 74, 0.22); --evo-tag-bg: #F4BE4A; --evo-tag-ink: #1C1303; }\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-face {\n  background: linear-gradient(148deg, var(--story-card) 0%, color-mix(in srgb, #F4BE4A 18%, var(--story-card)) 100%);\n  box-shadow: 0 22px 48px -10px rgba(217, 138, 21, 0.38);\n}\n\n.p12-dex-foil {\n  position: absolute; inset: 0; border-radius: 16px; pointer-events: none; opacity: 0;\n  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), color-mix(in srgb, var(--evo-border, #38BDF8) 26%, transparent) 44%, transparent 72%);\n  transition: opacity 220ms var(--ease-out);\n}\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-foil { opacity: 0.45; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-foil,\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-foil { opacity: 0.85; }\n\n.p12-dex-window {\n  position: relative; height: clamp(160px, 32cqi, 206px); margin-bottom: 14px; border-radius: 13px;\n  background: radial-gradient(circle at 50% 60%, var(--evo-tint, rgba(56, 189, 248, 0.16)) 0%, var(--story-card-2) 80%);\n  border: 1px solid var(--story-line); display: flex; align-items: flex-end; justify-content: center; overflow: visible;\n}\n.p12-dex-rings {\n  position: absolute; inset: 0; border-radius: 12px;\n  background-image: radial-gradient(circle at 50% 54%, transparent 38%, var(--story-line) 38.5%, transparent 39.2%), radial-gradient(circle at 50% 54%, transparent 62%, var(--story-line) 62.5%, transparent 63.2%);\n  opacity: 0.6; pointer-events: none;\n}\n.p12-dex-sprite {\n  position: relative; z-index: 2; height: clamp(172px, 34cqi, 224px); width: auto; max-width: 86%;\n  object-fit: contain; margin-top: -36px; margin-bottom: 6px;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); transition: transform 260ms var(--ease-out);\n}\n.p12-dex-placeholder {\n  position: relative; z-index: 2; align-self: center; display: grid; justify-items: center; gap: 6px;\n  padding: 14px 20px; border-radius: 14px; border: 1.5px dashed var(--evo-border, #38BDF8);\n  background: color-mix(in srgb, var(--evo-tint, rgba(56,189,248,.14)) 55%, transparent);\n  color: var(--story-ink);\n}\n.p12-dex-placeholder strong { font-size: 26px; letter-spacing: .08em; }\n.p12-dex-placeholder span { font-size: 11.5px; color: var(--story-ink-2); }\n.p12-dex-card:hover .p12-dex-sprite { transform: translateY(-4px) scale(1.03); }\n\n.p12-dex-stage-badge {\n  position: absolute; left: 10px; top: 10px; z-index: 3; padding: 3px 11px; border-radius: 6px;\n  font-size: 12px; font-weight: 800; background: var(--evo-tag-bg); color: var(--evo-tag-ink);\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n}\n.p12-dex-no { position: absolute; right: 12px; top: 12px; z-index: 3; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--story-ink-2); }\n.p12-dex-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }\n.p12-dex-name { margin: 0; font-size: clamp(21px, 4cqi, 26px); font-weight: 800; color: var(--story-ink); }\n.p12-dex-stars { font-size: 12.5px; font-weight: 800; color: var(--evo-border); }\n.p12-dex-attrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.p12-dex-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--story-ink-2); }\n.p12-dex-foot {\n  margin-top: 13px; padding-top: 9px; border-top: 1px dashed var(--story-line-strong);\n  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--story-ink-3);\n}\n.dex-back-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--story-line); }\n.dex-back-grid { display: grid; gap: 12px; margin: 14px 0; max-height: 220px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }\n.p12-dex-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-cards-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-dex-multi .p12-dex-wrap, .p12-cards-multi > * { min-width: 0; max-width: 100%; }\n.wt-fold-more summary {\n  list-style: none;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  border-radius: 99px;\n  font-size: 12px;\n  font-weight: 700;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line-strong);\n  color: var(--story-ink);\n}\n.wt-fold-more summary::-webkit-details-marker { display: none; }\n.wt-fold-more.is-dark summary {\n  background: rgba(167, 139, 250, 0.16);\n  border-color: rgba(167, 139, 250, 0.45);\n  color: #E9D5FF;\n}\n.wt-digest-chat-btn {\n  padding: 3px 10px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n  font-size: 11.5px;\n  font-weight: 700;\n  cursor: pointer;\n}\n.dex-spec span { display: block; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.dex-spec strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--story-ink); }\n.p12-flip-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 99px;\n  border: 1px solid var(--story-line-strong); background: var(--story-card); color: var(--story-ink);\n  font-size: 12.5px; font-weight: 700; cursor: pointer;\n}\n.p12-flip-btn:hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n\n\n/* =========================================================================\n   029-B · 协会悬赏票据（冷蓝陶瓷主券 × 藏青鎏金副券 · 真实撕票偏落动效）\n   ========================================================================= */\n.p12-ticket {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 208px;\n  border-radius: 14px;\n  overflow: visible;\n}\n.ticket-main {\n  position: relative;\n  padding: clamp(16px, 3cqi, 24px);\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-right: 0;\n  border-radius: 14px 0 0 14px;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.22);\n  display: grid;\n  gap: 9px;\n  align-content: start;\n}\n.ticket-code-row { display: flex; flex-wrap: wrap; gap: 6px 10px; padding-right: 76px; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.ticket-title { margin: 0; padding-right: 64px; font-size: clamp(17px, 2.6cqi, 21px); font-weight: 800; line-height: 1.32; color: var(--story-ink); }\n.ticket-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-right: 114px; margin-top: 2px; font-size: 12.5px; color: var(--story-ink-2); }\n.ticket-fact { display: inline-flex; align-items: center; gap: 5px; }\n\n.risk-rubber {\n  position: absolute; right: 16px; top: 15px; padding: 3px 9px; border: 2px solid var(--tone); border-radius: 5px;\n  font-size: 12px; font-weight: 800; color: var(--tone); transform: rotate(-7deg);\n  background: color-mix(in srgb, var(--tone) 9%, transparent);\n}\n\n.ticket-stub {\n  position: relative;\n  padding: clamp(16px, 2.8cqi, 22px);\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  border: 1px solid var(--story-line-strong);\n  border-left: 1.5px dashed rgba(148, 179, 224, 0.45);\n  border-radius: 0 14px 14px 0;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.26);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 14px;\n  text-align: right;\n  transition: transform 380ms var(--ease-snap), opacity 320ms var(--ease-out), filter 320ms var(--ease-out);\n  transform-origin: top left;\n}\n/* 撕票动画：点击接取后右侧副券沿着虚线咔嚓撕开偏落，同时预留安全底距防遮挡 */\n.p12-ticket.is-torn { margin-bottom: 24px; }\n.p12-ticket.is-torn .ticket-stub {\n  transform: translate(18px, 12px) rotate(6deg);\n  opacity: 0.42;\n  filter: grayscale(0.45);\n}\n.ticket-stub::before, .ticket-stub::after {\n  content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%;\n  background: var(--story-bite); border: 1px solid var(--story-line-strong);\n}\n.ticket-stub::before { top: -9px; }\n.ticket-stub::after { bottom: -9px; }\n\n.stub-label { font-size: 11.5px; font-weight: 600; color: #9FB2D2; }\n.stub-bounty { font-size: clamp(26px, 4cqi, 33px); font-weight: 800; line-height: 1.05; color: #F4BE4A; }\n.stub-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 8px; border: 0;\n  background: var(--story-accent); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer;\n}\n[data-theme=\"night\"] .stub-btn { color: #071320; }\n\n.ticket-seal-overlay {\n  position: absolute; right: 16px; bottom: 13px; padding: 3px 11px; border: 2px solid var(--story-ok);\n  border-radius: 5px; color: var(--story-ok); font-size: 12.5px; font-weight: 800; transform: rotate(-8deg);\n  background: color-mix(in srgb, var(--story-card) 92%, transparent); pointer-events: none;\n  animation: stamp-drop 220ms var(--ease-out);\n}\n@keyframes stamp-drop { from { transform: rotate(-8deg) scale(1.24); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }\n\n.p12-reset-wrap {\n  text-align: right;\n  margin-top: 8px;\n  position: relative;\n  z-index: 2;\n}\n.p12-reset-tear {\n  padding: 4px 10px;\n  border-radius: 6px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card);\n  color: var(--story-ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n\n/* =========================================================================\n   028 · 行动选项（冰蓝×深藏青撞色 · 纯彩色序号 · 纯净行动文字多点换行）\n   ========================================================================= */\n.p12-opt-box { display: grid; gap: 9px; }\n.opt-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }\n.opt-hd strong { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--story-ink); }\n.opt-hd span { font-size: 11.5px; color: var(--story-ink-2); }\n\n.p12-opt {\n  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 12px 15px 12px 16px; border-radius: 10px; background: var(--story-card); border: 1px solid var(--story-line-strong);\n  box-shadow: inset 3.5px 0 0 var(--tone);\n  text-align: left; cursor: pointer;\n  transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;\n}\n.p12-opt:active { transform: scale(0.992); }\n@media (hover: hover) and (pointer: fine) {\n  .p12-opt:hover { background: var(--story-navy); border-color: var(--story-navy); color: var(--story-navy-ink); transform: translateX(4px); }\n  .p12-opt:hover .opt-text { color: var(--story-navy-ink); }\n}\n.opt-num {\n  width: 34px; height: 26px; display: inline-grid; place-items: center; flex-shrink: 0;\n  border-radius: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;\n  color: #FFFFFF; background: var(--tone);\n  box-shadow: 0 2px 6px color-mix(in srgb, var(--tone) 32%, transparent);\n}\n.opt-text { font-size: clamp(13.5px, 1.7cqi, 14.5px); font-weight: 600; line-height: 1.5; color: var(--story-ink); }\n\n\n/* =========================================================================\n   029-C · 盲盒四段式抽卡动画 ＆ 进化共鸣 / 星轨缔约仪式\n   ========================================================================= */\n.p12-ceremony { display: grid; justify-items: center; }\n.box-card, .evo-card, .bond-card {\n  position: relative;\n  width: 100%; max-width: min(440px, 100%); border-radius: 18px; padding: clamp(20px, 4cqi, 28px);\n  background: var(--story-card); border: 1.5px solid var(--story-line-strong);\n  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.24);\n  display: grid; justify-items: center; text-align: center; gap: 14px; overflow: hidden;\n}\n.evo-card { max-width: min(580px, 100%); }\n\n/* 5 阶抽卡光效变量（sealed 中性未开封 / 幼年银白 / 成长翠青 / 成熟冰蓝 / 完全紫晶 / 究极流金） */\n.box-card[data-stage=\"sealed\"] { --gacha-hue: var(--story-accent); --gacha-hue-2: #F4BE4A; --gacha-flash: rgba(255, 255, 255, 0.72); }\n.box-card[data-stage=\"stage1\"] { --gacha-hue: #64748B; --gacha-hue-2: #CBD5E1; --gacha-flash: rgba(226, 232, 240, 0.72); }\n.box-card[data-stage=\"stage2\"] { --gacha-hue: #10B981; --gacha-hue-2: #6EE7B7; --gacha-flash: rgba(167, 243, 208, 0.76); }\n.box-card[data-stage=\"stage3\"] { --gacha-hue: #0284C7; --gacha-hue-2: #7DD3FC; --gacha-flash: rgba(186, 230, 253, 0.80); }\n.box-card[data-stage=\"stage4\"] { --gacha-hue: #7C3AED; --gacha-hue-2: #C4B5FD; --gacha-flash: rgba(221, 214, 254, 0.82); }\n.box-card[data-stage=\"stage5\"] {\n  --gacha-hue: #D97706; --gacha-hue-2: #FDE68A; --gacha-flash: rgba(254, 240, 138, 0.88);\n  border-color: color-mix(in srgb, var(--story-gold) 70%, transparent);\n  background: linear-gradient(155deg, var(--story-card) 0%, color-mix(in srgb, var(--story-gold) 14%, var(--story-card)) 100%);\n}\n.evo-card {\n  border-color: color-mix(in srgb, var(--story-gold) 70%, transparent);\n  background: linear-gradient(155deg, var(--story-card) 0%, color-mix(in srgb, var(--story-gold) 14%, var(--story-card)) 100%);\n}\n.box-tag { position: relative; z-index: 4; padding: 4px 12px; border-radius: 99px; background: var(--story-navy); color: var(--story-navy-ink); font-size: 12px; font-weight: 800; }\n.box-card[data-stage=\"stage5\"] .box-tag { background: var(--story-gold-bright); color: #1A1203; }\n\n.box-visual { position: relative; z-index: 3; width: 100%; height: clamp(172px, 32cqi, 212px); display: grid; place-items: center; }\n.box-sealed-core {\n  position: relative; width: 100%; height: 146px; border-radius: 13px; background: var(--story-card-2);\n  border: 1px dashed var(--story-line-strong); display: grid; place-items: center; align-content: center; gap: 10px;\n  color: var(--story-ink-2); overflow: hidden;\n  transition: border-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out);\n}\n.box-seal-hint { font-size: 12px; color: var(--story-ink-3); }\n\n/* 可撕裂双半加密封条 */\n.box-tape-split {\n  position: relative; width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;\n}\n.box-tape-half {\n  min-width: 0; overflow: hidden; text-overflow: ellipsis;\n  padding: 7px 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: #F4BE4A; white-space: nowrap;\n  background: repeating-linear-gradient(-45deg, var(--story-navy), var(--story-navy) 10px, color-mix(in srgb, var(--story-navy) 82%, var(--story-accent)) 10px, color-mix(in srgb, var(--story-navy) 82%, var(--story-accent)) 20px);\n  transition: transform 320ms var(--ease-out), opacity 280ms var(--ease-out);\n}\n.box-tape-half.is-left { text-align: right; padding-right: 12px; }\n.box-tape-half.is-right { text-align: left; padding-left: 12px; }\n.box-tape-knot {\n  padding: 7px 8px; background: var(--story-navy); color: var(--gacha-hue-2, #F4BE4A);\n  display: inline-grid; place-items: center;\n  transition: transform 220ms var(--ease-out), opacity 200ms ease;\n}\n\n/* 第 1 段：撕开封条 + 蓄力震动 + 预兆漏光 */\n.box-card.is-tearing .box-tape-half.is-left { transform: translateX(-48%) rotate(-7deg); opacity: 0; }\n.box-card.is-tearing .box-tape-half.is-right { transform: translateX(48%) rotate(7deg); opacity: 0; }\n.box-card.is-tearing .box-tape-knot { transform: scale(0.75); opacity: 0; }\n.box-card.is-tearing .box-sealed-core {\n  border-color: var(--gacha-hue);\n  box-shadow: 0 0 28px color-mix(in srgb, var(--gacha-hue) 48%, transparent), inset 0 0 22px color-mix(in srgb, var(--gacha-hue) 26%, transparent);\n  animation: box-shake 320ms var(--ease-out) forwards;\n}\n@keyframes box-shake {\n  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }\n  20% { transform: translate3d(-3px, 1px, 0) rotate(-0.8deg); }\n  45% { transform: translate3d(4px, -2px, 0) rotate(1deg) scale(1.015); }\n  70% { transform: translate3d(-4px, -1px, 0) rotate(-1.2deg) scale(1.03); }\n  90% { transform: translate3d(2px, 1px, 0) scale(1.04); }\n}\n\n/* 第 2 段：冲天光柱 + 冲击波双环 + 耀斑闪幕 */\n.box-gacha-beam, .box-gacha-ring, .box-gacha-flash {\n  position: absolute; inset: 0; pointer-events: none; opacity: 0;\n}\n.box-gacha-beam {\n  z-index: 2; inset: 0 24%;\n  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--gacha-hue) 42%, transparent) 30%, var(--gacha-hue-2) 50%, color-mix(in srgb, var(--gacha-hue) 42%, transparent) 70%, transparent 100%);\n  transform: scaleX(0.25) scaleY(0.4);\n}\n.box-gacha-ring {\n  z-index: 4; left: 50%; top: 44%; right: auto; bottom: auto; width: 150px; height: 150px; margin: -75px 0 0 -75px;\n  border-radius: 50%; border: 3px solid var(--gacha-hue-2);\n  box-shadow: 0 0 24px var(--gacha-hue), inset 0 0 18px var(--gacha-hue);\n  transform: scale(0.45);\n}\n.box-gacha-flash {\n  z-index: 5;\n  background: radial-gradient(circle at 50% 44%, var(--gacha-flash) 0%, color-mix(in srgb, var(--gacha-hue-2) 34%, transparent) 46%, transparent 78%);\n}\n.box-card.is-burst .box-gacha-beam { animation: gacha-beam 620ms var(--ease-out) forwards; }\n.box-card.is-burst .box-gacha-ring { animation: gacha-ring 640ms var(--ease-out) forwards; }\n.box-card.is-burst .box-gacha-flash { animation: gacha-flash 580ms var(--ease-out) forwards; }\n@keyframes gacha-beam {\n  0% { opacity: 0; transform: scaleX(0.22) scaleY(0.35); }\n  28% { opacity: 0.96; transform: scaleX(1.12) scaleY(1); }\n  100% { opacity: 0; transform: scaleX(1.55) scaleY(1.06); }\n}\n@keyframes gacha-ring {\n  0% { opacity: 0; transform: scale(0.42); }\n  24% { opacity: 0.95; }\n  100% { opacity: 0; transform: scale(2.45); }\n}\n@keyframes gacha-flash {\n  0% { opacity: 0; }\n  22% { opacity: 1; }\n  100% { opacity: 0; }\n}\n\n/* 第 3 段：立绘破光落定 + 卡片全息扫光 + 8 枚星尘外散 */\n.box-card.is-opened::after {\n  content: ''; position: absolute; inset: -30%; pointer-events: none; z-index: 6;\n  background: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, 0.45) 50%, transparent 64%);\n  transform: translateX(-110%);\n  animation: holo-sweep 820ms var(--ease-out) 60ms forwards;\n}\n@keyframes holo-sweep {\n  from { transform: translateX(-110%); opacity: 0.9; }\n  to { transform: translateX(110%); opacity: 0; }\n}\n\n.box-gacha-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 4; }\n.box-gacha-sparks i {\n  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px;\n  background: var(--gacha-hue-2, var(--story-gold-bright));\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  opacity: 0;\n  animation: spark-burst 920ms var(--ease-out) var(--d, 0ms) forwards;\n}\n.box-gacha-sparks i:nth-child(1) { --dx: -84px; --dy: -62px; --d: 0ms; }\n.box-gacha-sparks i:nth-child(2) { --dx: 88px; --dy: -54px; --d: 30ms; }\n.box-gacha-sparks i:nth-child(3) { --dx: -102px; --dy: 10px; --d: 50ms; }\n.box-gacha-sparks i:nth-child(4) { --dx: 104px; --dy: 14px; --d: 40ms; }\n.box-gacha-sparks i:nth-child(5) { --dx: -68px; --dy: 66px; --d: 70ms; }\n.box-gacha-sparks i:nth-child(6) { --dx: 70px; --dy: 64px; --d: 80ms; }\n.box-gacha-sparks i:nth-child(7) { --dx: 0px; --dy: -84px; --d: 20ms; }\n.box-gacha-sparks i:nth-child(8) { --dx: 18px; --dy: 78px; --d: 60ms; }\n@keyframes spark-burst {\n  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }\n  25% { opacity: 1; transform: translate3d(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55), 0) scale(1.15); }\n  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.45); }\n}\n\n.p12-starburst { position: absolute; width: clamp(164px, 32cqi, 204px); height: clamp(164px, 32cqi, 204px); color: var(--story-accent); animation: slow-spin 18s linear infinite; }\n.box-card[data-stage=\"stage5\"] .p12-starburst, .evo-card .p12-starburst { color: var(--story-gold); }\n.box-card[data-stage=\"stage4\"] .p12-starburst { color: var(--story-odd); }\n@keyframes slow-spin { to { transform: rotate(360deg); } }\n\n.ceremony-sprite {\n  position: relative; z-index: 2; max-height: clamp(148px, 30cqi, 194px); width: auto; max-width: 82%; object-fit: contain;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); animation: pop-in 300ms var(--ease-out);\n}\n.ceremony-sprite.is-reveal {\n  animation: gacha-reveal 520ms var(--ease-out) forwards;\n}\n@keyframes pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }\n@keyframes gacha-reveal {\n  0% { transform: scale(0.88) translateY(14px); opacity: 0; }\n  65% { transform: scale(1.04) translateY(-3px); opacity: 1; }\n  100% { transform: scale(1) translateY(0); opacity: 1; }\n}\n.box-item-title { font-size: 18px; display: block; color: var(--story-ink); }\n.box-item-title.is-revealed { animation: pop-in 320ms var(--ease-out); }\n\n.box-var-receipt {\n  width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;\n  padding: 7px 12px; border-radius: 9px;\n  background: color-mix(in srgb, var(--story-ok) 12%, var(--story-card));\n  border: 1px solid color-mix(in srgb, var(--story-ok) 36%, transparent);\n  color: var(--story-ok); font-size: 12px; font-weight: 700; line-height: 1.45;\n  animation: pop-in 260ms var(--ease-out);\n}\n.box-var-receipt .ico { flex: none; }\n\n.ceremony-btn {\n  position: relative; z-index: 4;\n  display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 99px; border: 0;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 13px; font-weight: 700; cursor: pointer;\n  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);\n}\n.ceremony-btn:disabled { opacity: 0.72; cursor: wait; }\n@media (hover: hover) and (pointer: fine) {\n  .ceremony-btn:not(:disabled):hover { background: var(--story-accent); color: #fff; transform: translateY(-1px); }\n}\n.ceremony-chip {\n  display: inline-flex; align-items: center; gap: 5px;\n  padding: 4px 12px; border-radius: 99px; background: var(--story-card-2); border: 1px solid var(--story-line);\n  font-size: 12px; font-weight: 700; color: var(--story-ink-2);\n}\n\n.evo-duel { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }\n.evo-node { display: grid; justify-items: center; gap: 6px; }\n.evo-from { height: 84px; width: auto; object-fit: contain; opacity: 0.7; filter: grayscale(0.35); }\n.evo-to-wrap { position: relative; display: grid; place-items: center; }\n.evo-to { position: relative; z-index: 2; height: clamp(130px, 26cqi, 178px); width: auto; object-fit: contain; }\n.evo-arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--story-navy); color: #F4BE4A; }\n\n/* 契约成立 · 星轨缔约公证卡 */\n.bond-card {\n  gap: 12px;\n  border-color: color-mix(in srgb, var(--story-accent) 44%, var(--story-gold) 28%);\n  background:\n    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--story-accent) 13%, transparent), transparent 46%),\n    radial-gradient(circle at 84% 88%, color-mix(in srgb, var(--story-gold) 15%, transparent), transparent 48%),\n    var(--story-card);\n}\n.bond-corner {\n  position: absolute; width: 14px; height: 14px; pointer-events: none;\n  border-color: color-mix(in srgb, var(--story-gold) 68%, var(--story-accent)); border-style: solid; border-width: 0;\n}\n.bc-tl { top: 10px; left: 10px; border-top-width: 1.5px; border-left-width: 1.5px; border-radius: 4px 0 0 0; }\n.bc-tr { top: 10px; right: 10px; border-top-width: 1.5px; border-right-width: 1.5px; border-radius: 0 4px 0 0; }\n.bc-bl { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-radius: 0 0 0 4px; }\n.bc-br { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-radius: 0 0 4px 0; }\n\n.bond-eyebrow {\n  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;\n  padding-bottom: 8px; border-bottom: 1px dashed var(--story-line);\n  font: 800 11px/1.2 var(--font-num); letter-spacing: 0.1em; color: var(--story-ink-3);\n}\n.bond-stamp {\n  display: inline-flex; align-items: center; gap: 6px; padding: 5px 15px;\n  border: 1.5px solid var(--story-accent); border-radius: 99px;\n  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--story-accent) 14%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--story-accent) 45%, transparent);\n  background: color-mix(in srgb, var(--story-accent-soft) 72%, var(--story-card));\n  font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--story-accent-ink);\n  animation: bond-stamp-in 420ms var(--ease-out) both;\n}\n@keyframes bond-stamp-in {\n  0% { transform: scale(1.22); opacity: 0; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n.p12-bond-visual { position: relative; width: 100%; height: 192px; display: grid; place-items: center; }\n.bond-aura {\n  position: absolute; width: 152px; height: 152px; border-radius: 50%; pointer-events: none;\n  background: radial-gradient(circle, color-mix(in srgb, var(--story-accent) 28%, transparent) 0%, color-mix(in srgb, var(--story-gold) 18%, transparent) 48%, transparent 72%);\n}\n.p12-bond-svg { position: absolute; width: 184px; height: 184px; color: var(--story-accent); pointer-events: none; }\n.bond-orbit-outer { transform-origin: 92px 92px; animation: slow-spin 28s linear infinite; }\n.bond-orbit-inner { transform-origin: 92px 92px; animation: slow-spin 20s linear infinite reverse; }\n.bond-sprite { animation: bond-float 4.2s ease-in-out infinite; }\n@keyframes bond-float {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-4px); }\n}\n\n.bond-sparks { position: absolute; inset: 0; pointer-events: none; }\n.bond-sparks i {\n  position: absolute; width: 8px; height: 8px; background: var(--story-gold-bright);\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  animation: bond-twinkle 2.4s ease-in-out var(--d, 0s) infinite;\n}\n.bond-sparks i:nth-child(1) { top: 18px; left: 22%; --d: 0s; }\n.bond-sparks i:nth-child(2) { top: 26px; right: 20%; --d: 0.6s; background: var(--story-accent); }\n.bond-sparks i:nth-child(3) { bottom: 24px; left: 20%; --d: 1.1s; background: var(--story-accent); }\n.bond-sparks i:nth-child(4) { bottom: 20px; right: 24%; --d: 1.7s; }\n@keyframes bond-twinkle {\n  0%, 100% { opacity: 0.25; transform: scale(0.75); }\n  50% { opacity: 0.95; transform: scale(1.18); }\n}\n\n.bond-name-block { width: 100%; display: grid; gap: 3px; }\n.bond-name-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }\n.bond-name-row strong { font-size: 23px; font-weight: 800; color: var(--story-ink); letter-spacing: 0.04em; }\n.bond-line { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--story-gold) 65%, var(--story-accent)), transparent); }\n.bond-stage-sub { font-size: 12px; font-weight: 600; color: var(--story-ink-2); }\n\n.bond-meter-wrap {\n  width: min(300px, 100%); display: grid; gap: 6px; padding: 9px 13px; border-radius: 10px;\n  background: var(--story-card-2); border: 1px solid var(--story-line);\n}\n.bond-meter-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--story-ink-2); }\n.bond-meter-hd strong { font-size: 14px; font-weight: 800; color: var(--story-accent-ink); }\n.bond-meter { height: 7px; border-radius: 99px; background: rgba(148, 179, 224, 0.22); overflow: hidden; }\n.bond-meter-fill {\n  height: 100%; width: var(--pct, 82%); border-radius: 99px; transform-origin: left center;\n  background: linear-gradient(90deg, var(--story-accent), var(--story-gold-bright));\n  animation: meter-fill 680ms var(--ease-out) both;\n}\n@keyframes meter-fill { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }\n.bond-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-starburst, .bond-orbit-outer, .bond-orbit-inner, .bond-sprite, .bond-sparks i { animation: none !important; }\n  .box-card.is-tearing .box-sealed-core, .box-card.is-burst .box-gacha-beam,\n  .box-card.is-burst .box-gacha-ring, .box-card.is-opened::after, .box-gacha-sparks i,\n  .ceremony-sprite.is-reveal, .bond-stamp, .bond-meter-fill {\n    animation-name: pop-in !important;\n    animation-duration: 200ms !important;\n  }\n}\n\n\n/* =========================================================================\n   022 · 国际快讯早报（现实新闻客户端早报样式 · 4 分类 · 可折叠配图）\n   ========================================================================= */\n.wt-news-brief {\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 6px 18px -12px rgba(20, 38, 72, 0.16);\n  overflow: hidden;\n}\n.news-hd {\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 10px 15px;\n  background: color-mix(in srgb, var(--story-card-2) 82%, var(--story-card));\n  border-bottom: 1px solid var(--story-line);\n}\n.news-hd::-webkit-details-marker { display: none; }\n.news-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n}\n.news-brand .ico { color: var(--story-accent); }\n.news-brand em {\n  font-style: normal;\n  padding: 1.5px 7px;\n  border-radius: 4px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11px;\n  font-weight: 700;\n}\n.news-hd-right {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--story-ink-3);\n}\n.news-fold-ind { display: inline-grid; place-items: center; transition: transform 180ms var(--ease-out); }\n.wt-news-brief:not([open]) .news-hd { border-bottom-color: transparent; }\n.wt-news-brief:not([open]) .news-fold-ind { transform: rotate(-90deg); }\n\n.news-body {\n  padding: 13px 15px;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(150px, 24cqi, 210px);\n  gap: 14px;\n  align-items: start;\n}\n.news-body.is-text-only {\n  grid-template-columns: minmax(0, 1fr);\n}\n.news-list { display: grid; gap: 9px; min-width: 0; }\n.news-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: baseline;\n  gap: 8px;\n}\n.news-cat {\n  padding: 2px 7px;\n  border-radius: 4px;\n  font-size: 11px;\n  font-weight: 800;\n  white-space: nowrap;\n}\n.news-cat.tone-sky { background: rgba(14, 165, 233, 0.14); color: #0369A1; }\n.news-cat.tone-gold { background: rgba(217, 119, 6, 0.14); color: #B45309; }\n.news-cat.tone-ok { background: rgba(16, 185, 129, 0.14); color: #047857; }\n.news-cat.tone-odd { background: rgba(109, 70, 201, 0.14); color: #6D28D9; }\n[data-theme=\"night\"] .news-cat.tone-sky { color: #7DD3FC; }\n[data-theme=\"night\"] .news-cat.tone-gold { color: #FCD34D; }\n[data-theme=\"night\"] .news-cat.tone-ok { color: #6EE7B7; }\n[data-theme=\"night\"] .news-cat.tone-odd { color: #C4B5FD; }\n\n.news-txt {\n  margin: 0;\n  font-size: 13px;\n  line-height: 1.62;\n  color: var(--story-ink);\n}\n.news-thumb {\n  margin: 0;\n  border-radius: 9px;\n  overflow: hidden;\n  border: 1px solid var(--story-line);\n  background: var(--story-card-2);\n}\n.news-thumb img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 10;\n  object-fit: cover;\n}\n.news-thumb figcaption {\n  padding: 5px 8px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  text-align: center;\n}\n\n\n/* =========================================================================\n   023 · 手机推送通知横幅（私信直接回复 / 来电回拨）\n   ========================================================================= */\n.wt-notif-stack {\n  width: 100%;\n  max-width: min(580px, 100%);\n  min-width: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 10px;\n}\n.wt-phone > .wt-raw, .wt-status, .wt-progress, .wt-roster, .wt-notif-banner {\n  min-width: 0;\n  max-width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 15px;\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--story-card) 94%, #E8F2FF);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 24px -16px rgba(15, 30, 62, 0.24);\n}\n[data-theme=\"night\"] .wt-notif-banner {\n  background: color-mix(in srgb, var(--story-card) 92%, #182747);\n}\n.wt-notif-banner.is-call {\n  border-left: 3px solid var(--story-ok);\n}\n.wt-notif-banner.is-pm {\n  border-left: 3px solid var(--story-accent);\n}\n.notif-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  min-width: 0;\n}\n.notif-app {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--story-ink-2);\n}\n.notif-app strong { font-weight: 800; color: var(--story-ink); }\n.notif-app-ico {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n}\n.notif-app-ico.is-call {\n  background: color-mix(in srgb, var(--story-ok) 16%, transparent);\n  color: var(--story-ok);\n}\n.notif-time {\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  white-space: nowrap;\n}\n.notif-body {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  min-width: 0;\n}\n.notif-av {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  flex-shrink: 0;\n  border: 1.5px solid var(--story-line-strong);\n}\n.notif-av-txt {\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 13px;\n  font-weight: 800;\n}\n.notif-content { flex: 1; min-width: 0; }\n.notif-sender {\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n  margin-bottom: 2px;\n}\n.notif-text {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.62;\n  color: var(--story-ink-2);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-reply-thread {\n  display: grid;\n  gap: 6px;\n  padding-left: 48px;\n  justify-items: end;\n}\n.notif-sent-reply {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 6px;\n  max-width: 100%;\n  padding: 6px 11px;\n  border-radius: 12px 4px 12px 12px;\n  background: color-mix(in srgb, var(--story-accent) 16%, var(--story-card-2));\n  border: 1px solid color-mix(in srgb, var(--story-accent) 34%, transparent);\n  font-size: 13px;\n  line-height: 1.5;\n  color: var(--story-ink);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-sent-tag {\n  padding: 1px 5px;\n  border-radius: 4px;\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 11px;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.notif-reply-form {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-reply-input {\n  flex: 1;\n  min-width: 0;\n  padding: 7px 12px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font: inherit;\n  font-size: 13px;\n  line-height: 1.4;\n}\n.notif-reply-input::placeholder { color: var(--story-ink-3); }\n.notif-reply-input:focus-visible {\n  outline: 2px solid var(--story-accent);\n  outline-offset: 1px;\n  border-color: var(--story-accent);\n}\n.notif-send-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 7px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 12px;\n  font-weight: 800;\n  white-space: nowrap;\n  cursor: pointer;\n  flex-shrink: 0;\n  transition: filter 160ms ease, transform 160ms var(--ease-out);\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-send-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n}\n.notif-call-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-call-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 6px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n.notif-call-btn.is-ok {\n  background: var(--story-ok);\n  border-color: var(--story-ok);\n  color: #FFFFFF;\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-call-btn:not(.is-ok):hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n}\n\n\n/* =========================================================================\n   029-D · 结单到账横幅 / 渡鸦暗夜黑市\n   ========================================================================= */\n.wt-receipt-bar {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 15px;\n  border-radius: 11px;\n  background: color-mix(in srgb, var(--story-ok) 10%, var(--story-card));\n  border: 1px solid color-mix(in srgb, var(--story-ok) 34%, transparent);\n}\n.rec-ico {\n  width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;\n  background: var(--story-ok); color: #FFFFFF; flex-shrink: 0;\n}\n.rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 13.5px; color: var(--story-ink); }\n.rec-title span { padding: 1px 6px; border-radius: 4px; background: var(--story-ok); color: #FFFFFF; font-size: 11px; font-weight: 800; }\n.rec-note { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--story-ink-2); }\n.rec-amt { font-size: 18px; font-weight: 800; color: var(--story-ok); white-space: nowrap; }\n\n/* 渡鸦暗夜黑市：故意保持暗墨×紫霓虹氛围，区别于白昼协会卡片 */\n.wt-market-card {\n  display: grid; gap: 10px; padding: 15px 17px; border-radius: 13px;\n  background: linear-gradient(160deg, #111626 0%, #17142B 100%);\n  border: 1.5px solid rgba(167, 139, 250, 0.42);\n  color: #E2E8F0;\n}\n.mkt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.mkt-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #C4B5FD; }\n.mkt-risk { padding: 2px 8px; border-radius: 5px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #FCD34D; font-size: 11px; font-weight: 700; }\n.mkt-list { display: grid; gap: 8px; }\n.mkt-item {\n  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(167, 139, 250, 0.22);\n}\n.mkt-item-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }\n.mkt-item-hd strong { font-size: 13.5px; color: #F8FAFC; }\n.mkt-price { font-size: 14px; font-weight: 800; color: #FBBF24; }\n.mkt-pitch { margin: 3px 0 0; font-size: 12px; color: #94A3B8; line-height: 1.5; }\n.mkt-ask-btn {\n  padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(167, 139, 250, 0.55);\n  background: rgba(124, 58, 237, 0.22); color: #E9D5FF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;\n  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;\n}\n@media (hover: hover) and (pointer: fine) {\n  .mkt-ask-btn:hover { background: rgba(139, 92, 246, 0.42); border-color: #C4B5FD; color: #FFFFFF; }\n}\n\n\n/* =========================================================================\n   《晓之夜歌》式窄容器自适应重排（<= 560px，手机端零遮挡零溢出）\n   ========================================================================= */\n@container story (max-width: 560px) {\n  .wt-scene-broadcast { grid-template-columns: minmax(0, 1fr); }\n  .wt-sb-citywin {\n    clip-path: none;\n    padding: 9px 14px;\n    border-top: 2px solid var(--story-accent);\n    align-items: flex-start;\n    text-align: left;\n  }\n  .wt-sb-citywin::before { display: none; }\n  .wt-sb-win-meta {\n    width: 100%;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 6px;\n  }\n  .wt-win-tag { display: none; }\n\n  .news-body { grid-template-columns: minmax(0, 1fr); }\n  .wt-notif-banner { padding: 11px 12px; }\n  .notif-reply-thread,\n  .notif-reply-form,\n  .notif-call-actions { padding-left: 0; }\n  .notif-reply-form { gap: 6px; }\n  .notif-reply-input { padding: 6px 10px; font-size: 12.5px; }\n  .notif-send-btn { padding: 6px 10px; font-size: 12px; }\n\n  .p12-prose-wrap.has-cutin { grid-template-columns: minmax(0, 1fr); }\n  .p12-cutin { display: none; }\n\n  .box-card, .evo-card, .bond-card { padding: 16px 13px; }\n  .box-tape-half { padding: 6px 5px; font-size: 11px; letter-spacing: 0.02em; }\n  .p12-opt { padding: 10px 11px; gap: 9px; }\n\n  .p12-ticket { grid-template-columns: minmax(0, 1fr); }\n  .ticket-main { border-right: 1px solid var(--story-line-strong); border-bottom: 0; border-radius: 14px 14px 0 0; }\n  .ticket-facts { padding-right: 0; }\n  .ticket-stub {\n    border-left: 1px solid var(--story-line-strong);\n    border-top: 1.5px dashed rgba(148, 179, 224, 0.45);\n    border-radius: 0 0 14px 14px;\n    flex-direction: row;\n    align-items: center;\n    text-align: left;\n  }\n  .p12-ticket.is-torn { margin-bottom: 30px; }\n  .p12-ticket.is-torn .ticket-stub { transform: translateY(10px) rotate(-1.6deg) scale(0.96); }\n  .ticket-stub::before { left: -9px; top: -9px; }\n  .ticket-stub::after { left: auto; right: -9px; top: -9px; bottom: auto; }\n  .ticket-seal-overlay { position: static; justify-self: end; margin-top: 2px; transform: rotate(-4deg); }\n\n  .wt-receipt-bar { grid-template-columns: auto minmax(0, 1fr); }\n  .rec-amt { grid-column: 2; justify-self: start; }\n  .wt-market-card { padding: 12px; }\n  .mkt-item { grid-template-columns: minmax(0, 1fr); }\n  .mkt-ask-btn { justify-self: start; }\n\n  .evo-duel { grid-template-columns: minmax(0, 1fr); }\n  .evo-arrow { transform: rotate(90deg); }\n}\n\n\n.p12-dex-card { display:grid; grid-template-columns:minmax(0,1fr); }\n.p12-dex-face { position:relative; grid-area:1/1; overflow-wrap:anywhere; }\n.p12-dex-name,.notif-content,.ticket-main,.ticket-stub,.dex-spec { min-width:0; overflow-wrap:anywhere; }\n.p12-ticket-wrap { width:100%; min-width:0; }\n@container story (max-width:560px) {\n  .dex-back-grid { gap:clamp(6px,2cqi,10px); margin-block:2cqi; }\n  .p12-dex-foot,.p12-dex-title-row,.dex-back-head { flex-wrap:wrap; }\n  .p12-dex-multi, .p12-cards-multi { grid-template-columns: minmax(0, 1fr); }\n}\n\n/* ---------------- 世界书 1000188 补充仪式/事件卡（新招 / 升级 / 遭遇） ---------------- */\n.wt-newmove-card {\n  width: 100%;\n  border-radius: 16px;\n  padding: 14px 16px;\n  border: 1px solid rgba(56, 189, 248, 0.36);\n  background: linear-gradient(145deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.88));\n  display: grid;\n  gap: 8px;\n}\n.p12-story.is-night .wt-newmove-card {\n  background: linear-gradient(145deg, rgba(16, 36, 62, 0.92), rgba(11, 26, 46, 0.92));\n  color: #E2EEFF;\n}\n.wt-newmove-card .nm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-newmove-card .nm-beast { font-size: 12.5px; font-weight: 700; color: var(--story-ink-2); }\n.wt-newmove-card .nm-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }\n.wt-newmove-card .nm-title { font-size: 17px; font-weight: 900; }\n.wt-newmove-card .nm-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n.wt-newmove-card .nm-pills span {\n  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;\n  background: rgba(14, 165, 233, 0.14); color: #0369A1; border: 1px solid rgba(14, 165, 233, 0.28);\n}\n.p12-story.is-night .wt-newmove-card .nm-pills span { color: #7DD3FC; }\n.wt-newmove-card .nm-pills span.is-pwr { background: rgba(245, 158, 11, 0.16); color: #B45309; border-color: rgba(245, 158, 11, 0.35); }\n.wt-newmove-card .nm-desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--story-ink-2); }\n\n.wt-lvup-bar {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;\n  padding: 9px 14px; border-radius: 12px;\n  border: 1px solid rgba(251, 191, 36, 0.45);\n  background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(240, 249, 255, 0.86));\n  font-size: 13px;\n}\n.p12-story.is-night .wt-lvup-bar {\n  background: linear-gradient(90deg, rgba(120, 53, 15, 0.35), rgba(16, 36, 62, 0.85));\n  color: #E2EEFF;\n}\n.wt-lvup-bar .lvup-badge {\n  font-size: 11px; font-weight: 900; letter-spacing: 0.08em;\n  padding: 2px 7px; border-radius: 999px; background: #D97706; color: #FFF;\n}\n.wt-lvup-bar .lvup-span b { color: #0284C7; }\n.wt-lvup-bar small { font-size: 12px; color: var(--story-ink-2); margin-left: auto; }\n\n.wt-encounter-card {\n  width: 100%; border-radius: 16px; padding: 13px 15px;\n  border: 1px solid rgba(244, 63, 94, 0.32);\n  background: linear-gradient(155deg, rgba(255, 241, 242, 0.88), rgba(248, 250, 252, 0.94));\n  display: grid; gap: 8px;\n}\n.p12-story.is-night .wt-encounter-card {\n  background: linear-gradient(155deg, rgba(63, 19, 34, 0.75), rgba(15, 23, 42, 0.92));\n  color: #F1F5F9;\n}\n.wt-encounter-card .enc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-encounter-card .enc-tag { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(225, 29, 72, 0.14); color: #BE123C; }\n.p12-story.is-night .wt-encounter-card .enc-tag { color: #FDA4AF; }\n.wt-encounter-card .enc-loc { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--story-ink-2); font-weight: 600; }\n.wt-encounter-card .enc-list { display: grid; gap: 6px; }\n.wt-encounter-card .enc-row {\n  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;\n  padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(148, 163, 184, 0.25);\n}\n.p12-story.is-night .wt-encounter-card .enc-row { background: rgba(15, 23, 42, 0.55); }\n.wt-encounter-card .enc-meta { font-size: 11.5px; font-weight: 700; color: #0369A1; }\n.p12-story.is-night .wt-encounter-card .enc-meta { color: #7DD3FC; }\n.wt-encounter-card .enc-row small, .wt-encounter-card .enc-note { margin: 0; font-size: 12px; color: var(--story-ink-2); line-height: 1.5; }\n\n.p12-page-seed { display: none !important; }\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell {\n  width: min(96%, 1040px) !important;\n  max-width: 1040px !important;\n  margin-inline: auto;\n}\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell > .flex-col,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .group,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .msg-bubble-glass,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .message-content-wrapper {\n  width: 100% !important;\n  max-width: 100% !important;\n  min-width: 0 !important;\n}\n@media (min-width: 1100px) {\n  [data-role=\"assistant\"] > .centered-message-shell:has(.p12-page-seed) {\n    width: min(96%, 1080px) !important;\n    max-width: 1080px !important;\n  }\n}\n.markdown-body:has(.p12-page-seed) { width: 100%; min-width: 0; container-type: inline-size; }\n.markdown-body .p12-story { margin-inline: auto; }\n.p12-story > :is(p, .p12-dlg) { width: 100%; max-width: 42em; margin-inline: auto; font-family: var(--prose-font); }\n.p12-story .wt-raw { white-space: pre-wrap; overflow-wrap: anywhere; }\n.p12-story :is(.wt-status, .wt-progress, .wt-roster) { display: block; font-size: clamp(12px, 1.8cqi, 14px); }\n.p12-story summary { cursor: pointer; }\n.p12-story .wt-win-weather:empty { display: none !important; }\n.p12-opt-list { display: grid; gap: 9px; counter-reset: p12opt; }\n.p12-opt { counter-increment: p12opt; --tone: var(--story-odd); }\n.p12-opt:nth-of-type(1) { --tone: var(--story-ok); }\n.p12-opt:nth-of-type(2) { --tone: var(--story-danger); }\n.p12-opt:nth-of-type(3) { --tone: var(--story-warn); }\n.opt-num:empty::before { content: counter(p12opt, decimal-leading-zero); }\n.p12-story .p12-bounty-host { min-width: 0; }\n.p12-story .p12-dex-placeholder.is-initial {\n  position: relative; z-index: 2; width: clamp(64px, 22cqi, 110px); aspect-ratio: 1; border-radius: 999px;\n}\n";
 ;
 window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与交互增强样式 === */\n.p12-ui-lock-banner {\n  position: fixed;\n  top: 12px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 99990;\n  max-width: min(740px, calc(100vw - 24px));\n  width: max-content;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 9px 14px;\n  background: #fff7ed;\n  color: #1b2340;\n  border: 2.5px solid #ff2e55;\n  border-left: 6px solid #ff6b2b;\n  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);\n  box-shadow: 0 10px 26px rgba(27, 35, 64, .22);\n  font: 700 12.5px/1.45 \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n}\n.p12-ui-lock-banner b { color: #be123c; font-weight: 900; }\n.p12-ui-lock-btn {\n  border: 2px solid #1b2340;\n  background: linear-gradient(135deg, #ff6b2b, #ff2e55);\n  color: #fff;\n  padding: 5px 12px;\n  font: 900 12px/1.2 inherit;\n  cursor: pointer;\n  white-space: nowrap;\n  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);\n}\n.p12-ui-lock-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n\n#p12hook .v7-sync-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 7px;\n  font: 800 10px/1.5 inherit;\n  border-radius: 3px;\n  background: rgba(16, 185, 129, .18);\n  color: #6ee7b7;\n  border: 1px solid rgba(16, 185, 129, .45);\n}\n#p12hook .v7-sync-pill.off {\n  background: rgba(245, 158, 11, .18);\n  color: #fde68a;\n  border-color: rgba(245, 158, 11, .45);\n}\n#p12hook .v7-sync-pill i {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n  display: inline-block;\n}\n#p12hook .v7-undo-hdr {\n  border: 1px solid rgba(255, 255, 255, .35);\n  background: rgba(255, 255, 255, .14);\n  color: #fff;\n  padding: 2px 7px;\n  font: 800 10.5px/1.3 inherit;\n  cursor: pointer;\n}\n#p12hook .v7-undo-hdr:hover { background: rgba(255, 107, 43, .85); border-color: #fff; }\n\n#p12hook .p12-lock-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 7px 10px;\n  margin: 0 0 8px;\n  background: #fff1f2;\n  border: 1.5px solid #fda4af;\n  border-left: 4px solid #ff2e55;\n  font: 700 11.5px/1.4 inherit;\n  color: #881337;\n}\n\n#p12hook .v7-quick-bar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n  margin-top: 7px;\n  padding-top: 6px;\n  border-top: 1px dashed #cfe0f5;\n}\n#p12hook .v7-act-btn {\n  border: 1.5px solid #1b2340;\n  background: #fff;\n  color: #1b2340;\n  padding: 3px 8px;\n  font: 800 11px/1.25 inherit;\n  cursor: pointer;\n  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);\n}\n#p12hook .v7-act-btn:hover { background: #dbeeff; }\n#p12hook .v7-act-btn.pri { background: #1da1f2; color: #fff; border-color: #0284c7; }\n#p12hook .v7-act-btn.sun { background: #ff6b2b; color: #fff; border-color: #c2410c; }\n#p12hook .v7-act-btn:disabled { opacity: .45; cursor: not-allowed; }\n#p12hook .v7-act-sel {\n  border: 1.5px solid #94a3b8;\n  background: #fff;\n  color: #1b2340;\n  padding: 2px 5px;\n  font: 700 11px/1.2 inherit;\n}\n\n#p12hook .v7-store-wrap {\n  margin-top: 7px;\n  background: #f8fbff;\n  border: 1.5px solid #cfe0f5;\n  padding: 7px 9px;\n}\n#p12hook .v7-store-hd {\n  font: 900 11px/1.2 inherit;\n  color: #52607a;\n  margin-bottom: 5px;\n  display: flex;\n  justify-content: space-between;\n}\n#p12hook .v7-store-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n#p12hook .v7-store-pill {\n  border: 1.5px solid #93c5fd;\n  background: #fff;\n  color: #1b2340;\n  padding: 3px 8px;\n  font: 800 11px/1.25 inherit;\n  cursor: pointer;\n}\n#p12hook .v7-store-pill.on,\n#p12hook .v7-store-pill:hover { border-color: #ff6b2b; background: #fff7ed; color: #c2410c; }\n#p12hook .v7-swap-box {\n  margin-top: 6px;\n  padding: 6px 8px;\n  background: #fff7ed;\n  border: 1.5px solid #fdba74;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n  font: 700 11px/1.3 inherit;\n}\n\n#p12hook .v7-bag-list { display: flex; flex-direction: column; gap: 6px; }\n#p12hook .v7-bag-card {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: #fff;\n  border: 1.5px solid #cfe0f5;\n  padding: 6px 9px;\n  flex-wrap: wrap;\n}\n#p12hook .v7-bag-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }\n#p12hook .v7-bag-left b { font: 800 12.5px/1.2 inherit; color: #1b2340; }\n#p12hook .v7-bag-eff { font: 700 10.5px/1.2 inherit; color: #059669; margin-left: 4px; }\n#p12hook .v7-bag-ops { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }\n\n#p12hook .v7-shop-box {\n  margin-top: 9px;\n  border: 1.5px solid #1b2340;\n  background: #f8fbff;\n}\n#p12hook .v7-shop-box > summary {\n  padding: 6px 9px;\n  font: 900 11.5px/1.3 inherit;\n  color: #1b2340;\n  background: #e0f2fe;\n  cursor: pointer;\n  display: flex;\n  justify-content: space-between;\n}\n#p12hook .v7-shop-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));\n  gap: 6px;\n  padding: 8px;\n}\n#p12hook .v7-shop-item {\n  background: #fff;\n  border: 1.5px solid #cfe0f5;\n  padding: 6px 8px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 5px;\n}\n#p12hook .v7-shop-item small { font: 600 10.5px/1.35 inherit; color: #52607a; }\n\n#p12hook .v7-sch-form {\n  display: grid;\n  grid-template-columns: 74px 58px 86px 1fr auto;\n  gap: 4px;\n  margin-top: 6px;\n}\n#p12hook .v7-sch-form input,\n#p12hook .v7-search-inp {\n  border: 1.5px solid #cfe0f5;\n  padding: 4px 6px;\n  font: 700 11.5px/1.3 inherit;\n  background: #fff;\n  color: #1b2340;\n  min-width: 0;\n}\n#p12hook .v7-search-inp { width: 100%; margin-bottom: 7px; }\n\n#p12hook .v7-log-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }\n#p12hook .v7-log-row {\n  font: 600 11px/1.4 inherit;\n  padding: 4px 7px;\n  background: #f8fbff;\n  border-left: 3px solid #1da1f2;\n  color: #334155;\n  display: flex;\n  justify-content: space-between;\n  gap: 6px;\n}\n#p12hook .v7-log-row.wb { border-left-color: #10b981; }\n\n.p12-toast {\n  position: fixed;\n  right: 22px;\n  bottom: 82px;\n  z-index: 99995;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  max-width: min(400px, calc(100vw - 32px));\n  padding: 8px 12px;\n  background: #1b2340;\n  color: #fff;\n  border: 2px solid #10b981;\n  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);\n  box-shadow: 0 10px 26px rgba(27, 35, 64, .32);\n  font: 700 12px/1.4 \"HarmonyOS Sans SC\", \"PingFang SC\", sans-serif;\n}\n.p12-toast.err { border-color: #ff2e55; background: #4c0519; }\n.p12-toast button {\n  border: 1px solid rgba(255, 255, 255, .4);\n  background: #ff6b2b;\n  color: #fff;\n  padding: 2px 8px;\n  font: 900 11px/1.3 inherit;\n  cursor: pointer;\n}\n\n#p12hook .v7-tier-desc {\n  font-size: 11.5px;\n  line-height: 1.55;\n  color: #334155;\n  margin: 4px 0 8px;\n}\n#p12hook .v7-tier-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 6px;\n}\n#p12hook .v7-tier-btn {\n  border: 1.5px solid #cbd5e1;\n  background: #f8fafc;\n  color: #1b2340;\n  padding: 6px 4px;\n  font: 800 12px/1.2 \"HarmonyOS Sans SC\", \"PingFang SC\", sans-serif;\n  cursor: pointer;\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n  transition: background .12s, border-color .12s, color .12s;\n}\n#p12hook .v7-tier-btn:hover { border-color: #1da1f2; background: #eff6ff; }\n#p12hook .v7-tier-btn.on {\n  background: #1b2340;\n  border-color: #1b2340;\n  border-bottom: 3px solid #ff6b2b;\n  color: #fff;\n}\n#p12hook .v7-tier-note {\n  margin-top: 7px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: #64748b;\n}\n\n@media (max-width: 600px) {\n  .p12-ui-lock-banner { top: 6px; padding: 7px 10px; font-size: 11.5px; }\n  #p12hook .v7-sch-form { grid-template-columns: 1fr 1fr; }\n  #p12hook .v7-sch-form button { grid-column: span 2; }\n  .p12-toast { right: 12px; bottom: 76px; }\n}\n";
 ;
@@ -117,10 +117,11 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     var B = body(text);
     var blk = pickBlock(B);
     var r = { ok: false, closed: false, blocks: 0, fields: {}, missing: [], warnings: [] };
-    var scenes = Array.from(B.matchAll(/(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)\][ \t*]*/g));
+    var scenes = Array.from(B.matchAll(/(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)(?:[|｜]([^|｜\]\n]*))?\][ \t*]*/g));
     if (scenes.length) {
-      var sp = scenes[scenes.length - 1].slice(1).map(function (v) { return v.trim() || null; });
+      var sp = scenes[scenes.length - 1].slice(1).map(function (v) { return (v && v.trim()) || null; });
       r.fields.scene = { time: sp[0], slot: sp[1], place: sp[2], type: sp[3] };
+      if (sp[4]) r.fields.scene.weather = sp[4];
     }
     if (!blk) { r.missing.push('status'); return r; }
     r.closed = blk.closed; r.blocks = blk.count;
@@ -859,29 +860,343 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
 })(typeof window === 'object' ? window : globalThis);
 
 ;
-// WT-v7 正文与全玩法卡片动态增强层（随 p12hook 注入主页面，不依赖 uiTemplate 开关）。
-// 负责：
-// 1. 场景顶栏：注入在场人物圆形真头像胶囊 + 右侧 15° 城市/地形实景微视窗；
-// 2. <快讯> 申報週刊：零 AI 生图「记者目击抓拍合成照」（已知异兽透明立绘叠地形+红色取景准星，或匹配城市/地貌实景）+ 栏目分条；
-// 3. <图鉴> 装甲芯片卡：注入真属性 PNG 图标 + 外观简介 + 点击打开手环图鉴；
-// 4. 都市小玩法（委托板/盲盒）徽章增强 + <选项>/<抉择> 点击填入宿主输入框。
+// S4-B RP-Hub 双端沙盒线性 SVG 图标系统（stroke-width: 1.75，零 emoji）
+window.P12_ICONS = window.P12_ICONS || (() => {
+  'use strict';
+  const PATHS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    tablet: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
+    'map-pin': '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+    stamp: '<path d="M5 22h14M5 17h14v3H5z"/><path d="M10 17v-3.5a2 2 0 0 0-.6-1.4l-1.2-1.2A3 3 0 0 1 10 6h4a3 3 0 0 1 1.8 4.9l-1.2 1.2a2 2 0 0 0-.6 1.4V17"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
+    rotate: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+    'chevron-r': '<polyline points="9 18 15 12 9 6"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+    gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+    'arrow-r': '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    sparkles: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+    newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/>',
+    'phone-call': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    forum: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
+    radio: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+    gavel: '<path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>',
+    mask: '<path d="M2 12s3-5 10-5 10 5 10 5-3 5-10 5-10-5-10-5z"/><circle cx="8.5" cy="12" r="1.5"/><circle cx="15.5" cy="12" r="1.5"/>',
+    'thumbs-up': '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    signal: '<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/>',
+    battery: '<rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="5" y="10" width="9" height="4" fill="currentColor" stroke="none"/>',
+    'chevron-d': '<polyline points="6 9 12 15 18 9"/>',
+  };
+
+  function svg(name, cls = '') {
+    const inner = PATHS[name] || '<circle cx="12" cy="12" r="8"/>';
+    return `<svg class="ico ${cls}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  }
+
+  const WEATHER_PATHS = {
+    sunny: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.8 1.8M17.27 17.27l1.8 1.8M2 12h2.5M19.5 12H22M4.93 19.07l1.8-1.8M17.27 6.73l1.8-1.8"/>',
+    cloudy: '<path d="M17.5 19H9a5 5 0 1 1 .8-9.93A6 6 0 0 1 21 12.5 4.5 4.5 0 0 1 17.5 19z"/>',
+    rain: '<path d="M16 13v2M12 15v2M8 13v2M16 17v2M12 19v2M8 17v2"/><path d="M18 11h-1.26A6 6 0 1 0 6 12.5"/>',
+    storm: '<path d="M17.5 15H9a5 5 0 1 1 .8-9.93A6 6 0 0 1 21 8.5 4.5 4.5 0 0 1 17.5 15z"/><polyline points="13 11 10 16 14 16 11 21"/>',
+    snow: '<path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/><circle cx="12" cy="12" r="2"/>',
+  };
+
+  function weatherSvg(key) {
+    const inner = WEATHER_PATHS[key] || WEATHER_PATHS.sunny;
+    return `<svg class="ico weather-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  }
+
+  const ATTR_META = {
+    '水': { color: '#0284C7', glyph: '<path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11z"/>' },
+    '电': { color: '#D97706', glyph: '<polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>' },
+    '冰': { color: '#0891B2', glyph: '<path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>' },
+    '虫': { color: '#16A34A', glyph: '<ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M9 5l1.5 2M15 5l-1.5 2"/>' },
+    '草': { color: '#15803D', glyph: '<path d="M7 20s1-9 10-13c0 8-5 13-10 13z"/><path d="M7 20l5-6"/>' },
+    '飞': { color: '#0369A1', glyph: '<path d="M4 16c4-8 11-11 16-10-3 4-5 7-11 8"/><path d="M9 17l-4 3"/>' },
+    '岩': { color: '#9A6324', glyph: '<polygon points="12 3 21 9 18 20 6 20 3 9"/>' },
+    '暗': { color: '#6D28D9', glyph: '<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>' },
+    '龙': { color: '#C8760A', glyph: '<path d="M12 2l4 5-2 3 4 4-6 8-6-8 4-4-2-3z"/>' },
+    '光': { color: '#B45309', glyph: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>' },
+  };
+
+  function attrBadge(attr) {
+    const m = ATTR_META[attr] || { color: '#3A4F73', glyph: '<circle cx="12" cy="12" r="5"/>' };
+    return `<span class="p12-attr" style="--tone:${m.color}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.glyph}</svg>
+      <span>${attr}</span>
+    </span>`;
+  }
+
+  function bondRingSvg() {
+    return `<svg class="p12-bond-svg" width="184" height="184" viewBox="0 0 184 184" fill="none" aria-hidden="true">
+      <g class="bond-orbit-outer" stroke="currentColor">
+        <circle cx="92" cy="92" r="82" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.58"/>
+        <path d="M92 4v8M92 172v8M4 92h8M172 92h8M29.8 29.8l5.6 5.6M148.6 148.6l5.6 5.6M154.2 29.8l-5.6 5.6M35.4 148.6l-5.6 5.6" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="92" cy="10" r="2.2" fill="var(--story-gold)" stroke="none"/>
+        <circle cx="92" cy="174" r="2.2" fill="var(--story-gold)" stroke="none"/>
+        <circle cx="10" cy="92" r="2.2" fill="currentColor" stroke="none"/>
+        <circle cx="174" cy="92" r="2.2" fill="currentColor" stroke="none"/>
+      </g>
+      <circle cx="92" cy="92" r="64" stroke="var(--story-gold)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45"/>
+      <circle cx="92" cy="92" r="36" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+      <g class="bond-orbit-inner">
+        <circle cx="80" cy="92" r="50" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.88"/>
+        <circle cx="104" cy="92" r="50" stroke="var(--story-gold)" stroke-width="1.5" opacity="0.72"/>
+        <path d="M92 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--story-gold)" opacity="0.82"/>
+        <path d="M92 142l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="currentColor" opacity="0.72"/>
+        <path d="M22 92l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="currentColor" opacity="0.68"/>
+        <path d="M162 92l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="var(--story-gold)" opacity="0.78"/>
+      </g>
+    </svg>`;
+  }
+
+  function starburstSvg(cls = 'stage1') {
+    const rays = cls === 'stage5' || cls === 'stage4' ? 16 : cls === 'stage3' ? 12 : 8;
+    let d = '';
+    for (let i = 0; i < rays; i++) {
+      const a = (i / rays) * Math.PI * 2;
+      const r1 = i % 2 === 0 ? 52 : 64;
+      const r2 = 88;
+      const x1 = (96 + Math.cos(a) * r1).toFixed(1);
+      const y1 = (96 + Math.sin(a) * r1).toFixed(1);
+      const x2 = (96 + Math.cos(a) * r2).toFixed(1);
+      const y2 = (96 + Math.sin(a) * r2).toFixed(1);
+      d += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }
+    return `<svg class="p12-starburst" width="192" height="192" viewBox="0 0 192 192" fill="none" aria-hidden="true">
+      <circle cx="96" cy="96" r="66" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.5"/>
+      <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.68">${d}</g>
+    </svg>`;
+  }
+
+  return { svg, weatherSvg, attrBadge, bondRingSvg, starburstSvg };
+})();
+
+;
+// S4-B · The RP-Hub capsule is the source of truth, including external edits.
 (function (root) {
   'use strict';
+  if (root.P12InteractionHub) return;
+  let parent;
+  try {
+    if (root.parent && root.parent !== root && root.parent.document) parent = root.parent;
+    if (parent?.P12InteractionHub) {
+      root.P12InteractionHub = parent.P12InteractionHub;
+      return;
+    }
+  } catch { /* cross-origin */ }
 
-  var ICON_KEY = {
-    '一般': 'type-normal', '草': 'type-grass', '火': 'type-fire', '水': 'type-water', '电': 'type-electric',
-    '冰': 'type-ice', '格斗': 'type-fighting', '毒': 'type-poison', '地面': 'type-ground', '飞行': 'type-flying',
-    '超能力': 'type-psychic', '虫': 'type-bug', '岩石': 'type-rock', '幽灵': 'type-ghost', '龙': 'type-dragon',
-    '恶': 'type-dark', '钢': 'type-steel', '妖精': 'type-fairy', '机械': 'type-machine', '侵蚀': 'type-erosion',
-    '噬血': 'type-blood'
+  function host() {
+    const windows = parent ? [parent, root] : [root];
+    for (const win of windows) {
+      const app = win.document?.getElementById('app');
+      const st = app?._vnode?.component?.setupState ?? app?.__vue_app__?._instance?.setupState
+        ?? app?.__vueParentComponent?.setupState;
+      if (st) return { win, st };
+    }
+    return { win: windows.find(w => typeof w.triggerSlash === 'function') || windows[0] };
+  }
+
+  const sep = ' ｜ ';
+  let entries = [];
+  const texts = () => entries.map(e => e.text);
+
+  function emit(win) {
+    const items = texts();
+    const merged = items.join(sep);
+    for (const w of new Set([win, root])) {
+      w.dispatchEvent(new w.CustomEvent('p12-capsule-sync', { detail: { items: items.slice(), raw: merged } }));
+    }
+    return { ok: true, items, merged };
+  }
+
+  function reconcile() {
+    const target = host();
+    let raw;
+    try { raw = target.st?.pendingCardInteraction; } catch { return target; }
+    if (typeof raw === 'string' && raw !== texts().join(sep)) {
+      const previous = new Map(entries.map(e => [e.text, e]));
+      entries = raw ? raw.split(sep).map(text => previous.get(text) || { text }) : [];
+      emit(target.win);
+    }
+    return target;
+  }
+
+  function publish({ win, st }, next) {
+    const merged = next.map(e => e.text).join(sep);
+    const slash = typeof win.triggerSlash === 'function' ? win : root;
+    if (merged && typeof slash.triggerSlash === 'function') slash.triggerSlash(merged);
+    else if (st) st.pendingCardInteraction = merged;
+    else if (merged) return { ok: false };
+    entries = next;
+    return emit(win);
+  }
+
+  function push(commandText, meta) {
+    const target = reconcile();
+    const text = String(commandText ?? '').trim();
+    if (!text) return { ok: false };
+    const key = meta?.key;
+    const next = entries.slice();
+    const i = key == null ? -1 : next.findIndex(e => e.key === key);
+    const same = next.findIndex(e => e.text === text);
+    if (i >= 0) {
+      next[i] = { key, text };
+      if (same >= 0 && same !== i) next.splice(same, 1);
+    } else if (same < 0) next.push({ key, text });
+    else if (key != null) next[same] = { key, text };
+    return publish(target, next);
+  }
+
+  function remove(matches) {
+    const target = reconcile();
+    return publish(target, entries.filter(e => !matches(e)));
+  }
+
+  function appendDraft(rawText) {
+    const clean = String(rawText ?? '').trim()
+      .replace(/^(?:[1-9]\d?[.、]|[①②③④⑤⑥⑦⑧⑨⑩])\s*/, '')
+      .replace(/^【(?:稳妥|冒险|意外|出人意料)】\s*/, '')
+      .replace(/[（(]可能[：:][\s\S]*[）)]\s*$/, '').trim();
+    if (!clean) return false;
+    const { win, st } = reconcile();
+    const box = Array.from(win.document.querySelectorAll('textarea[placeholder*="输入消息"]'))
+      .find(el => !el.closest('.notif-reply-input,.wt-notif-stack,.p12-story,.markdown-body'));
+    if (!box && !st) return false;
+    const prev = String(box?.value || st?.userInput || '');
+    const merged = prev.trim() ? prev.replace(/[\r\n]+$/, '') + '\n' + clean : clean;
+    if (st) st.userInput = merged;
+    if (box) {
+      const setter = Object.getOwnPropertyDescriptor(win.HTMLTextAreaElement.prototype, 'value').set;
+      setter.call(box, merged);
+      box.dispatchEvent(new win.Event('input', { bubbles: true }));
+      box.focus();
+      box.setSelectionRange(merged.length, merged.length);
+      box.scrollTop = box.scrollHeight;
+    }
+    return true;
+  }
+
+  root.P12InteractionHub = {
+    push, appendDraft, reconcile, host,
+    removeByKey: key => remove(e => e.key === key),
+    removeText: text => remove(e => e.text === text),
+    hasKey(key) { reconcile(); return entries.some(e => e.key === key); },
+    list() { reconcile(); return texts(); }
+  };
+})(window);
+
+;
+// S4-B · RP-Hub prose
+(function (root) {
+  'use strict';
+  if (root.__p12S4BProseLocked && root.P12ProseV7) return;
+  const esc = v => String(v == null ? '' : v).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const list = (items, fn) => items.map(fn).join('');
+
+  const STAGE_MAP = {
+    '幼年期一': { cls: 'stage1', stars: 1 },
+    '幼年期二': { cls: 'stage1', stars: 1 },
+    '幼年期': { cls: 'stage1', stars: 1 },
+    '成长期': { cls: 'stage2', stars: 2 },
+    '成熟期': { cls: 'stage3', stars: 3 },
+    '完全体': { cls: 'stage4', stars: 4 },
+    '究极体': { cls: 'stage5', stars: 5 },
   };
 
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
-    });
+  function weekdayOf(dateStr) {
+    const dt = new Date(dateStr + 'T00:00:00');
+    if (Number.isNaN(dt.getTime())) return '周六';
+    return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][dt.getDay()];
+  }
+
+  function inferWeatherKey(str) {
+    const s = String(str || '');
+    if (/雷|暴|电/.test(s)) return 'storm';
+    if (/雪|霜|冰/.test(s)) return 'snow';
+    if (/雨|潮|湿/.test(s)) return 'rain';
+    if (/阴|云|雾/.test(s)) return 'cloudy';
+    return 'sunny';
+  }
+
+  const MOVE_TIER_META = {
+    '轻': { pwr: 7, cost: 5, fatigue: 0 },
+    '中': { pwr: 12, cost: 9, fatigue: 0 },
+    '重': { pwr: 18, cost: 14, fatigue: 0 },
+    '绝': { pwr: 26, cost: 22, fatigue: 8 },
+    '状态': { pwr: 0, cost: 5, fatigue: 0 },
+    '防守': { pwr: 0, cost: 6, fatigue: 0 },
   };
 
+  function kvParse(blockText) {
+    const out = Object.create(null);
+    for (const seg of String(blockText).split(/[\n|｜]+/)) {
+      const m = seg.trim().match(/^([^：:]+)[：:]\s*(.+)$/);
+      if (m) out[m[1].trim()] = m[2].trim();
+    }
+    return out;
+  }
+
+  function repairJson(t) {
+    const s = String(t || ''), out = [];
+    let inStr = false, escCh = false, lastSig = '';
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) {
+        out.push(c);
+        if (escCh) { escCh = false; }
+        else if (c === '\\') { escCh = true; }
+        else if (c === '"') { inStr = false; lastSig = '"'; }
+        continue;
+      }
+      if (/\s/.test(c)) { out.push(c); continue; }
+      const prevEndsVal = lastSig === '"' || lastSig === '}' || lastSig === ']' || /[0-9eElL]/.test(lastSig);
+      const curStartsVal = c === '"' || c === '{' || c === '[' || c === '-' || /[0-9tfn]/.test(c);
+      if (prevEndsVal && curStartsVal) {
+        const prevIsNum = /[0-9eE]/.test(lastSig) && /[0-9.eE+-]/.test(c) && !/\s/.test(s[i - 1] || '');
+        const prevIsKw = /[tfnrauls]/.test(lastSig) && /[a-z]/.test(c) && !/\s/.test(s[i - 1] || '');
+        if (!prevIsNum && !prevIsKw) out.push(',');
+      }
+      out.push(c);
+      if (c === '"') inStr = true;
+      lastSig = c;
+    }
+    return out.join('');
+  }
+
+  function parseFencedJson(blockText) {
+    const raw = String(blockText || '').trim();
+    const m = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const body = (m ? m[1] : raw).trim();
+    if (body.startsWith('{') || body.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(body);
+        if (parsed && typeof parsed === 'object') return parsed;
+      } catch {}
+      try {
+        const fixed = JSON.parse(repairJson(body));
+        if (fixed && typeof fixed === 'object') return fixed;
+      } catch {}
+    }
+    return kvParse(raw);
+  }
   var pickSceneArt = function (placeText) {
     var s = String(placeText || '');
     var art = root.P12_ART_ASSETS || {};
@@ -915,263 +1230,1068 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return { url: ter.street || art['city-shanghai'] || '', tag: 'CITY VIEW' };
   };
 
-  var fillHostInput = function (doc, text) {
-    var clean = String(text || '').trim();
-    if (!clean) return;
-    var win = doc.defaultView || root;
-    var setup = null;
-    try {
-      var app = doc.getElementById('app');
-      if (!app && win.parent && win.parent !== win) {
-        win = win.parent;
-        doc = win.document;
-        app = doc.getElementById('app');
-      }
-      var comp = app && ((app._vnode && app._vnode.component) || (app.__vue_app__ && app.__vue_app__._instance) || app.__vueParentComponent);
-      setup = comp && comp.setupState;
-    } catch (e) {}
-    var box = null;
-    try { box = doc.querySelector('textarea[placeholder="输入消息..."]') || doc.querySelector('textarea'); } catch (e) {}
-    var prev = String((box ? box.value : (setup && setup.userInput)) || '');
-    var merged = prev.trim() ? (prev.replace(/[\r\n]+$/, '') + '\n' + clean) : clean;
-    try {
-      if (setup && ('userInput' in setup)) setup.userInput = merged;
-    } catch (e) {}
-    try {
-      if (box) {
-        box.value = merged;
-        box.dispatchEvent(new Event('input', { bubbles: true }));
-        box.focus();
-        if (typeof box.setSelectionRange === 'function') box.setSelectionRange(merged.length, merged.length);
-        box.scrollTop = box.scrollHeight;
-      }
-    } catch (e) {}
-  };
 
-  var handleOptActivate = function (doc, target, getHook) {
-    if (!target || !target.closest) return false;
-    var dexBtn = target.closest('.wt-dex-more');
-    if (dexBtn) {
-      var H = getHook && getHook();
-      if (H && typeof H.setTab === 'function') {
-        H.setTab('dex');
-        var dial = doc.querySelector('#p12hook .p12-dial');
-        var rootEl = doc.getElementById('p12hook');
-        if (rootEl && !rootEl.classList.contains('is-open') && dial) dial.click();
-      }
-      return true;
-    }
-    var opt = target.closest('.wt-strip, .wt-opt, .v7-opt-btn, .wt-choice');
-    if (!opt) return false;
-    var hook = getHook && getHook();
-    if (hook && hook.allowFloor && !hook.allowFloor(opt)) return true;
-    var m = opt.querySelector && opt.querySelector('.m');
-    var txt = ((m ? m.textContent : opt.textContent) || '').trim()
-      .replace(/^(?:[1-9][.、]|[①②③④])\s*/, '')
-      .replace(/（可能：[\s\S]*）\s*$/, '')
-      .trim();
-    if (txt) fillHostInput(doc, txt);
-    return true;
+  const sessions = new WeakMap();
+  const original = new WeakMap();
+  const boxes = new WeakMap();
+  const opened = new Map();
+  const busy = new Set();
+  const icons = () => root.P12_ICONS || {
+    svg: () => '', attrBadge: s => s, weatherSvg: () => '', starburstSvg: () => '', bondRingSvg: () => ''
   };
-
-  var ensureClickDelegation = function (doc, getHook) {
-    if (doc.__p12ProseV7Bound) return;
-    doc.__p12ProseV7Bound = true;
-    if (root.P12_PROSE_V7_CSS && !doc.getElementById('p12-prose-v7-css')) {
-      var st = doc.createElement('style');
-      st.id = 'p12-prose-v7-css';
-      st.textContent = root.P12_PROSE_V7_CSS;
-      doc.head.appendChild(st);
+  function stored(key) {
+    try { return JSON.parse(root.localStorage.getItem(key)); } catch { return null; }
+  }
+  function urlOf(asset) {
+    const url = String(asset?.url || (typeof asset === 'string' ? asset : '')).trim();
+    return /^(?:https?:|blob:|data:image\/)/i.test(url) || !url.includes(':') ? url : '';
+  }
+  function sprite(ctx, name, cls, alt = name) {
+    const src = urlOf(ctx.sprGet?.(name));
+    return src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}">`
+      : `<div class="p12-dex-placeholder is-initial" data-p12-want-spr="${esc(name)}" data-p12-spr-cls="${esc(cls)}"><strong>${esc(String(alt || name || '?').slice(0,1))}</strong></div>`;
+  }
+  function person(p) {
+    if (typeof p === 'string') {
+      const [name, ...rest] = p.trim().split(/[\s（(]/);
+      return { name, tag: rest.join(' ').replace(/[）)]$/, '') };
     }
-    doc.addEventListener('click', function (ev) {
-      handleOptActivate(doc, ev.target, getHook);
+    return { name: p?.name || p?.who, tag: p?.tag || p?.note || p?.role };
+  }
+  function present(story, state) {
+    const raw = story.querySelector('.wt-status .wt-raw')?.textContent;
+    const match = raw?.match(/【在场】[ \t]*([^【\r\n<]*)/);
+    const people = match ? match[1].replace(/[（(][^）)]*[）)]/g, s => s.replace(/[、，,｜|]/g,' ')).split(/[、，,｜|]/)
+      : state?.present || [];
+    return people.map(person).filter(p => p.name && !/^(无|未记录)$/.test(p.name));
+  }
+
+  function scene(el, people, ctx) {
+    const { svg, weatherSvg } = icons();
+    const get = cls => el.querySelector(cls);
+    const crumb = get('.wt-location');
+    const date = get('.wt-date');
+    const weather = get('.wt-win-weather');
+    if (!crumb || !date || !weather) return;
+    if (!original.has(el)) original.set(el, [crumb.textContent, date.textContent, weather.textContent.trim()]);
+    const [loc, dt, label] = original.get(el);
+    const parts = loc.split('·').map(x => x.trim()).filter(Boolean);
+    const city = parts.find(x => /^(杭州|上海|北京|成都|深圳)市?$/.test(x))
+      || parts[/省$|自治区$/.test(parts[1]) ? 2 : 1];
+    const badge = [parts[0] === '中国' ? 'CN' : parts[0], city].filter(Boolean).join(' · ');
+    const [day, time] = dt.trim().split(/\s+/);
+    const photo = urlOf(pickSceneArt(loc));
+    const heads = people.map(p => urlOf(ctx.avatarOf?.(p.name, '', 'head')));
+    const signature = JSON.stringify([people, heads, photo, !!root.P12_ICONS]);
+    if (original.get(el)[3] === signature) return;
+    get('.wt-country-chip').textContent = badge;
+    crumb.textContent = parts.slice(0,-1).join(' · ');
+    date.innerHTML = `${svg('clock')}${esc(day)} ${weekdayOf(day)} · ${esc(time)}`;
+    weather.innerHTML = label ? `${weatherSvg(inferWeatherKey(label))}<span>${esc(label)}</span>` : '';
+    const win = get('.wt-sb-citywin');
+    win.classList.toggle('is-ambient-win', !photo);
+    win.style.backgroundImage = photo ? 'url(' + JSON.stringify(photo) + ')' : '';
+    const pills = people.map(({name}, i) => {
+      const av = heads[i] ? `<img src="${esc(heads[i])}" alt="${esc(name)}">`
+        : `<span class="wt-who-av-txt">${esc(name.slice(0,1))}</span>`;
+      return `<span class="wt-who-pill">${av}<span>${esc(name)}</span></span>`;
     });
-    doc.addEventListener('keydown', function (ev) {
-      if (ev.key !== 'Enter' && ev.key !== ' ') return;
-      if (handleOptActivate(doc, ev.target, getHook)) ev.preventDefault();
-    });
-  };
+    get('.wt-present').innerHTML = pills.slice(0,3).join('') + (pills.length > 3
+      ? `<details class="wt-sb-more"><summary>+${pills.length-3} 人</summary><div class="wt-sb-more-pop">${pills.slice(3).join('')}</div></details>` : '');
+    original.get(el)[3] = signature;
+  }
 
-  var paint = function (ctx) {
-    var doc = (ctx && ctx.doc) || root.document;
-    if (!doc) return;
-    ensureClickDelegation(doc, function () { return ctx && ctx.hook; });
-    if (root.P12_PROSE_V7_CSS && !doc.getElementById('p12-prose-v7-css')) {
-      var stEl = doc.createElement('style');
-      stEl.id = 'p12-prose-v7-css';
-      stEl.textContent = root.P12_PROSE_V7_CSS;
-      doc.head.appendChild(stEl);
+  // A marked HTML block can leave bare text nodes mixed with symbol spans.
+  function paragraphs(story) {
+    let p;
+    for (const node of [...story.childNodes]) {
+      if (node.nodeType === 1 && node.matches('span:not(.wt-thought),strong,em,a,b,i,code')) {
+        if (!p) { p = story.ownerDocument.createElement('p'); node.before(p); }
+        p.append(node);
+      } else if (node.nodeType === 3 && node.textContent.trim()) {
+        for (const [i,line] of node.textContent.split(/\r?\n/).entries()) {
+          if (i) p = null;
+          if (!line.trim()) continue;
+          if (!p) { p = story.ownerDocument.createElement('p'); node.before(p); }
+          p.append(line);
+        }
+        node.remove();
+      } else if (node.nodeType !== 3 || /\n/.test(node.textContent)) p = null;
+    }
+  }
+
+  function dialogue(p, pool, ctx) {
+    const prefix = p.textContent.match(/^\s*([^：:“「\r\n]{1,52})[：:]\s*(?=[“「])/);
+    if (!prefix) return;
+    const lead = prefix[1].trim();
+    for (let n = Math.min(16, lead.length); n > 0; n--) {
+      const who = lead.slice(0,n);
+      const known = pool.find(x => x.name === who);
+      const avatar = ctx.avatarOf?.(who, '', 'head');
+      if (!known && avatar?.kind !== 'person') continue;
+      const head = urlOf(avatar);
+      const av = head ? `<img class="p12-dlg-avatar" src="${esc(head)}" alt="${esc(who)}">`
+        : `<span class="p12-dlg-avatar-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="p12-dlg-avatar">${esc(who.slice(0,1))}</span>`;
+      const row = p.ownerDocument.createElement('div');
+      row.className = 'p12-dlg';
+      row.innerHTML = `${av}<div><div class="p12-dlg-head"><strong>${esc(who)}</strong><span>${esc(known?.tag || '同行人物')}</span></div></div>`;
+      let left = lead === who ? prefix[0].length : prefix[0].indexOf(who) + n;
+      const walker = p.ownerDocument.createTreeWalker(p, 4);
+      for (let t; left && (t = walker.nextNode()); ) {
+        const take = Math.min(left, t.length);
+        t.deleteData(0, take);
+        left -= take;
+      }
+      p.className = 'p12-dlg-text';
+      p.replaceWith(row);
+      row.lastElementChild.append(p);
+      return;
+    }
+  }
+
+
+  // ---------------- 029-A · 图鉴（兼容世界书 5 段竖线格式 + 键值对格式） ----------------
+  function renderDexFromMatch(innerText, ctx) {
+
+    const { svg, attrBadge } = icons();
+    const rawLine = String(innerText || '').trim().split(/\r?\n/)[0] || '';
+    const isWorldbookPipe = !/名称[：:]/.test(rawLine) && /[|｜]/.test(rawLine);
+    let name, no, stageName, attrs, rarity, note, habitat, diet, potential, starsVal;
+
+    if (isWorldbookPipe) {
+      const cols = rawLine.split(/[|｜]/).map(s => s.trim());
+      name = cols[0] || '未知异兽';
+      attrs = (cols[1] || '一般').split(/[/／·\s]+/).filter(Boolean);
+      stageName = cols[2] || '成长期';
+      note = cols[3] || '';
+      habitat = (cols[4] || '').replace(/^发现地[：:]\s*/, '');
+      no = 'WTA-DEX';
+      rarity = '图鉴初录';
+      diet = '见生态档案';
+      potential = '随契约成长显现';
+      starsVal = 0;
+    } else {
+      const kv = kvParse(innerText);
+      name = kv['名称'] || '未知异兽';
+      no = kv['编号'] || 'NO.000';
+      stageName = kv['阶段'] || '成熟期';
+      attrs = (kv['属性'] || '水').split(/[/／·\s]+/).filter(Boolean);
+      rarity = kv['稀有度'] || '常见';
+      note = kv['生态'] || '';
+      habitat = kv['栖息地'] || '';
+      diet = kv['食性'] || '常规生态食谱';
+      potential = kv['潜质'] || '稳态成长潜质';
+      starsVal = Number(kv['星级']) || 0;
     }
 
-    // 1. 场景顶栏：若被 010-hook 围栏拆到独立前导 .wt-story，归并入同气泡主 .wt-story 消除断缝，再注入城市微视窗 + 在场圆头像胶囊
-    var scenes = doc.querySelectorAll('.wt-scene');
-    for (var i = 0; i < scenes.length; i++) {
-      var header = scenes[i];
-      var hostStory = header.closest('.wt-story');
-      var mdBody = header.closest('.markdown-body');
-      if (hostStory && mdBody) {
-        var siblingStories = [];
-        for (var sc = 0; sc < mdBody.children.length; sc++) {
-          if (mdBody.children[sc].classList && mdBody.children[sc].classList.contains('wt-story')) {
-            siblingStories.push(mdBody.children[sc]);
-          }
-        }
-        if (siblingStories.length >= 2 && siblingStories[0] === hostStory) {
-          var mainStory = siblingStories[1];
-          mainStory.insertBefore(header, mainStory.firstChild);
-          var cloneCheck = hostStory.cloneNode(true);
-          var stylesInHost = cloneCheck.querySelectorAll('style, script');
-          for (var si0 = 0; si0 < stylesInHost.length; si0++) stylesInHost[si0].remove();
-          if (!cloneCheck.textContent.replace(/\s+/g, '') && cloneCheck.children.length === 0) {
-            hostStory.style.display = 'none';
-            hostStory.setAttribute('data-p12-merged-empty', '1');
-          }
-        }
-      }
-      var locEl = header.querySelector('.wt-location');
-      if (locEl && !locEl.dataset.p12Crumb) {
-        var rawLoc = locEl.textContent.trim();
-        locEl.dataset.p12Crumb = rawLoc;
-        locEl.textContent = rawLoc.split('·').join(' › ');
-      }
-      var rawPlace = (locEl && locEl.dataset.p12Crumb) || '';
-      var winEl = header.querySelector('.v7-sb-citywin');
-      if (winEl && !winEl.dataset.p12Painted) {
-        winEl.dataset.p12Painted = '1';
-        var picked = pickSceneArt(rawPlace + ' ' + header.textContent);
-        if (picked.url) winEl.style.backgroundImage = 'url("' + picked.url + '")';
-        var capSpan = winEl.querySelector('span');
-        if (capSpan && picked.tag) capSpan.textContent = picked.tag;
-      }
-      var whoBox = header.querySelector('.wt-present');
-      if (whoBox && !whoBox.dataset.p12Who) {
-        var scopeRoot = mdBody || header.closest('.wt-story') || header.parentElement;
-        var stRaw = scopeRoot && scopeRoot.querySelector('.wt-status .wt-raw');
-        var names = [];
-        if (stRaw) {
-          var mm = stRaw.textContent.match(/【在场】\s*([^【\r\n<]*)/);
-          if (mm && mm[1]) {
-            names = mm[1].split(/[、，,｜|]/).map(function (x) {
-              return x.replace(/（[^）]*）|\([^)]*\)/g, '').trim();
-            }).filter(function (x) { return x && x !== '无' && x !== '未记录'; });
-          }
-        } else if (i === scenes.length - 1 && ctx && ctx.state && Array.isArray(ctx.state.present)) {
-          names = ctx.state.present.map(function (p) { return (p && p.name) || ''; }).filter(Boolean);
-        }
-        if (names.length) {
-          whoBox.dataset.p12Who = '1';
-          whoBox.innerHTML = names.slice(0, 6).map(function (nm) {
-            var av = ctx && ctx.avatarOf ? ctx.avatarOf(nm, '', 'head') : null;
-            var u = av && av.url ? String(av.url) : '';
-            var stBg = u ? ' style="background-image:url(\'' + esc(u) + '\')"' : '';
-            return '<span class="v7-who-pill"><span class="who-av"' + stBg + '>' + (u ? '' : esc(nm.slice(0, 1))) + '</span>' + esc(nm) + '</span>';
-          }).join('');
-        }
-      }
+    const stInfo = Object.hasOwn(STAGE_MAP, stageName) ? STAGE_MAP[stageName] : STAGE_MAP['成熟期'];
+    const stars = Math.min(5, Math.max(1, starsVal || stInfo.stars));
+
+    return `
+
+        <div class="p12-dex-scene">
+          <div class="p12-dex-card" data-stage="${stInfo.cls}" data-act="flip-dex" role="button" tabindex="0" aria-label="点击原地 3D 翻转图鉴卡片">
+            <div class="p12-dex-face">
+              <div class="p12-dex-foil"></div>
+              <div class="p12-dex-window">
+                <div class="p12-dex-rings"></div>
+                <span class="p12-dex-stage-badge">${esc(stageName)}</span>
+                <span class="p12-dex-no tabular">${esc(no)}</span>
+                ${sprite(ctx, name, "p12-dex-sprite")}
+              </div>
+              <div class="p12-dex-title-row">
+                <h3 class="p12-dex-name">${esc(name)}</h3>
+                <span class="p12-dex-stars">${'★'.repeat(stars)}</span>
+              </div>
+              <div class="p12-dex-attrs">${list(attrs, attr => attrBadge(esc(attr)))}</div>
+              <p class="p12-dex-note">${esc(note)}</p>
+              <div class="p12-dex-foot">
+                <span class="ticket-fact">${svg('map-pin')}${esc(habitat)}</span>
+                <span>点卡片 3D 翻面</span>
+              </div>
+            </div>
+
+            <div class="p12-dex-face p12-dex-back">
+              <div class="p12-dex-foil"></div>
+              <div class="dex-back-head">
+                <strong style="font-size:17px">${esc(name)} · 生态背卡</strong>
+                <span class="p12-dex-stage-badge" style="position:static">${esc(stageName)} · ${esc(rarity)}</span>
+              </div>
+              <div class="dex-back-grid">
+                <div class="dex-spec"><span>典型栖息地</span><strong>${esc(habitat)}</strong></div>
+                <div class="dex-spec"><span>食性与日常习性</span><strong>${esc(diet)}</strong></div>
+                <div class="dex-spec"><span>进化潜质研判</span><strong>${esc(potential)}</strong></div>
+              </div>
+              <div class="p12-dex-foot">
+                <span class="tabular">${esc(no)}</span>
+                <span>再点翻回正面</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="p12-flip-btn" data-act="flip-dex">
+          ${svg('rotate')}<span>翻转查看生态背卡</span>
+        </button>
+    `;
+  }
+
+  // ---------------- 029-B · 悬赏票据与撕票（兼容世界书 ①② 多条横排 + 单卡键值对） ----------------
+  function renderOneTicketCard({ key, code, risk, issuer, title, place, deadline, req, reward }, ctx) {
+    const { svg } = icons();
+    const tone = risk.includes('高') ? 'danger' : risk.includes('低') ? 'ok' : 'warn';
+    const rewardClean = String(reward || '').replace(/^[报酬¥\s：:]+/, '');
+    const rewardText = /^\d[\d,.]*$/.test(rewardClean) ? `¥ ${rewardClean}` : (rewardClean || '面议');
+    const cmdText = `接取委托：${code} ${title}（报酬 ${rewardText}）`;
+    const isTorn = root.P12InteractionHub?.hasKey(key);
+
+    return `
+      <div class="p12-ticket-wrap" data-key="${esc(key)}"><section class="p12-ticket ${isTorn ? 'is-torn' : ''}" aria-label="协会悬赏票据">
+        <div class="ticket-main">
+          <span class="risk-rubber" style="--tone:var(--story-${tone})">${esc(risk)}委托</span>
+          <div class="ticket-code-row">
+            <span class="tabular">${esc(code)}</span>
+            <span>·</span>
+            <span>${esc(issuer)}</span>
+          </div>
+          <h3 class="ticket-title">${esc(title)}</h3>
+          <div class="ticket-facts">
+            <span class="ticket-fact">${svg('map-pin')}${esc(place)}</span>
+            <span class="ticket-fact">${svg('clock')}${esc(deadline)}</span>
+            <span class="ticket-fact">${svg('shield')}${esc(req)}</span>
+          </div>
+          <div class="ticket-seal-overlay" ${isTorn ? '' : 'hidden'}>已撕券接取</div>
+        </div>
+
+        <div class="ticket-stub">
+          <div>
+            <div class="stub-label">完结赏金</div>
+            <div class="stub-bounty tabular">${esc(rewardText)}</div>
+          </div>
+          <button type="button" class="stub-btn" data-act="tear-ticket" data-code="${esc(code)}" data-cmd="${esc(cmdText)}" ${isTorn ? 'disabled' : ''}>
+            ${svg('scissors')}<span>${isTorn ? '已撕下副券' : '撕票接取'}</span>
+          </button>
+        </div>
+      </section>
+      </div>
+    `;
+  }
+
+  function renderTicketFromMatch(innerText, ctx) {
+    const raw = String(innerText || '');
+    const rowMatches = [...raw.matchAll(/^\s*([①②③④⑤⑥⑦⑧⑨⑩]|\d+[.、])\s*(.+)$/gm)];
+    const isWorldbookRows = rowMatches.length > 0 && !/编号[：:]/.test(raw) && rowMatches.some(r => /[|｜]/.test(r[2]));
+
+    if (isWorldbookRows) {
+      const cards = rowMatches.map((r, idx) => {
+        const cols = r[2].split(/[|｜]/).map(s => s.trim());
+        const riskPart = cols.find(c => /^风险[：:]/.test(c));
+        const dlPart = cols.find(c => /^期限[：:]/.test(c));
+        const reqPart = cols.find(c => /^要求[：:]/.test(c));
+        return renderOneTicketCard({
+          key: `${ctx.key}#${idx}`,
+          code: `WT-${r[1].replace(/[.、]/g, '')}`,
+          issuer: cols[0] || '协会委派',
+          title: cols[1] || '委托任务',
+          place: cols[2] || '待定',
+          reward: cols[3] || '面议',
+          risk: riskPart ? riskPart.replace(/^风险[：:]\s*/, '') : '中危',
+          deadline: dlPart ? dlPart.replace(/^期限[：:]\s*/, '') : '待定',
+          req: reqPart ? reqPart.replace(/^要求[：:]\s*/, '') : '巡回资格',
+        }, ctx);
+      });
+      return cards.length > 1 ? `<div class="p12-cards-multi">${cards.join('')}</div>` : cards[0];
     }
 
-    // 2. <快讯> 零生图「记者目击抓拍合成照」画报拼装
-    var spriteNames = (ctx && ctx.spriteNames && ctx.spriteNames()) || [];
-    var newsPanels = doc.querySelectorAll('.wt-news');
-    for (var n = 0; n < newsPanels.length; n++) {
-      var np = newsPanels[n];
-      var rawN = np.querySelector('.wt-raw');
-      if (!rawN || rawN.dataset.p12V7News === '1') continue;
-      var fullTxt = rawN.textContent.trim();
-      if (!fullTxt) continue;
-      rawN.dataset.p12V7News = '1';
+    const kv = kvParse(raw);
+    return renderOneTicketCard({
+      key: ctx.key,
+      code: kv['编号'] || 'WT-' + ctx.index,
+      risk: kv['风险'] || '中危',
+      issuer: kv['发布'] || '协会外勤委派科',
+      title: kv['标题'] || kv['委托名'] || '委托任务',
+      place: kv['地点'] || '待定',
+      deadline: kv['时限'] || kv['期限'] || '待定',
+      req: kv['要求'] || '正式执照',
+      reward: kv['赏金'] || kv['报酬'] || '面议',
+    }, ctx);
+  }
 
-      // 结构化分条排版
-      var lines = fullTxt.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      var itemHtml = lines.map(function (line) {
-        var m = line.match(/^[-·•*]?\s*[（(【]([^）)】]{1,12})[）)】]\s*(.+)$/);
-        if (m) {
-          return '<article class="wt-news-item"><span class="wt-news-category">' + esc(m[1]) + '</span><p>' + esc(m[2]) + '</p></article>';
-        }
-        if (/^\d{4}-\d{2}-\d{2}/.test(line) || /局势|早报|快讯/.test(line)) {
-          return '<div class="wt-news-date">ISSUE // ' + esc(line) + '</div>';
-        }
-        return '<article class="wt-news-item"><p>' + esc(line.replace(/^[-·•*]\s*/, '')) + '</p></article>';
-      }).join('');
-      rawN.innerHTML = itemHtml;
+  // ---------------- 029-C · 盲盒/进化/结契 ----------------
+  function renderCeremony(innerText, ctx) {
+    const { svg, bondRingSvg, starburstSvg } = icons();
 
-      // 零生图目击抓拍合成：优先匹配文中点到的已知异兽立绘，否则匹配城市/地形实景！
-      var shotEl = np.querySelector('[data-p12-newsshot]');
-      var bodyWrap = np.querySelector('.v7-news-body');
-      if (shotEl && bodyWrap) {
-        var hitBeast = '';
-        var hitUrl = '';
-        for (var si = 0; si < spriteNames.length; si++) {
-          var spName = spriteNames[si];
-          if (spName.length >= 2 && fullTxt.indexOf(spName) >= 0) {
-            var u = ctx && ctx.sprGet ? ctx.sprGet(spName) : '';
-            if (u) { hitBeast = spName; hitUrl = u; break; }
-          }
-        }
-        var bgScene = pickSceneArt(fullTxt);
-        if (hitUrl) {
-          if (bgScene.url) shotEl.style.backgroundImage = 'linear-gradient(180deg,rgba(20,26,51,0.18),rgba(20,26,51,0.45)),url("' + bgScene.url + '")';
-          shotEl.innerHTML = '<span class="rec-badge">● EYEWITNESS</span>' +
-            '<img class="snap-beast" src="' + esc(hitUrl) + '" alt="' + esc(hitBeast) + '">' +
-            '<div class="snap-cap">本刊记者现场抓拍 · ' + esc(hitBeast) + '</div>';
-          shotEl.hidden = false;
-          bodyWrap.classList.add('has-shot');
-        } else if (bgScene.url) {
-          shotEl.style.backgroundImage = 'url("' + bgScene.url + '")';
-          shotEl.innerHTML = '<span class="rec-badge">PRESS PHOTO</span>' +
-            '<div class="snap-cap">申報影像 · ' + esc(bgScene.tag || '城市实景') + '</div>';
-          shotEl.hidden = false;
-          bodyWrap.classList.add('has-shot');
-        }
-      }
+    if (ctx.ceremonyMode === 'newmove') {
+      const obj = parseFencedJson(innerText);
+      const beast = obj['异兽'] || '搭档异兽';
+      const mvName = obj['招式'] || '未名招式';
+      const attr = obj['属性'] || '无';
+      const tier = obj['档'] || '中';
+      const meta = MOVE_TIER_META[tier] || MOVE_TIER_META['中'];
+      const note = obj['来由'] || obj['描述'] || obj['备注'] || '';
+      const pwrStr = meta.pwr > 0 ? `威力 ${meta.pwr}` : '非直伤技';
+      return `
+          <div class="wt-newmove-card">
+            <div class="nm-head">
+              <span class="box-tag">新招式领悟</span>
+              <span class="nm-beast">${esc(beast)}</span>
+            </div>
+            <div class="nm-main">
+              <strong class="nm-title">${esc(mvName)}</strong>
+              <div class="nm-pills">
+                <span>${esc(attr)}系</span>
+                <span>${esc(tier)}档</span>
+                <span class="is-pwr">${esc(pwrStr)}</span>
+                <span>耗体 ${meta.cost}%</span>
+              </div>
+            </div>
+            ${note ? `<p class="nm-desc">${esc(note)}</p>` : ''}
+          </div>
+      `;
     }
 
-    // 3. <图鉴> 真属性 PNG 图标升级与标记已填充
-    var icons = root.P12_UI_ICONS || {};
-    var dexCards = doc.querySelectorAll('.wt-dex');
-    for (var di = 0; di < dexCards.length; di++) {
-      var dc = dexCards[di];
-      var nmEl = dc.querySelector('.wt-dex-nm');
-      if (nmEl && nmEl.textContent.trim()) {
-        dc.setAttribute('data-p12-filled', '1');
+    if (ctx.ceremonyMode === 'levelup') {
+      const obj = parseFencedJson(innerText);
+      const beast = obj['异兽'] || '搭档异兽';
+      const fromLv = obj['从'] != null ? `Lv.${obj['从']}` : 'Lv.?';
+      const toLv = obj['到'] != null ? `Lv.${obj['到']}` : 'Lv.?';
+      const gain = obj['变化'] || obj['提升'] || '全属性稳步成长';
+      return `
+        <div class="wt-lvup-bar" aria-label="异兽升级提醒">
+          <span class="lvup-badge">LEVEL UP</span>
+          <strong>${esc(beast)}</strong>
+          <span class="lvup-span tabular">${esc(fromLv)} → <b>${esc(toLv)}</b></span>
+          <small>${esc(gain)}</small>
+        </div>
+      `;
+    }
+
+    if (ctx.ceremonyMode === 'encounter') {
+      const obj = parseFencedJson(innerText);
+      const loc = obj['地点'] || '野外林区';
+      const cands = Array.isArray(obj['对象']) ? obj['对象'] : (Array.isArray(obj['候选']) ? obj['候选'] : []);
+      const sceneNote = obj['眼前情况'] || obj['描述'] || '';
+      const modeTag = obj['名称'] || (obj['敌方'] ? '对手编队遭遇' : '野生异兽遭遇');
+      return `
+        <section class="wt-encounter-card" aria-label="野外遭遇卡">
+          <div class="enc-head">
+            <span class="enc-tag">${esc(modeTag)}</span>
+            <span class="enc-loc">${svg('map-pin')}${esc(loc)}</span>
+          </div>
+          ${cands.length ? `<div class="enc-list">${list(cands.filter(Boolean), c => {
+            const cName = c['称呼'] || c['名'] || c['物种'] || '未知个体';
+            const subParts = [c['物种'] && c['物种'] !== cName ? c['物种'] : '', c['阶段'], c['Lv'] != null ? `Lv.${c['Lv']}` : '', c['稀有']].filter(Boolean);
+            const cWhy = c['可见表现'] || c['为何在此'] || c['备注'] || '';
+            return `<div class="enc-row">
+              <strong>${esc(cName)}</strong>
+              <span class="enc-meta">${esc(subParts.join(' · '))}</span>
+              ${cWhy ? `<small>${esc(cWhy)}</small>` : ''}
+            </div>`;
+          })}</div>` : ''}
+          ${sceneNote ? `<p class="enc-note">${esc(sceneNote)}</p>` : ''}
+        </section>
+      `;
+    }
+
+    if (ctx.ceremonyMode === 'evo') {
+      const obj = parseFencedJson(innerText);
+      const e = ({
+        fromName: obj['从'] || obj['原形态'] || '未知异兽',
+        toName: obj['到'] || obj['新形态'] || '未知异兽',
+        fromKey: obj['原立绘'] || obj['从'] || obj['原形态'] || '未知异兽',
+        toKey: obj['新立绘'] || obj['到'] || obj['新形态'] || '未知异兽',
+        badges: obj['阶段'] || obj['岔路']
+          ? [obj['阶段'] && `进阶 · ${obj['阶段']}`, obj['Lv'] && `Lv.${obj['Lv']}`, obj['岔路'] && `演化路线：${obj['岔路']}`].filter(Boolean)
+          : [],
+      });
+      return `
+          <div class="evo-card">
+            <span class="box-tag">共鸣进化触发</span>
+            <div class="evo-duel">
+              <div class="evo-node">
+                ${sprite(ctx, e.fromKey, "evo-from", e.fromName)}
+                <span style="font-size:12.5px;font-weight:700;color:var(--story-ink-2)">${esc(e.fromName)}</span>
+              </div>
+              <div class="evo-arrow">${svg('arrow-r')}</div>
+              <div class="evo-node">
+                <div class="evo-to-wrap">${starburstSvg('stage5')}${sprite(ctx, e.toKey, "evo-to", e.toName)}</div>
+                <strong style="font-size:16px">${esc(e.toName)}</strong>
+              </div>
+            </div>
+            <strong style="font-size:23px">进化共鸣完成</strong>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+              ${list(e.badges, txt => `<span class="ceremony-chip">${esc(txt)}</span>`)}
+            </div>
+          </div>
+      `;
+    }
+
+    if (ctx.ceremonyMode === 'bond') {
+      const obj = parseFencedJson(innerText);
+      const species = obj['物种'] || obj['异兽'] || obj['名称'];
+      const lvNum = obj['Lv'] ? ` · Lv.${obj['Lv']}` : '';
+      const bd = ({
+        name: obj['异兽'] || obj['名称'] || species || '搭档异兽',
+        spriteKey: obj['立绘'] || species || '',
+        stageLabel: (obj['阶段'] ? `${obj['阶段']}${lvNum}` : ''),
+        resonance: obj['契合度'] || obj['共鸣'] || 0,
+        location: obj['地点'] || '',
+        method: obj['方式'] || '',
+        ball: obj['球'] || '',
+      });
+      const resPct = Math.max(0, Math.min(100, Number(String(bd.resonance).replace('%', '')) || 0));
+      return `
+          <div class="bond-card">
+            <span class="bond-corner bc-tl" aria-hidden="true"></span>
+            <span class="bond-corner bc-tr" aria-hidden="true"></span>
+            <span class="bond-corner bc-bl" aria-hidden="true"></span>
+            <span class="bond-corner bc-br" aria-hidden="true"></span>
+            <div class="bond-eyebrow">
+              <span>${esc(bd.enTitle || 'WTA BOND REGISTRY')}</span>
+              <span class="tabular">${esc(obj['编号'] || 'WTA-2026-BOND')}</span>
+            </div>
+            <span class="bond-stamp">${svg('sparkles')}<span>${esc('契约成立')}</span></span>
+            <div class="p12-bond-visual">
+              <div class="bond-aura" aria-hidden="true"></div>
+              ${bondRingSvg()}
+              <div class="bond-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              ${sprite(ctx, bd.spriteKey, "ceremony-sprite bond-sprite", bd.name)}
+            </div>
+            <div class="bond-name-block">
+              <div class="bond-name-row">
+                <span class="bond-line" aria-hidden="true"></span>
+                <strong>${esc(bd.name)}</strong>
+                <span class="bond-line" aria-hidden="true"></span>
+              </div>
+              <span class="bond-stage-sub">${esc(bd.stageLabel || '初契搭档')}</span>
+            </div>
+            <div class="bond-meter-wrap">
+              <div class="bond-meter-hd">
+                <span>初次共鸣度</span>
+                <strong class="tabular">${resPct}%</strong>
+              </div>
+              <div class="bond-meter"><div class="bond-meter-fill" style="--pct:${resPct}%"></div></div>
+            </div>
+            <div class="bond-chips">
+              <span class="ceremony-chip">${svg('map-pin')}<span>缔约地点：${esc(bd.location || '行程当下')}</span></span>
+              ${bd.method || bd.ball ? `<span class="ceremony-chip">${svg('shield')}<span>${esc([bd.method, bd.ball].filter(Boolean).join(' · '))}</span></span>` : `<span class="ceremony-chip">${svg('shield')}<span>协会公证已入档</span></span>`}
+            </div>
+          </div>
+      `;
+    }
+  }
+
+
+  // ---------------- 023 · 手机通知横幅（私信直接回复 / 来电回拨 / 超 3 条叠层收折） ----------------
+  function renderPhoneFromMatch(innerText, ctx) {
+    const { svg } = icons();
+    const blocks = [];
+    const rx = /【(私信|来电|朋友圈|热搜|论坛|直播弹幕|直播)】([^\r\n]+)/g;
+    let m;
+    while ((m = rx.exec(innerText)) !== null) {
+      blocks.push({ ch: m[1], raw: m[2].trim() });
+    }
+    if (!blocks.length) return '';
+
+    const priority = ch => (ch === '私信' || ch === '来电') ? 0 : 1;
+    const sorted = [...blocks].sort((a, b) => priority(a.ch) - priority(b.ch));
+    const replies = Array.isArray(ctx.phoneReplies) ? ctx.phoneReplies : [];
+
+    const renderOne = it => {
+      if (it.ch === '私信') {
+        const pm = it.raw.match(/^([^：:]+)[：:]\s*(.+)$/);
+        const who = pm ? pm[1].trim() : '联系人';
+        const msg = pm ? pm[2].trim() : it.raw;
+        const head = urlOf(ctx.avatarOf?.(who, '', 'head'));
+        const sentList = replies.filter(r => r.to === who);
+        return `
+          <article class="wt-notif-banner is-pm" aria-label="手机私信通知">
+            <div class="notif-head">
+              <div class="notif-app">
+                <span class="notif-app-ico">${svg('message')}</span>
+                <strong>随身通讯 · 私信</strong>
+              </div>
+              <span class="notif-time tabular">刚刚</span>
+            </div>
+            <div class="notif-body">
+              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
+              <div class="notif-content">
+                <div class="notif-sender">${esc(who)}</div>
+                <p class="notif-text">${esc(msg)}</p>
+              </div>
+            </div>
+            <div class="notif-reply-thread" data-thread-for="${esc(who)}" ${sentList.length ? '' : 'hidden'}>
+              ${list(sentList, r => `<div class="notif-sent-reply"><span class="notif-sent-tag">我</span><span>${esc(r.text)}</span></div>`)}
+            </div>
+            <div class="notif-reply-form">
+              <input type="text" class="notif-reply-input" data-to="${esc(who)}" placeholder="直接输入回复 ${esc(who)}..." aria-label="直接回复 ${esc(who)}">
+              <button type="button" class="notif-send-btn" data-act="send-phone-reply" data-to="${esc(who)}">
+                ${svg('send')}<span>发送回复</span>
+              </button>
+            </div>
+          </article>
+        `;
       }
-      var tyBox = dc.querySelector('.wt-types');
-      if (tyBox && !tyBox.dataset.p12Ico && tyBox.textContent.trim()) {
-        var rawTypes = tyBox.textContent.trim().split(/\s+/);
-        var icoHtml = [];
-        rawTypes.forEach(function (t) {
-          var clean = t.replace(/属性$/, '').trim();
-          var ik = ICON_KEY[clean];
-          if (ik && icons[ik]) {
-            icoHtml.push('<img src="' + esc(icons[ik]) + '" alt="' + esc(clean) + '" title="' + esc(clean) + '">');
-          }
+
+      if (it.ch === '来电') {
+        const cm = it.raw.match(/^([^·（(]+)[·\s]*([^（(]*)(?:[（(]([^）)]+)[）)])?/);
+        const who = cm ? cm[1].trim() : '来电';
+        const stateStr = cm && cm[2] ? cm[2].trim() : '未接来电';
+        const note = cm && cm[3] ? cm[3].trim() : it.raw;
+        const tMatch = it.raw.match(/(\d{1,2}:\d{2})/);
+        const callTime = tMatch ? tMatch[1] : (ctx?.time || '刚刚');
+        const head = urlOf(ctx.avatarOf?.(who, '', 'head'));
+        return `
+          <article class="wt-notif-banner is-call" aria-label="手机来电提醒">
+            <div class="notif-head">
+              <div class="notif-app">
+                <span class="notif-app-ico is-call">${svg('phone-call')}</span>
+                <strong>语音通话 · ${esc(stateStr)}</strong>
+              </div>
+              <span class="notif-time tabular">${esc(callTime)}</span>
+            </div>
+            <div class="notif-body">
+              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
+              <div class="notif-content">
+                <div class="notif-sender">${esc(who)}</div>
+                <p class="notif-text">${esc(note)}</p>
+              </div>
+            </div>
+            <div class="notif-call-actions">
+              <button type="button" class="notif-call-btn is-ok" data-act="phone-call-act" data-cmd="${esc(`手机来电：回拨 ${who} 的语音电话`)}">${svg('phone-call')}<span>回拨语音</span></button>
+              <button type="button" class="notif-call-btn" data-act="phone-call-act" data-cmd="${esc(`手机来电：稍后再联系 ${who}`)}">稍后处理</button>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article class="wt-notif-banner is-digest" aria-label="手机动态推送">
+          <div class="notif-head">
+            <div class="notif-app">
+              <span class="notif-app-ico">${svg('smartphone')}</span>
+              <strong>${esc(it.ch)} · 推送摘要</strong>
+            </div>
+            <button type="button" class="wt-digest-chat-btn" data-act="append-option" data-cmd="${esc(`聊起${it.ch}：「${it.raw.slice(0, 26)}」`)}">💬 聊起</button>
+          </div>
+          <p class="notif-text">${esc(it.raw)}</p>
+        </article>
+      `;
+    };
+
+    const directCards = sorted.slice(0, 3).map(renderOne).join('');
+    const extraCards = sorted.slice(3);
+    const foldHtml = extraCards.length ? `
+      <details class="wt-fold-more">
+        <summary>还有 ${extraCards.length} 条手机推送（点击展开）</summary>
+        <div class="wt-notif-stack" style="margin-top:8px">${extraCards.map(renderOne).join('')}</div>
+      </details>
+    ` : '';
+
+    return `${directCards}${foldHtml}`;
+  }
+
+  // ---------------- 029-D · 委托完成回执 / 渡鸦暗夜黑市 ----------------
+  function renderReceipt(innerText, accept) {
+    const { svg } = icons();
+    const kv = kvParse(innerText);
+    const title = kv['委托名'] || kv['标题'] || '委托结算';
+    const resStr = kv['结果'] || (accept ? '' : '成功');
+    const reward = (kv['实得报酬'] || '¥0').replace(/^¥\s*/, '');
+    const reaction = kv['反应'] || (accept ? '' : '协会系统已核发本次报酬并登记履历。');
+    return `
+      <div class="wt-receipt-bar">
+        <span class="rec-ico">${svg('check')}</span>
+        <div class="rec-main">
+          <div class="rec-title"><strong>${accept ? '委托已接取' : '结单到账'} · ${esc(title)}</strong><span>${esc(resStr)}</span></div>
+          <p class="rec-note">${esc(reaction)}</p>
+        </div>
+        ${accept ? '' : `<div class="rec-amt tabular">+¥ ${esc(reward)}</div>`}
+      </div>
+    `;
+  }
+
+  function renderBlackMarketFromMatch(innerText) {
+    const { svg } = icons();
+    const lines = String(innerText || '').trim().split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    let place = '自由港暗巷 · 渡鸦网终端', risk = '仅限现金';
+    const goods = [];
+    for (const ln of lines) {
+      if (ln.startsWith('据点：') || ln.startsWith('据点:')) {
+        const kv = kvParse(ln);
+        place = kv['据点'] || place;
+        risk = kv['风险'] || risk;
+        continue;
+      }
+      const gm = ln.match(/^\d+[.、]\s*([^｜|]+)[｜|]+\s*([^｜|]+)(?:[｜|]+\s*(.+))?$/);
+      if (gm) {
+        goods.push({
+          name: gm[1].trim(),
+          price: gm[2].trim(),
+          pitch: (gm[3] || '').replace(/^卖家说辞[：:]\s*/, '').trim(),
         });
-        if (icoHtml.length) {
-          tyBox.dataset.p12Ico = '1';
-          tyBox.innerHTML = icoHtml.join('');
+      }
+    }
+    if (!goods.length) return '';
+
+    const renderGood = g => {
+      const cmd = `我凑近暗市摊位，先上手查验「${g.name}」（标价 ${g.price}）的成色再压压价`;
+      return `
+        <div class="mkt-item">
+          <div class="mkt-item-info">
+            <div class="mkt-item-hd"><strong>${esc(g.name)}</strong><span class="mkt-price tabular">${esc(g.price)}</span></div>
+            <p class="mkt-pitch">${esc(g.pitch)}</p>
+          </div>
+          <button type="button" class="mkt-ask-btn" data-act="append-option" data-cmd="${esc(cmd)}">
+            问价 / 验货
+          </button>
+        </div>
+      `;
+    };
+    const directGoods = goods.slice(0, 5);
+    const extraGoods = goods.slice(5);
+
+    return `
+
+        <div class="mkt-top">
+          <span class="mkt-brand">${svg('mask')}<span>${esc(place)}</span></span>
+          <span class="mkt-risk">${esc(risk)}</span>
+        </div>
+        <div class="mkt-list">${list(directGoods, renderGood)}</div>
+        ${extraGoods.length ? `
+          <details class="wt-fold-more is-dark">
+            <summary>展开其余 ${extraGoods.length} 件暗市货品</summary>
+            <div class="mkt-list" style="margin-top:8px">${list(extraGoods, renderGood)}</div>
+          </details>
+        ` : ''}
+    `;
+  }
+
+
+  const prizes = [
+      { tier: '幼年期 · 普通箱', rarity: '常见', weight: 50, stageCls: 'stage1', code: 'BOX-01', item: '雪玉蚕 ＋ 低温绒毛护理刷', sprite: '雪玉蚕', sub: '协会制式基础封装盒' },
+      { tier: '成长期 · 生态箱', rarity: '少见', weight: 25, stageCls: 'stage2', code: 'BOX-02', item: '果浆雀 ＋ 柑橘风味诱食颗粒', sprite: '果浆雀', sub: '城郊生态站限定封装' },
+      { tier: '成熟期 · 银蓝匣', rarity: '稀有', weight: 15, stageCls: 'stage3', code: 'BOX-03', item: '霓裳蛾 ＋ 冰晶光粉样本瓶', sprite: '霓裳蛾', sub: '巡回赛特许认证礼盒' },
+      { tier: '完全体 · 紫晶匣', rarity: '珍稀', weight: 8, stageCls: 'stage4', code: 'BOX-04', item: '机械光环蝶 ＋ 精密磁感校准环', sprite: '机械光环蝶', sub: '财团研造局密闭真空匣' },
+      { tier: '究极体 · 殿堂封匣', rarity: '传说', weight: 2, stageCls: 'stage5', code: 'BOX-05', item: '星宿青铜麟（异象限定）', sprite: '星宿青铜麟', sub: '年度总决赛特供典藏' },
+    ];
+
+
+  function renderBox(info, res, ctx) {
+    const { svg, starburstSvg } = icons();
+    const { settleId, code, costStr, specStr, probText } = info;
+    const opened = Boolean(res);
+    const stCls = opened ? (res.stageCls || 'stage1') : 'sealed';
+
+    return `
+        <div data-key="${esc(settleId)}" class="box-card ${opened ? 'is-opened' : ''}" data-stage="${esc(stCls)}">
+          <div class="box-gacha-beam" aria-hidden="true"></div>
+          <div class="box-gacha-ring" aria-hidden="true"></div>
+          <div class="box-gacha-flash" aria-hidden="true"></div>
+          <span class="box-tag">${opened ? `${esc(res.tier)} · ${esc(res.rarity)}` : `${esc(specStr)} · ${esc(code)}`}</span>
+          <div class="box-visual">
+            ${opened ? `
+              ${starburstSvg(stCls)}
+              <div class="box-gacha-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              ${sprite(ctx,res.sprite || res.item,"ceremony-sprite is-reveal",res.sprite || res.item)}
+            ` : `
+              <div class="box-sealed-core">
+                ${svg('gift')}
+                <div class="box-tape-split">
+                  <span class="box-tape-half is-left">未拆封 · 协会加密</span>
+                  <span class="box-tape-knot">${svg('scissors')}</span>
+                  <span class="box-tape-half is-right">点击撕裂封印条</span>
+                </div>
+                <span class="box-seal-hint">费用 ${esc(costStr)} · 拆封后真随机抽取并入包</span>
+              </div>
+            `}
+          </div>
+          <div>
+            <strong class="box-item-title ${opened ? 'is-revealed' : ''}">${opened ? esc(res.item) : '未知收纳体 · 等待开封'}</strong>
+            <span style="font-size:12px;color:var(--story-ink-2)">${opened ? esc(res.sub) : esc(probText)}</span>
+          </div>
+          <div class="box-var-receipt" ${opened ? '' : 'hidden'}>
+            ${opened ? `${svg('check')}<span>已写入背包变量 · 扣除 ${esc(costStr)} → 获得「${esc(res.item)}」（${esc(res.rarity)}）｜已追加至交互胶囊</span>` : ''}
+          </div>
+          <button type="button" class="ceremony-btn" data-act="toggle-box" ${opened ? 'disabled' : ''}>
+            ${svg(opened ? 'check' : 'scissors')}<span>${opened ? '已拆封入包' : '撕开封条'}</span>
+          </button>
+        </div>
+    `;
+  }
+
+
+  function scope(ctx, st) {
+    const c = st?.currentCharacter;
+    const branch = st?.currentStoryBranch || st?.storyRouteMap?.activeBranchId;
+    return ctx.scopeId || (c?.uuid || c?.name || 'card') + ':' + (branch?.id || branch || 'main');
+  }
+
+  function boxInfo(innerText, floor, idx) {
+    const kv = kvParse(innerText);
+    const code = kv['编号'] || 'BOX-05';
+    const specStr = kv['规格'] || '协会巡回赛典藏盲盒';
+    const costStr = kv['费用'] || kv['价格'] || '¥5,000';
+    const probText = kv['概率'] || '传说 2% / 珍稀 8% / 稀有 15% / 少见 25% / 常见 50%';
+    const settleId = floor + ':b' + idx + ':' + code;
+    const legacy = kv['开出物品'] && { item: kv['开出物品'], rarity: kv['稀有度'] || '', tier: specStr, legacy: true };
+    return { settleId, code, specStr, costStr, probText, legacy };
+  }
+
+  function previousResult(info) {
+    const value = stored('p12_box_res:' + info.settleId);
+    return value?.item ? value : opened.get(info.settleId) || info.legacy;
+  }
+
+  function draw(text) {
+    const weights = new Map([...text.matchAll(/(传说|珍稀|稀有|少见|常见)\s*[：:]?\s*(\d+(?:\.\d+)?)\s*[%％]/g)]
+      .map(m => [m[1], Number(m[2])]));
+    const custom = [...weights.values()].reduce((a,b) => a+b, 0) > 0;
+    const weight = p => custom ? weights.get(p.rarity) || 0 : p.weight;
+    let roll = Math.random() * prizes.reduce((sum, p) => sum + weight(p), 0);
+    return prizes.find(p => (roll -= weight(p)) < 0) || prizes.at(-1);
+  }
+
+  function hint(ctx, card, msg) {
+    if (ctx.hook?.toast) return ctx.hook.toast(msg, false);
+    const note = card.ownerDocument.createElement('span');
+    note.className = 'ceremony-chip';
+    note.setAttribute('role','status');
+    note.textContent = msg;
+    card.append(note);
+    root.setTimeout(() => note.remove(), 2400);
+  }
+
+  function unseal(btn, ctx, hub) {
+    const card = btn.closest('.box-card');
+    const info = boxes.get(card);
+    if (!info || btn.disabled) return;
+    const { settleId, code, costStr, probText } = info;
+    const { st, win } = hub.host();
+    if (!settleId.startsWith(scope(ctx, st) + ':m') || busy.has(settleId)) return;
+    const prior = previousResult(info);
+    if (prior) { card.outerHTML = renderBox(info, prior, ctx); return; }
+    const api = win.P12InstantVars || root.P12InstantVars;
+    const baseState = ctx.state || {};
+    const live = api?.findTemplate?.(st)?.variableState;
+    const state = live?.fundsNum != null || live?.funds != null ? live : baseState;
+    if (live?._settledIds?.includes('box:' + settleId) || baseState._settledIds?.includes('box:' + settleId)) {
+      btn.disabled = true;
+      btn.querySelector('span').textContent = '已拆封入包';
+      return;
+    }
+    const amount = costStr.replace(/^[¥￥]\s*/, '').replace(/,/g,'').replace(/\s*(?:联元|元)$/,'');
+    const cost = /^(免费|无)$/.test(amount) ? 0 : /^\d+(\.\d+)?$/.test(amount) ? Number(amount) : NaN;
+    if (!Number.isFinite(cost)) return hint(ctx, card, '盲盒费用格式非法');
+    const funds = Number(state.fundsNum ?? String(state.funds || '').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/)?.[0] ?? 0);
+    const locked = '请先开启 RP-Hub UI 模板后再执行即时结算';
+    if (!api?.openBlindBox || api.getHostStatus?.(st)?.locked) return hint(ctx, card, locked);
+    if (funds < cost) return hint(ctx, card, '余额不足：需要 ¥' + cost + '，当前 ¥' + funds);
+    busy.add(settleId);
+    btn.disabled = true;
+    try {
+      const res = draw(probText);
+      const result = api.openBlindBox(st, baseState, { settleId, code, item: res.item, cost });
+      if (!result?.ok) {
+        btn.disabled = false;
+        return hint(ctx, card, result?.reason || locked);
+      }
+      if (result.duplicate) {
+        btn.querySelector('span').textContent = '已拆封入包';
+        return hint(ctx, card, result.summary);
+      }
+      opened.set(settleId, res);
+      try { root.localStorage.setItem('p12_box_res:' + settleId, JSON.stringify(res)); } catch { /* session cache */ }
+      card.dataset.stage = res.stageCls;
+      card.classList.add('is-opening','is-tearing');
+      root.setTimeout(() => card.classList.add('is-burst'), 320);
+      root.setTimeout(() => {
+        const tmp = card.ownerDocument.createElement('template');
+        tmp.innerHTML = renderBox(info, res, ctx);
+        const view = tmp.content.firstElementChild;
+        for (const selector of ['.box-tag','.box-visual','.box-item-title','.box-var-receipt']) {
+          const node = card.querySelector(selector);
+          if (selector === '.box-item-title') node.parentNode.replaceWith(view.querySelector(selector).parentNode);
+          else node.replaceWith(view.querySelector(selector));
+        }
+        btn.innerHTML = view.querySelector('button').innerHTML;
+        card.classList.remove('is-opening','is-tearing');
+        card.classList.add('is-opened');
+      }, 560);
+      root.setTimeout(() => card.classList.remove('is-burst'), 1150);
+      hub.push('拆开盲盒 ' + code + '（花费 ' + costStr + '）：抽中【' + res.rarity + '】「' + res.item + '」（已自动写入背包变量）', { key: 'box:' + settleId });
+    } catch (err) {
+      btn.disabled = opened.has(settleId);
+      if (ctx.hook) ctx.hook.proseErr = String(err);
+    } finally {
+      busy.delete(settleId);
+    }
+  }
+
+  function syncTickets(doc, hub) {
+    for (const wrap of doc.querySelectorAll('.p12-story .p12-ticket-wrap[data-key]')) {
+      const torn = hub.hasKey(wrap.dataset.key);
+      const btn = wrap.querySelector('.stub-btn');
+      if (!btn || btn.disabled === torn) continue;
+      wrap.querySelector('.p12-ticket').classList.toggle('is-torn', torn);
+      wrap.querySelector('.ticket-seal-overlay').hidden = !torn;
+      btn.disabled = torn;
+      btn.innerHTML = icons().svg(torn ? 'check' : 'scissors') + '<span>' + (torn ? '已撕下副券' : '撕票接取') + '</span>';
+    }
+  }
+
+  function activate(btn, ctx) {
+    const hub = root.P12InteractionHub;
+    const act = btn.dataset.act;
+    if (act === 'flip-dex') {
+      btn.closest('.p12-dex-wrap')?.querySelector('.p12-dex-card')?.classList.toggle('is-flipped');
+      return;
+    }
+    if (!hub || btn.disabled || ctx.hook?.allowFloor?.(btn) === false) return;
+    if (act === 'append-option') hub.appendDraft(btn.querySelector('.opt-text')?.textContent || btn.dataset.cmd);
+    if (act === 'phone-call-act') hub.push(btn.dataset.cmd);
+    if (act === 'toggle-box') unseal(btn, ctx, hub);
+    if (act === 'tear-ticket') {
+      hub.push(btn.dataset.cmd, { key: btn.closest('.p12-ticket-wrap').dataset.key });
+    }
+    if (act === 'send-phone-reply') {
+      const banner = btn.closest('.wt-notif-banner');
+      const input = banner.querySelector('.notif-reply-input');
+      const text = input.value.trim();
+      if (!text || !hub.push('手机私信回复 ' + btn.dataset.to + '：「' + text + '」').ok) return;
+      const thread = banner.querySelector('.notif-reply-thread');
+      thread.hidden = false;
+      thread.insertAdjacentHTML('beforeend', `<div class="notif-sent-reply"><span class="notif-sent-tag">我</span><span>${esc(text)}</span></div>`);
+      input.value = '';
+    }
+  }
+
+  function bind(doc) {
+    doc.addEventListener('click', ev => {
+      const btn = ev.target.closest?.('.p12-story [data-act]');
+      if (btn) activate(btn, sessions.get(doc));
+    });
+    doc.addEventListener('keydown', ev => {
+      if (ev.isComposing || ev.repeat) return;
+      if (ev.key === 'Enter' && ev.target.matches('.p12-story .notif-reply-input')) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.target.closest('.notif-reply-form').querySelector('button').click();
+      } else if (['Enter',' '].includes(ev.key) && ev.target.matches('.p12-story .p12-dex-card')) {
+        ev.preventDefault();
+        ev.target.click();
+      }
+    });
+    const hub = root.P12InteractionHub;
+    (hub?.host().win || root).addEventListener('p12-capsule-sync', () => syncTickets(doc, root.P12InteractionHub));
+  }
+
+
+
+  function hydrateNews(host, text, ctx) {
+    const { svg } = icons();
+    const shot = host.querySelector('.news-thumb');
+    const body = host.querySelector('.news-body');
+    const brand = host.querySelector('.news-brand');
+    const time = host.querySelector('.wt-news-time');
+    if (!body || !brand || !time) return false;
+    const lines = String(text || '').trim().split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    let dateStr = '';
+    const items = [];
+    for (const ln of lines) {
+      if (/^\d{4}-\d{2}-\d{2}/.test(ln)) { dateStr = ln; continue; }
+      const m = ln.match(/^[·•\-*]?\s*[（(]([^）)]+)[）)]\s*(.+)$/);
+      if (m) {
+        const cat = m[1].trim();
+        const tone = /赛事/.test(cat) ? 'sky' : /名人动态/.test(cat) ? 'odd' : /名人/.test(cat) ? 'gold' : 'ok';
+        items.push({ cat, tone, body: m[2].trim() });
+      } else {
+        items.push({ cat: '简讯', tone: 'sky', body: ln.replace(/^[·•\-*]\s*/, '') });
+      }
+    }
+    if (!items.length) return false;
+    const directItems = items.slice(0, 4);
+    const extraItems = items.slice(4);
+    const rowHtml = it => `
+      <article class="news-row">
+        <span class="news-cat tone-${it.tone}">${esc(it.cat)}</span>
+        <p class="news-txt">${esc(it.body)}</p>
+      </article>
+    `;
+    time.textContent = dateStr;
+    brand.insertAdjacentHTML('afterbegin', svg('newspaper'));
+    time.insertAdjacentHTML('afterend', `<span class="news-fold-ind">${svg('chevron-d')}</span>`);
+    body.querySelector('.wt-raw').insertAdjacentHTML('afterend', `
+          <div style="min-width:0;display:grid;gap:8px">
+            <div class="news-list">${list(directItems, rowHtml)}</div>
+            ${extraItems.length ? `
+              <details class="wt-fold-more">
+                <summary>展开其余 ${extraItems.length} 条快讯</summary>
+                <div class="news-list" style="margin-top:8px">${list(extraItems, rowHtml)}</div>
+              </details>
+            ` : ''}
+          </div>
+    `);
+    if (shot) {
+      const beast = ctx.spriteNames?.().find(n => n.length >= 2 && text.includes(n) && urlOf(ctx.sprGet?.(n)));
+      const city = pickSceneArt(text);
+      const src = beast ? urlOf(ctx.sprGet(beast)) : city.tag === 'CITY VIEW' ? '' : urlOf(city);
+      if (src) {
+        shot.innerHTML = `<img src="${esc(src)}" alt="${esc(beast || city.tag)}">`;
+        shot.hidden = false;
+        body.classList.remove('is-text-only');
+      }
+    }
+    return true;
+  }
+
+  function hydrate(host, ctx, floor, index) {
+    const raw = host.querySelector('.wt-raw');
+    if (!raw || raw.hidden) return;
+    const text = raw.textContent.trim();
+    if (!text) return;
+    const kind = host.dataset.p12Mini;
+    let html;
+    if (host.matches('.wt-news-brief')) {
+      if (hydrateNews(host, text, ctx)) raw.hidden = true;
+      return;
+    }
+    switch (kind) {
+      case 'dex': html = renderDexFromMatch(text, ctx); break;
+      case 'ticket': html = renderTicketFromMatch(text, { key: floor + ':t' + index, index }); break;
+      case 'quest-done':
+      case 'quest-accept': html = renderReceipt(text, kind === 'quest-accept'); break;
+      case 'market': html = renderBlackMarketFromMatch(text); break;
+      case 'box': {
+        const info = boxInfo(text, floor, index);
+        html = renderBox(info, previousResult(info), ctx);
+        raw.insertAdjacentHTML('afterend', html);
+        boxes.set(host.querySelector('.box-card'), info);
+        raw.hidden = true;
+        return;
+      }
+      case 'bond': case 'evo': case 'newmove': case 'levelup': case 'encounter':
+        html = renderCeremony(text, { ...ctx, ceremonyMode: kind });
+        break;
+      default:
+        if (host.matches('.wt-phone')) html = renderPhoneFromMatch(text, ctx);
+    }
+    if (html) {
+      raw.insertAdjacentHTML('afterend', html);
+      raw.hidden = true;
+    }
+  }
+
+  function mergeStories(doc) {
+    for (const body of doc.querySelectorAll('.markdown-body')) {
+      let first;
+      for (const node of [...body.childNodes]) {
+        if (node.nodeType !== 1) {
+          if (node.nodeType === 3 && node.textContent.trim()) first = null;
+          continue;
+        }
+        if (node.matches('.p12-story.wt-story')) {
+          if (!first) { first = node; continue; }
+          for (const child of [...node.childNodes]) {
+            if (child.nodeName !== 'STYLE') first.append(child);
+          }
+          node.remove();
+        } else if (!node.matches('iframe, [hidden], .p12-page-seed, br, style, script')
+          && !(node.querySelector('iframe') && !node.textContent.trim())) first = null;
+      }
+    }
+  }
+
+  function group(story, selector, name) {
+    for (const node of [...story.children]) {
+      if (node.parentElement !== story || !node.matches(selector)) continue;
+      const next = node.nextElementSibling;
+      if (!next?.matches(selector)) continue;
+      const grid = story.ownerDocument.createElement('div');
+      grid.className = name;
+      node.before(grid);
+      while (grid.nextElementSibling?.matches(selector)) grid.append(grid.nextElementSibling);
+    }
+  }
+
+  function floorKey(story, ctx, st, fallback) {
+    const floor = story.closest('[data-msg-index],[data-message-index],[data-chat-index],[data-message-id],[data-msg-id]');
+    const d = floor?.dataset || {};
+    const index = d.msgIndex ?? d.messageIndex ?? d.chatIndex;
+    return d.messageId ?? d.msgId ?? st?.chatHistory?.[index]?.id ?? index ?? ctx.floorKey ?? fallback;
+  }
+
+  function paint(ctx = {}) {
+    const doc = ctx.doc || root.document;
+    if (!doc) return;
+    if (!sessions.has(doc)) bind(doc);
+    sessions.set(doc, ctx);
+    if (root.P12_PROSE_V7_CSS) {
+      let style = doc.getElementById('p12-prose-v7-css');
+      if (!style) {
+        style = doc.createElement('style');
+        style.id = 'p12-prose-v7-css';
+        doc.head.append(style);
+      }
+      if (style.textContent !== root.P12_PROSE_V7_CSS) style.textContent = root.P12_PROSE_V7_CSS;
+    }
+    doc.getElementById('p12-v4-stylesheet')?.remove();
+    const prefs = stored('p12_s4b_prefs_v1');
+    const hub = root.P12InteractionHub;
+    const st = hub?.reconcile().st;
+    mergeStories(doc);
+    const stories = [...doc.querySelectorAll('.p12-story.wt-story')];
+    const counts = new Map();
+    for (const [i,story] of stories.entries()) {
+      const theme = prefs?.theme === 'night' ? 'night' : 'day';
+      const font = prefs?.proseFont === 'serif' ? 'serif' : 'sans';
+      if (story.dataset.theme !== theme) story.dataset.theme = theme;
+      if (story.dataset.proseFont !== font) story.dataset.proseFont = font;
+      const floor = scope(ctx, st) + ':m' + floorKey(story, ctx, st, i);
+      const people = present(story, i === stories.length - 1 ? ctx.state : null);
+      const pool = people.concat((ctx.state?.favor || []).map(person));
+      paragraphs(story);
+      story.querySelectorAll('.wt-scene-broadcast').forEach(el => scene(el, people, ctx));
+      story.querySelectorAll(':scope > p').forEach(el => dialogue(el, pool, ctx));
+      for (const meter of story.querySelectorAll('.wt-fighter meter:not([value])')) meter.value = parseInt(meter.textContent,10) || 0;
+      for (const host of story.querySelectorAll('.wt-news-brief,.wt-phone.wt-notif-stack,[data-p12-mini]')) {
+        const k = floor + ':' + host.dataset.p12Mini;
+        const index = counts.get(k) || 0;
+        counts.set(k, index + 1);
+        hydrate(host, ctx, floor, index);
+      }
+      for (const ph of story.querySelectorAll('[data-p12-want-av]')) {
+        const who = ph.dataset.p12WantAv;
+        const u = urlOf(ctx.avatarOf?.(who, '', 'head'));
+        if (u) {
+          const img = doc.createElement('img');
+          img.className = ph.dataset.p12AvCls || 'p12-dlg-avatar';
+          img.src = u;
+          img.alt = who;
+          ph.replaceWith(img);
         }
       }
-    }
-
-    // 4. <盲盒> 稀有度光球徽标自动点亮
-    var blindBoxes = doc.querySelectorAll('.v7-blindbox-card .wt-raw');
-    for (var bi = 0; bi < blindBoxes.length; bi++) {
-      var br = blindBoxes[bi];
-      if (br.dataset.p12Box === '1') continue;
-      br.dataset.p12Box = '1';
-      var bm = br.textContent.match(/(传说|珍稀|稀有|少见|常见)/);
-      if (bm) {
-        var orb = doc.createElement('div');
-        orb.className = 'v7-ssr-orb';
-        orb.textContent = '★ CAPSULE RARITY // ' + bm[1] + '!';
-        br.insertBefore(orb, br.firstChild);
+      for (const ph of story.querySelectorAll('[data-p12-want-spr]')) {
+        const sp = ph.dataset.p12WantSpr;
+        const u = urlOf(ctx.sprGet?.(sp));
+        if (u) {
+          const img = doc.createElement('img');
+          img.className = ph.dataset.p12SprCls || 'p12-dex-sprite';
+          img.src = u;
+          img.alt = sp;
+          ph.replaceWith(img);
+        }
       }
+      group(story, '.p12-dex-wrap', 'p12-dex-multi');
+      group(story, '.p12-ceremony,.p12-bounty-host', 'p12-cards-multi');
     }
-  };
+  }
 
   root.P12ProseV7 = { paint: paint, pickSceneArt: pickSceneArt };
-})(typeof window !== 'undefined' ? window : globalThis);
+  root.__p12S4BProseLocked = true;
+})(window);
 
+;
+window.__p12S4BProseLocked=true;
 ;
 // hook/instant-vars.js — 契约之城即时变量引擎（对标《晓之夜歌》vista-ui 即时结算架构）
 // 直接读写 RP-Hub 宿主的 uiTemplate (p12-current-status-v1) variableState 与 changeLog，
@@ -1251,6 +2371,13 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return [];
   }
 
+  function isOurTemplate(t) {
+    if (!t || typeof t !== 'object') return false;
+    if (t.id === TEMPLATE_ID || t.name === '契约之城 · 即时状态') return true;
+    var html = String(t.htmlTemplate || '');
+    return html.indexOf('data-p12-field=') >= 0 || html.indexOf('wt-terminal-root') >= 0;
+  }
+
   function findTemplate(st) {
     var lists = [
       st && st.activeUiTemplates,
@@ -1262,7 +2389,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       var arr = lists[i];
       if (!Array.isArray(arr)) continue;
       for (var j = 0; j < arr.length; j++) {
-        if (arr[j] && arr[j].id === TEMPLATE_ID) return arr[j];
+        if (isOurTemplate(arr[j])) return arr[j];
       }
     }
     return null;
@@ -1955,7 +3082,81 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return commit(st, patch, '野外探险实时同步（' + (payload['区域'] || '收获已入袋') + '）', { baseState: baseState });
   }
 
-  var api = {
+  // 盲盒零剧透拆封实时结算（严格校验费用/载荷 + 实例级防重扣款 + 入包/入队 + 支持一键回滚）
+  function openBlindBox(st, baseState, payload) {
+    if (!payload || typeof payload !== 'object') return { ok: false, reason: '无盲盒拆封载荷' };
+    if (getHostStatus(st).locked) return { ok: false, locked: true };
+
+    var settleId = String(payload.settleId || payload['结算ID'] || payload.boxId || payload.code || '').trim();
+    if (!settleId) return { ok: false, reason: '盲盒缺少唯一结算标识' };
+
+    var itemName = String(payload.item || payload['物品'] || '').trim();
+    var hasBeastArg = payload.beast !== undefined && payload.beast !== null && payload.beast !== false;
+    var beastObj = hasBeastArg && typeof payload.beast === 'object' ? payload.beast : null;
+    var beastSpecies = beastObj ? String(beastObj.species || beastObj['物种'] || beastObj.nick || beastObj['昵称'] || '').trim() : '';
+    if (hasBeastArg && !beastSpecies) return { ok: false, reason: '盲盒异兽载荷缺少物种名' };
+    if (!itemName && !beastSpecies) return { ok: false, reason: '盲盒未指定有效奖品' };
+    if (itemName && beastSpecies) return { ok: false, reason: '单次盲盒拆封不可同时发放物品与异兽' };
+
+    var qty = payload.qty == null ? 1 : Number(payload.qty);
+    if (!Number.isFinite(qty) || qty < 1 || Math.floor(qty) !== qty) {
+      return { ok: false, reason: '盲盒奖品数量非法' };
+    }
+
+    var cost = 0;
+    if (payload.free === true) {
+      cost = 0;
+    } else {
+      var rawCost = payload.cost !== undefined ? payload.cost : payload['费用'];
+      if (rawCost === undefined || rawCost === null || String(rawCost).trim() === '') {
+        return { ok: false, reason: '盲盒未提供有效费用' };
+      }
+      if (typeof rawCost === 'number') {
+        if (!Number.isFinite(rawCost) || rawCost < 0) return { ok: false, reason: '盲盒费用数值非法' };
+        cost = rawCost;
+      } else {
+        var cleanCost = String(rawCost).trim().replace(/^[¥￥]\s*/, '').replace(/,/g, '').replace(/\s*(?:联元|元)$/, '');
+        if (/^(?:免费|无|0)$/i.test(cleanCost)) cost = 0;
+        else if (!/^\d+(?:\.\d+)?$/.test(cleanCost)) return { ok: false, reason: '盲盒费用格式非法' };
+        else cost = Number(cleanCost);
+      }
+    }
+
+    var cur = workingState(st, baseState);
+    var lock = settlement(cur, 'box', { '结算ID': settleId });
+    if (lock.duplicate) return { ok: true, duplicate: true, summary: '该盲盒已拆封入账，无需重复扣款' };
+
+    var fundsNum = parseFundsNum(cur);
+    if (cost > 0 && fundsNum < cost) {
+      return { ok: false, reason: '余额不足：需要 ¥' + cost + '，当前 ¥' + fundsNum };
+    }
+    var patch = { _settledIds: lock.ids };
+    if (cost > 0) {
+      var newFundsNum = fundsNum - cost;
+      patch.fundsNum = newFundsNum;
+      patch.funds = formatFunds(newFundsNum, cur.funds);
+    }
+    if (beastObj) {
+      var team = Array.isArray(cur.team) ? clone(cur.team) : [];
+      var hasBall = payload.hasBall === true || payload.hasBall === 1 || payload.hasBall === 'true';
+      addPartner(cur, patch, team, beastObj, hasBall);
+    }
+    if (itemName) {
+      var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
+      var hit = bag.find(function (x) { return x && x.name === itemName; });
+      if (hit) {
+        var prevQty = (hit.qty != null && Number.isFinite(Number(hit.qty))) ? Number(hit.qty) : 1;
+        hit.qty = prevQty + qty;
+      } else {
+        bag.push({ name: itemName, qty: qty });
+      }
+      patch.bag = bag;
+    }
+    var label = '拆开盲盒 ' + (payload.code || settleId) + (cost > 0 ? '（-' + formatFunds(cost, cur.funds) + '）' : '') + ' → 获得「' + (itemName || beastSpecies) + (qty > 1 ? ' ×' + qty : '') + '」';
+    return commit(st, patch, label, { baseState: baseState });
+  }
+
+  var api = { workingState,
     TEMPLATE_ID: TEMPLATE_ID,
     SOURCE_TAG: SOURCE_TAG,
     SHOP_CATALOG: SHOP_CATALOG,
@@ -1982,7 +3183,9 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     setDifficulty: setDifficulty,
     syncBattleResult: syncBattleResult,
     syncWildResult: syncWildResult,
-    findTemplate: findTemplate
+    openBlindBox: openBlindBox,
+    findTemplate: findTemplate,
+    workingState: workingState
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -2719,7 +3922,8 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var VER = 'v0.8.0';
   if (window.__p12hook) return;
   var root = document.querySelector('#app');
-  var st = root && root._vnode && root._vnode.component && root._vnode.component.setupState;
+  var component = root && ((root._vnode && root._vnode.component) || (root.__vue_app__ && root.__vue_app__._instance) || root.__vueParentComponent);
+  var st = component && component.setupState;
   if (!st) return;
   var onCard = function () {
     var c = st.currentCharacter;
@@ -2765,16 +3969,19 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var H = window.__p12hook = { ver: VER, alive: true, log: [], cfg: cfg };
   var origFetch = window.fetch;
 
-  // ---------- 场景行 ----------
-  var SCENE_RE = /(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)\][ \t*]*/g;
+  // ---------- 场景行（兼容 5 槽与第 6 槽天气） ----------
+  var SCENE_RE = /(?:^|\n)[ \t*]*\[场景[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)[|｜]([^|｜\]\n]*)(?:[|｜]([^|｜\]\n]*))?\][ \t*]*/g;
   var parseScene = function (messages) {
     for (var i = messages.length - 1; i >= 0; i--) {
       var m = messages[i];
       if (m.role === 'system' || typeof m.content !== 'string') continue;
       var all = Array.from(msgBody(m).matchAll(SCENE_RE));
       if (all.length) {
-        var p = all[all.length - 1].slice(1).map(function (x) { return x.trim(); });
-        return { raw: '[场景|' + p.join('|') + ']', time: p[0], seg: p[1], chain: p[2].split('·'), type: p[3] };
+        var p = all[all.length - 1].slice(1).map(function (x) { return (x == null ? '' : x).trim(); });
+        var rawSlots = p[4] ? p.slice(0, 5) : p.slice(0, 4);
+        var scObj = { raw: '[场景|' + rawSlots.join('|') + ']', time: p[0], seg: p[1], chain: p[2].split('·'), type: p[3] };
+        if (p[4]) scObj.weather = p[4];
+        return scObj;
       }
     }
     return null;
@@ -3178,7 +4385,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   };
   var UI_STR = ['license', 'badges', 'rank', 'funds', 'injury', 'difficulty'];
   var UI_NUM = ['fundsNum', 'dexCount', 'moveDex'];
-  var UI_REC = ['徽章', '最高阶段', '招式图鉴', '结识', '足迹', '图鉴', '战绩'];
+  var UI_REC = ['徽章', '最高阶段', '招式图鉴', '结识', '足迹', '图鉴', '战绩', '羁绊信物'];
   var uiShape = function (f) {
     var out = {};
     if (Object.prototype.hasOwnProperty.call(f, 'name')) out.name = uiTxt(f.name);
@@ -3204,6 +4411,16 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
           if (!item.bottleneck || o.bottleneck === 'false' || o.bottleneck === '0') o.bottleneck = null;
           if (!o.nick && !o.species) return null;
         }
+        if (k === 'others' && (item.species || item.stage || item.hp != null || Array.isArray(item.moves))) {
+          Object.keys(UI_ITEM.team).forEach(function (n) {
+            if (item[n] === undefined) return;
+            var t = UI_ITEM.team[n], x = item[n];
+            o[n] = t === 'n' ? uiNum(x) : (t === 'l' ? uiLst(x) : uiTxt(x));
+          });
+          if (typeof item.hasBall === 'boolean') o.hasBall = item.hasBall;
+          if (o.hp != null && (o.hp < 0 || o.hp > 100)) o.hp = null;
+          if (!o.name) o.name = o.nick || o.species;
+        }
         if ((k === 'present' || k === 'others') && !o.name) return null;
         if (k === 'bag' && !o.name) return null;
         if (k === 'favor' && !o.who && !o.text) return null;
@@ -3226,6 +4443,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       if (sc === null) out.scene = null;
       else if (sc && typeof sc === 'object') {
         out.scene = { time: uiTxt(sc.time), slot: uiTxt(sc.slot), place: uiTxt(sc.place), type: uiTxt(sc.type),
+          weather: uiTxt(sc.weather),
           y: uiNum(sc.y), m: uiNum(sc.m), d: uiNum(sc.d), h: uiNum(sc.h) };
         // 年／月／日不成形就不给日历用，退回读场景行；时辰超出 0–23 的丢掉。
         if (!(out.scene.y > 0 && out.scene.m >= 1 && out.scene.m <= 12 && out.scene.d >= 1 && out.scene.d <= 31)) {
@@ -3324,14 +4542,15 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var sprNorm = function (v) {
     if (typeof v === 'string') return sprOkStr(v) ? v.trim() : null;
     if (!v || typeof v !== 'object') return null;
-    if (v.type === 'person') {
+    if (v.type === 'person' || v.kind === 'person' || (!v.type && (v.full || v.head))) {
       var p = { type: 'person' }, any = false;
       if (sprOkStr(v.full)) { p.full = v.full.trim(); any = true; }
       if (sprOkStr(v.head)) { p.head = v.head.trim(); any = true; }
       if (sprOkStr(v.creature)) { p.creature = v.creature.trim(); any = true; }
       else if (v.creature === true && p.full) { p.creature = p.full; }
       var al = Array.isArray(v.alias) ? v.alias : (typeof v.alias === 'string' ? [v.alias] : []);
-      p.alias = al.map(sprName).filter(Boolean);
+      p.alias = al.concat(Array.isArray(v.aliases) ? v.aliases : []).map(sprName).filter(Boolean);
+      if (v.gender) p.gender = v.gender;
       if (v.face && typeof v.face === 'object') p.face = { x: +v.face.x || 0, y: +v.face.y || 0, w: +v.face.w || 0 };
       return any ? p : null;
     }
@@ -3461,6 +4680,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     return ' style="background-image:url(\'' + esc(u) + '\')"';
   };
   H.sprites = {
+    items: function () { return SPR.map; },
     boot: sprBoot, refresh: sprRefresh, set: sprSet, get: sprGet, art: sprArt,
     personGet: personGet, genericGet: genericGet, hue: sprHue, hash: sprHash,
     isPerson: sprIsPerson, isGeneric: sprIsGeneric, ok: sprOk,
@@ -4795,9 +6015,9 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
 #p12hook .p12-pv .p12-pv-x:hover{background:var(--hot);color:#fff}
 
 /* 正文对白头像（挂消息 DOM 内） */
-.p12-dlg{display:inline-block;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:2px solid #1b2340;
+span.p12-dlg:not(.wt-story *){display:inline-block;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:2px solid #1b2340;
   background:#fff center/cover no-repeat;box-shadow:2px 2px 0 hsl(var(--hue,215) 75% 58%);vertical-align:-7px;margin-right:8px}
-.p12-dlg.is-empty{background:#eef8ff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:13px;font-weight:900;color:#5a6480}
+span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:13px;font-weight:900;color:#5a6480}
 .wt-battle-fold>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:#5a6480;padding:6px 0}
 .wt-battle-fold>summary::-webkit-details-marker{display:none}
 .wt-battle-fold>summary::marker{content:''}
@@ -4831,7 +6051,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
 /* === WT-v7 冰川白钛手环 CSS 结束 === */`;
   var css = document.createElement('style');
   css.id = 'p12hook-style';
-  css.textContent = MASTER_CSS + (window.P12_WRISTBAND_V3_CSS ? '\n' + window.P12_WRISTBAND_V3_CSS : '');
+  css.textContent = "#p12hook{display:none!important}" + MASTER_CSS + (window.P12_WRISTBAND_V3_CSS ? '\n' + window.P12_WRISTBAND_V3_CSS : '');
   document.head.appendChild(css);
 
   // ---------- 手环：根节点、表盘、抽屉 ----------
@@ -7053,6 +8273,52 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     H.proseV7 = { paint: prosePaint };
   }
 
+  // S4-B keeps the HUD DOM for integrations. Only mount on the latest status floor.
+  if (typeof H !== 'undefined' && H) { H.viewState = viewState; H.ledgerScope = function () { return ingScope; }; }
+  function syncTerminal() {
+    var iv = window.P12InstantVars;
+    if (!iv || !document.querySelectorAll) return;
+    var rows = document.querySelectorAll('[data-role="assistant"]');
+    var last = (st.chatHistory || []).filter(function (m) { return m && m.role === 'assistant'; }).pop();
+    var row = rows[rows.length - 1], old = document.getElementById('p12-s4b-fallback');
+    if (!row || !last || !/<status>[\s\S]*?<\/status>/i.test(last.content || '')) {
+      if (old) old.remove();
+      return;
+    }
+    var tpl = iv.findTemplate(st);
+    var inline = iv.getHostStatus(st).readyToWrite && tpl && /wt-terminal-root/.test(tpl.htmlTemplate);
+    var nativeFrame = row.querySelector('.ui-template-message-block-bottom:not(#p12-s4b-fallback) iframe');
+    if (nativeFrame) {
+      if (old) old.remove();
+      return;
+    }
+    var hostBox = row.querySelector('.message-content-wrapper') || row.querySelector('.msg-bubble-glass') || row;
+    if (old && old.parentNode === hostBox && old.dataset.mode === String(!!inline)) return;
+    if (old) old.remove();
+    var slot = document.createElement('div');
+    slot.id = 'p12-s4b-fallback';
+    slot.dataset.mode = String(!!inline);
+    slot.style.width = '100%';
+    slot.style.marginTop = '12px';
+    if (inline) {
+      slot.className = 'ui-template-message-block ui-template-message-block-bottom';
+      var frame = document.createElement('iframe');
+      frame.className = 'ui-template-iframe';
+      frame.style.display = 'none';
+      frame.style.width = '100%';
+      frame.style.border = '0';
+      frame.srcdoc = tpl.htmlTemplate;
+      slot.appendChild(frame);
+    } else {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '⚡ 一键开启 UI 模板';
+      button.onclick = function () { iv.enableUiTemplate(st); syncTerminal(); };
+      slot.appendChild(button);
+    }
+    hostBox.appendChild(slot);
+  }
+
   // ---------- 每 800ms 跑一次：换卡就卸载；否则读一次正文（回复没变时不重复解析） ----------
   var timer = setInterval(function () {
     if (!H.alive) return;
@@ -7063,18 +8329,21 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     try { rec = ingest(); } catch (e) { H.ingestErr = String(e && e.message || e); }
     try { batSync(); } catch (e) { H.battleErr = String(e && e.message || e); }
     uiPull(); // 没收到事件也能从 window.P12UiState 拉到最新一份
-    try { dialPaint(); } catch (e) { DLG.err = String(e && e.message || e); }
-    try { dexArt(); } catch (e) { DEXART.err = String(e && e.message || e); }
-    try { prosePaint(); } catch (e) { H.proseErr = String(e && e.message || e); }
-    try { blockArt(); } catch (e) { BLK.err = String(e && e.message || e); }
+    if (window.P12ProseV7 && typeof window.P12ProseV7.paint === 'function') {
+      try { prosePaint(); } catch (e) { H.proseErr = String(e && e.message || e); }
+    } else {
+      try { dialPaint(); } catch (e) { DLG.err = String(e && e.message || e); }
+      try { dexArt(); } catch (e) { DEXART.err = String(e && e.message || e); }
+      try { blockArt(); } catch (e) { BLK.err = String(e && e.message || e); }
+    }
     try { psRefresh(); } catch (e) { PSS.err = String(e && e.message || e); }
     try { H.battleFold.paint(); } catch (e) { BATFOLD.err = String(e && e.message || e); }
     try { wildPaint(); } catch (e) { H.wildErr = String(e && e.message || e); }
     if (window.P12WristbandV3) {
-      try { window.P12WristbandV3.syncLockBanner(document, st, render, v3Toast); } catch (e) {}
       if (window.P12WristbandV3.applyProseTier) { try { window.P12WristbandV3.applyProseTier(st); } catch (e) {} }
     }
     paintDial();
+    try { syncTerminal(); } catch (e) { H.terminalErr = String(e); }
     if (cfg.open && uiDirty) { uiDirty = false; render(); }
     if (cfg.open && rec && rec !== before) render();
   }, 800);
@@ -7094,6 +8363,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
     try { var pv7 = document.getElementById('p12-prose-v7-css'); if (pv7) pv7.remove(); } catch (e) {}
     try { var lb = document.getElementById('p12-ui-lock-banner'); if (lb) lb.remove(); } catch (e) {}
     try { var ts = document.getElementById('p12-toast'); if (ts) ts.remove(); } catch (e) {}
+    var fallback = document.getElementById('p12-s4b-fallback'); if (fallback) fallback.remove();
     el.remove(); css.remove();
     H.stoppedBy = why;
     delete window.__p12hook;
@@ -7102,11 +8372,14 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   try { batLoad(); batReady(); } catch (e) { H.battleErr = String(e && e.message || e); }
   try { sprBoot(); } catch (e) { SPR.err = String(e && e.message || e); }
   try { ingest(); } catch (e) { H.ingestErr = String(e && e.message || e); }
-  if (window.P12WristbandV3) { try { window.P12WristbandV3.syncLockBanner(document, st, render, v3Toast); } catch (e) {} }
+  try { syncTerminal(); } catch (e) { H.terminalErr = String(e); }
   render();
-  try { dialPaint(); } catch (e) { DLG.err = String(e && e.message || e); }
-  try { dexArt(); } catch (e) { DEXART.err = String(e && e.message || e); }
-  try { prosePaint(); } catch (e) { H.proseErr = String(e && e.message || e); }
+  if (window.P12ProseV7 && typeof window.P12ProseV7.paint === 'function') {
+    try { prosePaint(); } catch (e) { H.proseErr = String(e && e.message || e); }
+  } else {
+    try { dialPaint(); } catch (e) { DLG.err = String(e && e.message || e); }
+    try { dexArt(); } catch (e) { DEXART.err = String(e && e.message || e); }
+  }
   try { H.battleFold.paint(); } catch (e) { BATFOLD.err = String(e && e.message || e); }
   try { wildPaint(); } catch (e) { H.wildErr = String(e && e.message || e); }
 })();
