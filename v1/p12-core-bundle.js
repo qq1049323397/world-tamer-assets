@@ -1313,8 +1313,11 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     for (var i = 0; i < hist.length; i++) {
       var m = hist[i];
       if (!m || m.role !== 'assistant' || typeof m.content !== 'string') continue;
-      // 跳过第 0 楼开场白注册表单（避免把开场白介绍误认成换装）
-      var isOpening = aIdx === 0 && /wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(m.content) && !/<status>/i.test(m.content);
+      // 跳过第 0 楼开场白注册表单（兼容真实卡 <<<WT_OPENING>>> 与展开后的登记表）
+      var isOpening = aIdx === 0 && (
+        /<<<WT_OPENING>>>|wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(m.content)
+        || (!/<status>/i.test(m.content) && !/\[场景[|｜]/.test(m.content))
+      );
       var hitId = null;
       var src = 'carry';
       if (!isOpening) {
@@ -1341,8 +1344,10 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       aIdx++;
     }
 
-    // 若 UI 变量里已有最新一轮的 livePresentNote 且能精确命中，覆盖最新状态
-    if (livePresentNote) {
+    // 仅当 history 从未解析出任何明确衣着（status/prose）时，才允许 livePresentNote 兜底补位；
+    // 防止滞后的 UI 副模型拿上一楼旧 present.note 覆盖最新主模型刚写的 <status> 或续穿状态
+    var hasHistoryDecision = byAssistIdx.some(function (r) { return r.source === 'status' || r.source === 'prose'; });
+    if (livePresentNote && !hasHistoryDecision) {
       var liveHit = matchStatusNote(charObj, livePresentNote);
       if (liveHit) {
         cur = liveHit;
@@ -2462,10 +2467,10 @@ window.P12_ICONS = window.P12_ICONS || (() => {
         dateStr = ln;
         continue;
       }
-      const mastM = ln.match(/^【([^】]*(?:总览|早报|快讯|局势|播报|晨报)[^】]*)】\s*(.*)$/);
+      const mastM = ln.match(/^【([^】]*(?:总览|早报|快讯|局势|播报|晨报|简报|日报|新闻|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?)[^】]*)】\s*(.*)$/);
       if (mastM) {
         const inner = mastM[1].trim();
-        const dm = inner.match(/(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?(?:\s*[·•]\s*[^·•】]+)?)/);
+        const dm = inner.match(/(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?)/);
         if (dm && !dateStr) dateStr = dm[1].trim();
         const rest = (mastM[2] || '').trim() || inner.replace(dm ? dm[0] : '', '').replace(/^[·•\-\s]+|[·•\-\s]+$/g, '').trim();
         if (rest && !overviewStr) overviewStr = rest;
@@ -2513,7 +2518,10 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     }
     if (shot) { shot.hidden = true; shot.innerHTML = ''; }
     body.classList.add('is-text-only');
-    const summaryLine = overviewStr || (ctx?.state?.scene?.place ? `${String(ctx.state.scene.place).split(/[·›>]/).slice(0, 3).join('·')}${ctx?.state?.scene?.weather ? ' · ' + ctx.state.scene.weather : ''}` : '世界驯兽师联席新闻处早间同步');
+    const summaryPlace = ctx?.state?.scene?.place ? `${String(ctx.state.scene.place).split(/[·›>]/).slice(0, 3).join('·')}${ctx?.state?.scene?.weather ? ' · ' + ctx.state.scene.weather : ''}` : '';
+    const summaryLine = overviewStr
+      ? (overviewStr.length <= 8 && summaryPlace ? `${summaryPlace} · ${overviewStr}` : overviewStr)
+      : (summaryPlace || '世界驯兽师联席新闻处早间同步');
     body.querySelector('.wt-raw').insertAdjacentHTML('afterend', `
       <div class="news-sheet">
         <div class="news-dateline">
@@ -2632,7 +2640,11 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     const prefs = stored('p12_s4b_prefs_v1');
     const rPrefs = stored('p12_reading_prefs');
     const hub = root.P12InteractionHub;
-    const st = hub?.reconcile().st;
+    let st = hub?.reconcile?.()?.st;
+    if (!st) {
+      const appEl = doc.getElementById('app');
+      st = appEl?._vnode?.component?.setupState ?? appEl?.__vue_app__?._instance?.setupState ?? appEl?.__vueParentComponent?.setupState ?? null;
+    }
     mergeStories(doc);
     const stories = [...doc.querySelectorAll('.p12-story.wt-story')];
     const counts = new Map();
@@ -2643,7 +2655,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     const scaleStr = Number.isFinite(rawScale) && rawScale > 0
       ? (Math.max(70, Math.min(160, rawScale)) / 100).toFixed(2)
       : null;
-    // 预先算出真实剧情 assistant 楼层索引列表（跳过第 0 楼无状态栏开场白表单，便于每楼精准匹配当时着装）
+    // 预先算出真实剧情 assistant 楼层索引列表（跳过第 0 楼开场白 <<<WT_OPENING>>> / 无状态栏表单）
     const W = root.P12Wardrobe;
     const histArr = Array.isArray(st?.chatHistory) ? st.chatHistory : [];
     const storyAssistIndices = [];
@@ -2652,19 +2664,48 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       for (let hi = 0; hi < histArr.length; hi++) {
         const hm = histArr[hi];
         if (!hm || hm.role !== 'assistant' || typeof hm.content !== 'string') continue;
-        const isOpeningForm = aCnt === 0 && /wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(hm.content) && !/<status>/i.test(hm.content);
+        const isOpeningForm = aCnt === 0 && (
+          /<<<WT_OPENING>>>|wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(hm.content)
+          || (!/<status>/i.test(hm.content) && !/\[场景[|｜]/.test(hm.content))
+        );
         if (!isOpeningForm) storyAssistIndices.push({ assistIdx: aCnt, histIdx: hi, msgId: hm.id != null ? String(hm.id) : null });
         aCnt++;
       }
     }
     const readScopeCfg = () => {
       try {
+        const c0 = st?.currentCharacter;
+        const cid = c0?.uuid || c0?.name || 'card';
+        const brRaw = st?.currentStoryBranch || st?.storyRouteMap?.activeBranchId;
+        const br = (typeof brRaw === 'object' ? brRaw?.id : brRaw) || 'main';
         const sc = scope(ctx, st);
-        const raw = root.localStorage?.getItem('p12_hero_cfg:' + sc) || root.localStorage?.getItem('p12_hero_cfg:' + sc.replace('|', ':'));
-        return raw ? JSON.parse(raw) : {};
+        const candidates = [...new Set([
+          cid + '|' + br,
+          cid + ':' + br,
+          sc,
+          sc.replace(':', '|'),
+          sc.replace('|', ':')
+        ].filter(Boolean))];
+        let best = null, bestTs = -1;
+        for (const sk of candidates) {
+          const parsed = stored('p12_hero_cfg:' + sk);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            const ts = Number(parsed.updatedAt || 0);
+            if (!best || ts > bestTs) { best = parsed; bestTs = ts; }
+          }
+        }
+        return best || {};
       } catch { return {}; }
     };
     const scopeCfg = readScopeCfg();
+    const wardrobeTlCache = Object.create(null);
+    const timelineFor = (who) => {
+      const ch = W?.findChar?.(who);
+      if (!ch) return null;
+      if (!wardrobeTlCache[ch.id]) wardrobeTlCache[ch.id] = W.resolveTimeline(ch.id, histArr, '');
+      return wardrobeTlCache[ch.id];
+    };
+    const storyOffset = storyAssistIndices.length >= stories.length ? (storyAssistIndices.length - stories.length) : 0;
     for (const [i,story] of stories.entries()) {
       if (story.dataset.theme !== theme) story.dataset.theme = theme;
       if (story.dataset.proseFont !== font) story.dataset.proseFont = font;
@@ -2679,7 +2720,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       // 定位本 .p12-story 对应的聊天楼层信息（用于按楼层渲染塞蕾丝等角色当时穿的衣服）
       const domFloor = story.closest('[data-msg-index],[data-message-index],[data-chat-index],[data-message-id],[data-msg-id]');
       const fd = domFloor?.dataset || {};
-      const mappedRec = storyAssistIndices[i] || (storyAssistIndices.length ? storyAssistIndices[storyAssistIndices.length - 1] : null);
+      const mappedRec = storyAssistIndices[i + storyOffset] || (storyAssistIndices.length ? storyAssistIndices[storyAssistIndices.length - 1] : null);
       const floorOpts = {
         msgId: fd.messageId ?? fd.msgId ?? mappedRec?.msgId ?? null,
         histIdx: (fd.msgIndex ?? fd.messageIndex ?? fd.chatIndex) != null ? Number(fd.msgIndex ?? fd.messageIndex ?? fd.chatIndex) : (mappedRec?.histIdx ?? null),
@@ -2689,7 +2730,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
         ...ctx,
         avatarOf: (who, note, kind) => {
           if (W && W.findChar(who)) {
-            const eff = W.resolveEffective(who, kind || 'head', { history: histArr, cfg: scopeCfg, ...floorOpts });
+            const eff = W.resolveEffective(who, kind || 'head', { history: histArr, timeline: timelineFor(who), cfg: scopeCfg, ...floorOpts });
             if (eff && eff.url) return { url: eff.url, kind: 'person' };
           }
           return ctx.avatarOf?.(who, note, kind, floorOpts);
