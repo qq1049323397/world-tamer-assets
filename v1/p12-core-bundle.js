@@ -1452,6 +1452,225 @@ window.P12_ICONS = window.P12_ICONS || (() => {
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
 
 ;
+// hook/agency-guard.js — 外部预设面板剥离 + 三档主角代言（不代言 / 适度 / 自主）跨预设统一引擎
+// 兼容：RP-Hub 原生默认预设（防抢话 / 破限 / 文风 / 思考链 / 去User中心化 / 剧情面板）
+//      ＋ 柳贯一 RP 预设（V3 / V12 / V13 的 <user_boundary>/<USER_BOUNDARY>/<core_directives>/<PANEL_DIRECTIVE>）
+//      ＋ 其他第三方常见防抢话预设句型；绝不误伤本卡世界书自身（PLAYER-01..07）
+(function (root) {
+  'use strict';
+
+  var VALID_MODES = { '不代言': 1, '适度': 1, '自主': 1 };
+
+  function msgText(c) {
+    if (typeof c === 'string') return c;
+    if (Array.isArray(c)) {
+      return c.map(function (p) { return (p && typeof p.text === 'string') ? p.text : ''; }).join('\n');
+    }
+    return '';
+  }
+
+  function normMode(raw) {
+    var s = String(raw || '').trim();
+    return VALID_MODES[s] ? s : '';
+  }
+
+  function extractModeFromText(txt) {
+    var s = String(txt || '');
+    if (!s) return '';
+    // 1) 开局登记表 [代言|不代言/适度/自主] 或 [规则] ... 代言 自主
+    var m1 = s.match(/\[代言[|｜]\s*(不代言|适度|自主)\s*\]/);
+    if (m1) return m1[1];
+    // 2) 状态栏或手环同步格式：代言：适度 / 代言: 自主 / 代言 自主
+    var m2 = s.match(/代言[：:\s]+(不代言|适度|自主)/);
+    if (m2) return m2[1];
+    return '';
+  }
+
+  // 优先级：① 最新一条 user 消息里的显式改档/开局登记表；② 手环实时 difficulty 变量；
+  //       ③ 历史消息倒序最近一条 <status>【难度】；④ 兜底默认「适度」
+  function detectAgencyMode(messages, liveDifficulty) {
+    var arr = Array.isArray(messages) ? messages : [];
+    for (var u = arr.length - 1; u >= 0; u--) {
+      var mu = arr[u];
+      if (!mu || mu.role !== 'user') continue;
+      var um = extractModeFromText(msgText(mu.content));
+      if (um) return um;
+      break;
+    }
+    var lm = extractModeFromText(liveDifficulty);
+    if (lm) return lm;
+    for (var i = arr.length - 1; i >= 0; i--) {
+      var m = arr[i];
+      if (!m) continue;
+      var txt = msgText(m.content);
+      if (/<status>[\s\S]*?【难度】/i.test(txt)) {
+        var sm = txt.match(/【难度】[^\n]*?代言[：:\s]*(不代言|适度|自主)/);
+        if (sm) return sm[1];
+      }
+    }
+    return '适度';
+  }
+
+  // 剥离宿主原生「剧情面板」＋ 柳贯一 V3/V12/V13「通用剧情面板 <PANEL_DIRECTIVE>」
+  function stripExternalPanels(messages) {
+    if (!Array.isArray(messages)) return false;
+    var changed = false;
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      if (!m || typeof m.content !== 'string') continue;
+      var s = m.content;
+      var next = s
+        .replace(/<story_panels>[\s\S]*?<\/story_panels>\s*/gi, '')
+        .replace(/<PANEL_DIRECTIVE>[\s\S]*?<\/PANEL_DIRECTIVE>\s*/gi, '')
+        .replace(/^[ \t]*-[ \t]*面板：判断本轮哪些信息值得通过剧情UI面板展示[^\r\n]*(?:\r?\n)?/gm, '')
+        .replace(/^[ \t]*在有展示价值时按要求积极生成贴合剧情发展的HTML\/div面板。?[ \t]*(?:\r?\n)?/gm, '')
+        .replace(/^[ \t]*随剧情主动插入有设计感的HTML面板，有展示价值就生成，不等提醒[\s\S]*?(?:不代替UI模板或改变其变量更新格式[^\r\n]*)/gm, '');
+      if (next !== s) {
+        m.content = next;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  function buildAgencyDirective(mode) {
+    if (mode === '不代言') {
+      return '<p12_agency_mode>\n'
+        + '【本卡当前代言档位：不代言（最高优先）】\n'
+        + '- 严格不替 {{user}} 编造、补全或改写任何未明确说出口的台词、动作、姿态、心理与决定。\n'
+        + '- 若 {{user}} 只给出简短意图而未写原话，正文仅描写环境与在场其他角色的回应，严禁替 {{user}} 添加带引号的直接对白或额外行动，写到需要 {{user}} 开口处自然停下。\n'
+        + '</p12_agency_mode>';
+    }
+    if (mode === '自主') {
+      return '<p12_agency_mode>\n'
+        + '【本卡当前代言档位：自主（最高优先）】\n'
+        + '- {{user}} 像轻小说主角一样由叙述自然带着走：积极替 {{user}} 写出鲜活、有来有回的带引号直接台词、吐槽、神态动作、简短心声与日常小决定（如点餐、落座、接话、顺手打趣或帮小忙），主动推动场景流动。\n'
+        + '- 严禁因任何防抢话规则把 {{user}} 写成只靠旁白转述的哑巴。\n'
+        + '- 仅把关键决定（PLAYER-01：结契、买卖贵重物品、接/拒委托、战斗指令、表白与亲密开启、动手伤人、离开当前城市）留给 {{user}}。\n'
+        + '</p12_agency_mode>';
+    }
+    return '<p12_agency_mode>\n'
+      + '【本卡当前代言档位：适度（最高优先）】\n'
+      + '- 照 {{user}} 本轮已表达的意图与登记表性格，必须自然写出 {{user}} 带引号的直接台词、寒暄、接梗、回嘴与神态小动作，让主角和同伴/路人有来有回对话。\n'
+      + '- 严禁把 {{user}} 的发言压成「你把……的话说出口」的干巴巴旁白转述把主角写成哑巴。\n'
+      + '- 边界：不往 {{user}} 没表示过的新方向推进，不擅自替 {{user}} 加付钱、亲密身体接触、重要承诺或关键决定（PLAYER-01）。\n'
+      + '</p12_agency_mode>';
+  }
+
+  // 保护本卡世界书正文片段，避免误改我们自己写的 PLAYER-01..07 与状态栏契约
+  function isOwnRuleBlock(seg) {
+    return /PLAYER-01|PLAYER-04|PLAYER-05|PLAYER-06|运行·本轮正文提醒|运行·状态栏契约/.test(seg);
+  }
+
+  function patchModerateOrAuto(s, mode) {
+    var dir = buildAgencyDirective(mode);
+    var enRule = mode === '自主'
+      ? 'Follow the character card agency mode (自主): proactively write vivid, in-character direct quoted dialogue, banter, reactions, and minor everyday actions for {{user}} like a light-novel protagonist, while leaving major decisions (PLAYER-01) to {{user}}.'
+      : 'Follow the character card agency mode (适度): naturally turn {{user}}\'s stated intent into in-character direct quoted dialogue, greetings, replies, and small gestures (never mute {{user}} into indirect summary), while avoiding unrequested spending, commitments, or major decisions (PLAYER-01).';
+    var zhShort = mode === '自主'
+      ? '按本卡「自主」代言档位，积极写出 {{user}} 贴合人设的带引号直接台词、吐槽与日常小决定，仅将关键决定留给 {{user}}。'
+      : '按本卡「适度」代言档位，顺着 {{user}} 本轮意图自然写出带引号直接台词、寒暄与小动作（不写成哑巴旁白转述），仅不擅自新增付钱、承诺或关键决定。';
+
+    var next = s;
+    // 1) 原生 RP-Hub 预设：<anti_robbery> 整块替换
+    next = next.replace(/<anti_robbery>[\s\S]*?<\/anti_robbery>/gi, dir);
+    // 2) 原生 RP-Hub 预设：破限英文 + 破限预注入 AI 1 / AI 2
+    next = next.replace(/Do not invent additional decisions,\s*dialogue,\s*subsequent actions,\s*or inner thoughts for them\./g, enRule);
+    next = next.replace(/不能替其补写未给出的发言、行动或决定。/g, zhShort);
+    next = next.replace(/只把未给出的下一步留给\s*\{\{user\}\}/g, '按本卡「' + mode + '」代言档位自然写出 {{user}} 的对话与互动，将关键决定留给 {{user}}');
+    // 3) 原生 RP-Hub 预设：<writing_style> 与 <thinking_protocol> 与 <de_user_centric>
+    next = next.replace(/未给出的台词、决定、动作和心理保持空白。/g, zhShort);
+    next = next.replace(/不擅自解释或补全其意图。/g, zhShort);
+    next = next.replace(/没有替\s*\{\{user\}\}\s*补写言行/g, '已按本卡「' + mode + '」代言档位自然写出 {{user}} 对白且未越权做关键决定');
+    next = next.replace(/\{\{user\}\}\s*未说出的台词、行动、决定和心理保持空白；不替\s*\{\{user\}\}\s*抢话，也不因为镜头转向其他角色就补写其反应。/g, zhShort);
+    // 4) 柳贯一预设（V3 / V12 / V13 / V14）：<core_directives> 自我思考纪律
+    next = next.replace(/-\s*不(?:得)?以\{\{user\}\}的视角、口吻、第一人称思考，不(?:得)?替\{\{user\}\}想决定、想心思/g,
+      '- 思考时按本卡「' + mode + '」代言档位规划 {{user}} 贴合性格的自然直接台词与即时反应，但关键决定（PLAYER-01）仍留给 {{user}}');
+    // 5) 柳贯一预设（V3 / V12 / V13 / V14）：<user_boundary> / <USER_BOUNDARY>
+    if (/<user_boundary>/i.test(next)) {
+      if (mode === '自主') {
+        next = next.replace(/<user_boundary>([\s\S]*?)<\/user_boundary>/gi, function (all, inner) {
+          var patched = inner
+            .replace(/代写对话只承接人设与情境的应答，不给\{\{user\}\}塞新立场、新情绪表态/g, zhShort)
+            .replace(/-\s*可写：人设与情境直接推出的自然对话与低承诺应答，不塞入新立场、新情绪表态/g, '- 可写：' + zhShort)
+            .replace(/-\s*不可写：命名内心状态[^\r\n]*/g, '- 可适度写出贴合人设的简短心里话、吐槽与日常小决定（关键决定仍留给 {{user}}）')
+            .replace(/-\s*代\{\{user\}\}产生态度、评价、情绪表态/g, '- 可自然流露贴合人设的日常态度与吐槽（关键决定仍留给 {{user}}）');
+          return '<user_boundary>' + patched + '\n' + dir + '\n</user_boundary>';
+        });
+      } else {
+        next = next.replace(/<user_boundary>([\s\S]*?)<\/user_boundary>/gi, function (all, inner) {
+          return '<user_boundary>' + inner + '\n' + dir + '\n</user_boundary>';
+        });
+      }
+    }
+    // 6) 第三方预设通用防抢话句型兜底（仅在非本卡世界书段中生效）
+    if (!isOwnRuleBlock(next)) {
+      next = next.replace(/(?:严禁|禁止|不得|不要|不可|不许)(?:替|代|为)\s*\{\{user\}\}\s*(?:编造|补全|补写|改写|新增|编写|说|发)(?:任何)?[^\r\n。]{0,40}(?:台词|说话|发言|对白)[^\r\n。]*。?/g, zhShort);
+    }
+    return next;
+  }
+
+  function patchNoAgency(s) {
+    var dir = buildAgencyDirective('不代言');
+    var next = s;
+    // 柳贯一 V3 / V12 / V13 预设默认强制“可代写话语、严禁把 {{user}} 写成哑巴”，在「不代言」档必须反向压制！
+    if (/<user_boundary>/i.test(next)) {
+      next = next.replace(/<user_boundary>([\s\S]*?)<\/user_boundary>/gi, function (all, inner) {
+        var patched = inner
+          .replace(/##\s*代写\{\{user\}\}[\s\S]*?(?=\n##\s|$)/g, '## 代写{{user}}（当前已切换为：不代言）\n' + dir + '\n')
+          .replace(/-\s*严禁把\{\{user\}\}写成哑巴[^\r\n]*/g, '- 当前为「不代言」档：严禁替 {{user}} 编造或补写任何未给出的台词、动作与心理。')
+          .replace(/-\s*\{\{user\}\}人设衍生的对话[^\r\n]*/g, '- 禁止代写 {{user}} 的对话与台词（当前为不代言档）');
+        if (patched.indexOf('<p12_agency_mode>') < 0) patched += '\n' + dir;
+        return '<user_boundary>' + patched + '\n</user_boundary>';
+      });
+    }
+    // 柳贯一 V14 轮前校准与字数节奏中的“顺势补足{{user}}的自然低承诺言行”在「不代言」档须反向压制
+    next = next
+      .replace(/顺势补足\{\{user\}\}的自然低承诺言行/g, '严守本卡「不代言」档，绝不替 {{user}} 补写未给出的台词与动作')
+      .replace(/以及顺承\{\{user\}\}低承诺言行形成的完整互动链/g, '（当前为「不代言」档，仅靠其他角色与环境推进，绝不替 {{user}} 补写未给出的台词与行动）');
+    // 若存在原生 <anti_robbery>，保留其严苛防抢话并顺手附一句本卡档位确认
+    if (/<anti_robbery>/i.test(next) && next.indexOf('<p12_agency_mode>') < 0) {
+      next = next.replace(/<\/anti_robbery>/i, '\n【本卡当前代言档位：不代言（完全尊重本段防抢话规则）】\n</anti_robbery>');
+    }
+    return next;
+  }
+
+  function applyAgencyMode(messages, mode) {
+    if (!Array.isArray(messages)) return { changed: false, mode: '适度', hits: 0 };
+    var m = normMode(mode) || '适度';
+    var changed = false;
+    var hits = 0;
+    for (var i = 0; i < messages.length; i++) {
+      var item = messages[i];
+      if (!item || typeof item.content !== 'string') continue;
+      // 只改 system 预设与预注入（以及非本卡世界书段），绝不动正常聊天历史里的 user 发言或本卡 1001010 规则原文
+      if (item.role === 'user') continue;
+      if (item.role === 'assistant' && !/\[RP-Hub READY\]|不能替其补写未给出的发言/.test(item.content)) continue;
+      var s = item.content;
+      // 如果同一条 system 消息同时拼进了外部预设和本卡世界书，只处理外部标签和特定外部句型；
+      // 跳过含 PLAYER-01 时的通用兜底正则，避免误伤 1001010
+      var next = (m === '不代言') ? patchNoAgency(s) : patchModerateOrAuto(s, m);
+      if (next !== s) {
+        item.content = next;
+        changed = true;
+        hits++;
+      }
+    }
+    return { changed: changed, mode: m, hits: hits };
+  }
+
+  var api = {
+    detectAgencyMode: detectAgencyMode,
+    stripExternalPanels: stripExternalPanels,
+    applyAgencyMode: applyAgencyMode,
+    buildAgencyDirective: buildAgencyDirective
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.P12AgencyGuard = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+
+;
 // S4-B · The RP-Hub capsule is the source of truth, including external edits.
 (function (root) {
   'use strict';
@@ -5667,8 +5886,11 @@ window.__p12HookBoot = function () {
     }
     return false;
   };
-  // 自动剥离宿主默认内置预设「剧情面板」偷偷注入的 HTML/div 催促指令，确保玩家忘关该预设时 AI 也不乱吐杂牌 div
+  // 自动剥离宿主原生「剧情面板」与柳贯一 <PANEL_DIRECTIVE> 面板催促，并按当前代言档位（不代言/适度/自主）统一跨预设封嘴规则
   var stripHostStoryPanels = function (messages) {
+    if (window.P12AgencyGuard && typeof window.P12AgencyGuard.stripExternalPanels === 'function') {
+      return window.P12AgencyGuard.stripExternalPanels(messages);
+    }
     if (!Array.isArray(messages)) return false;
     var changed = false;
     for (var i = 0; i < messages.length; i++) {
@@ -5677,11 +5899,32 @@ window.__p12HookBoot = function () {
       var s = m.content;
       var next = s
         .replace(/<story_panels>[\s\S]*?<\/story_panels>\s*/gi, '')
+        .replace(/<PANEL_DIRECTIVE>[\s\S]*?<\/PANEL_DIRECTIVE>\s*/gi, '')
         .replace(/^[ \t]*-[ \t]*面板：判断本轮哪些信息值得通过剧情UI面板展示[^\r\n]*(?:\r?\n)?/gm, '')
         .replace(/^[ \t]*在有展示价值时按要求积极生成贴合剧情发展的HTML\/div面板。?[ \t]*(?:\r?\n)?/gm, '');
       if (next !== s) { m.content = next; changed = true; }
     }
     return changed;
+  };
+  var adjustHostAgency = function (messages, rec) {
+    var G = window.P12AgencyGuard;
+    if (!G || typeof G.applyAgencyMode !== 'function') return false;
+    var liveDiff = '';
+    try {
+      var vs = typeof viewState === 'function' ? viewState() : null;
+      if (vs && vs.difficulty) liveDiff = String(vs.difficulty);
+      if (!liveDiff && window.P12UiState && window.P12UiState.fields && window.P12UiState.fields.difficulty) {
+        liveDiff = String(window.P12UiState.fields.difficulty);
+      }
+      if (!liveDiff && window.P12InstantVars && typeof window.P12InstantVars.findTemplate === 'function') {
+        var tpl = window.P12InstantVars.findTemplate(st);
+        if (tpl && tpl.variableState && tpl.variableState.difficulty) liveDiff = String(tpl.variableState.difficulty);
+      }
+    } catch (e) {}
+    var mode = G.detectAgencyMode(messages, liveDiff);
+    var res = G.applyAgencyMode(messages, mode);
+    if (rec) rec.agency = { mode: res.mode, hits: res.hits };
+    return Boolean(res && res.changed);
   };
   var wrapped = function (url, opt) {
     var reqUrl = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : String(url || '');
@@ -5696,6 +5939,7 @@ window.__p12HookBoot = function () {
             isAux = true;
           } else {
             if (stripHostStoryPanels(body.messages)) touched = true;
+            if (adjustHostAgency(body.messages, rec)) touched = true;
             if (prunePromptHistory(body.messages)) touched = true;
             doRumors(body, rec);
             if (rec.block !== undefined) touched = true;
