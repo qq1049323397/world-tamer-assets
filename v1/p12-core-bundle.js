@@ -16,8 +16,6 @@ window.P12_SPRITE_DIRS={"360":"N","DeepSeek":"N","Kimi":"N","千问":"N","豆包
 ;
 window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, -apple-system, sans-serif;\n  --font-serif: \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Songti SC\", STSong, Georgia, serif;\n  --font-num: \"DIN Alternate\", \"Bahnschrift\", \"Segoe UI\", system-ui, sans-serif;\n  --font-mono: ui-monospace, \"Cascadia Code\", \"SF Mono\", Consolas, monospace;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);\n  font-family: var(--font-sans);\n}\n.p12-story, .p12-story *, .p12-story *::before, .p12-story *::after { box-sizing: border-box; }\n.p12-story [hidden] { display: none !important; }\n.p12-story .tabular { font-family: var(--font-num); font-variant-numeric: tabular-nums; }\n.p12-story .ico { flex: none; display: inline-block; vertical-align: middle; }\n.p12-story :where(button) { font: inherit; color: inherit; }\n.p12-story :where(button:disabled) { opacity: 0.45; cursor: not-allowed; }\n.p12-story :where(figure, p, h3) { margin: 0; }\n/* ==========================================================================\n   P12 正则美化样式（v0.4 升级版）：\n   1. 晴空冰蓝边晕 + 明净冰瓷白纸心（亮度舒适通透，支持无衬线/明朝切换）\n   2. 020 高定 15° 斜切实景微视窗场景顶栏 + 在场人物圆头像胶囊 + 2026 年份与天气\n   3. 030 三大正文符号（“对白”/「」 + *心理* + --- 分隔线）\n   4. 029 五阶进化图鉴原地 3D 翻卡 + 悬赏真撕票偏落动效\n   ========================================================================== */\n\n.p12-story {\n  --story-bg: linear-gradient(180deg, #F1F8FF 0%, #FAFDFF 14%, #FCFEFF 82%, #F3F9FF 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(125, 211, 252, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(148, 197, 248, 0.08), transparent 70%);\n  --story-card: #FFFFFF;\n  --story-card-2: #EEF5FC;\n  --story-navy: #16223C;\n  --story-navy-ink: #F2F7FD;\n  --story-ink: #1C2942;\n  --story-ink-2: #465B7D;\n  --story-ink-3: #687C9E;\n  --story-line: rgba(27, 49, 88, 0.14);\n  --story-line-strong: rgba(27, 49, 88, 0.25);\n  --story-accent: #0F9D8A;\n  --story-accent-ink: #07695B;\n  --story-accent-soft: rgba(15, 157, 138, 0.12);\n  --story-gold: #B9730B;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #128761;\n  --story-warn: #C2740B;\n  --story-danger: #C93545;\n  --story-odd: #6D46C9;\n  --story-bite: #FAFDFF;\n  --prose-font: var(--font-sans);\n\n  position: relative;\n  isolation: isolate;\n  container-type: inline-size;\n  container-name: story;\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  overflow-x: clip;\n  padding: clamp(16px, 3cqi, 30px);\n  border-radius: 16px;\n  background: var(--story-glow), var(--story-bg);\n  border: 1px solid rgba(56, 145, 218, 0.22);\n  box-shadow: 0 10px 28px -14px rgba(22, 48, 92, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.96);\n  color: var(--story-ink);\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(14px, 2.4cqi, 22px);\n}\n.p12-story > * { min-width: 0; max-width: 100%; }\n\n.p12-story[data-theme=\"night\"] {\n  --story-bg: linear-gradient(180deg, #131E36 0%, #0E172A 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(45, 212, 191, 0.08), transparent 70%);\n  --story-card: #182542;\n  --story-card-2: #203054;\n  --story-navy: #0B1221;\n  --story-navy-ink: #EEF4FC;\n  --story-ink: #EEF4FC;\n  --story-ink-2: #A6B8D6;\n  --story-ink-3: #7D93B8;\n  --story-line: rgba(148, 179, 224, 0.18);\n  --story-line-strong: rgba(148, 179, 224, 0.34);\n  --story-accent: #2DD4BF;\n  --story-accent-ink: #5EEAD4;\n  --story-accent-soft: rgba(45, 212, 191, 0.15);\n  --story-gold: #F4BE4A;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #34D399;\n  --story-warn: #FBBF24;\n  --story-danger: #F87171;\n  --story-odd: #A78BFA;\n  --story-bite: #111B31;\n  border-color: var(--story-line);\n  box-shadow: 0 16px 36px -14px rgba(3, 6, 14, 0.6), inset 0 1px 0 rgba(148, 179, 224, 0.12);\n}\n\n.p12-story[data-prose-font=\"serif\"] { --prose-font: var(--font-serif); }\n.p12-story[data-prose-font=\"kaiti\"] { --prose-font: \"Kaiti SC\", \"STKaiti\", \"KaiTi\", \"DFKai-SB\", serif; }\n.p12-story[data-prose-font=\"platform\"] { --prose-font: system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; }\n\n.p12-story[data-region=\"jp-tk\"] { --story-accent: #D63A49; --story-accent-ink: #A82230; --story-accent-soft: rgba(214, 58, 73, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"jp-tk\"] { --story-accent: #FB7185; --story-accent-ink: #FDA4AF; --story-accent-soft: rgba(251, 113, 133, 0.16); }\n.p12-story[data-region=\"ch-gv\"] { --story-accent: #1E7BD2; --story-accent-ink: #145B9E; --story-accent-soft: rgba(30, 123, 210, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"ch-gv\"] { --story-accent: #38BDF8; --story-accent-ink: #7DD3FC; --story-accent-soft: rgba(56, 189, 248, 0.16); }\n\n.p12-raw-block {\n  margin: 0;\n  padding: 12px 14px;\n  border-radius: 10px;\n  background: var(--story-navy);\n  color: #D9E5F7;\n  border: 1px dashed rgba(148, 179, 224, 0.35);\n  font: 400 12.5px/1.65 var(--font-mono);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n.p12-raw-tag {\n  display: inline-block;\n  margin-bottom: 6px;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: rgba(244, 190, 74, 0.18);\n  color: #F4BE4A;\n  font: 700 11px/1.2 var(--font-sans);\n}\n\n.p12-attr {\n  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px;\n  border-radius: 99px; font-size: 12px; font-weight: 700;\n  color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent);\n  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);\n}\n[data-theme=\"night\"] .p12-attr {\n  color: color-mix(in srgb, var(--tone) 68%, #fff);\n  background: color-mix(in srgb, var(--tone) 22%, transparent);\n}\n\n\n/* =========================================================================\n   020 · 高定赛事转播顶栏（15°斜切实景微视窗 + 完整年份天气 + 在场圆头像胶囊）\n   ========================================================================= */\n.wt-scene-broadcast {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(190px, 31cqi, 260px);\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-bottom: 2.5px solid var(--story-accent);\n  box-shadow: 0 8px 20px -10px rgba(22, 42, 82, 0.16);\n  overflow: hidden;\n  min-height: 78px;\n}\n\n.wt-sb-left {\n  padding: 11px 15px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 5px;\n  min-width: 0;\n}\n.wt-sb-badges {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-country-chip {\n  padding: 2px 10px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);\n}\n.wt-chip-soft {\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n\n.wt-sb-title,\n.markdown-body .p12-story.wt-story .wt-sb-title {\n  font-size: clamp(16px, 2.3cqi, 19.5px) !important;\n  font-weight: 800;\n  color: var(--story-ink);\n  line-height: 1.25;\n}\n\n.wt-sb-bottom {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 12px;\n}\n.wt-sb-crumb {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--story-ink-2);\n}\n.wt-sb-present {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-who-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px 2px 3px;\n  border-radius: 99px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink);\n}\n.wt-who-pill img {\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n}\n.wt-who-av-txt, .p12-dlg-avatar-txt {\n  display: inline-grid;\n  place-items: center;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #0EA5E9, #1D4ED8);\n  color: #FFFFFF;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.wt-who-av-txt { width: 19px; height: 19px; font-size: 11px; }\n.p12-dlg-avatar-txt { width: 34px; height: 34px; font-size: 14px; }\n.wt-sb-more { position: relative; }\n.wt-sb-more summary {\n  list-style: none;\n  cursor: pointer;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n}\n.wt-sb-more summary::-webkit-details-marker { display: none; }\n.wt-sb-more-pop {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 6px;\n}\n.wt-sb-citywin.is-ambient-win {\n  background: linear-gradient(145deg, #1E3A68 0%, #10203F 100%);\n}\n\n/* 右侧 15° 斜切城市实景微视窗（同高不占屏） */\n.wt-sb-citywin {\n  position: relative;\n  background-size: cover;\n  background-position: center;\n  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);\n  padding: 10px 13px 10px 28px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: flex-end;\n  text-align: right;\n  color: #FFFFFF;\n}\n.wt-sb-citywin::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 24px;\n  background: var(--story-accent);\n  clip-path: polygon(21px 0, 24px 0, 3px 100%, 0 100%);\n  z-index: 2;\n}\n.wt-sb-citywin-scrim {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(155deg, rgba(16, 26, 48, 0.34) 0%, rgba(12, 20, 40, 0.86) 100%);\n  z-index: 0;\n}\n.wt-sb-win-meta {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  justify-items: end;\n  gap: 4px;\n}\n.wt-win-tag {\n  font: 800 11px/1 var(--font-num);\n  letter-spacing: 0.08em;\n  color: rgba(255, 255, 255, 0.82);\n}\n.wt-win-date {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #FFFFFF;\n  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);\n}\n.wt-win-weather {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: rgba(15, 23, 42, 0.72);\n  border: 1px solid rgba(125, 211, 252, 0.45);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: #BAE6FD;\n}\n\n\n/* =========================================================================\n   030 · 正文纸面与完整 7 类正文符号（对白 / 淡雾心理 / 传音 / 重音 / 铭牌 / 书名 / 分隔线）\n   ========================================================================= */\n.p12-prose-wrap {\n  width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.p12-prose-wrap.has-cutin {\n  grid-template-columns: minmax(0, 1fr) clamp(148px, 23cqi, 200px);\n  gap: clamp(14px, 2.5cqi, 24px);\n  align-items: end;\n}\n\n.p12-prose-col {\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  margin-inline: 0;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(11px, 1.8cqi, 16px);\n  font-family: var(--prose-font);\n  overflow-wrap: anywhere;\n}\n.p12-prose-wrap.has-cutin .p12-prose-col { margin-inline: 0; }\n\n.p12-story > p, .p12-p,\n.markdown-body .p12-story.wt-story > p,\n.markdown-body .p12-story.wt-story .p12-p {\n  margin: 0;\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  font-weight: 400;\n  letter-spacing: 0.02em;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.p12-story > :is(ul, ol, blockquote),\n.markdown-body .p12-story.wt-story > :is(ul, ol, blockquote) {\n  width: 100%;\n  font-family: var(--prose-font);\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n}\n\n/* 符号 1：“...” / 「...」 对白轻润高亮 */\n.wt-quote {\n  color: var(--prose-quote-color, #0B4D7A);\n  background: rgba(14, 165, 233, 0.065);\n  font-weight: 600;\n  padding: 1px 3px;\n  border-radius: 4px;\n}\n[data-theme=\"night\"] .wt-quote {\n  color: var(--prose-quote-color, #8AD8FD);\n  background: rgba(56, 189, 248, 0.11);\n}\n\n/* 符号 2：*...* 二游淡雾思绪风心理独白（整行无框无引号 + 行内微雾） */\n.wt-thought,\n.markdown-body .p12-story.wt-story .wt-thought {\n  display: block;\n  position: relative;\n  margin: 4px 0;\n  padding: 9px clamp(14px, 2.4cqi, 22px);\n  border: 0;\n  border-radius: 0;\n  background: linear-gradient(90deg, transparent 0%, rgba(186, 224, 252, 0.22) 16%, rgba(186, 224, 252, 0.24) 84%, transparent 100%);\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  font-size: calc(clamp(15px, 1.9cqi, 17px) * var(--prose-scale, 1)) !important;\n  line-height: 1.84;\n  letter-spacing: 0.03em;\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n[data-theme=\"night\"] .wt-thought {\n  background: linear-gradient(90deg, transparent 0%, rgba(148, 184, 232, 0.11) 16%, rgba(148, 184, 232, 0.13) 84%, transparent 100%);\n  color: var(--prose-thought-color, #9FB5D6);\n}\n.wt-thought::before {\n  content: '∘◦';\n  display: inline-block;\n  margin-right: 8px;\n  font-style: normal;\n  font-weight: 600;\n  letter-spacing: 1px;\n  color: color-mix(in srgb, var(--story-accent) 64%, var(--story-ink-3));\n  opacity: 0.8;\n}\n.wt-thought-inline {\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: linear-gradient(90deg, transparent, rgba(186, 224, 252, 0.24) 16%, rgba(186, 224, 252, 0.24) 84%, transparent);\n}\n[data-theme=\"night\"] .wt-thought-inline {\n  color: var(--prose-thought-color, #9FB5D6);\n  background: linear-gradient(90deg, transparent, rgba(148, 184, 232, 0.14) 16%, rgba(148, 184, 232, 0.14) 84%, transparent);\n}\n\n/* 符号 3：『...』 传音 / 广播 / 嵌套转述 */\n.wt-echo {\n  color: #0E6E78;\n  font-weight: 500;\n  padding: 0 2px;\n  border-bottom: 1px dotted color-mix(in srgb, var(--story-accent) 55%, transparent);\n}\n[data-theme=\"night\"] .wt-echo {\n  color: #5EEAD4;\n  border-bottom-color: rgba(94, 234, 212, 0.45);\n}\n\n/* 符号 4：**...** 重要动作 / 招式 / 物件重音 */\n.wt-strong {\n  font-weight: 800;\n  color: #12264A;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.34) 72%);\n  padding: 0 2px;\n  border-radius: 2px;\n}\n[data-theme=\"night\"] .wt-strong {\n  font-weight: 800;\n  color: #F8FAFC;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.28) 72%);\n}\n\n/* 符号 5：【...】 牌匾 / 告示 / 铭牌微标 */\n.wt-plaque {\n  display: inline;\n  padding: 1px 5px;\n  margin: 0 1px;\n  border-radius: 4px;\n  background: rgba(22, 34, 60, 0.055);\n  border: 1px solid rgba(27, 49, 88, 0.14);\n  color: var(--prose-term-color, #243A61);\n  font-size: 0.92em;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n[data-theme=\"night\"] .wt-plaque {\n  background: rgba(148, 179, 224, 0.12);\n  border-color: rgba(148, 179, 224, 0.24);\n  color: var(--prose-term-color, #DCE9FC);\n}\n\n/* 符号 6：《...》 书名 / 报道 / 官方文件 */\n.wt-title {\n  color: var(--prose-term-color, #1D5587);\n  font-weight: 600;\n  letter-spacing: 0.015em;\n  text-decoration: underline dotted rgba(29, 85, 135, 0.36);\n  text-underline-offset: 4px;\n}\n[data-theme=\"night\"] .wt-title {\n  color: #93C5FD;\n  text-decoration-color: rgba(147, 197, 253, 0.42);\n}\n\n/* 符号 7：--- 段落分隔线 */\n.wt-break {\n  position: relative;\n  border: 0;\n  height: 14px;\n  margin: 4px 0;\n  background: linear-gradient(90deg, transparent 5%, var(--story-line-strong) 50%, transparent 95%) center / 100% 1px no-repeat;\n}\n.wt-break::after {\n  content: '◆';\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  padding: 0 8px;\n  font-size: 11px;\n  color: var(--story-accent);\n  background: #FBFEFF;\n}\n[data-theme=\"night\"] .wt-break::after {\n  background: #101A2F;\n}\n\n.p12-dlg,\n.p12-story .p12-dlg {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 4px 13px;\n  align-items: start;\n  padding: 2px 0;\n  width: 100%;\n  height: auto;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  box-shadow: none;\n  vertical-align: baseline;\n  margin-right: 0;\n}\n.p12-dlg > div { min-width: 0; }\n.p12-dlg-avatar {\n  width: clamp(36px, 4.8cqi, 42px);\n  height: clamp(36px, 4.8cqi, 42px);\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  border: 2px solid #FFFFFF;\n  box-shadow: 0 2px 10px color-mix(in srgb, var(--story-accent) 28%, transparent);\n  margin-top: 2px;\n}\n.p12-dlg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }\n.p12-dlg-head strong,\n.markdown-body .p12-story.wt-story .p12-dlg-head strong { font-size: calc(clamp(14px, 1.6cqi, 15px) * var(--prose-scale, 1)) !important; font-weight: 800; color: var(--story-accent-ink); }\n.p12-dlg-head span,\n.markdown-body .p12-story.wt-story .p12-dlg-head span { font-size: calc(clamp(12px, 1.35cqi, 13px) * var(--prose-scale, 1)) !important; color: var(--story-ink-3); }\n.p12-dlg-text,\n.markdown-body .p12-story.wt-story .p12-dlg-text { margin: 0; font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important; line-height: 1.88; color: var(--prose-text-color, var(--story-ink)); overflow-wrap: anywhere; word-break: break-word; }\n\n.p12-cutin { display: flex; flex-direction: column; align-items: center; pointer-events: none; margin-bottom: -6px; }\n.p12-cutin img {\n  width: 100%; height: clamp(220px, 32cqi, 290px); object-fit: contain; object-position: bottom center;\n  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.24));\n  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n}\n.p12-cutin-tag {\n  margin-top: -10px; padding: 3px 10px; border-radius: 99px;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 11.5px; font-weight: 700;\n}\n\n\n/* =========================================================================\n   029-A · 异兽图鉴收藏卡（五阶进化体分色特效 + 真原地 3D 翻卡）\n   ========================================================================= */\n.p12-dex-wrap { display: grid; justify-items: center; gap: 14px; padding-top: 34px; }\n.p12-dex-scene { width: 100%; max-width: min(440px, 100%); perspective: 1200px; }\n.p12-dex-card { position: relative; transform-style: preserve-3d; transition: transform 580ms var(--ease-snap); cursor: pointer; }\n.p12-dex-card.is-flipped { transform: rotateY(180deg); }\n\n.p12-dex-face {\n  position: relative;\n  backface-visibility: hidden;\n  -webkit-backface-visibility: hidden;\n  border-radius: 18px;\n  padding: 14px clamp(18px, 4cqi, 24px) clamp(16px, 3.5cqi, 22px);\n  background: var(--story-card);\n  border: 2px solid var(--evo-border, var(--story-line-strong));\n  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22);\n}\n.p12-dex-back {\n  position: absolute; inset: 0; transform: rotateY(180deg);\n  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 4cqi, 26px);\n}\n\n.p12-dex-card[data-stage=\"stage1\"] { --evo-border: #38BDF8; --evo-tint: rgba(56, 189, 248, 0.14); --evo-tag-bg: #0284C7; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage2\"] { --evo-border: #10B981; --evo-tint: rgba(16, 185, 129, 0.15); --evo-tag-bg: #0D9488; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] { --evo-border: #2563EB; --evo-tint: rgba(37, 99, 235, 0.16); --evo-tag-bg: #1D4ED8; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-face { box-shadow: 0 18px 38px -12px rgba(37, 99, 235, 0.30); }\n.p12-dex-card[data-stage=\"stage4\"] { --evo-border: #7C3AED; --evo-tint: rgba(124, 58, 237, 0.18); --evo-tag-bg: #6D28D9; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-face {\n  background: linear-gradient(150deg, var(--story-card) 0%, color-mix(in srgb, #7C3AED 12%, var(--story-card)) 100%);\n  box-shadow: 0 20px 42px -12px rgba(109, 40, 217, 0.34);\n}\n.p12-dex-card[data-stage=\"stage5\"] { --evo-border: #D98A15; --evo-tint: rgba(244, 190, 74, 0.22); --evo-tag-bg: #F4BE4A; --evo-tag-ink: #1C1303; }\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-face {\n  background: linear-gradient(148deg, var(--story-card) 0%, color-mix(in srgb, #F4BE4A 18%, var(--story-card)) 100%);\n  box-shadow: 0 22px 48px -10px rgba(217, 138, 21, 0.38);\n}\n\n.p12-dex-foil {\n  position: absolute; inset: 0; border-radius: 16px; pointer-events: none; opacity: 0;\n  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), color-mix(in srgb, var(--evo-border, #38BDF8) 26%, transparent) 44%, transparent 72%);\n  transition: opacity 220ms var(--ease-out);\n}\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-foil { opacity: 0.45; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-foil,\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-foil { opacity: 0.85; }\n\n.p12-dex-window {\n  position: relative; height: clamp(160px, 32cqi, 206px); margin-bottom: 14px; border-radius: 13px;\n  background: radial-gradient(circle at 50% 60%, var(--evo-tint, rgba(56, 189, 248, 0.16)) 0%, var(--story-card-2) 80%);\n  border: 1px solid var(--story-line); display: flex; align-items: flex-end; justify-content: center; overflow: visible;\n}\n.p12-dex-rings {\n  position: absolute; inset: 0; border-radius: 12px;\n  background-image: radial-gradient(circle at 50% 54%, transparent 38%, var(--story-line) 38.5%, transparent 39.2%), radial-gradient(circle at 50% 54%, transparent 62%, var(--story-line) 62.5%, transparent 63.2%);\n  opacity: 0.6; pointer-events: none;\n}\n.p12-dex-sprite {\n  position: relative; z-index: 2; height: clamp(172px, 34cqi, 224px); width: auto; max-width: 86%;\n  object-fit: contain; margin-top: -36px; margin-bottom: 6px;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); transition: transform 260ms var(--ease-out);\n}\n.p12-dex-placeholder {\n  position: relative; z-index: 2; align-self: center; display: grid; justify-items: center; gap: 6px;\n  padding: 14px 20px; border-radius: 14px; border: 1.5px dashed var(--evo-border, #38BDF8);\n  background: color-mix(in srgb, var(--evo-tint, rgba(56,189,248,.14)) 55%, transparent);\n  color: var(--story-ink);\n}\n.p12-dex-placeholder strong { font-size: 26px; letter-spacing: .08em; }\n.p12-dex-placeholder span { font-size: 11.5px; color: var(--story-ink-2); }\n.p12-dex-card:hover .p12-dex-sprite { transform: translateY(-4px) scale(1.03); }\n\n.p12-dex-stage-badge {\n  position: absolute; left: 10px; top: 10px; z-index: 3; padding: 3px 11px; border-radius: 6px;\n  font-size: 12px; font-weight: 800; background: var(--evo-tag-bg); color: var(--evo-tag-ink);\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n}\n.p12-dex-no { position: absolute; right: 12px; top: 12px; z-index: 3; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--story-ink-2); }\n.p12-dex-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }\n.p12-dex-name { margin: 0; font-size: clamp(21px, 4cqi, 26px); font-weight: 800; color: var(--story-ink); }\n.p12-dex-stars { font-size: 12.5px; font-weight: 800; color: var(--evo-border); }\n.p12-dex-attrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.p12-dex-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--story-ink-2); }\n.p12-dex-foot {\n  margin-top: 13px; padding-top: 9px; border-top: 1px dashed var(--story-line-strong);\n  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--story-ink-3);\n}\n.dex-back-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--story-line); }\n.dex-back-grid { display: grid; gap: 12px; margin: 14px 0; max-height: 220px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }\n.p12-dex-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-cards-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-dex-multi .p12-dex-wrap, .p12-cards-multi > * { min-width: 0; max-width: 100%; }\n.wt-fold-more summary {\n  list-style: none;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  border-radius: 99px;\n  font-size: 12px;\n  font-weight: 700;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line-strong);\n  color: var(--story-ink);\n}\n.wt-fold-more summary::-webkit-details-marker { display: none; }\n.wt-fold-more.is-dark summary {\n  background: rgba(167, 139, 250, 0.16);\n  border-color: rgba(167, 139, 250, 0.45);\n  color: #E9D5FF;\n}\n.wt-digest-chat-btn {\n  padding: 3px 10px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n  font-size: 11.5px;\n  font-weight: 700;\n  cursor: pointer;\n}\n.dex-spec span { display: block; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.dex-spec strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--story-ink); }\n.p12-flip-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 99px;\n  border: 1px solid var(--story-line-strong); background: var(--story-card); color: var(--story-ink);\n  font-size: 12.5px; font-weight: 700; cursor: pointer;\n}\n.p12-flip-btn:hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n\n\n/* =========================================================================\n   029-B · 协会悬赏票据（冷蓝陶瓷主券 × 藏青鎏金副券 · 真实撕票偏落动效）\n   ========================================================================= */\n.p12-ticket {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 208px;\n  border-radius: 14px;\n  overflow: visible;\n}\n.ticket-main {\n  position: relative;\n  padding: clamp(16px, 3cqi, 24px);\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-right: 0;\n  border-radius: 14px 0 0 14px;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.22);\n  display: grid;\n  gap: 9px;\n  align-content: start;\n}\n.ticket-code-row { display: flex; flex-wrap: wrap; gap: 6px 10px; padding-right: 76px; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.ticket-title { margin: 0; padding-right: 64px; font-size: clamp(17px, 2.6cqi, 21px); font-weight: 800; line-height: 1.32; color: var(--story-ink); }\n.ticket-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-right: 114px; margin-top: 2px; font-size: 12.5px; color: var(--story-ink-2); }\n.ticket-fact { display: inline-flex; align-items: center; gap: 5px; }\n\n.risk-rubber {\n  position: absolute; right: 16px; top: 15px; padding: 3px 9px; border: 2px solid var(--tone); border-radius: 5px;\n  font-size: 12px; font-weight: 800; color: var(--tone); transform: rotate(-7deg);\n  background: color-mix(in srgb, var(--tone) 9%, transparent);\n}\n\n.ticket-stub {\n  position: relative;\n  padding: clamp(16px, 2.8cqi, 22px);\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  border: 1px solid var(--story-line-strong);\n  border-left: 1.5px dashed rgba(148, 179, 224, 0.45);\n  border-radius: 0 14px 14px 0;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.26);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 14px;\n  text-align: right;\n  transition: transform 380ms var(--ease-snap), opacity 320ms var(--ease-out), filter 320ms var(--ease-out);\n  transform-origin: top left;\n}\n/* 撕票动画：点击接取后右侧副券沿着虚线咔嚓撕开偏落，同时预留安全底距防遮挡 */\n.p12-ticket.is-torn { margin-bottom: 24px; }\n.p12-ticket.is-torn .ticket-stub {\n  transform: translate(18px, 12px) rotate(6deg);\n  opacity: 0.42;\n  filter: grayscale(0.45);\n}\n.ticket-stub::before, .ticket-stub::after {\n  content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%;\n  background: var(--story-bite); border: 1px solid var(--story-line-strong);\n}\n.ticket-stub::before { top: -9px; }\n.ticket-stub::after { bottom: -9px; }\n\n.stub-label { font-size: 11.5px; font-weight: 600; color: #9FB2D2; }\n.stub-bounty { font-size: clamp(26px, 4cqi, 33px); font-weight: 800; line-height: 1.05; color: #F4BE4A; }\n.stub-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 8px; border: 0;\n  background: var(--story-accent); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer;\n}\n[data-theme=\"night\"] .stub-btn { color: #071320; }\n\n.ticket-seal-overlay {\n  position: absolute; right: 16px; bottom: 13px; padding: 3px 11px; border: 2px solid var(--story-ok);\n  border-radius: 5px; color: var(--story-ok); font-size: 12.5px; font-weight: 800; transform: rotate(-8deg);\n  background: color-mix(in srgb, var(--story-card) 92%, transparent); pointer-events: none;\n  animation: stamp-drop 220ms var(--ease-out);\n}\n@keyframes stamp-drop { from { transform: rotate(-8deg) scale(1.24); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }\n\n.p12-reset-wrap {\n  text-align: right;\n  margin-top: 8px;\n  position: relative;\n  z-index: 2;\n}\n.p12-reset-tear {\n  padding: 4px 10px;\n  border-radius: 6px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card);\n  color: var(--story-ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n\n/* =========================================================================\n   028 · 行动选项（冰蓝×深藏青撞色 · 纯彩色序号 · 纯净行动文字多点换行）\n   ========================================================================= */\n.p12-opt-box { display: grid; gap: 9px; }\n.opt-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }\n.opt-hd strong { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--story-ink); }\n.opt-hd span { font-size: 11.5px; color: var(--story-ink-2); }\n\n.p12-opt {\n  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 12px 15px 12px 16px; border-radius: 10px; background: var(--story-card); border: 1px solid var(--story-line-strong);\n  box-shadow: inset 3.5px 0 0 var(--tone);\n  text-align: left; cursor: pointer;\n  transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;\n}\n.p12-opt:active { transform: scale(0.992); }\n@media (hover: hover) and (pointer: fine) {\n  .p12-opt:hover { background: var(--story-navy); border-color: var(--story-navy); color: var(--story-navy-ink); transform: translateX(4px); }\n  .p12-opt:hover .opt-text { color: var(--story-navy-ink); }\n}\n.opt-num {\n  width: 34px; height: 26px; display: inline-grid; place-items: center; flex-shrink: 0;\n  border-radius: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;\n  color: #FFFFFF; background: var(--tone);\n  box-shadow: 0 2px 6px color-mix(in srgb, var(--tone) 32%, transparent);\n}\n.opt-text { font-size: clamp(13.5px, 1.7cqi, 14.5px); font-weight: 600; line-height: 1.5; color: var(--story-ink); }\n\n\n/* =========================================================================\n   029-C · 进化共鸣 / 星轨缔约仪式\n   ========================================================================= */\n.p12-ceremony { display: grid; justify-items: center; }\n.evo-card, .bond-card {\n  position: relative;\n  width: 100%; max-width: min(440px, 100%); border-radius: 18px; padding: clamp(20px, 4cqi, 28px);\n  background: var(--story-card); border: 1.5px solid var(--story-line-strong);\n  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.24);\n  display: grid; justify-items: center; text-align: center; gap: 14px; overflow: hidden;\n}\n.evo-card {\n  max-width: min(580px, 100%);\n  border-color: color-mix(in srgb, var(--story-gold) 70%, transparent);\n  background: linear-gradient(155deg, var(--story-card) 0%, color-mix(in srgb, var(--story-gold) 14%, var(--story-card)) 100%);\n}\n.box-tag { position: relative; z-index: 4; padding: 4px 12px; border-radius: 99px; background: var(--story-navy); color: var(--story-navy-ink); font-size: 12px; font-weight: 800; }\n\n.p12-starburst { position: absolute; width: clamp(164px, 32cqi, 204px); height: clamp(164px, 32cqi, 204px); color: var(--story-accent); animation: slow-spin 18s linear infinite; }\n.evo-card .p12-starburst { color: var(--story-gold); }\n@keyframes slow-spin { to { transform: rotate(360deg); } }\n\n.ceremony-sprite {\n  position: relative; z-index: 2; max-height: clamp(148px, 30cqi, 194px); width: auto; max-width: 82%; object-fit: contain;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); animation: pop-in 300ms var(--ease-out);\n}\n@keyframes pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }\n\n.ceremony-btn {\n  position: relative; z-index: 4;\n  display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 99px; border: 0;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 13px; font-weight: 700; cursor: pointer;\n  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);\n}\n.ceremony-btn:disabled { opacity: 0.72; cursor: wait; }\n@media (hover: hover) and (pointer: fine) {\n  .ceremony-btn:not(:disabled):hover { background: var(--story-accent); color: #fff; transform: translateY(-1px); }\n}\n.ceremony-chip {\n  display: inline-flex; align-items: center; gap: 5px;\n  padding: 4px 12px; border-radius: 99px; background: var(--story-card-2); border: 1px solid var(--story-line);\n  font-size: 12px; font-weight: 700; color: var(--story-ink-2);\n}\n\n.evo-duel { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }\n.evo-node { display: grid; justify-items: center; gap: 6px; }\n.evo-from { height: 84px; width: auto; object-fit: contain; opacity: 0.7; filter: grayscale(0.35); }\n.evo-to-wrap { position: relative; display: grid; place-items: center; }\n.evo-to { position: relative; z-index: 2; height: clamp(130px, 26cqi, 178px); width: auto; object-fit: contain; }\n.evo-arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--story-navy); color: #F4BE4A; }\n\n/* 契约成立 · 星轨缔约公证卡 */\n.bond-card {\n  gap: 12px;\n  border-color: color-mix(in srgb, var(--story-accent) 44%, var(--story-gold) 28%);\n  background:\n    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--story-accent) 13%, transparent), transparent 46%),\n    radial-gradient(circle at 84% 88%, color-mix(in srgb, var(--story-gold) 15%, transparent), transparent 48%),\n    var(--story-card);\n}\n.bond-corner {\n  position: absolute; width: 14px; height: 14px; pointer-events: none;\n  border-color: color-mix(in srgb, var(--story-gold) 68%, var(--story-accent)); border-style: solid; border-width: 0;\n}\n.bc-tl { top: 10px; left: 10px; border-top-width: 1.5px; border-left-width: 1.5px; border-radius: 4px 0 0 0; }\n.bc-tr { top: 10px; right: 10px; border-top-width: 1.5px; border-right-width: 1.5px; border-radius: 0 4px 0 0; }\n.bc-bl { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-radius: 0 0 0 4px; }\n.bc-br { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-radius: 0 0 4px 0; }\n\n.bond-eyebrow {\n  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;\n  padding-bottom: 8px; border-bottom: 1px dashed var(--story-line);\n  font: 800 11px/1.2 var(--font-num); letter-spacing: 0.1em; color: var(--story-ink-3);\n}\n.bond-stamp {\n  display: inline-flex; align-items: center; gap: 6px; padding: 5px 15px;\n  border: 1.5px solid var(--story-accent); border-radius: 99px;\n  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--story-accent) 14%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--story-accent) 45%, transparent);\n  background: color-mix(in srgb, var(--story-accent-soft) 72%, var(--story-card));\n  font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--story-accent-ink);\n  animation: bond-stamp-in 420ms var(--ease-out) both;\n}\n@keyframes bond-stamp-in {\n  0% { transform: scale(1.22); opacity: 0; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n.p12-bond-visual { position: relative; width: 100%; height: 192px; display: grid; place-items: center; }\n.bond-aura {\n  position: absolute; width: 152px; height: 152px; border-radius: 50%; pointer-events: none;\n  background: radial-gradient(circle, color-mix(in srgb, var(--story-accent) 28%, transparent) 0%, color-mix(in srgb, var(--story-gold) 18%, transparent) 48%, transparent 72%);\n}\n.p12-bond-svg { position: absolute; width: 184px; height: 184px; color: var(--story-accent); pointer-events: none; }\n.bond-orbit-outer { transform-origin: 92px 92px; animation: slow-spin 28s linear infinite; }\n.bond-orbit-inner { transform-origin: 92px 92px; animation: slow-spin 20s linear infinite reverse; }\n.bond-sprite { animation: bond-float 4.2s ease-in-out infinite; }\n@keyframes bond-float {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-4px); }\n}\n\n.bond-sparks { position: absolute; inset: 0; pointer-events: none; }\n.bond-sparks i {\n  position: absolute; width: 8px; height: 8px; background: var(--story-gold-bright);\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  animation: bond-twinkle 2.4s ease-in-out var(--d, 0s) infinite;\n}\n.bond-sparks i:nth-child(1) { top: 18px; left: 22%; --d: 0s; }\n.bond-sparks i:nth-child(2) { top: 26px; right: 20%; --d: 0.6s; background: var(--story-accent); }\n.bond-sparks i:nth-child(3) { bottom: 24px; left: 20%; --d: 1.1s; background: var(--story-accent); }\n.bond-sparks i:nth-child(4) { bottom: 20px; right: 24%; --d: 1.7s; }\n@keyframes bond-twinkle {\n  0%, 100% { opacity: 0.25; transform: scale(0.75); }\n  50% { opacity: 0.95; transform: scale(1.18); }\n}\n\n.bond-name-block { width: 100%; display: grid; gap: 3px; }\n.bond-name-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }\n.bond-name-row strong { font-size: 23px; font-weight: 800; color: var(--story-ink); letter-spacing: 0.04em; }\n.bond-line { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--story-gold) 65%, var(--story-accent)), transparent); }\n.bond-stage-sub { font-size: 12px; font-weight: 600; color: var(--story-ink-2); }\n\n.bond-meter-wrap {\n  width: min(300px, 100%); display: grid; gap: 6px; padding: 9px 13px; border-radius: 10px;\n  background: var(--story-card-2); border: 1px solid var(--story-line);\n}\n.bond-meter-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--story-ink-2); }\n.bond-meter-hd strong { font-size: 14px; font-weight: 800; color: var(--story-accent-ink); }\n.bond-meter { height: 7px; border-radius: 99px; background: rgba(148, 179, 224, 0.22); overflow: hidden; }\n.bond-meter-fill {\n  height: 100%; width: var(--pct, 82%); border-radius: 99px; transform-origin: left center;\n  background: linear-gradient(90deg, var(--story-accent), var(--story-gold-bright));\n  animation: meter-fill 680ms var(--ease-out) both;\n}\n@keyframes meter-fill { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }\n.bond-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-starburst, .bond-orbit-outer, .bond-orbit-inner, .bond-sprite, .bond-sparks i { animation: none !important; }\n  .bond-stamp, .bond-meter-fill {\n    animation-name: pop-in !important;\n    animation-duration: 200ms !important;\n  }\n}\n\n\n/* =========================================================================\n   022 · 国际快讯早报（现实新闻客户端早报样式 · 4 分类 · 可折叠配图）\n   ========================================================================= */\n.wt-news-brief {\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 6px 18px -12px rgba(20, 38, 72, 0.16);\n  overflow: hidden;\n}\n.news-hd {\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 10px 15px;\n  background: color-mix(in srgb, var(--story-card-2) 82%, var(--story-card));\n  border-bottom: 1px solid var(--story-line);\n}\n.news-hd::-webkit-details-marker { display: none; }\n.news-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n}\n.news-brand .ico { color: var(--story-accent); }\n.news-brand em {\n  font-style: normal;\n  padding: 1.5px 7px;\n  border-radius: 4px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11px;\n  font-weight: 700;\n}\n.news-hd-right {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--story-ink-3);\n}\n.news-fold-ind { display: inline-grid; place-items: center; transition: transform 180ms var(--ease-out); }\n.wt-news-brief:not([open]) .news-hd { border-bottom-color: transparent; }\n.wt-news-brief:not([open]) .news-fold-ind { transform: rotate(-90deg); }\n\n.news-body {\n  padding: 13px 15px;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(150px, 24cqi, 210px);\n  gap: 14px;\n  align-items: start;\n}\n.news-body.is-text-only {\n  grid-template-columns: minmax(0, 1fr);\n}\n.news-list { display: grid; gap: 9px; min-width: 0; }\n.news-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: baseline;\n  gap: 8px;\n}\n.news-cat {\n  padding: 2px 7px;\n  border-radius: 4px;\n  font-size: 11px;\n  font-weight: 800;\n  white-space: nowrap;\n}\n.news-cat.tone-sky { background: rgba(14, 165, 233, 0.14); color: #0369A1; }\n.news-cat.tone-gold { background: rgba(217, 119, 6, 0.14); color: #B45309; }\n.news-cat.tone-ok { background: rgba(16, 185, 129, 0.14); color: #047857; }\n.news-cat.tone-odd { background: rgba(109, 70, 201, 0.14); color: #6D28D9; }\n[data-theme=\"night\"] .news-cat.tone-sky { color: #7DD3FC; }\n[data-theme=\"night\"] .news-cat.tone-gold { color: #FCD34D; }\n[data-theme=\"night\"] .news-cat.tone-ok { color: #6EE7B7; }\n[data-theme=\"night\"] .news-cat.tone-odd { color: #C4B5FD; }\n\n.news-txt {\n  margin: 0;\n  font-size: 13px;\n  line-height: 1.62;\n  color: var(--story-ink);\n}\n.news-thumb {\n  margin: 0;\n  border-radius: 9px;\n  overflow: hidden;\n  border: 1px solid var(--story-line);\n  background: var(--story-card-2);\n}\n.news-thumb img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 10;\n  object-fit: cover;\n}\n.news-thumb figcaption {\n  padding: 5px 8px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  text-align: center;\n}\n\n\n/* =========================================================================\n   023 · 手机推送通知横幅（私信直接回复 / 来电回拨）\n   ========================================================================= */\n.wt-notif-stack {\n  width: 100%;\n  max-width: min(580px, 100%);\n  min-width: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 10px;\n}\n.wt-phone > .wt-raw, .wt-status, .wt-progress, .wt-roster, .wt-notif-banner {\n  min-width: 0;\n  max-width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 15px;\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--story-card) 94%, #E8F2FF);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 24px -16px rgba(15, 30, 62, 0.24);\n}\n[data-theme=\"night\"] .wt-notif-banner {\n  background: color-mix(in srgb, var(--story-card) 92%, #182747);\n}\n.wt-notif-banner.is-call {\n  border-left: 3px solid var(--story-ok);\n}\n.wt-notif-banner.is-pm {\n  border-left: 3px solid var(--story-accent);\n}\n.notif-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  min-width: 0;\n}\n.notif-app {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--story-ink-2);\n}\n.notif-app strong { font-weight: 800; color: var(--story-ink); }\n.notif-app-ico {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n}\n.notif-app-ico.is-call {\n  background: color-mix(in srgb, var(--story-ok) 16%, transparent);\n  color: var(--story-ok);\n}\n.notif-time {\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  white-space: nowrap;\n}\n.notif-body {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  min-width: 0;\n}\n.notif-av {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  flex-shrink: 0;\n  border: 1.5px solid var(--story-line-strong);\n}\n.notif-av-txt {\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 13px;\n  font-weight: 800;\n}\n.notif-content { flex: 1; min-width: 0; }\n.notif-sender {\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n  margin-bottom: 2px;\n}\n.notif-text {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.62;\n  color: var(--story-ink-2);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-reply-thread {\n  display: grid;\n  gap: 6px;\n  padding-left: 48px;\n  justify-items: end;\n}\n.notif-sent-reply {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 6px;\n  max-width: 100%;\n  padding: 6px 11px;\n  border-radius: 12px 4px 12px 12px;\n  background: color-mix(in srgb, var(--story-accent) 16%, var(--story-card-2));\n  border: 1px solid color-mix(in srgb, var(--story-accent) 34%, transparent);\n  font-size: 13px;\n  line-height: 1.5;\n  color: var(--story-ink);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-sent-tag {\n  padding: 1px 5px;\n  border-radius: 4px;\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 11px;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.notif-reply-form {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-reply-input {\n  flex: 1;\n  min-width: 0;\n  padding: 7px 12px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font: inherit;\n  font-size: 13px;\n  line-height: 1.4;\n}\n.notif-reply-input::placeholder { color: var(--story-ink-3); }\n.notif-reply-input:focus-visible {\n  outline: 2px solid var(--story-accent);\n  outline-offset: 1px;\n  border-color: var(--story-accent);\n}\n.notif-send-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 7px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 12px;\n  font-weight: 800;\n  white-space: nowrap;\n  cursor: pointer;\n  flex-shrink: 0;\n  transition: filter 160ms ease, transform 160ms var(--ease-out);\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-send-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n}\n.notif-call-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-call-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 6px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n.notif-call-btn.is-ok {\n  background: var(--story-ok);\n  border-color: var(--story-ok);\n  color: #FFFFFF;\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-call-btn:not(.is-ok):hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n}\n\n\n/* =========================================================================\n   029-D · 结单到账横幅 / 渡鸦暗夜黑市\n   ========================================================================= */\n.wt-receipt-bar {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 15px;\n  border-radius: 11px;\n  background: color-mix(in srgb, var(--story-ok) 10%, var(--story-card));\n  border: 1px solid color-mix(in srgb, var(--story-ok) 34%, transparent);\n}\n.rec-ico {\n  width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;\n  background: var(--story-ok); color: #FFFFFF; flex-shrink: 0;\n}\n.rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 13.5px; color: var(--story-ink); }\n.rec-title span { padding: 1px 6px; border-radius: 4px; background: var(--story-ok); color: #FFFFFF; font-size: 11px; font-weight: 800; }\n.rec-note { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--story-ink-2); }\n.rec-amt { font-size: 18px; font-weight: 800; color: var(--story-ok); white-space: nowrap; }\n\n/* 渡鸦暗夜黑市：故意保持暗墨×紫霓虹氛围，区别于白昼协会卡片 */\n.wt-market-card {\n  display: grid; gap: 10px; padding: 15px 17px; border-radius: 13px;\n  background: linear-gradient(160deg, #111626 0%, #17142B 100%);\n  border: 1.5px solid rgba(167, 139, 250, 0.42);\n  color: #E2E8F0;\n}\n.mkt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.mkt-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #C4B5FD; }\n.mkt-risk { padding: 2px 8px; border-radius: 5px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #FCD34D; font-size: 11px; font-weight: 700; }\n.mkt-list { display: grid; gap: 8px; }\n.mkt-item {\n  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(167, 139, 250, 0.22);\n}\n.mkt-item-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }\n.mkt-item-hd strong { font-size: 13.5px; color: #F8FAFC; }\n.mkt-price { font-size: 14px; font-weight: 800; color: #FBBF24; }\n.mkt-pitch { margin: 3px 0 0; font-size: 12px; color: #94A3B8; line-height: 1.5; }\n.mkt-ask-btn {\n  padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(167, 139, 250, 0.55);\n  background: rgba(124, 58, 237, 0.22); color: #E9D5FF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;\n  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;\n}\n@media (hover: hover) and (pointer: fine) {\n  .mkt-ask-btn:hover { background: rgba(139, 92, 246, 0.42); border-color: #C4B5FD; color: #FFFFFF; }\n}\n\n\n/* =========================================================================\n   《晓之夜歌》式窄容器自适应重排（<= 560px，手机端零遮挡零溢出）\n   ========================================================================= */\n@container story (max-width: 560px) {\n  .wt-scene-broadcast { grid-template-columns: minmax(0, 1fr); }\n  .wt-sb-citywin {\n    clip-path: none;\n    padding: 9px 14px;\n    border-top: 2px solid var(--story-accent);\n    align-items: flex-start;\n    text-align: left;\n  }\n  .wt-sb-citywin::before { display: none; }\n  .wt-sb-win-meta {\n    width: 100%;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 6px;\n  }\n  .wt-win-tag { display: none; }\n\n  .news-body { grid-template-columns: minmax(0, 1fr); }\n  .wt-notif-banner { padding: 11px 12px; }\n  .notif-reply-thread,\n  .notif-reply-form,\n  .notif-call-actions { padding-left: 0; }\n  .notif-reply-form { gap: 6px; }\n  .notif-reply-input { padding: 6px 10px; font-size: 12.5px; }\n  .notif-send-btn { padding: 6px 10px; font-size: 12px; }\n\n  .p12-prose-wrap.has-cutin { grid-template-columns: minmax(0, 1fr); }\n  .p12-cutin { display: none; }\n\n  .evo-card, .bond-card { padding: 16px 13px; }\n  .p12-opt { padding: 10px 11px; gap: 9px; }\n\n  .p12-ticket { grid-template-columns: minmax(0, 1fr); }\n  .ticket-main { border-right: 1px solid var(--story-line-strong); border-bottom: 0; border-radius: 14px 14px 0 0; }\n  .ticket-facts { padding-right: 0; }\n  .ticket-stub {\n    border-left: 1px solid var(--story-line-strong);\n    border-top: 1.5px dashed rgba(148, 179, 224, 0.45);\n    border-radius: 0 0 14px 14px;\n    flex-direction: row;\n    align-items: center;\n    text-align: left;\n  }\n  .p12-ticket.is-torn { margin-bottom: 30px; }\n  .p12-ticket.is-torn .ticket-stub { transform: translateY(10px) rotate(-1.6deg) scale(0.96); }\n  .ticket-stub::before { left: -9px; top: -9px; }\n  .ticket-stub::after { left: auto; right: -9px; top: -9px; bottom: auto; }\n  .ticket-seal-overlay { position: static; justify-self: end; margin-top: 2px; transform: rotate(-4deg); }\n\n  .wt-receipt-bar { grid-template-columns: auto minmax(0, 1fr); }\n  .rec-amt { grid-column: 2; justify-self: start; }\n  .wt-market-card { padding: 12px; }\n  .mkt-item { grid-template-columns: minmax(0, 1fr); }\n  .mkt-ask-btn { justify-self: start; }\n\n  .evo-duel { grid-template-columns: minmax(0, 1fr); }\n  .evo-arrow { transform: rotate(90deg); }\n}\n\n\n.p12-dex-card { display:grid; grid-template-columns:minmax(0,1fr); }\n.p12-dex-face { position:relative; grid-area:1/1; overflow-wrap:anywhere; }\n.p12-dex-name,.notif-content,.ticket-main,.ticket-stub,.dex-spec { min-width:0; overflow-wrap:anywhere; }\n.p12-ticket-wrap { width:100%; min-width:0; }\n@container story (max-width:560px) {\n  .dex-back-grid { gap:clamp(6px,2cqi,10px); margin-block:2cqi; }\n  .p12-dex-foot,.p12-dex-title-row,.dex-back-head { flex-wrap:wrap; }\n  .p12-dex-multi, .p12-cards-multi { grid-template-columns: minmax(0, 1fr); }\n}\n\n/* ---------------- 世界书 1000188 补充仪式/事件卡（新招 / 升级 / 遭遇） ---------------- */\n.wt-newmove-card {\n  width: 100%;\n  border-radius: 16px;\n  padding: 14px 16px;\n  border: 1px solid rgba(56, 189, 248, 0.36);\n  background: linear-gradient(145deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.88));\n  display: grid;\n  gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card {\n  background: linear-gradient(145deg, rgba(16, 36, 62, 0.92), rgba(11, 26, 46, 0.92));\n  color: #E2EEFF;\n}\n.wt-newmove-card .nm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-newmove-card .nm-beast { font-size: 12.5px; font-weight: 700; color: var(--story-ink-2); }\n.wt-newmove-card .nm-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }\n.wt-newmove-card .nm-title { font-size: 17px; font-weight: 900; }\n.wt-newmove-card .nm-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n.wt-newmove-card .nm-pills span {\n  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;\n  background: rgba(14, 165, 233, 0.14); color: #0369A1; border: 1px solid rgba(14, 165, 233, 0.28);\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card .nm-pills span { color: #7DD3FC; }\n.wt-newmove-card .nm-pills span.is-pwr { background: rgba(245, 158, 11, 0.16); color: #B45309; border-color: rgba(245, 158, 11, 0.35); }\n.wt-newmove-card .nm-desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--story-ink-2); }\n\n.wt-lvup-bar {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;\n  padding: 9px 14px; border-radius: 12px;\n  border: 1px solid rgba(251, 191, 36, 0.45);\n  background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(240, 249, 255, 0.86));\n  font-size: 13px;\n}\n.p12-story[data-theme=\"night\"] .wt-lvup-bar {\n  background: linear-gradient(90deg, rgba(120, 53, 15, 0.35), rgba(16, 36, 62, 0.85));\n  color: #E2EEFF;\n}\n.wt-lvup-bar .lvup-badge {\n  font-size: 11px; font-weight: 900; letter-spacing: 0.08em;\n  padding: 2px 7px; border-radius: 999px; background: #D97706; color: #FFF;\n}\n.wt-lvup-bar .lvup-span b { color: #0284C7; }\n.wt-lvup-bar small { font-size: 12px; color: var(--story-ink-2); margin-left: auto; }\n\n.wt-encounter-card {\n  width: 100%; border-radius: 16px; padding: 13px 15px;\n  border: 1px solid rgba(244, 63, 94, 0.32);\n  background: linear-gradient(155deg, rgba(255, 241, 242, 0.88), rgba(248, 250, 252, 0.94));\n  display: grid; gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card {\n  background: linear-gradient(155deg, rgba(63, 19, 34, 0.75), rgba(15, 23, 42, 0.92));\n  color: #F1F5F9;\n}\n.wt-encounter-card .enc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-encounter-card .enc-tag { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(225, 29, 72, 0.14); color: #BE123C; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-tag { color: #FDA4AF; }\n.wt-encounter-card .enc-loc { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--story-ink-2); font-weight: 600; }\n.wt-encounter-card .enc-list { display: grid; gap: 6px; }\n.wt-encounter-card .enc-row {\n  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;\n  padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(148, 163, 184, 0.25);\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-row { background: rgba(15, 23, 42, 0.55); }\n.wt-encounter-card .enc-meta { font-size: 11.5px; font-weight: 700; color: #0369A1; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-meta { color: #7DD3FC; }\n.wt-encounter-card .enc-row small, .wt-encounter-card .enc-note { margin: 0; font-size: 12px; color: var(--story-ink-2); line-height: 1.5; }\n\n.p12-page-seed { display: none !important; }\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell {\n  width: min(96%, 1040px) !important;\n  max-width: 1040px !important;\n  margin-inline: auto;\n}\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell > .flex-col,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .group,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .msg-bubble-glass,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .message-content-wrapper {\n  width: 100% !important;\n  max-width: 100% !important;\n  min-width: 0 !important;\n}\n@media (min-width: 1100px) {\n  [data-role=\"assistant\"] > .centered-message-shell:has(.p12-page-seed) {\n    width: min(96%, 1080px) !important;\n    max-width: 1080px !important;\n  }\n}\n.markdown-body:has(.p12-page-seed) { width: 100%; min-width: 0; container-type: inline-size; }\n.markdown-body .p12-story { margin-inline: auto; }\n.p12-story > :is(p, .p12-dlg) { width: 100%; max-width: 100%; margin-inline: 0; font-family: var(--prose-font); }\n.p12-story .wt-raw { white-space: pre-wrap; overflow-wrap: anywhere; }\n.p12-story :is(.wt-status, .wt-progress, .wt-roster) { display: block; font-size: clamp(12px, 1.8cqi, 14px); }\n.p12-story summary { cursor: pointer; }\n.p12-story .wt-win-weather:empty { display: none !important; }\n.p12-opt-list { display: grid; gap: 9px; counter-reset: p12opt; }\n.p12-opt { counter-increment: p12opt; --tone: var(--story-odd); }\n.p12-opt:nth-of-type(1) { --tone: var(--story-ok); }\n.p12-opt:nth-of-type(2) { --tone: var(--story-danger); }\n.p12-opt:nth-of-type(3) { --tone: var(--story-warn); }\n.opt-num:empty::before { content: counter(p12opt, decimal-leading-zero); }\n.p12-story .p12-bounty-host { min-width: 0; }\n.p12-story .p12-dex-placeholder.is-initial {\n  position: relative; z-index: 2; width: clamp(64px, 22cqi, 110px); aspect-ratio: 1; border-radius: 999px;\n}\n";
 ;
-window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与交互增强样式 === */\n.p12-ui-lock-banner {\n  position: fixed;\n  top: 12px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 99990;\n  max-width: min(740px, calc(100vw - 24px));\n  width: max-content;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 9px 14px;\n  background: #fff7ed;\n  color: #1b2340;\n  border: 2.5px solid #ff2e55;\n  border-left: 6px solid #ff6b2b;\n  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);\n  box-shadow: 0 10px 26px rgba(27, 35, 64, .22);\n  font: 700 12.5px/1.45 \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n}\n.p12-ui-lock-banner b { color: #be123c; font-weight: 900; }\n.p12-ui-lock-btn {\n  border: 2px solid #1b2340;\n  background: linear-gradient(135deg, #ff6b2b, #ff2e55);\n  color: #fff;\n  padding: 5px 12px;\n  font: 900 12px/1.2 inherit;\n  cursor: pointer;\n  white-space: nowrap;\n  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);\n}\n.p12-ui-lock-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n\n#p12hook .v7-sync-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 7px;\n  font: 800 10px/1.5 inherit;\n  border-radius: 3px;\n  background: rgba(16, 185, 129, .18);\n  color: #6ee7b7;\n  border: 1px solid rgba(16, 185, 129, .45);\n}\n#p12hook .v7-sync-pill.off {\n  background: rgba(245, 158, 11, .18);\n  color: #fde68a;\n  border-color: rgba(245, 158, 11, .45);\n}\n#p12hook .v7-sync-pill i {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n  display: inline-block;\n}\n#p12hook .v7-undo-hdr {\n  border: 1px solid rgba(255, 255, 255, .35);\n  background: rgba(255, 255, 255, .14);\n  color: #fff;\n  padding: 2px 7px;\n  font: 800 10.5px/1.3 inherit;\n  cursor: pointer;\n}\n#p12hook .v7-undo-hdr:hover { background: rgba(255, 107, 43, .85); border-color: #fff; }\n\n#p12hook .p12-lock-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 7px 10px;\n  margin: 0 0 8px;\n  background: #fff1f2;\n  border: 1.5px solid #fda4af;\n  border-left: 4px solid #ff2e55;\n  font: 700 11.5px/1.4 inherit;\n  color: #881337;\n}\n\n#p12hook .v7-quick-bar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n  margin-top: 7px;\n  padding-top: 6px;\n  border-top: 1px dashed #cfe0f5;\n}\n#p12hook .v7-act-btn {\n  border: 1.5px solid #1b2340;\n  background: #fff;\n  color: #1b2340;\n  padding: 3px 8px;\n  font: 800 11px/1.25 inherit;\n  cursor: pointer;\n  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);\n}\n#p12hook .v7-act-btn:hover { background: #dbeeff; }\n#p12hook .v7-act-btn.pri { background: #1da1f2; color: #fff; border-color: #0284c7; }\n#p12hook .v7-act-btn.sun { background: #ff6b2b; color: #fff; border-color: #c2410c; }\n#p12hook .v7-act-btn:disabled { opacity: .45; cursor: not-allowed; }\n#p12hook .v7-act-sel {\n  border: 1.5px solid #94a3b8;\n  background: #fff;\n  color: #1b2340;\n  padding: 2px 5px;\n  font: 700 11px/1.2 inherit;\n}\n\n#p12hook .v7-store-wrap {\n  margin-top: 7px;\n  background: #f8fbff;\n  border: 1.5px solid #cfe0f5;\n  padding: 7px 9px;\n}\n#p12hook .v7-store-hd {\n  font: 900 11px/1.2 inherit;\n  color: #52607a;\n  margin-bottom: 5px;\n  display: flex;\n  justify-content: space-between;\n}\n#p12hook .v7-store-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n#p12hook .v7-store-pill {\n  border: 1.5px solid #93c5fd;\n  background: #fff;\n  color: #1b2340;\n  padding: 3px 8px;\n  font: 800 11px/1.25 inherit;\n  cursor: pointer;\n}\n#p12hook .v7-store-pill.on,\n#p12hook .v7-store-pill:hover { border-color: #ff6b2b; background: #fff7ed; color: #c2410c; }\n#p12hook .v7-swap-box {\n  margin-top: 6px;\n  padding: 6px 8px;\n  background: #fff7ed;\n  border: 1.5px solid #fdba74;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n  font: 700 11px/1.3 inherit;\n}\n\n#p12hook .v7-bag-list { display: flex; flex-direction: column; gap: 6px; }\n#p12hook .v7-bag-card {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: #fff;\n  border: 1.5px solid #cfe0f5;\n  padding: 6px 9px;\n  flex-wrap: wrap;\n}\n#p12hook .v7-bag-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }\n#p12hook .v7-bag-left b { font: 800 12.5px/1.2 inherit; color: #1b2340; }\n#p12hook .v7-bag-eff { font: 700 10.5px/1.2 inherit; color: #059669; margin-left: 4px; }\n#p12hook .v7-bag-ops { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }\n\n#p12hook .v7-shop-box {\n  margin-top: 9px;\n  border: 1.5px solid #1b2340;\n  background: #f8fbff;\n}\n#p12hook .v7-shop-box > summary {\n  padding: 6px 9px;\n  font: 900 11.5px/1.3 inherit;\n  color: #1b2340;\n  background: #e0f2fe;\n  cursor: pointer;\n  display: flex;\n  justify-content: space-between;\n}\n#p12hook .v7-shop-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));\n  gap: 6px;\n  padding: 8px;\n}\n#p12hook .v7-shop-item {\n  background: #fff;\n  border: 1.5px solid #cfe0f5;\n  padding: 6px 8px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 5px;\n}\n#p12hook .v7-shop-item small { font: 600 10.5px/1.35 inherit; color: #52607a; }\n\n#p12hook .v7-sch-form {\n  display: grid;\n  grid-template-columns: 74px 58px 86px 1fr auto;\n  gap: 4px;\n  margin-top: 6px;\n}\n#p12hook .v7-sch-form input,\n#p12hook .v7-search-inp {\n  border: 1.5px solid #cfe0f5;\n  padding: 4px 6px;\n  font: 700 11.5px/1.3 inherit;\n  background: #fff;\n  color: #1b2340;\n  min-width: 0;\n}\n#p12hook .v7-search-inp { width: 100%; margin-bottom: 7px; }\n\n#p12hook .v7-log-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }\n#p12hook .v7-log-row {\n  font: 600 11px/1.4 inherit;\n  padding: 4px 7px;\n  background: #f8fbff;\n  border-left: 3px solid #1da1f2;\n  color: #334155;\n  display: flex;\n  justify-content: space-between;\n  gap: 6px;\n}\n#p12hook .v7-log-row.wb { border-left-color: #10b981; }\n\n.p12-toast {\n  position: fixed;\n  right: 22px;\n  bottom: 82px;\n  z-index: 99995;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  max-width: min(400px, calc(100vw - 32px));\n  padding: 8px 12px;\n  background: #1b2340;\n  color: #fff;\n  border: 2px solid #10b981;\n  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);\n  box-shadow: 0 10px 26px rgba(27, 35, 64, .32);\n  font: 700 12px/1.4 \"HarmonyOS Sans SC\", \"PingFang SC\", sans-serif;\n}\n.p12-toast.err { border-color: #ff2e55; background: #4c0519; }\n.p12-toast button {\n  border: 1px solid rgba(255, 255, 255, .4);\n  background: #ff6b2b;\n  color: #fff;\n  padding: 2px 8px;\n  font: 900 11px/1.3 inherit;\n  cursor: pointer;\n}\n\n#p12hook .v7-tier-desc {\n  font-size: 11.5px;\n  line-height: 1.55;\n  color: #334155;\n  margin: 4px 0 8px;\n}\n#p12hook .v7-tier-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 6px;\n}\n#p12hook .v7-tier-btn {\n  border: 1.5px solid #cbd5e1;\n  background: #f8fafc;\n  color: #1b2340;\n  padding: 6px 4px;\n  font: 800 12px/1.2 \"HarmonyOS Sans SC\", \"PingFang SC\", sans-serif;\n  cursor: pointer;\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n  transition: background .12s, border-color .12s, color .12s;\n}\n#p12hook .v7-tier-btn:hover { border-color: #1da1f2; background: #eff6ff; }\n#p12hook .v7-tier-btn.on {\n  background: #1b2340;\n  border-color: #1b2340;\n  border-bottom: 3px solid #ff6b2b;\n  color: #fff;\n}\n#p12hook .v7-tier-note {\n  margin-top: 7px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: #64748b;\n}\n\n@media (max-width: 600px) {\n  .p12-ui-lock-banner { top: 6px; padding: 7px 10px; font-size: 11.5px; }\n  #p12hook .v7-sch-form { grid-template-columns: 1fr 1fr; }\n  #p12hook .v7-sch-form button { grid-column: span 2; }\n  .p12-toast { right: 12px; bottom: 76px; }\n}\n";
-;
 // <status> 解析器：把 AI 写的状态栏读成结构化数据，给手环 / UI 模板用。
 // 格式依据 05-世界书工程规格.md 2.7。原则：容错读，读不出的字段给 null（由调用方保留上一轮值并标「未同步」），绝不编值。
 (function (root) {
@@ -54,7 +52,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
       last = k;
     }
     var rest = t.slice(last);
-    var end = rest.search(/<\s*\/\s*status\s*>|<\s*(选项|抉择|ui_template_updates|status)\b/i);
+    var end = rest.search(/<\s*\/\s*status\s*>|<\s*(?:选项|抉择|ui_template_updates|status)(?=>|\s|$)/i);
     return { body: end < 0 ? rest : rest.slice(0, end), closed: /<\s*\/\s*status\s*>/i.test(rest), count: (t.match(/<\s*status\s*>/gi) || []).length };
   }
   function sections(body) {
@@ -78,7 +76,7 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   // 缺可选引擎时保留姓名与合法括号，未给出的元数据延后交引擎推断。
   function parseMove(value, index, types) {
     var E = root.P12BattleEngine;
-    if (!E && typeof module !== 'undefined' && module.exports && typeof require === 'function') E = require('./battle/engine.js');
+    if (!E && typeof module !== 'undefined' && module.exports && typeof require === 'function') { try { E = require('./battle/engine.js'); } catch (e) {} }
     if (E && E.normMove) { var mv = E.normMove(value, index, types); return { '名': mv.name, '属性': mv.type, '档': mv.tier }; }
     var raw = String(value || '').trim(), m = raw.match(/[（(]\s*([^()（）·・]+?)\s*[·・]\s*([^()（）]+?)\s*[）)]\s*$/);
     var type = m && m[1].replace(/属性$/, '').trim(), tier = m && m[2].trim();
@@ -185,6 +183,125 @@ window.P12_WRISTBAND_V3_CSS="/* === WT-v7 / OS v3.0 云端手环即时变量与�
   var api = { parse: parse, pickBlock: pickBlock, body: body, norm: norm, parseMove: parseMove };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.P12Status = api;
 })(this);
+
+;
+// hook/prose-tier.js — 独立篇幅档位模块（已自旧手环 wristband-v3.js 干净抽离）
+// 仅维护 p12_prose_tier_v1 偏好并幂等写入世界书 1000200「运行·本轮正文提醒」，不依赖任何旧手环 DOM。
+(function (root) {
+  'use strict';
+
+  var PROSE_TIER_KEY = 'p12_prose_tier_v1';
+  var PROSE_TIERS = [
+    {
+      id: 'brief', label: '精简',
+      normal: '800–1200 字', normalMin: '700 字',
+      important: '1200–1800 字', importantMin: '1000 字',
+      opening: '2000–2800 字', openingMin: '1800 字',
+      battle: '350–600 字',
+      desc: '普通场景约 800–1200 字，重要场景 1200–1800 字。只存在这台设备，卡更新后照旧'
+    },
+    {
+      id: 'medium', label: '适中',
+      normal: '1500–2200 字', normalMin: '1300 字',
+      important: '2200–3000 字', importantMin: '1800 字',
+      opening: '3200–4500 字', openingMin: '2800 字',
+      battle: '450–850 字',
+      desc: '普通场景约 1500–2200 字，重要场景 2200–3000 字。只存在这台设备，卡更新后照旧'
+    },
+    {
+      id: 'standard', label: '标准',
+      normal: '2500–3500 字', normalMin: '2200 字',
+      important: '3500–4800 字', importantMin: '3000 字',
+      opening: '5000–6500 字', openingMin: '4500 字',
+      battle: '600–1200 字',
+      desc: '普通场景约 2500–3500 字，重要场景 3500–4800 字（契约之城默认）。只存在这台设备，卡更新后照旧'
+    },
+    {
+      id: 'long', label: '长篇',
+      normal: '3500–5000 字', normalMin: '3200 字',
+      important: '5000–7000 字', importantMin: '4500 字',
+      opening: '6500–8500 字', openingMin: '6000 字',
+      battle: '800–1500 字',
+      desc: '普通场景约 3500–5000 字，重要场景 5000–7000 字。只存在这台设备，卡更新后照旧'
+    }
+  ];
+
+  function findProseTier(id) {
+    for (var i = 0; i < PROSE_TIERS.length; i++) {
+      if (PROSE_TIERS[i].id === id) return PROSE_TIERS[i];
+    }
+    return PROSE_TIERS[2];
+  }
+
+  function getProseTier() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        var v = localStorage.getItem(PROSE_TIER_KEY);
+        if (v) return findProseTier(v).id;
+      }
+    } catch (e) {}
+    return 'standard';
+  }
+
+  function buildProseTierBlock(tier) {
+    return '【每轮自然正文篇幅（贴底提醒｜当前档位：' + tier.label + '）】\n' +
+      '本轮自然正文的有效汉字长度（独立计量，不含任何结构块与记录块）：\n' +
+      '- 普通日常和剧情：目标 ' + tier.normal + '，最低 ' + tier.normalMin + '。\n' +
+      '- 重要场景（道馆战前后、重大转折、关系重要进展）：目标 ' + tier.important + '，最低 ' + tier.importantMin + '。\n' +
+      '- 开局首轮（序章）：目标 ' + tier.opening + '，最低 ' + tier.openingMin + '。\n' +
+      '- 对战每回合：目标 ' + tier.battle + '。\n' +
+      '- {{user}}明确要求短回复时不受此限。\n' +
+      '【/篇幅档位】';
+  }
+
+  function applyProseTier(st, tierId, persist) {
+    var tid = tierId ? findProseTier(tierId).id : getProseTier();
+    var tier = findProseTier(tid);
+    if (persist) {
+      try { if (typeof localStorage !== 'undefined') localStorage.setItem(PROSE_TIER_KEY, tid); } catch (e) {}
+    }
+    var block = buildProseTierBlock(tier);
+    var lists = [];
+    if (st && Array.isArray(st.worldInfo)) lists.push(st.worldInfo);
+    if (st && st.currentCharacter && Array.isArray(st.currentCharacter.worldInfo) && st.currentCharacter.worldInfo !== st.worldInfo) {
+      lists.push(st.currentCharacter.worldInfo);
+    }
+    var patched = 0;
+    var seen = [];
+    for (var li = 0; li < lists.length; li++) {
+      var arr = lists[li];
+      for (var i = 0; i < arr.length; i++) {
+        var e = arr[i];
+        if (!e || seen.indexOf(e) >= 0) continue;
+        seen.push(e);
+        var isTarget = Number(e.order) === 1000200 || String(e.comment || '').indexOf('运行·本轮正文提醒') >= 0;
+        if (!isTarget || typeof e.content !== 'string') continue;
+        var next = e.content;
+        if (/【每轮自然正文篇幅（贴底提醒[^】]*）】[\s\S]*?【\/篇幅档位】/.test(next)) {
+          next = next.replace(/【每轮自然正文篇幅（贴底提醒[^】]*）】[\s\S]*?【\/篇幅档位】/, block);
+        } else if (/【每轮纯自然正文硬性篇幅（贴底提醒）】[\s\S]*?(?=\n【|$)/.test(next)) {
+          next = next.replace(/【每轮纯自然正文硬性篇幅（贴底提醒）】[\s\S]*?(?=\n【|$)/, block);
+        } else {
+          next = block + '\n\n' + next;
+        }
+        if (next !== e.content) {
+          e.content = next;
+          patched++;
+        }
+      }
+    }
+    return { ok: true, tier: tier, patched: patched };
+  }
+
+  root.P12ProseTier = {
+    PROSE_TIER_KEY: PROSE_TIER_KEY,
+    PROSE_TIERS: PROSE_TIERS,
+    findProseTier: findProseTier,
+    getProseTier: getProseTier,
+    buildProseTierBlock: buildProseTierBlock,
+    applyProseTier: applyProseTier
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
 
 ;
 /* Pure avatar selection, no DOM or mutable state.
@@ -2978,8 +3095,25 @@ window.__p12S4BProseLocked=true;
       });
       patch.team = team;
     }
+    var prog = Array.isArray(payload['战斗成长']) ? payload['战斗成长'] : [];
+    if (team.length && prog.length) {
+      prog.forEach(function (p) {
+        if (!p) return;
+        var dst = (Number.isInteger(p.sourceIndex) && team[p.sourceIndex]) || team.find(function (b) { return b.nick === p.nick || b.species === p.species; });
+        if (!dst) return;
+        if (p.level != null && Number.isFinite(Number(p.level))) dst.level = Number(p.level);
+        if (p.exp != null && Number.isFinite(Number(p.exp))) dst.exp = Number(p.exp);
+        if (p.expNeed != null && Number.isFinite(Number(p.expNeed))) dst.expNeed = Number(p.expNeed);
+        if (p.growth != null && Number.isFinite(Number(p.growth))) dst.growth = clamp(p.growth, 0, 100);
+        if (p.bond != null && Number.isFinite(Number(p.bond))) dst.bond = clamp(p.bond, 0, 100);
+        if (p.bondTier) dst.bondTier = p.bondTier;
+        if (p.bottleneck) dst.bottleneck = true;
+      });
+      patch.team = team;
+    }
     if (Array.isArray(payload['新结契'])) payload['新结契'].forEach(function (raw) {
-      addPartner(cur, patch, team, raw, false);
+      var hasBall = !!(raw && raw['来源'] === '契约球');
+      addPartner(cur, patch, team, raw, hasBall);
     });
     var loot = payload['背包变动'];
     if (loot && typeof loot === 'object') {
@@ -2999,7 +3133,7 @@ window.__p12S4BProseLocked=true;
     return commit(st, patch, label, { baseState: baseState });
   }
 
-  var api = { workingState,
+  var api = {
     TEMPLATE_ID: TEMPLATE_ID,
     SOURCE_TAG: SOURCE_TAG,
     SHOP_CATALOG: SHOP_CATALOG,
@@ -3033,714 +3167,6 @@ window.__p12S4BProseLocked=true;
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.P12InstantVars = api;
-})(typeof window !== 'undefined' ? window : this);
-
-;
-// hook/wristband-v3.js — WT-v7 / OS v3.0 云端手环全交互界面
-// 负责强制开启 RP-Hub UI 模板守卫、实时变量状态展示、7 大分页交互操作与一键即时结算。
-(function (root) {
-  'use strict';
-
-  var swapTargetStorageIdx = -1; // 正在准备换招的仓库索引
-  var bagTargetSel = 'beast:0';  // 背包使用目标（'tamer' 或 'beast:i'）
-  var dexQuery = '';             // 图鉴搜索关键词
-  var shopOpen = false;          // 补给站折叠态记忆
-
-  var PROSE_TIER_KEY = 'p12_prose_tier_v1';
-  var PROSE_TIERS = [
-    {
-      id: 'brief', label: '精简',
-      normal: '800–1200 字', normalMin: '700 字',
-      important: '1200–1800 字', importantMin: '1000 字',
-      opening: '2000–2800 字', openingMin: '1800 字',
-      battle: '350–600 字',
-      desc: '普通场景约 800–1200 字，重要场景 1200–1800 字。只存在这台设备，卡更新后照旧'
-    },
-    {
-      id: 'medium', label: '适中',
-      normal: '1500–2200 字', normalMin: '1300 字',
-      important: '2200–3000 字', importantMin: '1800 字',
-      opening: '3200–4500 字', openingMin: '2800 字',
-      battle: '450–850 字',
-      desc: '普通场景约 1500–2200 字，重要场景 2200–3000 字。只存在这台设备，卡更新后照旧'
-    },
-    {
-      id: 'standard', label: '标准',
-      normal: '2500–3500 字', normalMin: '2200 字',
-      important: '3500–4800 字', importantMin: '3000 字',
-      opening: '5000–6500 字', openingMin: '4500 字',
-      battle: '600–1200 字',
-      desc: '普通场景约 2500–3500 字，重要场景 3500–4800 字（契约之城默认）。只存在这台设备，卡更新后照旧'
-    },
-    {
-      id: 'long', label: '长篇',
-      normal: '3500–5000 字', normalMin: '3200 字',
-      important: '5000–7000 字', importantMin: '4500 字',
-      opening: '6500–8500 字', openingMin: '6000 字',
-      battle: '800–1500 字',
-      desc: '普通场景约 3500–5000 字，重要场景 5000–7000 字。只存在这台设备，卡更新后照旧'
-    }
-  ];
-
-  function findProseTier(id) {
-    for (var i = 0; i < PROSE_TIERS.length; i++) {
-      if (PROSE_TIERS[i].id === id) return PROSE_TIERS[i];
-    }
-    return PROSE_TIERS[2];
-  }
-
-  function getProseTier() {
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var v = localStorage.getItem(PROSE_TIER_KEY);
-        if (v) return findProseTier(v).id;
-      }
-    } catch (e) {}
-    return 'standard';
-  }
-
-  function buildProseTierBlock(tier) {
-    return '【每轮自然正文篇幅（贴底提醒｜当前档位：' + tier.label + '）】\n' +
-      '本轮自然正文的有效汉字长度（独立计量，不含任何结构块与记录块）：\n' +
-      '- 普通日常和剧情：目标 ' + tier.normal + '，最低 ' + tier.normalMin + '。\n' +
-      '- 重要场景（道馆战前后、重大转折、关系重要进展）：目标 ' + tier.important + '，最低 ' + tier.importantMin + '。\n' +
-      '- 开局首轮（序章）：目标 ' + tier.opening + '，最低 ' + tier.openingMin + '。\n' +
-      '- 对战每回合：目标 ' + tier.battle + '。\n' +
-      '- {{user}}明确要求短回复时不受此限。\n' +
-      '【/篇幅档位】';
-  }
-
-  function applyProseTier(st, tierId, persist) {
-    var tid = tierId ? findProseTier(tierId).id : getProseTier();
-    var tier = findProseTier(tid);
-    if (persist) {
-      try { if (typeof localStorage !== 'undefined') localStorage.setItem(PROSE_TIER_KEY, tid); } catch (e) {}
-    }
-    var block = buildProseTierBlock(tier);
-    var lists = [];
-    if (st && Array.isArray(st.worldInfo)) lists.push(st.worldInfo);
-    if (st && st.currentCharacter && Array.isArray(st.currentCharacter.worldInfo) && st.currentCharacter.worldInfo !== st.worldInfo) {
-      lists.push(st.currentCharacter.worldInfo);
-    }
-    var patched = 0;
-    var seen = [];
-    for (var li = 0; li < lists.length; li++) {
-      var arr = lists[li];
-      for (var i = 0; i < arr.length; i++) {
-        var e = arr[i];
-        if (!e || seen.indexOf(e) >= 0) continue;
-        seen.push(e);
-        var isTarget = Number(e.order) === 1000200 || String(e.comment || '').indexOf('运行·本轮正文提醒') >= 0;
-        if (!isTarget || typeof e.content !== 'string') continue;
-        var next = e.content;
-        if (/【每轮自然正文篇幅（贴底提醒[^】]*）】[\s\S]*?【\/篇幅档位】/.test(next)) {
-          next = next.replace(/【每轮自然正文篇幅（贴底提醒[^】]*）】[\s\S]*?【\/篇幅档位】/, block);
-        } else if (/【每轮纯自然正文硬性篇幅（贴底提醒）】[\s\S]*?(?=\n【|$)/.test(next)) {
-          next = next.replace(/【每轮纯自然正文硬性篇幅（贴底提醒）】[\s\S]*?(?=\n【|$)/, block);
-        } else {
-          next = block + '\n\n' + next;
-        }
-        if (next !== e.content) {
-          e.content = next;
-          patched++;
-        }
-      }
-    }
-    return { ok: true, tier: tier, patched: patched };
-  }
-
-  function IV() { return root.P12InstantVars || null; }
-
-  function renderLockBar(ctx) {
-    var iv = IV();
-    if (!iv) return '';
-    var hs = iv.getHostStatus(ctx.st);
-    if (!hs.locked) return '';
-    return '<div class="p12-lock-bar">' +
-      '<span>⚠ 未启用 RP-Hub UI 模板：手环即时写入已锁定</span>' +
-      '<button type="button" class="v7-act-btn sun" data-iv="enable-ui">⚡ 一键开启 UI 模板</button>' +
-    '</div>';
-  }
-
-  function renderDrawer(ctx) {
-    var iv = IV();
-    var hs = iv ? iv.getHostStatus(ctx.st) : { locked: false, readyToWrite: false };
-    var logs = iv ? iv.recentLogs(ctx.st, 1) : [];
-    var canUndo = !!(logs[0] && logs[0].source === 'p12-wristband');
-
-    var syncPill = hs.locked
-      ? '<span class="v7-sync-pill off"><i></i>未开 UI 模板</span>'
-      : (hs.readyToWrite
-        ? '<span class="v7-sync-pill"><i></i>即时同步</span>'
-        : '<span class="v7-sync-pill off"><i></i>正文账本</span>');
-
-    var s = ctx.viewState() || {};
-    var t = ctx.dialNow();
-    var customFull = ctx.load('tamerFull:' + ctx.scope(), '');
-    var avObj = s.name ? ctx.avatarOf(s.name, '', 'head') : null;
-    var avUrl = ctx.sprOkStr(customFull) ? customFull : (avObj && avObj.url ? avObj.url : '');
-    var badgeIcon = (root.P12_UI_ICONS || {})['association-badge'] || '';
-    var litBadges = ctx.parseBadgeLit(s.badges);
-    var hexHtml = '';
-    for (var bi = 0; bi < 8; bi++) {
-      hexHtml += '<span class="v7-hex' + (bi < litBadges ? ' lit' : '') + '">' + (bi < litBadges ? '★' : '') + '</span>';
-    }
-    var hurt = s.injury && s.injury !== '无';
-
-    var h = '<div class="v7-os-bar">' +
-        '<span>TAMER·LINK // OS v3.0</span>' +
-        '<span style="display:inline-flex;align-items:center;gap:6px">' +
-          syncPill +
-          (canUndo ? '<button type="button" class="v7-undo-hdr" data-iv="undo" title="撤销最近一次手环即时操作">↩ 撤销</button>' : '') +
-          '<span class="os-rt"><i></i><b>' + ctx.esc(t.hh) + '</b> · ' + ctx.esc(t.dt) + '</span>' +
-        '</span>' +
-        '<button type="button" class="p12-x" data-k="close" aria-label="关闭手环">✕</button>' +
-      '</div>' +
-      '<div class="v7-id-card">' +
-        renderLockBar(ctx) +
-        '<div class="v7-id-main">' +
-          '<div class="v7-id-av" data-goto-sys="1" title="点击配置驯兽师立绘"' + (avUrl ? ' style="background-image:url(\'' + ctx.esc(avUrl) + '\')"' : '') + '>' +
-            (avUrl ? '' : ctx.esc(String(s.name || '驯').slice(0, 1))) + '</div>' +
-          '<div class="v7-id-info">' +
-            '<div class="v7-id-r1"><span class="v7-id-nm">' + ctx.esc(s.name || '未登记驯兽师') + '</span>' +
-              '<span class="v7-id-lic">' + ctx.esc(s.license ? s.license + '驯兽师' : '待发证') + '</span></div>' +
-            '<div class="v7-id-r2"><span class="v7-id-funds">' + ctx.esc(s.funds || '¥ —') + '</span>' +
-              '<span>' + ctx.esc(s.rank || '未上榜') + '</span>' +
-              '<span class="v7-id-inj' + (hurt ? ' hurt' : '') + '">伤势·' + ctx.esc(s.injury || '无') + '</span>' +
-              (s.difficulty ? '<span style="color:#475569;font-size:10.5px">[' + ctx.esc(s.difficulty) + ']</span>' : '') +
-            '</div>' +
-          '</div>' +
-          (badgeIcon ? '<img class="v7-id-shield" src="' + ctx.esc(badgeIcon) + '" alt="ITA">' : '') +
-        '</div>' +
-        '<div class="v7-crest-bar">' +
-          '<span class="v7-crest-lbl">GYM CRESTS · 道馆徽章' + (s.badges ? '（' + ctx.esc(s.badges) + '）' : '') + '</span>' +
-          '<div class="v7-crest-slots">' + hexHtml + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="p12-tabs">' + ctx.TABS.map(function (x) {
-        var n = ctx.tabNum(x[0]);
-        return '<button type="button" class="p12-tab' + (ctx.getTab() === x[0] ? ' on' : '') + '" data-p="' + x[0] + '">' + x[1] + (n ? '<sup>' + n + '</sup>' : '') + '</button>';
-      }).join('') + '</div>' +
-      '<div class="p12-body">';
-
-    var curTab = ctx.getTab();
-    ctx.TABS.forEach(function (x) {
-      h += '<div class="p12-page' + (curTab === x[0] ? ' on' : '') + '" data-p="' + x[0] + '">' + ctx.PAGES[x[0]]() + '</div>';
-    });
-    h += '</div>';
-    return h;
-  }
-
-  var evoLevels = { '幼年期': 10, '幼年期Ⅰ': 10, '幼年期Ⅱ': 10, '成长期': 20, '成熟期': 40, '完全体': 65, '究极体': null };
-  function evoHintText(b) {
-    if (+b.growth < 100) return b.growth + '/100';
-    var minLv = evoLevels[b.stage];
-    if (!minLv) return '100/100 · 高阶上限';
-    return (+b.level || 0) < minLv ? '100/100 · 待Lv' + minLv : '100/100 · 待契机进化';
-  }
-
-  function renderTeam(ctx) {
-    var s = ctx.viewState();
-    if (!s) return ctx.empty(ctx.hasParser ? '还没读到 AI 回复里的 <status>。装钩子后下一轮自动读。' : '正文解析器没装上，手环读不了 <status>。');
-    var team = s.team || [];
-    if (!team.length) return ctx.empty('尚未结契搭档异兽 · 去野外探索或完成登记吧') + ctx.presentHtml(s);
-    var sel = ctx.getSelBeast();
-    if (sel >= team.length) { sel = 0; ctx.setSelBeast(0); }
-
-    var strip = '<div class="v7-pod-strip">';
-    for (var si = 0; si < 6; si++) {
-      var sb = team[si];
-      if (sb) {
-        var shp = sb.hp == null ? 100 : ctx.clampPct(sb.hp);
-        var sbChain = ctx.creatureChain(sb.species || sb.nick, sb.types, sb);
-        var sbUrl = sbChain.length ? sbChain[0].url : '';
-        strip += '<div class="v7-pod-slot' + (si === sel ? ' sel' : '') + '" data-beast="' + si + '" title="' + ctx.esc((sb.nick || sb.species) + ' HP ' + shp + '%') + '">' +
-          '<div class="pod-spr"' + ctx.creatureAttrs(sb.species || sb.nick, sb.types, sb) + ' data-p12-contain=""' + (sbUrl ? ' style="background-image:url(\'' + ctx.esc(sbUrl) + '\')"' : '') + '></div>' +
-          '<div class="pod-hp' + (shp < 30 ? ' low' : '') + '"><i style="width:' + shp + '%"></i></div></div>';
-      } else {
-        strip += '<div class="v7-pod-slot empty">+</div>';
-      }
-    }
-    strip += '</div>';
-
-    var b = team[sel] || {};
-    var ts = (b.types || []).filter(Boolean);
-    var spName = b.species || b.nick || '';
-    var bChain = ctx.creatureChain(spName, b.types, b);
-    var bInitUrl = bChain.length ? bChain[0].url : '';
-    var isFlipped = typeof ctx.batFlipOf === 'function' ? ctx.batFlipOf(spName) : false;
-    var hpVal = b.hp == null ? 100 : ctx.clampPct(b.hp);
-    var cap = ctx.stageCap(b.stage);
-    var expPct = (b.expNeed && b.exp != null) ? ctx.clampPct(b.exp / b.expNeed * 100) : (b.bottleneck ? 100 : 0);
-    var grwVal = b.growth == null ? 0 : ctx.clampPct(+b.growth);
-    var inBall = /球内|球中/.test(String(b.where || ''));
-
-    var trainOpts = ['均衡', '进攻', '防守', '速度', '技巧', '耐力', '自由'];
-    var curTrain = String(b.training || '').trim();
-    if (curTrain && trainOpts.indexOf(curTrain) < 0) trainOpts.unshift(curTrain);
-
-    var quickBar = '<div class="v7-quick-bar">' +
-      (sel > 0 ? '<button type="button" class="v7-act-btn pri" data-iv="lead" data-idx="' + sel + '">★ 设为首发</button>' : '<span class="v7-act-btn" style="background:#dbeeff;cursor:default">★ 当前首发</span>') +
-      '<button type="button" class="v7-act-btn" data-iv="where" data-idx="' + sel + '">' + (inBall ? '⚪ 放出球外' : '🔴 收回球内') + '</button>' +
-      '<select class="v7-act-sel" data-iv-train="' + sel + '" aria-label="训练倾向">' +
-        trainOpts.map(function (tr) { return '<option value="' + ctx.esc(tr) + '"' + (tr === curTrain ? ' selected' : '') + '>训练·' + ctx.esc(tr) + '</option>'; }).join('') +
-      '</select>' +
-    '</div>';
-
-    var hero = '<div class="v7-beast-hero">' +
-      (b.level != null ? '<div class="v7-lv-wm">LV.' + ctx.esc(b.level) + '</div>' : '') +
-      '<div class="v7-hero-tools">' +
-        (spName ? '<button type="button" class="v7-tool-btn' + (isFlipped ? ' on' : '') + '" data-pflip="' + ctx.esc(spName) + '" title="切换该物种立绘左右朝向（同步对战舞台）">⇄ 朝向</button>' : '') +
-        '<button type="button" class="v7-tool-btn p12-pedit" data-pedit="' + sel + '" aria-label="设置' + ctx.esc(b.nick || spName || '异兽') + '的立绘">✎ 立绘</button>' +
-      '</div>' +
-      '<div class="v7-hero-grid">' +
-        '<div>' +
-          '<div class="v7-b-tags">' +
-            ts.map(function (t) { return ctx.hudTypeIcon(t, false); }).join('') +
-            (b.bondTier || b.bond != null ? '<span class="v7-bond-pill">♥ ' + ctx.esc(b.bondTier || ('羁绊 ' + b.bond)) + '</span>' : '') +
-          '</div>' +
-          '<div class="v7-b-nm">' + ctx.esc(b.nick || spName || '未名') + '</div>' +
-          '<div class="v7-b-sub">' + ctx.esc([b.stage, spName !== b.nick ? spName : null, b.where].filter(Boolean).join(' · ') || '阶段未登记') + '</div>' +
-          '<div class="v7-seg-lbl"><span>HP 体力</span><b>' + (b.hp == null ? '—' : hpVal + '%') + '</b></div>' +
-          ctx.segs12(hpVal, 'hp' + (hpVal < 30 ? ' low' : '')) +
-          '<div class="v7-seg-lbl"><span>EXP 经验' + (b.level != null ? ' · Lv ' + b.level + (cap ? '/' + cap : '') : '') + '</span><b' + (b.bottleneck ? ' style="color:var(--hot)"' : '') + '>' +
-            (b.bottleneck ? '瓶颈突破待定' : (b.expNeed && b.exp != null ? b.exp + '/' + b.expNeed : '—')) + '</b></div>' +
-          ctx.segs12(expPct, 'exp') +
-          (b.growth != null ? '<div class="v7-seg-lbl"><span>GROWTH 成长</span><b>' + evoHintText(b) + '</b></div>' + ctx.segs12(grwVal, 'grw') : '') +
-          '<div class="v7-b-meta">' +
-            (b.fatigue != null ? '<span>疲劳 ' + b.fatigue + '</span>' : '') +
-            (b.training ? '<span>训练·' + ctx.esc(b.training) + '</span>' : '') +
-            (b.injury && b.injury !== '无' ? '<span style="color:var(--hot);border-color:#fca5a5">伤势·' + ctx.esc(b.injury) + '</span>' : '') +
-          '</div>' +
-          quickBar +
-        '</div>' +
-        '<div class="v7-b-stage">' +
-          '<div class="v7-b-disc"></div>' +
-          '<div class="v7-b-art' + (isFlipped ? ' is-flipped' : '') + '"' + ctx.creatureAttrs(spName, b.types, b) + ' data-p12-contain=""' + (bInitUrl ? ' style="background-image:url(\'' + ctx.esc(bInitUrl) + '\')"' : '') + '></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-
-    var moves = b.moves || [];
-    var mvs = moves.map(function (m) {
-      var mi = ctx.parseMoveInfo(m, ts[0]);
-      var mc = ctx.tyC(mi.type || ts[0]);
-      return '<div class="v7-mv-card" style="--mc:' + mc + '">' +
-        ctx.hudTypeIcon(mi.type || ts[0], false) +
-        '<div style="min-width:0;flex:1"><b>' + ctx.esc(mi.name || '未名招式') + '</b>' +
-        '<small>' + ctx.esc([mi.type ? mi.type + '属性' : null, mi.tier ? mi.tier + '档' : null].filter(Boolean).join(' · ') || '常规招式') + '</small></div></div>';
-    }).join('');
-    var mvBlock = mvs ? '<div class="v7-move-grid">' + mvs + '</div>' : '';
-
-    var storage = b.storage || [];
-    var storeBlock = '';
-    if (storage.length) {
-      if (swapTargetStorageIdx >= storage.length) swapTargetStorageIdx = -1;
-      storeBlock = '<div class="v7-store-wrap">' +
-        '<div class="v7-store-hd"><span>📦 招式仓库（点击招式可即时替换出战槽位）</span><em>' + storage.length + ' 招</em></div>' +
-        '<div class="v7-store-pills">' + storage.map(function (sm, sIdx) {
-          var lb = ctx.moveLabel(sm);
-          return '<button type="button" class="v7-store-pill' + (swapTargetStorageIdx === sIdx ? ' on' : '') + '" data-iv="pick-store" data-sidx="' + sIdx + '">' + ctx.esc(lb) + '</button>';
-        }).join('') + '</div>';
-      if (swapTargetStorageIdx >= 0 && storage[swapTargetStorageIdx]) {
-        var pickedLabel = ctx.moveLabel(storage[swapTargetStorageIdx]);
-        storeBlock += '<div class="v7-swap-box">' +
-          '<span>将「' + ctx.esc(pickedLabel) + '」替换到：</span>' +
-          moves.map(function (am, aIdx) {
-            var mi = ctx.parseMoveInfo(am, ts[0]);
-            return '<button type="button" class="v7-act-btn sun" data-iv="swap-move" data-idx="' + sel + '" data-aidx="' + aIdx + '" data-sidx="' + swapTargetStorageIdx + '">换下 #' + (aIdx + 1) + ' ' + ctx.esc(mi.name || am) + '</button>';
-          }).join('') +
-          (moves.length < 4 ? '<button type="button" class="v7-act-btn pri" data-iv="swap-move" data-idx="' + sel + '" data-aidx="-1" data-sidx="' + swapTargetStorageIdx + '">＋ 直接装备</button>' : '') +
-          '<button type="button" class="v7-act-btn" data-iv="pick-store" data-sidx="-1">取消</button>' +
-        '</div>';
-      }
-      storeBlock += '</div>';
-    }
-
-    return strip + hero + mvBlock + storeBlock + ctx.presentHtml(s);
-  }
-
-  function renderBag(ctx) {
-    var iv = IV();
-    var s = ctx.viewState() || {};
-    var bag = s.bag || [];
-    var team = s.team || [];
-    var rawPlace = (s.scene && s.scene.place) || '';
-    var parts = String(rawPlace).split(/[·|｜]/).map(function (x) { return x.trim(); }).filter(Boolean);
-    var cityTag = parts.slice(1, 3).join('·') || parts[0] || '未知区域';
-    var spot = parts[parts.length - 1] || '当前位置';
-    var slotTag = [s.scene && s.scene.slot, s.scene && s.scene.type].filter(Boolean).join(' · ') || '实时雷达';
-    var picked = ctx.pickRadarArt(rawPlace);
-
-    var h = '<div class="v7-sec-hd"><span>🧭 区域雷达 &amp; 随身背包</span><em>' + ctx.esc(cityTag) + '</em></div>' +
-      '<div class="v7-map-box"' + (picked.url ? ' style="background-image:url(\'' + ctx.esc(picked.url) + '\')"' : '') + '>' +
-        '<div class="v7-map-pin">📍 ' + ctx.esc(spot) + '（当前）</div>' +
-        '<div class="v7-map-sub">' + ctx.esc(slotTag) + '</div>' +
-      '</div>';
-
-    var targetOpts = team.map(function (b, bi) {
-      var val = 'beast:' + bi;
-      return '<option value="' + val + '"' + (bagTargetSel === val ? ' selected' : '') + '>' + ctx.esc((b.nick || b.species) + ' HP ' + (b.hp == null ? '?' : b.hp + '%')) + '</option>';
-    }).join('') + '<option value="tamer"' + (bagTargetSel === 'tamer' ? ' selected' : '') + '>驯兽师本人（' + ctx.esc(s.injury || '无') + '）</option>';
-
-    h += '<div style="margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
-      '<span style="font:900 11px/1.2 inherit;color:var(--ink2)">随身背包物资（' + bag.length + ' 项）</span>' +
-      '<span style="font:700 11px/1.2 inherit;color:var(--ink2)">使用对象：<select class="v7-act-sel" data-iv-target="1">' + targetOpts + '</select></span>' +
-    '</div>';
-
-    if (!bag.length) {
-      h += ctx.empty(s.name ? '随身背包暂无物品' : '尚未读取到状态栏');
-    } else {
-      h += '<div class="v7-bag-list">' + bag.map(function (x, bIdx) {
-        var nm = x.name || '';
-        var eff = iv ? iv.matchItemEffect(nm) : null;
-        return '<div class="v7-bag-card">' +
-          '<div class="v7-bag-left">' +
-            '<span class="v7-bag-dot" style="background:' + ctx.bagDotColor(nm) + '"></span>' +
-            '<b>' + ctx.esc(nm) + '</b>' +
-            (x.qty == null ? '' : '<span class="qt">×' + x.qty + '</span>') +
-            (eff ? '<span class="v7-bag-eff">' + ctx.esc(eff.label) + '</span>' : '') +
-          '</div>' +
-          '<div class="v7-bag-ops">' +
-            (eff ? '<button type="button" class="v7-act-btn pri" data-iv="use-bag" data-bidx="' + bIdx + '">即刻使用</button>'
-                 : '<button type="button" class="v7-act-btn" data-iv="say-bag" data-name="' + ctx.esc(nm) + '">写入剧情</button>') +
-          '</div>' +
-        '</div>';
-      }).join('') + '</div>';
-    }
-
-    // 协会标准补给站（随时买、即扣钱加背包）
-    var catalog = iv ? iv.SHOP_CATALOG : [];
-    var fundsNum = (s.fundsNum != null && isFinite(+s.fundsNum)) ? +s.fundsNum : Number(String(s.funds || '').replace(/[^\d.-]/g, '')) || 0;
-    h += '<details class="v7-shop-box"' + (shopOpen ? ' open' : '') + ' data-iv-shop-details="1">' +
-      '<summary><span>🏪 协会标准补给站（即时购入）</span><span>可用资金：' + ctx.esc(s.funds || '¥0') + '</span></summary>' +
-      '<div class="v7-shop-grid">' + catalog.map(function (g) {
-        var canBuy = fundsNum >= g.price;
-        return '<div class="v7-shop-item">' +
-          '<div><div style="display:flex;justify-content:space-between;align-items:center"><b>' + ctx.esc(g.name) + '</b><span style="font:900 11px/1 inherit;color:var(--sun)">¥' + g.price + '</span></div>' +
-          '<small>' + ctx.esc(g.desc) + '</small></div>' +
-          '<button type="button" class="v7-act-btn' + (canBuy ? ' sun' : '') + '"' + (canBuy ? '' : ' disabled') + ' data-iv="buy" data-gid="' + ctx.esc(g.id) + '">' + (canBuy ? '购入 ×1' : '余额不足') + '</button>' +
-        '</div>';
-      }).join('') + '</div>' +
-    '</details>';
-
-    return h;
-  }
-
-  function renderSch(ctx) {
-    var s = ctx.viewState() || {};
-    var sch = s.schedule || [];
-    var now = ctx.sceneDate ? ctx.sceneDate() : null;
-    var defDate = now ? (String(now.m).padStart(2, '0') + '-' + String(now.d).padStart(2, '0')) : '';
-    var h = ctx.calGrid();
-    h += '<div style="margin:10px 0 6px;display:flex;justify-content:space-between;align-items:center">' +
-      '<span style="font:900 11px/1.2 inherit;letter-spacing:.08em;color:var(--sun)">▸ 当前约定日程（' + sch.length + '）</span>' +
-    '</div>';
-    if (!sch.length) {
-      h += ctx.empty('状态栏暂无【日程】约定');
-    } else {
-      sch.forEach(function (x, idx) {
-        var k = [x.date, x.time].filter(Boolean).join(' ');
-        h += '<div class="p12-row sch" style="justify-content:space-between;align-items:center;gap:6px">' +
-          '<div style="display:flex;gap:8px;min-width:0;flex:1"><span class="k">' + ctx.esc(k || '待定') + '</span><span class="v">' +
-          ctx.esc([x.place, x.what].filter(Boolean).join(' · ') || x.raw || '') + '</span></div>' +
-          '<button type="button" class="v7-act-btn" data-iv="done-sch" data-idx="' + idx + '" title="完成或划销这条约定">✓ 划销</button>' +
-        '</div>';
-      });
-    }
-    h += '<div class="v7-sch-form">' +
-      '<input data-sch-f="date" value="' + ctx.esc(defDate) + '" placeholder="MM-DD">' +
-      '<input data-sch-f="time" value="" placeholder="HH:MM">' +
-      '<input data-sch-f="place" value="" placeholder="地点">' +
-      '<input data-sch-f="what" value="" placeholder="新增约定事由…">' +
-      '<button type="button" class="v7-act-btn pri" data-iv="add-sch">＋ 记入</button>' +
-    '</div>';
-    return h;
-  }
-
-  function renderMsg(ctx) {
-    var ms = (ctx.viewState() && ctx.viewState().messages) || [];
-    var h = '<div class="v7-sec-hd"><span>💬 终端联络 · 讯息收件箱</span>' +
-      '<span style="display:inline-flex;align-items:center;gap:6px">' +
-        '<em>' + (ms.length ? '未读 ' + ms.length : '0') + '</em>' +
-        (ms.length ? '<button type="button" class="v7-act-btn" data-iv="clear-msg">全部已读</button>' : '') +
-      '</span></div>';
-    if (!ms.length) return h + ctx.empty('目前没有收到新讯息');
-    return h + ms.map(function (x, idx) {
-      var who = x.from || '未知发信人';
-      return '<div class="p12-row p12-c-row" style="border-left-color:var(--sun);justify-content:space-between;gap:8px">' +
-        '<div style="display:flex;gap:8px;align-items:center;min-width:0;flex:1" data-pa="' + ctx.esc(who) + '" data-sub="' + ctx.esc(x.text || '') + '">' +
-          ctx.avHtml(ctx.avatarOf(who, null, 'head'), 'p12-c-av', who) +
-          '<div style="flex:1;min-width:0"><div style="font:900 12px/1.2 inherit;color:var(--sun)">✉ ' + ctx.esc(who) + '</div>' +
-          '<div style="font:700 13px/1.5 inherit;color:var(--ink);margin-top:3px">' + ctx.esc(x.text || '') + '</div></div>' +
-        '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:4px;flex:none">' +
-          '<button type="button" class="v7-act-btn pri" data-iv="reply-msg" data-from="' + ctx.esc(who) + '" data-text="' + ctx.esc(x.text || '') + '">回信</button>' +
-          '<button type="button" class="v7-act-btn" data-iv="read-msg" data-idx="' + idx + '">已读</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-
-  function renderDex(ctx) {
-    var dex = ctx.load(ctx.scopeK('dex'), []), s = ctx.viewState();
-    var n = (s && s.dexCount != null) ? s.dexCount : dex.length;
-    var rec = (s && s.record) || {};
-    var moveCnt = (s && s.moveDex != null) ? s.moveDex : (rec['招式图鉴'] || '—');
-    var q = dexQuery.trim().toLowerCase();
-    var filtered = q ? dex.filter(function (c) {
-      return [c.name, c.stage, (c.types || []).join('/'), c.place, c.look].join(' ').toLowerCase().indexOf(q) >= 0;
-    }) : dex;
-
-    var h = '<div class="v7-sec-hd"><span>📘 异兽图鉴 &amp; 驯兽履历</span><em>已收录 ' + n + '</em></div>' +
-      '<div class="v7-rec-grid">' +
-        '<div class="v7-rec-cell"><small>物种图鉴</small><b>' + ctx.esc(n) + '</b></div>' +
-        '<div class="v7-rec-cell"><small>招式图鉴</small><b>' + ctx.esc(moveCnt) + '</b></div>' +
-        '<div class="v7-rec-cell"><small>城市足迹</small><b>' + ctx.esc(rec['足迹'] || '—') + '</b></div>' +
-        '<div class="v7-rec-cell"><small>正规战绩</small><b>' + ctx.esc(String(rec['战绩'] || '—').replace(/^正规\s*/, '')) + '</b></div>' +
-      '</div>';
-    if (dex.length) {
-      h += '<input class="v7-search-inp" data-iv-dexq="1" value="' + ctx.esc(dexQuery) + '" placeholder="🔍 搜图鉴：输入物种名 / 属性 / 发现地…">';
-    }
-    if (!filtered.length) return h + ctx.empty(dex.length ? '没有符合“' + dexQuery + '”的图鉴记录' : ('本局尚未触发 <图鉴> 新发现卡' + (n ? '（状态栏累计记录 ' + n + ' 种）' : '')));
-    filtered.slice().reverse().forEach(function (c) {
-      var cChain = ctx.creatureChain(c.name, c.types);
-      var cUrl = cChain.length ? cChain[0].url : '';
-      h += '<div class="v7-dex-row">' +
-        '<div class="v7-dex-thumb"' + ctx.creatureAttrs(c.name, c.types) + ' data-p12-contain=""' + (cUrl ? ' style="background-image:url(\'' + ctx.esc(cUrl) + '\')"' : '') + '></div>' +
-        '<div style="flex:1;min-width:0">' +
-          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-            '<b style="font-size:14.5px">' + ctx.esc(c.name) + '</b>' +
-            (c.stage ? '<span style="font:800 10.5px/1.2 inherit;color:var(--sky);background:#eef8ff;padding:1px 6px">' + ctx.esc(c.stage) + '</span>' : '') +
-            (c.types || []).map(function (t) { return ctx.hudTypeIcon(t, true); }).join('') +
-          '</div>' +
-          (c.look || c.place ? '<div style="font-size:11.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
-            ctx.esc([c.look, c.place ? '发现于 ' + c.place : null].filter(Boolean).join(' ｜ ')) + '</div>' : '') +
-        '</div></div>';
-    });
-    return h + '<div style="text-align:center;font:800 11px/1.4 inherit;color:var(--ink2);padding-top:4px">共收录 ' + n + ' 种异兽档案</div>';
-  }
-
-  function renderSys(ctx) {
-    var iv = IV();
-    var s = ctx.viewState() || {};
-    var hs = iv ? iv.getHostStatus(ctx.st) : {};
-    var logs = iv ? iv.recentLogs(ctx.st, 8) : [];
-    var canUndo = !!(logs[0] && logs[0].source === 'p12-wristband');
-
-    var h = '<div class="v7-sec-hd"><span>⚙ 终端设置 SYS</span><em>' + ctx.esc(ctx.VER) + '</em></div>';
-
-    // 卡片 0：UI 模板与即时变量中心
-    h += '<div class="v7-sys-card" style="border-left:4px solid ' + (hs.locked ? '#ff2e55' : '#10b981') + '">' +
-      '<div class="v7-sys-ttl"><span>⚡ UI 模板与即时变量中心</span>' +
-        '<span style="font-size:11px;font-weight:800;color:' + (hs.locked ? '#be123c' : '#059669') + '">' + (hs.locked ? '未完整开启' : '已激活即时写入') + '</span>' +
-      '</div>' +
-      '<div class="v7-sys-row"><span>全局 UI 模板开关 / 主模型分析</span><span>' + (hs.uiTemplateEnabled ? '✅ 已开' : '❌ 未开') + ' / ' + (hs.mainModelMode ? '✅ 主模型' : '○ 副模型') + '</span></div>' +
-      '<div class="v7-sys-row"><span>状态模板（p12-current-status-v1）</span><span>' + (hs.templateFound && hs.templateEnabled ? '✅ 已启用' : '❌ 未启用') + '</span></div>' +
-      '<div class="v7-sys-row"><span>难度档位快切</span><select class="v7-act-sel" data-iv-diff="1">' +
-        ['轻松', '标准', '硬核', '自定义'].map(function (d) { return '<option value="' + d + '"' + (String(s.difficulty || '标准').indexOf(d) >= 0 ? ' selected' : '') + '>' + d + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
-        (hs.locked ? '<button type="button" class="v7-act-btn sun" data-iv="enable-ui">⚡ 一键强制开启 UI 模板</button>' : '') +
-        (canUndo ? '<button type="button" class="v7-act-btn" data-iv="undo">↩ 撤销最近手环修改</button>' : '') +
-      '</div>' +
-      (logs.length ? '<div class="v7-log-list">' + logs.map(function (lg) {
-        var isWb = lg.source === 'p12-wristband';
-        var txt = lg._label || ('变更 ' + Object.keys(lg.changes || {}).join('、'));
-        return '<div class="v7-log-row' + (isWb ? ' wb' : '') + '"><span>[' + (isWb ? '手环即时' : ctx.esc(lg.source || 'AI')) + '] ' + ctx.esc(txt) + '</span><span>T' + (lg.turn == null ? '-' : lg.turn) + '</span></div>';
-      }).join('') + '</div>' : '') +
-    '</div>';
-
-    // 卡片 1：回复篇幅 · 每轮正文写多长
-    var curTierId = getProseTier();
-    var curTier = findProseTier(curTierId);
-    h += '<div class="v7-sys-card" style="border-left:4px solid #1da1f2">' +
-      '<div class="v7-sys-ttl"><span>📝 回复篇幅 · 每轮正文写多长</span>' +
-        '<span style="font-size:11px;font-weight:800;color:#1da1f2">' + ctx.esc(curTier.label) + '</span>' +
-      '</div>' +
-      '<div class="v7-tier-desc">' + ctx.esc(curTier.desc) + '</div>' +
-      '<div class="v7-tier-grid">' +
-        PROSE_TIERS.map(function (t) {
-          return '<button type="button" class="v7-tier-btn' + (t.id === curTierId ? ' on' : '') + '" data-iv="prose-tier" data-tier="' + t.id + '">' + ctx.esc(t.label) + '</button>';
-        }).join('') +
-      '</div>' +
-      '<div class="v7-tier-note">开局首章、对战回合另有各自的长度，跟着档位一起变。刚切换的头一两轮，模型可能还照着前面的长短写。</div>' +
-    '</div>';
-
-    return h + ctx.legacySysRestHtml();
-  }
-
-  function handleAction(btn, ctx) {
-    if (!btn) return false;
-    var act = btn.getAttribute('data-iv');
-    if (!act) return false;
-    if (act === 'prose-tier') {
-      var tr = applyProseTier(ctx.st, btn.getAttribute('data-tier'), true);
-      if (ctx.toast) ctx.toast('✓ 回复篇幅：' + tr.tier.label + '，下一轮起生效', true);
-      if (ctx.render) ctx.render();
-      return true;
-    }
-    var iv = IV();
-    if (!iv) return false;
-    var base = ctx.viewState();
-    var res = null;
-
-    if (act === 'enable-ui') {
-      res = iv.enableUiTemplate(ctx.st);
-      if (res && res.ok) {
-        syncLockBanner(ctx.doc, ctx.st, function () { ctx.render(); }, ctx.toast);
-        ctx.toast('✓ 已一键开启 RP-Hub UI 模板与即时变量同步！', false);
-        ctx.render();
-      }
-      return true;
-    }
-    if (act === 'undo') {
-      res = iv.undoLast(ctx.st);
-      if (res.ok) ctx.toast('↩ 已撤销：' + res.summary, true);
-      else ctx.toast(res.reason || '无法撤销', false, true);
-      ctx.render();
-      return true;
-    }
-    if (act === 'lead') { res = iv.setLead(ctx.st, base, btn.getAttribute('data-idx')); }
-    else if (act === 'where') { res = iv.toggleWhere(ctx.st, base, btn.getAttribute('data-idx')); }
-    else if (act === 'pick-store') {
-      var sidx = Number(btn.getAttribute('data-sidx'));
-      swapTargetStorageIdx = (swapTargetStorageIdx === sidx || sidx < 0) ? -1 : sidx;
-      ctx.render();
-      return true;
-    }
-    else if (act === 'swap-move') {
-      res = iv.swapMove(ctx.st, base, btn.getAttribute('data-idx'), btn.getAttribute('data-aidx'), btn.getAttribute('data-sidx'));
-      if (res && res.ok) swapTargetStorageIdx = -1;
-    }
-    else if (act === 'use-bag') {
-      var target = bagTargetSel === 'tamer'
-        ? { kind: 'tamer' }
-        : { kind: 'beast', idx: Number((bagTargetSel.split(':')[1]) || 0) };
-      res = iv.useBagItem(ctx.st, base, btn.getAttribute('data-bidx'), target);
-    }
-    else if (act === 'say-bag') {
-      var nm = btn.getAttribute('data-name') || '';
-      if (nm && ctx.fillInput) ctx.fillInput('我拿出「' + nm + '」使用。');
-      ctx.toast('已填入输入框：「' + nm + '」', false);
-      return true;
-    }
-    else if (act === 'buy') {
-      shopOpen = true;
-      res = iv.buyShopItem(ctx.st, base, btn.getAttribute('data-gid'));
-    }
-    else if (act === 'done-sch') { res = iv.completeSchedule(ctx.st, base, btn.getAttribute('data-idx')); }
-    else if (act === 'add-sch') {
-      var box = ctx.box;
-      var q = function (f) { var n = box && box.querySelector('[data-sch-f="' + f + '"]'); return n ? n.value : ''; };
-      res = iv.addSchedule(ctx.st, base, { date: q('date'), time: q('time'), place: q('place'), what: q('what') });
-    }
-    else if (act === 'read-msg') { res = iv.readMessage(ctx.st, base, btn.getAttribute('data-idx')); }
-    else if (act === 'clear-msg') { res = iv.clearMessages(ctx.st, base); }
-    else if (act === 'reply-msg') {
-      var from = btn.getAttribute('data-from') || '';
-      if (ctx.fillInput) ctx.fillInput('我回复' + from + '的消息：');
-      ctx.toast('已准备回复「' + from + '」，请确认输入', false);
-      return true;
-    }
-
-    if (res) {
-      if (res.ok) ctx.toast('✓ ' + res.summary, true);
-      else ctx.toast('⚠ ' + (res.reason || '操作未能完成'), false, true);
-      ctx.render();
-      return true;
-    }
-    return false;
-  }
-
-  function handleChange(target, ctx) {
-    var iv = IV();
-    if (!iv || !target || !target.getAttribute) return false;
-    if (target.hasAttribute('data-iv-train')) {
-      var res = iv.setTraining(ctx.st, ctx.viewState(), target.getAttribute('data-iv-train'), target.value);
-      ctx.toast(res.ok ? ('✓ ' + res.summary) : ('⚠ ' + res.reason), !!res.ok, !res.ok);
-      ctx.render();
-      return true;
-    }
-    if (target.hasAttribute('data-iv-target')) {
-      bagTargetSel = target.value || 'beast:0';
-      return true;
-    }
-    if (target.hasAttribute('data-iv-diff')) {
-      var dr = iv.setDifficulty(ctx.st, ctx.viewState(), target.value);
-      ctx.toast(dr.ok ? ('✓ ' + dr.summary) : ('⚠ ' + dr.reason), !!dr.ok, !dr.ok);
-      ctx.render();
-      return true;
-    }
-    return false;
-  }
-
-  function handleInput(target, ctx) {
-    if (!target || !target.hasAttribute || !target.hasAttribute('data-iv-dexq')) return false;
-    dexQuery = target.value || '';
-    var pos = target.selectionStart;
-    ctx.render();
-    try {
-      var ni = ctx.box && ctx.box.querySelector('[data-iv-dexq]');
-      if (ni) { ni.focus(); if (pos != null) ni.setSelectionRange(pos, pos); }
-    } catch (e) {}
-    return true;
-  }
-
-  function syncShopToggle(box) {
-    try {
-      var d = box && box.querySelector('[data-iv-shop-details]');
-      if (d) shopOpen = !!d.open;
-    } catch (e) {}
-  }
-
-  function syncLockBanner(doc, st, onUnlocked, onToast) {
-    var iv = IV();
-    if (!doc || !doc.body || !iv) return;
-    var hs = iv.getHostStatus(st);
-    var cur = doc.getElementById('p12-ui-lock-banner');
-    if (!hs.locked) {
-      if (cur) cur.remove();
-      return;
-    }
-    if (cur) return;
-    var bar = doc.createElement('div');
-    bar.id = 'p12-ui-lock-banner';
-    bar.className = 'p12-ui-lock-banner';
-    bar.innerHTML = '<span>⚠ <b>《契约之城》必须开启 RP-Hub UI 模板（主模型分析）</b> 才能同步手环即时数值与状态栏。</span>' +
-      '<button type="button" class="p12-ui-lock-btn" data-p12-unlock="1">⚡ 一键自动开启 UI 模板</button>';
-    bar.addEventListener('click', function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest('[data-p12-unlock]') : null;
-      if (!b) return;
-      iv.enableUiTemplate(st);
-      bar.remove();
-      if (typeof onToast === 'function') onToast('✓ 已一键开启 UI 模板！手环即时结算已就绪。', false);
-      if (typeof onUnlocked === 'function') onUnlocked();
-    });
-    doc.body.appendChild(bar);
-  }
-
-  var api = {
-    PROSE_TIERS: PROSE_TIERS,
-    getProseTier: getProseTier,
-    applyProseTier: applyProseTier,
-    renderDrawer: renderDrawer,
-    evoHintText: evoHintText,
-    renderTeam: renderTeam,
-    renderBag: renderBag,
-    renderSch: renderSch,
-    renderMsg: renderMsg,
-    renderDex: renderDex,
-    renderSys: renderSys,
-    handleAction: handleAction,
-    handleChange: handleChange,
-    handleInput: handleInput,
-    syncShopToggle: syncShopToggle,
-    syncLockBanner: syncLockBanner
-  };
-
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.P12WristbandV3 = api;
 })(typeof window !== 'undefined' ? window : this);
 
 ;
@@ -3778,7 +3204,7 @@ window.__p12HookBoot = function () {
   var LS = 'p12hook:';
   var load = function (k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var save = function (k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
-  var DEF_SPRITE_URL = 'https://42ddc630.wanxiangdengta.pages.dev/file/1797235150718_p12-sprites.json';
+  var DEF_SPRITE_URL = 'https://42ddc630.wanxiangdengta.pages.dev/file/1797903991211_p12-sprites.json';
   var savedCfg = load('cfg', {});
   // 老存档一旦开关过手环抽屉就会把旧版默认 spriteUrl 存进 localStorage；升级卡版本时自动跟进新官方清单地址（用户主动清空或填外站地址则保留）。
   if (savedCfg && typeof savedCfg.spriteUrl === 'string' && /wanxiangdengta\.pages\.dev\/file\/\d+_p12-sprites\.json$/.test(savedCfg.spriteUrl) && savedCfg.spriteUrl !== DEF_SPRITE_URL) {
@@ -5133,7 +4559,8 @@ window.__p12HookBoot = function () {
       var name = x && (x.name || x);
       if (!name || seen[name]) return;
       for (var i = list.length - 1; i >= 0; i--) {
-        if ((list[i].present || []).indexOf(name) < 0) continue;
+        var matched = (list[i].present || []).some(function (p) { return (p && typeof p === 'object' ? p.name : p) === name; });
+        if (!matched) continue;
         var d = daysBetween(list[i].date, date);
         if (d >= 1) { seen[name] = 1; people.push({ name: name, date: list[i].date, days: d }); }
         break;
@@ -5597,7 +5024,8 @@ window.__p12HookBoot = function () {
 
   // ---------- 拦请求 ----------
   var wrapped = function (url, opt) {
-    if (H.alive && cfg.on && opt && typeof opt.body === 'string' && /chat\/completions/.test(String(url))) {
+    var reqUrl = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : String(url || '');
+    if (H.alive && cfg.on && opt && typeof opt.body === 'string' && /chat\/completions/.test(reqUrl)) {
       var rec = { at: new Date().toLocaleTimeString(), turn: turnNo() };
       var touched = false;
       try {
@@ -5884,7 +5312,8 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
 /* === WT-v7 冰川白钛手环 CSS 结束 === */`;
   var css = document.createElement('style');
   css.id = 'p12hook-style';
-  css.textContent = "#p12hook{display:none!important}" + MASTER_CSS + (window.P12_WRISTBAND_V3_CSS ? '\n' + window.P12_WRISTBAND_V3_CSS : '');
+  // 旧手环 #p12hook 已随 S4-B 彻底下线，仅保留隐藏态与共享基础样式；不再注入 P12_WRISTBAND_V3_CSS
+  css.textContent = "#p12hook{display:none!important}";
   document.head.appendChild(css);
 
   // ---------- 手环：根节点、表盘、抽屉 ----------
@@ -7043,16 +6472,16 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     };
   };
   var PAGES = {
-    team: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderTeam(v3Ctx()) : legacyPAGES.team(); },
-    sch: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderSch(v3Ctx()) : legacyPAGES.sch(); },
-    bag: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderBag(v3Ctx()) : legacyPAGES.bag(); },
+    team: function () { return legacyPAGES.team(); },
+    sch: function () { return legacyPAGES.sch(); },
+    bag: function () { return legacyPAGES.bag(); },
     fav: favorHtml,
-    msg: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderMsg(v3Ctx()) : legacyPAGES.msg(); },
-    dex: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderDex(v3Ctx()) : legacyPAGES.dex(); },
-    sys: function () { return window.P12WristbandV3 ? window.P12WristbandV3.renderSys(v3Ctx()) : legacyPAGES.sys(); }
+    msg: function () { return legacyPAGES.msg(); },
+    dex: function () { return legacyPAGES.dex(); },
+    sys: function () { return legacyPAGES.sys(); }
   };
   var drawerHtml = function () {
-    return window.P12WristbandV3 ? window.P12WristbandV3.renderDrawer(v3Ctx()) : legacyDrawerHtml();
+    return legacyDrawerHtml();
   };
   // ---------- 2d 正文对白头像：判定交给 hook/dialog-speaker.js，这里只负责取段落、插节点 ----------
   // 三条硬约束：只加节点不改正文；已挂过的段（文字没变）不重复挂；流式生成中不挂。
@@ -7735,7 +7164,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     clsT(dial, 'p12-off', !cfg.on);
     paintDial();
     if (cfg.open) {
-      if (window.P12WristbandV3) window.P12WristbandV3.syncShopToggle(box);
       var body = q1(box, '.p12-body'), keep = body ? body.scrollTop : 0;
       var diag = q1(box, '.p12-diag'), diagOpen = !!(diag && diag.open);
       box.innerHTML = drawerHtml();
@@ -7823,7 +7251,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     var ivEl = pick('data-iv');
     if (ivEl && tplScope !== scope()) return staleFloor();
     if (ivEl && !H.allowFloor(ivEl)) return;
-    if (ivEl && window.P12WristbandV3 && window.P12WristbandV3.handleAction(ivEl, v3Ctx())) return;
     var kel = pick('data-k');
     var k = kel ? kel.getAttribute('data-k') : (ev.target.getAttribute && ev.target.getAttribute('data-k'));
     if (k === 'close') { cfg.open = false; save('cfg', cfg); render(); return; }
@@ -7902,7 +7329,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
   });
   onE(box, 'input', function (ev) {
-    if (window.P12WristbandV3 && window.P12WristbandV3.handleInput(ev.target, v3Ctx())) return;
     var tag = ev.target && ev.target.tagName;
     var psk2 = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pset');
     if (!psk2 || tag !== 'TEXTAREA' || !PS || !psvc) return;
@@ -7913,7 +7339,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   onE(box, 'change', function (ev) {
     if (tplScope !== scope()) return staleFloor();
     if (!H.allowFloor(ev.target)) return;
-    if (window.P12WristbandV3 && window.P12WristbandV3.handleChange(ev.target, v3Ctx())) return;
     if (ev.target && ev.target.getAttribute && ev.target.hasAttribute && ev.target.hasAttribute('data-pfile')) {
       psUpload(ev.target.files && ev.target.files[0]);
       return;
@@ -8005,15 +7430,30 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   };
   var readHeroOutfitUrl = function () {
     var cfgObj = null, reg = null;
+    var colonScope = scope();
+    var c0 = st && st.currentCharacter;
+    var cid = (c0 && (c0.uuid || c0.name)) || 'card';
+    var pipeScope = cid + '|' + branchId();
+    // 同时兼容新键（id|branch）与旧键（id:branch），优先取 updatedAt 较新者
     try {
-      var raw = localStorage.getItem('p12_hero_cfg:' + scope());
-      var parsed = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) cfgObj = parsed;
+      var cand = [];
+      [pipeScope, colonScope].forEach(function (sk) {
+        try {
+          var raw = localStorage.getItem('p12_hero_cfg:' + sk);
+          var parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) cand.push(parsed);
+        } catch (e) {}
+      });
+      if (cand.length === 1) cfgObj = cand[0];
+      else if (cand.length >= 2) cfgObj = ((Number(cand[1].updatedAt) || 0) > (Number(cand[0].updatedAt) || 0)) ? cand[1] : cand[0];
     } catch (e) {}
     try {
       var regRaw = localStorage.getItem('wt_reg_form_v1');
       var parsedReg = regRaw ? JSON.parse(regRaw) : null;
-      if (parsedReg && typeof parsedReg === 'object' && !Array.isArray(parsedReg)) reg = parsedReg;
+      if (parsedReg && typeof parsedReg === 'object' && !Array.isArray(parsedReg)) {
+        // 校验 scope，避免切分支后串用旧局形象
+        if (!parsedReg.scope || parsedReg.scope === pipeScope || parsedReg.scope === colonScope) reg = parsedReg;
+      }
     } catch (e) {}
     try {
       var regSex = reg ? String((reg.seg && reg.seg.sex) || reg.heroGender || '') : '';
@@ -8197,34 +7637,82 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   var wildBattle = function (spec, doneCb, team, runBag) {
     var E = window.P12BattleEngine, view = window.P12BattleView;
     var origin = scope(), finished = false;
-    if (!E || !view) return;
-    var bagArr = Array.isArray(runBag) ? runBag : [];
-    if (!Array.isArray(runBag) && runBag && typeof runBag === 'object') {
+    if (!E || !view) {
+      if (typeof window.__p12CloudLoad === 'function') {
+        v3Toast('正在加载对战模块…', true);
+        window.__p12CloudLoad('p12-battle-bundle.js', function () {
+          try { batReady(); } catch (e) {}
+          wildBattle(spec, doneCb, team, runBag);
+        }, function () {
+          v3Toast('对战模块加载失败，请稍后重试', false);
+        });
+      }
+      return;
+    }
+    // 强制设置最新属性克制表，确保电→地面=0、电→机械=2 等倍率生效
+    try { batReady(); } catch (e) {}
+    // 合并野外临时 runBag 与玩家真实背包（保留契约球等全部道具，避免野外战丢球无法捕捉）
+    var bagMap = {};
+    var addItem = function (name, qty) {
+      if (!name) return;
+      var q = qty == null ? 1 : Number(qty);
+      if (!Number.isFinite(q) || q <= 0) return;
+      bagMap[name] = (bagMap[name] || 0) + q;
+    };
+    var vsBag = (viewState() || {}).bag;
+    if (Array.isArray(vsBag)) vsBag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
+    if (Array.isArray(runBag)) runBag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
+    else if (runBag && typeof runBag === 'object') {
       Object.keys(runBag).forEach(function (k) {
-        var q = Number(runBag[k] || 0);
-        if (q > 0) bagArr.push({ name: k, qty: q });
+        if (!bagMap[k]) addItem(k, runBag[k]);
       });
     }
-    var state = E.init(spec, team, { bag: bagArr, enableGritQte: true });
+    var bagArr = Object.keys(bagMap).map(function (k) { return { name: k, qty: bagMap[k] }; });
+    var state = E.init(Object.assign({ '野生': true }, spec), team, { bag: bagArr, enableGritQte: true });
     var finish = function () {
       if (finished || origin !== scope()) return;
       finished = true;
       if (!state.over) E.act(state, { kind: 'surrender' });
+      var rep = state.report || (typeof E.report === 'function' ? E.report(state) : null);
       view.close();
       var hpList = (team || []).map(function (m) { return m.hp; });
       var fatList = (team || []).map(function (m) { return m.fatigue || 0; });
+      var teamProgress = [];
       state.meTeam.forEach(function (b, idx) {
         var si = Number.isInteger(b.sourceIndex) ? b.sourceIndex : idx;
         if (si >= 0 && si < hpList.length) {
           hpList[si] = b.hp;
           fatList[si] = b.fatigue;
         }
+        teamProgress.push({
+          sourceIndex: si,
+          nick: b.nick,
+          species: b.species,
+          level: b.level,
+          exp: b.exp,
+          growth: b.growth,
+          bond: Math.max(0, Math.min(100, (b.bond || 0) + (b.bondBonus || 0)))
+        });
       });
+      if (rep && Array.isArray(rep['我方结算'])) {
+        rep['我方结算'].forEach(function (rs, idx) {
+          var tp = teamProgress[idx];
+          if (!tp || !rs) return;
+          if (rs['等级'] != null) tp.level = rs['等级'];
+          if (rs['经验'] != null) tp.exp = rs['经验'];
+          if (rs['升级所需'] != null) tp.expNeed = rs['升级所需'];
+          if (rs['成长'] != null) tp.growth = rs['成长'];
+          if (rs['羁绊'] != null) tp.bond = rs['羁绊'];
+          if (rs['瓶颈']) tp.bottleneck = true;
+        });
+      }
       doneCb({
         result: state.result,
         won: /^胜/.test(state.result),
         teamHp: hpList,
         teamFatigue: fatList,
+        teamProgress: teamProgress,
+        captured: state.capture ? Object.assign({ '来源': '契约球' }, state.capture) : null,
         usedItems: Array.isArray(state.items) ? state.items.slice() : []
       });
     };
@@ -8380,7 +7868,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
           team: team, season: season, slot: scene.slot || scene.seg,
           onBattle: function (battleSpec, doneCb, runTeam, runBag) {
             if (origin !== scope() || !H.allowFloor(d)) return;
-            if (!window.P12BattleEngine || !window.P12BattleView) { v3Toast('对战模块尚未就绪，请稍候重试', false); return; }
             wildBattle(battleSpec, doneCb, runTeam || team, runBag);
           },
           saveKey: LS + key,
@@ -8491,8 +7978,8 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     try { H.battleFold.paint(); } catch (e) { BATFOLD.err = String(e && e.message || e); }
     try { wildPaint(); } catch (e) { H.wildErr = String(e && e.message || e); }
     try { tamePaint(); } catch (e) { H.tameErr = String(e && e.message || e); }
-    if (window.P12WristbandV3) {
-      if (window.P12WristbandV3.applyProseTier) { try { window.P12WristbandV3.applyProseTier(st); } catch (e) {} }
+    if (window.P12ProseTier && typeof window.P12ProseTier.applyProseTier === 'function') {
+      try { window.P12ProseTier.applyProseTier(st); } catch (e) {}
     }
     paintDial();
     try { syncTerminal(); } catch (e) { H.terminalErr = String(e); }

@@ -4,9 +4,9 @@
 ;
 if(window.__p12BattleLoaded)return;
 ;
-window.P12_TYPE_CHART={"version":1,"source":"worldbook/2050000-world-attributes.json","note":"攻方对守方的倍率：2 拔群 / 1 一般 / 0.5 不疼 / 0 无效。双属性相乘。","types":["一般","火","水","草","电","冰","格斗","毒","地面","飞行","超能力","虫","岩石","幽灵","龙","恶","钢","妖精","机械","侵蚀","噬血"],"chart":{"一般":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":0.5,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"火":{"一般":1,"火":1,"水":0.5,"草":2,"电":1,"冰":2,"格斗":1,"毒":1,"地面":0.5,"飞行":1,"超能力":1,"虫":2,"岩石":0.5,"幽灵":1,"龙":1,"恶":1,"钢":2,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"水":{"一般":1,"火":2,"水":1,"草":0.5,"电":0.5,"冰":1,"格斗":1,"毒":1,"地面":2,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"草":{"一般":1,"火":0.5,"水":2,"草":1,"电":1,"冰":0.5,"格斗":1,"毒":0.5,"地面":2,"飞行":0.5,"超能力":1,"虫":0.5,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"电":{"一般":1,"火":1,"水":2,"草":1,"电":1,"冰":1,"格斗":1,"毒":1,"地面":0.5,"飞行":2,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"冰":{"一般":1,"火":0.5,"水":1,"草":2,"电":1,"冰":1,"格斗":0.5,"毒":1,"地面":2,"飞行":2,"超能力":1,"虫":1,"岩石":0.5,"幽灵":1,"龙":2,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"格斗":{"一般":2,"火":1,"水":1,"草":1,"电":1,"冰":2,"格斗":1,"毒":1,"地面":1,"飞行":0.5,"超能力":0.5,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":2,"钢":2,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"毒":{"一般":1,"火":1,"水":1,"草":2,"电":1,"冰":1,"格斗":1,"毒":1,"地面":0.5,"飞行":1,"超能力":0.5,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":2,"机械":1,"侵蚀":1,"噬血":1},"地面":{"一般":1,"火":2,"水":0.5,"草":0.5,"电":2,"冰":0.5,"格斗":1,"毒":2,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":2,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"飞行":{"一般":1,"火":1,"水":1,"草":2,"电":0.5,"冰":0.5,"格斗":2,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":2,"岩石":0.5,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"超能力":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":2,"地面":1,"飞行":1,"超能力":1,"虫":0.5,"岩石":1,"幽灵":0.5,"龙":1,"恶":0.5,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"虫":{"一般":1,"火":0.5,"水":1,"草":2,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":0.5,"超能力":2,"虫":1,"岩石":0.5,"幽灵":1,"龙":1,"恶":2,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"岩石":{"一般":1,"火":2,"水":0.5,"草":0.5,"电":1,"冰":2,"格斗":0.5,"毒":1,"地面":0.5,"飞行":2,"超能力":1,"虫":2,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"幽灵":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":1,"岩石":1,"幽灵":2,"龙":1,"恶":0.5,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"龙":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":0.5,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":2,"恶":1,"钢":1,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"恶":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":0.5,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":0.5,"岩石":1,"幽灵":2,"龙":1,"恶":1,"钢":1,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"钢":{"一般":1,"火":0.5,"水":1,"草":1,"电":1,"冰":2,"格斗":0.5,"毒":1,"地面":0.5,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":2,"机械":1,"侵蚀":1,"噬血":1},"妖精":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":0.5,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":2,"恶":2,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"机械":{"一般":1,"火":0.5,"水":1,"草":1,"电":0.5,"冰":2,"格斗":1,"毒":1,"地面":0.5,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":2,"机械":1,"侵蚀":1,"噬血":1},"侵蚀":{"一般":2,"火":0.5,"水":1,"草":2,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":0.5,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"噬血":{"一般":2,"火":0.5,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":1,"地面":1,"飞行":1,"超能力":0.5,"虫":2,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1}},"gaps":["侵蚀 克 一般，但 一般 的「怕谁」没写 侵蚀","噬血 克 一般，但 一般 的「怕谁」没写 噬血","侵蚀 克 草，但 草 的「怕谁」没写 侵蚀","机械 克 冰，但 冰 的「怕谁」没写 机械","噬血 克 格斗，但 格斗 的「怕谁」没写 噬血","侵蚀 克 超能力，但 超能力 的「怕谁」没写 侵蚀","噬血 克 虫，但 虫 的「怕谁」没写 噬血","机械 克 岩石，但 岩石 的「怕谁」没写 机械","机械 克 妖精，但 妖精 的「怕谁」没写 机械","机械 克 冰，但 冰 的「怕谁」没写 机械","机械 克 岩石，但 岩石 的「怕谁」没写 机械","机械 克 妖精，但 妖精 的「怕谁」没写 机械","侵蚀 克 一般，但 一般 的「怕谁」没写 侵蚀","侵蚀 克 草，但 草 的「怕谁」没写 侵蚀","侵蚀 克 超能力，但 超能力 的「怕谁」没写 侵蚀","噬血 克 一般，但 一般 的「怕谁」没写 噬血","噬血 克 格斗，但 格斗 的「怕谁」没写 噬血","噬血 克 虫，但 虫 的「怕谁」没写 噬血"],"generatedAt":"2026-11-10T08:51:58.481Z"};
+window.P12_TYPE_CHART={"version":2,"source":"build/type-chart.mjs (Gen9 18 types) + worldbook/2050000-world-attributes.json (机械/侵蚀/噬血)","note":"攻方对守方的倍率：2 拔群 / 1 一般 / 0.5 不疼 / 0 无效。双属性相乘。已修正「怕谁」方向 BUG。","types":["一般","火","水","草","电","冰","格斗","毒","地面","飞行","超能力","虫","岩石","幽灵","龙","恶","钢","妖精","机械","侵蚀","噬血"],"chart":{"一般":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":0.5,"幽灵":0,"龙":1,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"火":{"一般":1,"火":0.5,"水":0.5,"草":2,"电":1,"冰":2,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":2,"岩石":0.5,"幽灵":1,"龙":0.5,"恶":1,"钢":2,"妖精":1,"机械":2,"侵蚀":2,"噬血":2},"水":{"一般":1,"火":2,"水":0.5,"草":0.5,"电":1,"冰":1,"格斗":1,"毒":1,"地面":2,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":0.5,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"草":{"一般":1,"火":0.5,"水":2,"草":0.5,"电":1,"冰":1,"格斗":1,"毒":0.5,"地面":2,"飞行":0.5,"超能力":1,"虫":0.5,"岩石":2,"幽灵":1,"龙":0.5,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"电":{"一般":1,"火":1,"水":2,"草":0.5,"电":0.5,"冰":1,"格斗":1,"毒":1,"地面":0,"飞行":2,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":0.5,"恶":1,"钢":1,"妖精":1,"机械":2,"侵蚀":1,"噬血":1},"冰":{"一般":1,"火":0.5,"水":0.5,"草":2,"电":1,"冰":0.5,"格斗":1,"毒":1,"地面":2,"飞行":2,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":2,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"格斗":{"一般":2,"火":1,"水":1,"草":1,"电":1,"冰":2,"格斗":1,"毒":0.5,"地面":1,"飞行":0.5,"超能力":0.5,"虫":0.5,"岩石":2,"幽灵":0,"龙":1,"恶":2,"钢":2,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"毒":{"一般":1,"火":1,"水":1,"草":2,"电":1,"冰":1,"格斗":1,"毒":0.5,"地面":0.5,"飞行":1,"超能力":1,"虫":1,"岩石":0.5,"幽灵":0.5,"龙":1,"恶":1,"钢":0,"妖精":2,"机械":1,"侵蚀":1,"噬血":1},"地面":{"一般":1,"火":2,"水":1,"草":0.5,"电":2,"冰":1,"格斗":1,"毒":2,"地面":1,"飞行":0,"超能力":1,"虫":0.5,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":2,"妖精":1,"机械":2,"侵蚀":1,"噬血":1},"飞行":{"一般":1,"火":1,"水":1,"草":2,"电":0.5,"冰":1,"格斗":2,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":2,"岩石":0.5,"幽灵":1,"龙":1,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"超能力":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":2,"地面":1,"飞行":1,"超能力":0.5,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":0,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":2},"虫":{"一般":1,"火":0.5,"水":1,"草":2,"电":1,"冰":1,"格斗":0.5,"毒":0.5,"地面":1,"飞行":0.5,"超能力":2,"虫":1,"岩石":1,"幽灵":0.5,"龙":1,"恶":2,"钢":0.5,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"岩石":{"一般":1,"火":2,"水":1,"草":1,"电":1,"冰":2,"格斗":0.5,"毒":1,"地面":0.5,"飞行":2,"超能力":1,"虫":2,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":0.5,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"幽灵":{"一般":0,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":1,"岩石":1,"幽灵":2,"龙":1,"恶":0.5,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"龙":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":2,"恶":1,"钢":0.5,"妖精":0,"机械":1,"侵蚀":1,"噬血":1},"恶":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":0.5,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":1,"岩石":1,"幽灵":2,"龙":1,"恶":0.5,"钢":1,"妖精":0.5,"机械":1,"侵蚀":1,"噬血":1},"钢":{"一般":1,"火":0.5,"水":0.5,"草":1,"电":0.5,"冰":2,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":0.5,"妖精":2,"机械":1,"侵蚀":2,"噬血":1},"妖精":{"一般":1,"火":0.5,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":0.5,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":1,"幽灵":1,"龙":2,"恶":2,"钢":0.5,"妖精":1,"机械":1,"侵蚀":2,"噬血":2},"机械":{"一般":1,"火":1,"水":1,"草":1,"电":1,"冰":2,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":1,"岩石":2,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":2,"机械":1,"侵蚀":1,"噬血":1},"侵蚀":{"一般":2,"火":1,"水":1,"草":2,"电":1,"冰":1,"格斗":1,"毒":1,"地面":1,"飞行":1,"超能力":2,"虫":1,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1},"噬血":{"一般":2,"火":1,"水":1,"草":1,"电":1,"冰":1,"格斗":2,"毒":1,"地面":1,"飞行":1,"超能力":1,"虫":2,"岩石":1,"幽灵":1,"龙":1,"恶":1,"钢":1,"妖精":1,"机械":1,"侵蚀":1,"噬血":1}},"gaps":["机械 克 冰，但 冰 的「怕谁」没写 机械","机械 克 岩石，但 岩石 的「怕谁」没写 机械","机械 克 妖精，但 妖精 的「怕谁」没写 机械","侵蚀 克 一般，但 一般 的「怕谁」没写 侵蚀","侵蚀 克 草，但 草 的「怕谁」没写 侵蚀","侵蚀 克 超能力，但 超能力 的「怕谁」没写 侵蚀","噬血 克 一般，但 一般 的「怕谁」没写 噬血","噬血 克 格斗，但 格斗 的「怕谁」没写 噬血","噬血 克 虫，但 虫 的「怕谁」没写 噬血"],"generatedAt":"2026-12-21T04:36:48.157Z"};
 ;
-window.P12_BATTLE_CSS="/* ==========================================================================\n   WT-v7 · 明亮少年漫机能对战台 & 定格结算海报 (Fluid Responsive Edition)\n   架构铁律：向《晓之夜歌》看齐，废除 1280×800 锁死画布与 scale(--k) 硬缩黑框！\n   全程采用 container-type: size + 三层响应式 CSS Grid + clamp() 流体自适应。\n   ========================================================================== */\n#p12battle {\n  --navy: #1b2340;\n  --navy-2: #253056;\n  --ceramic: #ffffff;\n  --ceramic-2: #f1f6fd;\n  --ice-line: #cfe0f5;\n  --sun: #ff6b2b;\n  --sky: #1da1f2;\n  --cyan: #00c2ff;\n  --mint: #10b981;\n  --gold: #ffb800;\n  --hot: #ff3b5c;\n  --ink: #1b2340;\n  --ink2: #52607a;\n  --line: #dbe6f3;\n  --sans: \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --mono: \"Bahnschrift\", \"DIN Alternate\", \"JetBrains Mono\", Consolas, monospace;\n\n  position: fixed;\n  inset: 0;\n  z-index: 99990;\n  display: none;\n  padding: clamp(6px, 1.4vmin, 18px);\n  box-sizing: border-box;\n  background: rgba(20, 28, 48, 0.46);\n  backdrop-filter: blur(8px);\n  -webkit-backdrop-filter: blur(8px);\n  color: var(--ink);\n  font-family: var(--sans);\n  -webkit-font-smoothing: antialiased;\n}\n#p12battle.on {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n#p12battle * {\n  box-sizing: border-box;\n}\n\n/* 自适应流体主容器：随页面平滑伸缩，无死宽死高 */\n#p12battle .b-stage {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  max-width: min(1680px, 100%);\n  max-height: min(1000px, 100%);\n  container-type: size;\n  background: linear-gradient(180deg, #dff0ff 0%, #eef6ff 55%, #f5f9ff 100%);\n  border: 3px solid var(--navy);\n  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));\n  overflow: hidden;\n  box-shadow: 0 24px 52px rgba(20, 28, 48, 0.32);\n}\n\n#p12battle .b-close {\n  position: absolute;\n  right: clamp(10px, 1.4cqw, 20px);\n  top: clamp(9px, 1.4cqh, 15px);\n  z-index: 40;\n  border: 2px solid var(--navy);\n  background: var(--navy);\n  color: #fff;\n  font: 900 12px/1 var(--sans);\n  padding: 7px 14px;\n  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);\n  cursor: pointer;\n  letter-spacing: 0.06em;\n  transition: transform 0.14s, background 0.14s;\n}\n#p12battle .b-close:hover {\n  background: var(--hot);\n  transform: translateY(-1px);\n}\n\n#p12battle .scene {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#p12battle .scene.b-fight.on {\n  display: grid;\n  grid-template-rows: auto minmax(0, 1fr) auto;\n  gap: clamp(6px, 1.1cqh, 12px);\n  padding: clamp(10px, 1.6cqh, 16px) clamp(12px, 1.8cqw, 24px);\n}\n#p12battle .scene.b-report.on {\n  display: block;\n}\n\n/* ==========================================================================\n   1. 背景与晴空光照层（保留原地形明快饱和度，绝不压黑雾）\n   ========================================================================== */\n#p12battle .battle-background {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center 52%;\n  filter: saturate(1.08) brightness(1.03);\n  z-index: 0;\n  pointer-events: none;\n}\n#p12battle .terrain-shade {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 24%, transparent 72%, rgba(27, 35, 64, 0.24) 100%);\n}\n#p12battle .default-sky-decor {\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n  pointer-events: none;\n  background:\n    radial-gradient(ellipse at 72% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(191, 228, 255, 0.35) 45%, transparent 72%),\n    linear-gradient(180deg, #bfe4ff 0%, #e5f3ff 54%, #dce9f7 54.5%, #eef5fc 100%);\n}\n#p12battle .has-background .default-sky-decor {\n  display: none;\n}\n\n/* ==========================================================================\n   2. 顶部少年漫竞技转播横条（对局标题 + 车轮战队伍小牌 + 地形铭牌）\n   ========================================================================== */\n#p12battle .v7-bs-topbar {\n  position: relative;\n  z-index: 12;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  padding-right: 76px; /* 为右上角收起按钮留出干净余量 */\n}\n#p12battle .battlehead {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  background: var(--navy);\n  color: #fff;\n  border-left: 5px solid var(--sun);\n  padding: 6px 16px 6px 12px;\n  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%);\n  font-size: clamp(12.5px, 1.25cqw, 14.5px);\n  font-weight: 900;\n  box-shadow: 0 6px 16px rgba(27, 35, 64, 0.2);\n}\n#p12battle .battlehead em {\n  background: var(--sun);\n  color: #fff;\n  padding: 2px 7px;\n  font: 900 11px/1.1 var(--mono);\n  font-style: normal;\n  letter-spacing: 0.06em;\n}\n#p12battle .v7-brawl-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  background: var(--hot);\n  border: 2px solid #fff;\n  color: #fff;\n  padding: 4px 10px;\n  font: 900 11.5px/1.1 var(--sans);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  box-shadow: 3px 3px 0 var(--navy);\n}\n\n#p12battle .battle-teams {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 3px;\n  margin: 0 auto;\n}\n#p12battle .battle-teams-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 6px 10px;\n}\n#p12battle .strip {\n  display: inline-flex;\n  gap: 5px;\n  flex-wrap: wrap;\n  align-items: center;\n}\n#p12battle .chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border: 2px solid #b9cde5;\n  background: rgba(255, 255, 255, 0.94);\n  color: var(--navy);\n  font: 800 11px/1.5 var(--sans);\n  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);\n  transition: transform 0.12s, border-color 0.12s;\n}\n#p12battle .chip.on {\n  border-color: var(--navy);\n  border-left: 4px solid var(--sun);\n  background: #fff9f0;\n  box-shadow: 2px 2px 0 var(--navy);\n}\n#p12battle .chip.down {\n  background: #eef2f7;\n  color: #94a3b8;\n  text-decoration: line-through;\n}\n#p12battle .chip[draggable=\"true\"] {\n  cursor: grab;\n}\n#p12battle .chip small {\n  color: var(--ink2);\n  font: 800 10.5px/1 var(--mono);\n}\n#p12battle .chip em {\n  font: 900 10.5px/1 var(--mono);\n  font-style: normal;\n  color: var(--navy);\n}\n#p12battle .chip em.low {\n  color: var(--hot);\n}\n#p12battle .drag-hint {\n  font: 800 10.5px/1.4 var(--sans);\n  color: var(--navy);\n  background: rgba(255, 255, 255, 0.9);\n  border: 1.5px solid var(--ice-line);\n  padding: 1px 9px;\n  border-radius: 999px;\n}\n\n#p12battle .field.terrain-plate {\n  display: inline-flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  background: rgba(255, 255, 255, 0.95);\n  border: 2px solid var(--navy);\n  padding: 5px 12px;\n  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);\n  font-size: clamp(11px, 1.05cqw, 12.5px);\n  font-weight: 900;\n  color: var(--navy);\n  box-shadow: 3px 3px 0 var(--navy);\n}\n#p12battle .field.terrain-plate span.hl {\n  color: #0369a1;\n}\n#p12battle .field.terrain-plate span:not(.hl) {\n  background: #fff3cd;\n  border: 1.5px solid var(--gold);\n  color: #92400e;\n  padding: 1px 6px;\n  font-size: 11px;\n}\n\n/* ==========================================================================\n   3. 中央宝可梦对角战场网格（左上敌牌+战况 / 右上远景圆盘 / 左下近景大圆盘 / 右下我牌+招式）\n   ========================================================================== */\n#p12battle .v7-arena-grid {\n  position: relative;\n  z-index: 6;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: minmax(260px, 1fr) clamp(310px, 42cqw, 490px);\n  gap: clamp(10px, 2cqw, 26px);\n  align-items: stretch;\n}\n#p12battle .v7-col-left,\n#p12battle .v7-col-right {\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: clamp(8px, 1.4cqh, 14px);\n}\n\n/* 亮白陶瓷切角机能状态牌 */\n#p12battle .v7-hud-foe {\n  width: min(100%, clamp(260px, 31cqw, 368px));\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n#p12battle .plate {\n  background: rgba(255, 255, 255, 0.96);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--plate-c, var(--hot));\n  padding: clamp(8px, 1.3cqh, 12px) clamp(11px, 1.4cqw, 16px);\n  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);\n  box-shadow: 0 10px 24px rgba(27, 35, 64, 0.16), 4px 4px 0 rgba(27, 35, 64, 0.2);\n}\n#p12battle .me .plate {\n  --plate-c: var(--sun);\n}\n#p12battle .v7-tp-row1 {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n#p12battle .v7-type-icons {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n#p12battle .v7-type-ico {\n  width: clamp(19px, 2cqw, 24px);\n  height: clamp(19px, 2cqw, 24px);\n  object-fit: contain;\n  flex: none;\n}\n#p12battle .plate .nm {\n  font-size: clamp(15px, 1.65cqw, 19px);\n  font-weight: 900;\n  color: var(--navy);\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  flex: 1;\n  min-width: 0;\n}\n#p12battle .v7-tp-stg {\n  font-size: 10.5px;\n  font-weight: 800;\n  color: var(--ink2);\n  background: var(--ceramic-2);\n  border: 1px solid var(--ice-line);\n  padding: 1px 6px;\n  white-space: nowrap;\n}\n#p12battle .v7-tp-lv {\n  margin-left: auto;\n  background: var(--navy);\n  color: #fff;\n  padding: 3px 8px;\n  font: 900 11.5px/1 var(--mono);\n  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);\n  white-space: nowrap;\n}\n/* 14 段斜切装甲体力灯槽 */\n#p12battle .v7-tp-hpwrap {\n  margin: clamp(6px, 0.9cqh, 9px) 0 clamp(5px, 0.7cqh, 7px);\n  display: grid;\n  grid-template-columns: repeat(14, 1fr);\n  gap: 3px;\n  height: clamp(8px, 1.2cqh, 11px);\n}\n#p12battle .v7-tp-hpwrap i {\n  display: block;\n  transform: skewX(-20deg);\n  background: #e2ecf9;\n  transition: background 0.22s;\n}\n#p12battle .v7-tp-hpwrap i.full {\n  background: linear-gradient(180deg, #34d399, #10b981);\n}\n#p12battle .v7-tp-hpwrap.warn i.full {\n  background: linear-gradient(180deg, #fcd34d, #f59e0b);\n}\n#p12battle .v7-tp-hpwrap.low i.full {\n  background: linear-gradient(180deg, #ff6b2b, #ff3b5c);\n}\n#p12battle .v7-tp-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  font: 800 11px/1.2 var(--mono);\n  color: var(--ink2);\n}\n#p12battle .v7-balls {\n  display: inline-flex;\n  gap: 4px;\n  align-items: center;\n}\n#p12battle .v7-balls s {\n  width: 8.5px;\n  height: 8.5px;\n  border-radius: 50%;\n  background: #dbe6f5;\n  border: 1.5px solid #94a3b8;\n  display: inline-block;\n  text-decoration: none;\n}\n#p12battle .v7-balls s.alive {\n  background: var(--sun);\n  border-color: var(--navy);\n}\n#p12battle .v7-overdrive-tag {\n  color: var(--hot);\n  font-weight: 900;\n}\n\n/* 少年漫切角战况播报条 */\n#p12battle .battle-log {\n  background: rgba(255, 255, 255, 0.94);\n  border: 2px solid var(--navy);\n  border-left: 5px solid var(--sun);\n  padding: 7px 12px;\n  font: 700 clamp(11.5px, 1.1cqw, 12.5px)/1.55 var(--sans);\n  color: var(--navy);\n  box-shadow: 4px 4px 0 rgba(27, 35, 64, 0.18);\n  max-height: clamp(64px, 12cqh, 108px);\n  overflow-y: auto;\n}\n#p12battle .terrain-mark {\n  display: inline-block;\n  font: 800 11px/1.3 var(--sans);\n  padding: 0 5px;\n  border-radius: 3px;\n  background: #dcfce7;\n  color: #166534;\n}\n#p12battle .terrain-mark.is-weaken {\n  background: #ffedd5;\n  color: #9a3412;\n}\n\n/* ==========================================================================\n   4. 宝可梦经典上下景深透视光环圆盘 + 智能面对面镜像 + 完整全身共斗同盘\n   ========================================================================== */\n#p12battle .pn {\n  position: relative;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  min-height: 0;\n}\n/* 右上远景敌方圆盘舞台：稳居上半区水岸黄金远景位 */\n#p12battle .pn.foe.v7-pos-foe {\n  flex: 1 1 auto;\n  align-self: center;\n  align-items: center;\n  width: min(100%, clamp(230px, 31cqw, 380px));\n  min-height: clamp(140px, 26cqh, 270px);\n  margin-right: clamp(8px, 3cqw, 48px);\n}\n#p12battle .pn.foe.v7-pos-foe .stage-pair {\n  position: relative;\n  padding-bottom: clamp(16px, 2.6cqh, 26px);\n  margin-bottom: 0;\n}\n#p12battle .pn.foe.v7-pos-foe .v7-disc {\n  bottom: auto;\n  margin-top: clamp(96px, 15.5cqh, 158px);\n}\n#p12battle .pn.foe.v7-pos-foe.is-duo .v7-disc {\n  margin-top: clamp(122px, 19.5cqh, 196px);\n}\n#p12battle .pn.foe.v7-pos-foe .bond-link-tag {\n  bottom: auto;\n  margin-top: clamp(168px, 26cqh, 256px);\n}\n/* 左下近景我方大圆盘舞台 */\n#p12battle .pn.me.v7-pos-me {\n  flex: 1 1 auto;\n  align-self: center;\n  width: min(100%, clamp(260px, 38cqw, 470px));\n  min-height: clamp(165px, 33cqh, 350px);\n  margin-left: clamp(4px, 2cqw, 36px);\n  padding-bottom: 4px;\n}\n\n#p12battle .v7-disc {\n  position: absolute;\n  bottom: 4px;\n  left: 50%;\n  transform: translateX(-50%);\n  border-radius: 50%;\n  pointer-events: none;\n  z-index: 1;\n}\n#p12battle .v7-disc::before {\n  content: \"\";\n  position: absolute;\n  inset: 15% 11%;\n  border-radius: 50%;\n  border: 2px dashed rgba(27, 35, 64, 0.34);\n}\n#p12battle .v7-disc.foe-disc {\n  width: clamp(185px, 24cqw, 286px);\n  height: clamp(48px, 7.2cqh, 78px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.62) 0%, rgba(226, 240, 255, 0.78) 54%, rgba(255, 59, 92, 0.88) 69%, #1b2340 74%, transparent 76%);\n  box-shadow: 0 12px 22px rgba(27, 35, 64, 0.34);\n}\n#p12battle .v7-disc.me-disc {\n  width: clamp(230px, 30cqw, 366px);\n  height: clamp(60px, 9.2cqh, 98px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.68) 0%, rgba(224, 244, 255, 0.82) 54%, #00c2ff 69%, #1b2340 74%, transparent 76%);\n  box-shadow: 0 16px 28px rgba(27, 35, 64, 0.38), 0 0 24px rgba(0, 194, 255, 0.34);\n}\n#p12battle .v7-disc.me-disc.disc-duo {\n  width: clamp(280px, 36cqw, 432px);\n  height: clamp(72px, 10.6cqh, 110px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.88) 0%, rgba(224, 246, 255, 0.88) 50%, #ffd000 65%, #00c2ff 72%, #1b2340 76%, transparent 78%);\n  box-shadow: 0 18px 34px rgba(27, 35, 64, 0.44), 0 0 30px rgba(255, 208, 0, 0.45);\n}\n#p12battle .v7-disc.foe-disc.disc-duo {\n  width: clamp(235px, 29cqw, 336px);\n  height: clamp(60px, 8.6cqh, 88px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 224, 232, 0.86) 52%, #ff3b5c 68%, #1b2340 74%, transparent 77%);\n  box-shadow: 0 14px 26px rgba(27, 35, 64, 0.4);\n}\n#p12battle .v7-disc.disc-overdrive {\n  width: clamp(250px, 32cqw, 386px);\n  height: clamp(66px, 9.8cqh, 104px);\n  background:\n    radial-gradient(ellipse at 50% 45%, #ffffff 0%, #80f3ff 38%, #ff6a00 64%, #ffd000 73%, transparent 77%);\n  box-shadow: 0 0 46px #ff5500, 0 0 76px #00e5ff;\n}\n\n/* 异兽舞台容器与立绘 */\n#p12battle .pn .stage-pair {\n  position: relative;\n  z-index: 3;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  margin-bottom: clamp(16px, 2.8cqh, 28px);\n}\n#p12battle .pn.foe .beast {\n  width: clamp(128px, 16.5cqw, 196px);\n  height: clamp(118px, 20cqh, 192px);\n  animation: p12sway 2.6s ease-in-out infinite;\n}\n#p12battle .pn.me .beast {\n  width: clamp(164px, 22cqw, 258px);\n  height: clamp(148px, 26cqh, 252px);\n  animation: p12sway 2.9s ease-in-out infinite;\n}\n#p12battle .beast {\n  position: relative;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  border-radius: 50%;\n  background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.55), rgba(0, 194, 255, 0.16) 58%, transparent 72%);\n}\n#p12battle .beast.has-portrait {\n  background: none;\n  border-radius: 0;\n}\n#p12battle .beast.is-emblem-fallback {\n  width: clamp(96px, 12cqw, 132px) !important;\n  height: clamp(96px, 12cqw, 132px) !important;\n  border-radius: 50%;\n  border: 3px solid var(--navy);\n  background: linear-gradient(145deg, #ffffff, #dbeafe);\n  box-shadow: 0 10px 22px rgba(27, 35, 64, 0.25);\n  align-items: center;\n}\n#p12battle .beast.is-emblem-fallback::after {\n  content: attr(data-emblem-label);\n  font: 900 22px/1 var(--sans);\n  color: var(--navy);\n}\n#p12battle .portrait-image {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  object-position: center bottom;\n  filter: drop-shadow(0 13px 11px rgba(27, 35, 64, 0.4));\n  transition: transform 0.18s ease;\n}\n#p12battle .portrait-image.is-flipped {\n  transform: scaleX(-1);\n}\n#p12battle .portrait-image.is-overdrive {\n  filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px #ffd000);\n}\n#p12battle .portrait-image.is-card {\n  background: #fff;\n  outline: 3.5px solid var(--navy);\n  border-radius: 8px;\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.32);\n}\n\n/* 朝向微调小钮（悬停显现，解决任意自定义生图朝向） */\n#p12battle .flip-btn {\n  position: absolute;\n  right: 2px;\n  bottom: 2px;\n  z-index: 8;\n  opacity: 0;\n  border: 1.5px solid var(--navy);\n  background: rgba(255, 255, 255, 0.92);\n  color: var(--navy);\n  font: 900 11px/1 var(--mono);\n  padding: 3px 6px;\n  border-radius: 4px;\n  cursor: pointer;\n  transition: opacity 0.15s;\n}\n#p12battle .pn:hover .flip-btn {\n  opacity: 0.88;\n}\n#p12battle .flip-btn:hover {\n  opacity: 1 !important;\n  background: var(--gold);\n}\n\n/* 100% 完整全身立绘双脚踩盘（人物高挑修长，同盘中小型异兽按阶段收敛体型以突显真实身高差！） */\n#p12battle .tamer-full-spr {\n  position: relative;\n  z-index: 2;\n  width: auto;\n  object-fit: contain;\n  object-position: center bottom;\n  filter: drop-shadow(0 12px 10px rgba(20, 26, 51, 0.5));\n}\n#p12battle .pn.me .tamer-full-spr {\n  height: clamp(205px, 36cqh, 332px);\n  max-width: clamp(145px, 19cqw, 236px);\n  margin-right: -8px;\n}\n#p12battle .pn.foe .tamer-full-spr {\n  height: clamp(162px, 27.5cqh, 248px);\n  max-width: clamp(114px, 15cqw, 176px);\n  margin-right: -6px;\n}\n/* 同盘有人类全身立绘做身高参照时：幼年/成长期收敛至腰胯高度，成熟期到胸肩，完全体/究极体保持巨兽压迫感 */\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"xs\"] .beast {\n  width: clamp(98px, 13cqw, 146px);\n  height: clamp(92px, 15cqh, 138px);\n}\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"sm\"] .beast {\n  width: clamp(124px, 16.5cqw, 186px);\n  height: clamp(114px, 19cqh, 176px);\n}\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"md\"] .beast {\n  width: clamp(152px, 20cqw, 228px);\n  height: clamp(140px, 23.5cqh, 218px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"xs\"] .beast {\n  width: clamp(78px, 10cqw, 114px);\n  height: clamp(74px, 12cqh, 108px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"sm\"] .beast {\n  width: clamp(96px, 12.8cqw, 142px);\n  height: clamp(90px, 14.5cqh, 134px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"md\"] .beast {\n  width: clamp(118px, 15.5cqw, 176px);\n  height: clamp(110px, 18cqh, 168px);\n}\n/* 无全身图时的帅气斜切协战横幅（绝不摆半截身体在圆盘上） */\n#p12battle .tamer-assist-cutin {\n  position: absolute;\n  top: 4px;\n  left: 50%;\n  transform: translateX(-50%) skewX(-10deg);\n  z-index: 7;\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  background: linear-gradient(95deg, var(--navy) 0%, #253668 100%);\n  border: 2px solid var(--gold);\n  color: #fff;\n  padding: 4px 11px;\n  white-space: nowrap;\n  box-shadow: 4px 4px 0 rgba(20, 26, 51, 0.32);\n}\n#p12battle .tamer-assist-cutin img {\n  width: 26px;\n  height: 26px;\n  border-radius: 4px;\n  border: 1.5px solid var(--gold);\n  object-fit: cover;\n  transform: skewX(10deg);\n}\n#p12battle .tamer-assist-cutin span {\n  font: 900 11px/1.1 var(--sans);\n  color: var(--gold);\n  transform: skewX(10deg);\n}\n#p12battle .bond-link-tag {\n  position: absolute;\n  bottom: 6px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 7;\n  background: var(--navy);\n  border: 1.5px solid var(--gold);\n  color: var(--gold);\n  padding: 3px 11px;\n  font: 900 10.5px/1.2 var(--mono);\n  white-space: nowrap;\n  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);\n}\n\n/* ==========================================================================\n   5. 右下纵向操控栈（我方陶瓷机能牌 + 驯兽师辅助/异兽 2x2 招式双步无缝切换）\n   ========================================================================== */\n#p12battle .v7-bs-rightstack {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: clamp(6px, 1.1cqh, 10px);\n}\n#p12battle .cmd {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: clamp(6px, 0.9cqw, 9px);\n}\n#p12battle .mvb {\n  position: relative;\n  background: rgba(255, 255, 255, 0.97);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--mc, var(--cyan));\n  padding: clamp(7px, 1.1cqh, 11px) clamp(9px, 1.1cqw, 13px);\n  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--navy);\n  text-align: left;\n  box-shadow: 4px 4px 0 rgba(27, 35, 64, 0.22);\n  cursor: pointer;\n  min-width: 0;\n  transition: transform 0.13s, box-shadow 0.13s, background 0.13s;\n}\n#p12battle .mvb:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 6px 6px 0 var(--navy);\n  background: #ffffff;\n}\n#p12battle .mvb.eff {\n  background: linear-gradient(95deg, #ffffff 0%, #fffbeb 100%);\n}\n#p12battle .mvb .mv-main {\n  flex: 1;\n  min-width: 0;\n}\n#p12battle .mvb b {\n  display: block;\n  font-size: clamp(13.5px, 1.35cqw, 16px);\n  font-weight: 900;\n  color: var(--navy);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n#p12battle .mvb small {\n  display: block;\n  margin-top: 2px;\n  font: 800 10.5px/1.2 var(--mono);\n  color: var(--ink2);\n}\n#p12battle .mvb .eff-chip {\n  margin-left: auto;\n  background: #fff3cd;\n  border: 1.5px solid var(--gold);\n  color: #b45309;\n  padding: 2px 5px;\n  font: 900 9.5px/1 var(--mono);\n  font-style: normal;\n  white-space: nowrap;\n}\n\n/* 驯兽师辅助 Buff 第 1 步面板 + 第 2 步已挂提示条 */\n#p12battle .tamer-step-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: var(--navy);\n  color: #fff;\n  border-left: 4px solid var(--gold);\n  padding: 5px 10px;\n  font: 900 11.5px/1.2 var(--sans);\n}\n#p12battle .tamer-step-head button {\n  border: 1px solid rgba(255, 255, 255, 0.45);\n  background: transparent;\n  color: #fde68a;\n  font: 800 11px/1 var(--sans);\n  padding: 3px 8px;\n  cursor: pointer;\n}\n#p12battle .coop-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 7px;\n}\n#p12battle .coop-card {\n  background: rgba(255, 255, 255, 0.97);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--sun);\n  padding: 8px 11px;\n  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);\n  box-shadow: 4px 4px 0 rgba(20, 26, 51, 0.22);\n  text-align: left;\n  cursor: pointer;\n  transition: transform 0.12s;\n}\n#p12battle .coop-card:hover:not(.locked) {\n  transform: translate(-2px, -2px);\n}\n#p12battle .coop-card.ult {\n  grid-column: 1 / -1;\n  background: linear-gradient(95deg, #fffbeb 0%, #ffedd5 100%);\n  border-left: 7px solid var(--hot);\n}\n#p12battle .coop-card.locked {\n  opacity: 0.58;\n  cursor: not-allowed;\n  filter: grayscale(0.4);\n}\n#p12battle .coop-card b {\n  font-size: 13.5px;\n  font-weight: 900;\n  color: var(--navy);\n  display: block;\n}\n#p12battle .coop-card small {\n  font-size: 11px;\n  font-weight: 700;\n  color: var(--ink2);\n  display: block;\n  margin-top: 2px;\n}\n#p12battle .tamer-armed-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: linear-gradient(90deg, #fffbeb, #ffedd5);\n  border: 2px solid var(--navy);\n  border-left: 5px solid var(--sun);\n  padding: 5px 10px;\n  font: 900 11.5px/1.2 var(--sans);\n  color: var(--navy);\n}\n#p12battle .tamer-armed-bar button {\n  border: 1.5px solid var(--navy);\n  background: #fff;\n  color: var(--navy);\n  font: 800 10.5px/1 var(--sans);\n  padding: 3px 7px;\n  cursor: pointer;\n}\n\n/* ==========================================================================\n   6. 底部战术副指令船坞 + 常驻 GRIT 气势槽（第 3 行流式并列，零遮挡）\n   ========================================================================== */\n#p12battle .v7-bottom-bar {\n  position: relative;\n  z-index: 12;\n  display: flex;\n  align-items: center;\n  gap: clamp(8px, 1.2cqw, 14px);\n  flex-wrap: wrap;\n}\n#p12battle .side {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n#p12battle .side > div,\n#p12battle .side > button {\n  border: 2px solid var(--navy);\n  background: #ffffff;\n  color: var(--navy);\n  padding: 8px 13px;\n  font: 900 12px/1 var(--sans);\n  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);\n  box-shadow: 3px 3px 0 var(--navy);\n  cursor: pointer;\n  letter-spacing: 0.04em;\n  transition: transform 0.12s;\n}\n#p12battle .side > div:hover,\n#p12battle .side > button:hover {\n  transform: translateY(-1px);\n}\n#p12battle .side > div.sync {\n  background: linear-gradient(135deg, var(--sun), var(--hot));\n  color: #fff;\n}\n#p12battle .side > div.sync.used {\n  background: #e2e8f0;\n  color: #64748b;\n}\n#p12battle .side > button.tamer-join-btn {\n  background: linear-gradient(135deg, #fffbeb, #fde68a);\n  color: var(--navy);\n  border-color: var(--navy);\n}\n#p12battle .side > button.tamer-join-btn.active {\n  background: var(--navy);\n  color: var(--gold);\n}\n#p12battle .v7-formal-lock {\n  display: inline-flex;\n  align-items: center;\n  padding: 6px 10px;\n  border: 1.5px dashed #64748b;\n  background: rgba(255, 255, 255, 0.82);\n  color: #475569;\n  font: 800 11px/1 var(--sans);\n}\n\n#p12battle .bottom-grit-bar {\n  flex: 1 1 280px;\n  min-height: 34px;\n  background: rgba(20, 26, 51, 0.95);\n  border: 2px solid #fff;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 4px 14px;\n  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  box-shadow: 0 6px 16px rgba(20, 26, 51, 0.24);\n}\n#p12battle .bottom-grit-bar b {\n  font: 900 11.5px/1 var(--mono);\n  color: var(--gold);\n  letter-spacing: 0.08em;\n  white-space: nowrap;\n}\n#p12battle .grit-track {\n  flex: 1;\n  min-width: 60px;\n  height: 11px;\n  background: rgba(255, 255, 255, 0.16);\n  transform: skewX(-18deg);\n  overflow: hidden;\n}\n#p12battle .grit-track i {\n  display: block;\n  height: 100%;\n  background: linear-gradient(90deg, #00c2ff, #ff6b2b, #ffd000);\n  transition: width 0.25s ease;\n}\n#p12battle .bottom-grit-bar span {\n  font-size: 11px;\n  font-weight: 800;\n  color: #f8fafc;\n  white-space: nowrap;\n}\n\n/* 口令 / 换兽 / 投球 子浮层面板 */\n#p12battle .p12b-sub {\n  position: absolute;\n  left: clamp(14px, 2cqw, 28px);\n  bottom: clamp(58px, 9cqh, 76px);\n  z-index: 32;\n  background: #ffffff;\n  border: 3px solid var(--navy);\n  border-left: 6px solid var(--sun);\n  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);\n  box-shadow: 0 16px 36px rgba(20, 28, 48, 0.28), 6px 6px 0 var(--navy);\n  padding: 12px 16px;\n  font: 700 13px/1.8 var(--sans);\n  max-width: min(440px, calc(100% - 28px));\n  max-height: 68%;\n  overflow-y: auto;\n}\n#p12battle .b-sub-close {\n  float: right;\n  margin-left: 10px;\n  border: 1.5px solid var(--navy);\n  background: var(--navy);\n  color: #fff;\n  font: 800 11px/1 var(--sans);\n  padding: 4px 9px;\n  cursor: pointer;\n}\n\n/* 兼容属性文字胶囊（无图标极端回退用） */\n#p12battle .t {\n  display: inline-block;\n  font-size: 11px;\n  font-weight: 800;\n  color: #fff;\n  padding: 2px 8px;\n  transform: skewX(-10deg);\n  background: #64748b;\n}\n#p12battle .t > i {\n  display: inline-block;\n  font-style: normal;\n  transform: skewX(10deg);\n}\n#p12battle .t.ice { background: #06b6d4; }\n#p12battle .t.gnd { background: #d97706; }\n#p12battle .t.wat { background: #2563eb; }\n#p12battle .t.fgt { background: #dc2626; }\n#p12battle .t.fire { background: #ea580c; }\n#p12battle .t.gra { background: #16a34a; }\n#p12battle .t.ele { background: #eab308; color: #1b2340; }\n#p12battle .t.poi { background: #9333ea; }\n#p12battle .t.fly { background: #6366f1; }\n#p12battle .t.psy { background: #ec4899; }\n#p12battle .t.bug { background: #65a30d; }\n#p12battle .t.roc { background: #a16207; }\n#p12battle .t.gho { background: #4f46e5; }\n#p12battle .t.dra { background: #4338ca; }\n#p12battle .t.dar { background: #334155; }\n#p12battle .t.ste { background: #475569; }\n#p12battle .t.fai { background: #f472b6; }\n#p12battle .t.mec { background: #0284c7; }\n#p12battle .t.ero { background: #4d7c0f; }\n#p12battle .t.san { background: #9f1239; }\n\n/* ==========================================================================\n   7. 核爆级【绝境燃魂应援 QTE · 满屏三层咆哮弹幕洪流 × 雷霆苍炎觉醒】\n   ========================================================================== */\n#p12battle .v7-qte-overlay {\n  position: absolute;\n  inset: 0;\n  z-index: 35;\n  overflow: hidden;\n  cursor: pointer;\n  user-select: none;\n}\n#p12battle .v7-qte-overlay.pulse {\n  animation: p12qteShake 0.14s ease;\n}\n#p12battle .overdrive-flare {\n  position: absolute;\n  inset: 0;\n  background:\n    radial-gradient(circle at 28% 62%, rgba(255, 255, 255, 0.65) 0%, rgba(0, 229, 255, 0.48) 18%, rgba(255, 94, 0, 0.42) 38%, rgba(20, 26, 51, 0.55) 72%),\n    radial-gradient(ellipse at center, transparent 28%, rgba(255, 77, 0, 0.52) 82%, rgba(255, 0, 55, 0.85) 100%);\n  box-shadow: inset 0 0 80px #ff3300, inset 0 0 32px #ffd000;\n  pointer-events: none;\n}\n#p12battle .manga-speedlines {\n  position: absolute;\n  inset: -30%;\n  width: 160%;\n  height: 160%;\n  pointer-events: none;\n  background:\n    repeating-conic-gradient(from 4deg at 29% 63%, rgba(255, 255, 255, 0.85) 0deg 0.5deg, transparent 0.5deg 3.4deg),\n    repeating-conic-gradient(from 0deg at 29% 63%, rgba(255, 208, 0, 0.72) 0deg 0.4deg, transparent 0.4deg 4.9deg);\n  mask-image: radial-gradient(circle at 29% 63%, transparent 0 16%, rgba(0, 0, 0, 0.45) 30%, #000 52%);\n  -webkit-mask-image: radial-gradient(circle at 29% 63%, transparent 0 16%, rgba(0, 0, 0, 0.45) 30%, #000 52%);\n  animation: p12spinSlow 26s linear infinite;\n}\n#p12battle .pillar-outer {\n  position: absolute;\n  left: clamp(5%, 10cqw, 14%);\n  top: 0;\n  bottom: 120px;\n  width: clamp(200px, 28cqw, 340px);\n  background: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.45) 22%, rgba(255, 255, 255, 0.86) 50%, rgba(255, 145, 0, 0.55) 78%, transparent 100%);\n  filter: blur(10px);\n  pointer-events: none;\n}\n#p12battle .lightning-svg {\n  position: absolute;\n  left: clamp(4%, 9cqw, 12%);\n  top: 0;\n  width: clamp(220px, 32cqw, 390px);\n  height: 82%;\n  pointer-events: none;\n  filter: drop-shadow(0 0 14px #ffd000) drop-shadow(0 0 26px #ff4d00);\n}\n#p12battle .tamer-cutin {\n  position: absolute;\n  left: -6px;\n  top: clamp(12px, 2.2cqh, 22px);\n  width: min(92%, 520px);\n  min-height: 78px;\n  z-index: 4;\n  background: linear-gradient(95deg, #141a33 0%, #ff1e4d 68%, #ffd000 100%);\n  border-top: 3px solid #fff;\n  border-bottom: 3px solid #fff;\n  transform: rotate(-1.8deg);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 28px 8px 20px;\n  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);\n}\n#p12battle .tamer-cutin img {\n  width: 66px;\n  height: 66px;\n  border: 2.5px solid #ffd000;\n  background: #fff;\n  object-fit: cover;\n  object-position: center 14%;\n  transform: skewX(-10deg);\n  flex: none;\n}\n#p12battle .tamer-cutin-txt small {\n  display: inline-block;\n  background: #ffd000;\n  color: #141a33;\n  font: 900 10px/1 var(--mono);\n  padding: 2px 7px;\n  letter-spacing: 0.12em;\n}\n#p12battle .tamer-cutin-txt b {\n  display: block;\n  margin-top: 4px;\n  font-size: clamp(15px, 1.8cqw, 20px);\n  font-weight: 900;\n  font-style: italic;\n  color: #fff;\n  text-shadow: 2px 2px 0 #141a33;\n}\n#p12battle .combo-explosion {\n  position: absolute;\n  left: clamp(16px, 2.5cqw, 28px);\n  top: clamp(108px, 19cqh, 168px);\n  z-index: 5;\n  transform: rotate(-6deg);\n  pointer-events: none;\n}\n#p12battle .combo-num {\n  font: 900 clamp(44px, 6.2cqw, 72px)/0.88 var(--mono);\n  font-style: italic;\n  color: #ffd000;\n  text-shadow: -3px -3px 0 #141a33, 3px -3px 0 #141a33, -3px 3px 0 #141a33, 3px 3px 0 #141a33, 5px 5px 0 #ff1e4d, 0 0 24px #ff6a00;\n}\n#p12battle .combo-num small {\n  font-size: clamp(18px, 2.2cqw, 26px);\n  color: #fff;\n  margin-left: 4px;\n}\n#p12battle .combo-sync {\n  margin-top: 4px;\n  display: inline-block;\n  background: linear-gradient(90deg, #ff1e4d, #ff7700);\n  border: 2px solid #fff;\n  color: #fff;\n  padding: 3px 10px;\n  font: 900 12px/1.1 var(--mono);\n  box-shadow: 4px 4px 0 #141a33;\n}\n\n/* 9 轨飞掠弹幕层 */\n#p12battle .danmaku-layer {\n  position: absolute;\n  inset: 0 0 clamp(118px, 20cqh, 142px) 0;\n  z-index: 6;\n  pointer-events: none;\n  overflow: hidden;\n}\n#p12battle .dm {\n  position: absolute;\n  left: 100%;\n  white-space: nowrap;\n  font-weight: 900;\n  font-style: italic;\n  letter-spacing: 0.02em;\n  animation: p12danmakuFly var(--dm-dur, 2.6s) linear forwards;\n}\n#p12battle .dm::after {\n  content: \"\";\n  position: absolute;\n  left: 100%;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 120px;\n  height: 3px;\n  background: linear-gradient(90deg, currentColor, transparent);\n  opacity: 0.65;\n}\n#p12battle .dm.live {\n  font-size: clamp(12.5px, 1.3cqw, 15px);\n  color: #ffffff;\n  background: rgba(20, 26, 51, 0.78);\n  border: 1.5px solid rgba(255, 255, 255, 0.48);\n  border-left: 4px solid #ffd000;\n  padding: 3px 12px;\n  border-radius: 999px;\n  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);\n}\n#p12battle .dm.live em {\n  font-style: normal;\n  color: #ffd000;\n  font-family: var(--mono);\n  margin-right: 5px;\n}\n#p12battle .dm.memory {\n  font-size: clamp(15px, 1.7cqw, 19px);\n  color: #e0fbff;\n  text-shadow: -2px -2px 0 #092c4c, 2px -2px 0 #092c4c, -2px 2px 0 #092c4c, 2px 2px 0 #092c4c, 0 0 16px #00e5ff;\n}\n#p12battle .dm.roar {\n  font-size: clamp(20px, 2.5cqw, 30px);\n  color: #fffbe6;\n  text-shadow: -3px -3px 0 #141a33, 3px -3px 0 #141a33, -3px 3px 0 #141a33, 3px 3px 0 #141a33, 5px 5px 0 #ff1e4d, 0 0 24px #ff6a00;\n}\n#p12battle .dm.roar-xl {\n  font-size: clamp(24px, 3.1cqw, 36px);\n  color: #ffd000;\n  text-shadow: -3.5px -3.5px 0 #141a33, 3.5px -3.5px 0 #141a33, -3.5px 3.5px 0 #141a33, 3.5px 3.5px 0 #141a33, 6px 6px 0 #ff0044, 0 0 32px #ffd000;\n}\n\n/* 底部熔岩超载 QTE 操控舱 */\n#p12battle .qte-bottom-rig {\n  position: absolute;\n  left: clamp(10px, 1.6cqw, 20px);\n  right: clamp(10px, 1.6cqw, 20px);\n  bottom: clamp(10px, 1.6cqh, 16px);\n  min-height: 112px;\n  z-index: 10;\n  background: linear-gradient(90deg, rgba(20, 26, 51, 0.97) 0%, rgba(42, 18, 38, 0.97) 65%, rgba(68, 22, 18, 0.97) 100%);\n  border: 3px solid #ffd000;\n  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));\n  box-shadow: 0 0 40px rgba(255, 102, 0, 0.75);\n  display: grid;\n  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 150px;\n  align-items: center;\n  gap: clamp(10px, 1.6cqw, 18px);\n  padding: 10px 18px;\n}\n#p12battle .qte-timer-box {\n  border-right: 2px dashed rgba(255, 208, 0, 0.35);\n  padding-right: 12px;\n}\n#p12battle .qte-danger-tag {\n  display: inline-block;\n  background: #ff1e4d;\n  border: 1.5px solid #fff;\n  color: #fff;\n  font: 900 10px/1.1 var(--sans);\n  padding: 2px 7px;\n  margin-bottom: 4px;\n}\n#p12battle .qte-clock {\n  font: 900 clamp(32px, 4cqw, 44px)/0.92 var(--mono);\n  color: #ffd000;\n  text-shadow: 3px 3px 0 #ff1e4d, 0 0 20px #ff8800;\n}\n#p12battle .qte-clock small {\n  font-size: 15px;\n  color: #fff;\n  margin-left: 2px;\n}\n#p12battle .qte-decay-note {\n  font-size: 10.5px;\n  font-weight: 700;\n  color: #fde68a;\n  margin-top: 3px;\n}\n#p12battle .qte-bar-zone {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n}\n#p12battle .qte-bar-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  gap: 8px;\n}\n#p12battle .qte-bar-head b {\n  font-size: clamp(12.5px, 1.35cqw, 15.5px);\n  font-weight: 900;\n  color: #fff;\n  text-shadow: 0 2px 8px #ff4d00;\n}\n#p12battle .qte-bar-head span {\n  font: 900 clamp(20px, 2.4cqw, 26px)/1 var(--mono);\n  color: #ffd000;\n  text-shadow: 2px 2px 0 #ff1e4d;\n}\n#p12battle .qte-mega-track {\n  position: relative;\n  height: 28px;\n  background: #090d1a;\n  border: 2.5px solid #fff;\n  transform: skewX(-16deg);\n  overflow: hidden;\n  box-shadow: 0 0 20px rgba(255, 208, 0, 0.5);\n}\n#p12battle .qte-mega-fill {\n  height: 100%;\n  background: repeating-linear-gradient(-45deg, #00e5ff 0px, #00e5ff 14px, #ff5500 14px, #ffd000 28px);\n  box-shadow: 0 0 26px #ffd000;\n  transition: width 0.06s linear;\n}\n#p12battle .qte-sub-hint {\n  font-size: 11.5px;\n  font-weight: 800;\n  color: #7dd3fc;\n}\n#p12battle .qte-ring-btn {\n  position: relative;\n  height: 92px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n#p12battle .ring-shrinking {\n  position: absolute;\n  width: 92px;\n  height: 92px;\n  border-radius: 50%;\n  border: 3.5px dashed #ffd000;\n  pointer-events: none;\n}\n#p12battle .ring-sweetspot {\n  position: absolute;\n  width: 68px;\n  height: 68px;\n  border-radius: 50%;\n  border: 4px solid #00f0ff;\n  box-shadow: 0 0 16px #00f0ff;\n  pointer-events: none;\n}\n#p12battle .ring-core {\n  position: relative;\n  z-index: 2;\n  width: 56px;\n  height: 56px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 35% 30%, #fff7cc, #ff4d00 75%);\n  border: 3px solid #fff;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  color: #141a33;\n  font-weight: 900;\n  box-shadow: 0 0 26px #ffd000;\n}\n#p12battle .ring-core b {\n  font-size: 14px;\n  line-height: 1;\n}\n#p12battle .ring-core small {\n  font-size: 9px;\n  font-family: var(--mono);\n}\n#p12battle .perfect-pop {\n  position: absolute;\n  right: 0;\n  top: -4px;\n  z-index: 5;\n  background: #ffd000;\n  border: 2px solid #141a33;\n  color: #141a33;\n  font: 900 11px/1 var(--mono);\n  padding: 3px 7px;\n  transform: rotate(10deg);\n  box-shadow: 3px 3px 0 #ff1e4d;\n  opacity: 0;\n  transition: opacity 0.12s;\n}\n#p12battle .perfect-pop.on {\n  opacity: 1;\n}\n\n/* ==========================================================================\n   8. 赛后战报：WT-v7 明亮晴空少年漫定格结算海报（无表格 · 双栏流式零挤压）\n   ========================================================================== */\n#p12battle .v7-victory-poster {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  background: #ffffff;\n  overflow: hidden;\n  display: grid;\n  grid-template-columns: minmax(320px, 53%) minmax(260px, 47%);\n}\n#p12battle .v7-vp-bg {\n  position: absolute;\n  right: 0;\n  top: 0;\n  width: 64%;\n  height: 100%;\n  object-fit: cover;\n  filter: saturate(1.1) brightness(1.04);\n  pointer-events: none;\n  z-index: 0;\n}\n#p12battle .v7-vp-slash {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  background:\n    linear-gradient(106deg, #ffffff 0%, #f4f9ff 50%, #ff6b2b 50.1%, #ff6b2b 51.3%, rgba(255, 255, 255, 0.14) 51.5%, rgba(223, 240, 255, 0.25) 100%);\n}\n#p12battle .v7-vp-watermark {\n  position: absolute;\n  left: -6px;\n  top: 22px;\n  z-index: 2;\n  font: 900 clamp(72px, 10cqw, 128px)/0.85 var(--mono);\n  color: rgba(29, 161, 242, 0.08);\n  pointer-events: none;\n  user-select: none;\n  white-space: nowrap;\n}\n\n#p12battle .v7-vp-left {\n  position: relative;\n  z-index: 5;\n  padding: clamp(22px, 4cqh, 42px) clamp(20px, 3.2cqw, 42px);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: clamp(14px, 2.6cqh, 26px);\n  overflow-y: auto;\n  min-height: 0;\n}\n#p12battle .v7-vp-kicker {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n  font: 900 11px/1 var(--mono);\n  letter-spacing: 0.14em;\n  color: var(--sky);\n}\n#p12battle .v7-vp-kicker span {\n  background: var(--sun);\n  color: #fff;\n  padding: 4px 9px;\n  transform: skewX(-12deg);\n}\n#p12battle .win {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 14px;\n}\n#p12battle .win .ttl {\n  font-size: clamp(44px, 5.8cqw, 68px);\n  font-weight: 900;\n  line-height: 1;\n  color: var(--navy);\n  text-shadow: 4px 4px 0 #ffc93c;\n}\n#p12battle .v7-vp-rounds {\n  border-left: 4px solid var(--sun);\n  padding-left: 12px;\n}\n#p12battle .v7-vp-rounds b {\n  display: block;\n  font: 900 clamp(17px, 2cqw, 22px)/1.1 var(--mono);\n  color: var(--sun);\n}\n#p12battle .v7-vp-rounds small {\n  font-size: 12.5px;\n  font-weight: 800;\n  color: var(--ink2);\n}\n\n/* 决胜镜头明亮切角横幅 */\n#p12battle .v7-highlight-strip {\n  background: var(--navy);\n  color: #fff;\n  border-left: 6px solid var(--gold);\n  padding: 11px 16px;\n  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);\n  box-shadow: 5px 5px 0 rgba(255, 107, 43, 0.28);\n}\n#p12battle .v7-highlight-strip small {\n  display: block;\n  font: 900 10px/1 var(--mono);\n  letter-spacing: 0.16em;\n  color: var(--gold);\n  margin-bottom: 4px;\n}\n#p12battle .v7-highlight-strip b {\n  font-size: clamp(13px, 1.3cqw, 14.5px);\n  font-weight: 800;\n  line-height: 1.45;\n  display: block;\n}\n\n/* 12 段装甲能量灯槽 */\n#p12battle .v7-armor-hud {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n}\n#p12battle .v7-armor-top {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n#p12battle .v7-armor-top strong {\n  font-size: clamp(16px, 1.7cqw, 20px);\n  font-weight: 900;\n  color: var(--navy);\n}\n#p12battle .v7-chip-sync {\n  margin-left: auto;\n  background: #fff7ed;\n  border: 1.5px solid var(--sun);\n  color: var(--sun);\n  padding: 3px 9px;\n  font: 900 11px/1.1 var(--mono);\n}\n#p12battle .v7-seg-bar {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 5px;\n  height: 13px;\n}\n#p12battle .v7-seg-bar i {\n  display: block;\n  transform: skewX(-18deg);\n  background: #e2ecf9;\n  border: 1.5px solid #cbd5e1;\n}\n#p12battle .v7-seg-bar i.on {\n  background: linear-gradient(180deg, #34d399, #10b981);\n  border-color: var(--navy);\n}\n#p12battle .v7-seg-bar i.lost {\n  background: #ffe4e8;\n  border-color: #fda4af;\n}\n\n/* 亮白陶瓷晋升台 + SVG 双环仪表盘 */\n#p12battle .settle.v7-levelup-rig {\n  background: #ffffff;\n  border: 2.5px solid var(--navy);\n  padding: 11px 16px;\n  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);\n  box-shadow: 6px 6px 0 #bfe4ff;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n#p12battle .v7-settle-kicker {\n  display: flex;\n  justify-content: space-between;\n  font: 900 10.5px/1 var(--mono);\n  color: var(--ink2);\n  letter-spacing: 0.08em;\n}\n#p12battle .v7-rig-main {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 14px;\n}\n#p12battle .v7-lv-jump {\n  display: flex;\n  align-items: baseline;\n  gap: 7px;\n  padding-right: 14px;\n  border-right: 1.5px dashed var(--ice-line);\n}\n#p12battle .v7-lv-upbadge {\n  background: var(--sun);\n  color: #fff;\n  font: 900 10px/1 var(--mono);\n  padding: 3px 6px;\n}\n#p12battle .v7-lv-jump b {\n  font: 900 clamp(26px, 3.2cqw, 36px)/0.95 var(--mono);\n  color: var(--navy);\n}\n#p12battle .v7-gauges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  align-items: center;\n}\n#p12battle .v7-ring-gauge {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n#p12battle .v7-ring-gauge svg {\n  width: 42px;\n  height: 42px;\n  transform: rotate(-90deg);\n  flex: none;\n}\n#p12battle .v7-ring-meta b {\n  display: block;\n  font: 900 13.5px/1.1 var(--mono);\n  color: var(--navy);\n}\n#p12battle .v7-ring-meta span {\n  font-size: 10.5px;\n  font-weight: 700;\n  color: var(--ink2);\n}\n#p12battle .v7-sub-settle {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  padding-top: 6px;\n  border-top: 1px dashed var(--ice-line);\n}\n#p12battle .v7-sub-pill {\n  background: var(--ceramic-2);\n  border: 1px solid var(--ice-line);\n  padding: 3px 8px;\n  font: 800 11px/1.3 var(--sans);\n  color: var(--navy);\n}\n\n/* 战报右栏：右上败方拍立得 + 中间主力搭档大圆盘 + 右下独立发送大按钮 */\n#p12battle .v7-vp-right {\n  position: relative;\n  z-index: 5;\n  padding: clamp(44px, 6cqh, 56px) clamp(16px, 2.5cqw, 28px) clamp(16px, 2.8cqh, 24px);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  min-height: 0;\n}\n#p12battle .v7-foe-defeated {\n  position: relative;\n  width: clamp(136px, 16cqw, 174px);\n  min-height: clamp(136px, 22cqh, 186px);\n  background: rgba(255, 255, 255, 0.93);\n  backdrop-filter: blur(8px);\n  border: 2.5px solid var(--navy);\n  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 8px;\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.22);\n}\n#p12battle .v7-foe-defeated .beast {\n  width: clamp(82px, 10cqw, 110px);\n  height: clamp(82px, 12cqh, 110px);\n  filter: grayscale(0.82) opacity(0.72);\n}\n#p12battle .v7-ko-stamp {\n  position: absolute;\n  top: 38%;\n  transform: rotate(-12deg);\n  background: var(--hot);\n  border: 2px solid var(--navy);\n  color: #fff;\n  font: 900 12px/1 var(--mono);\n  letter-spacing: 0.12em;\n  padding: 3px 9px;\n}\n#p12battle .v7-foe-cap {\n  margin-top: 5px;\n  font: 800 11px/1.2 var(--sans);\n  color: var(--ink2);\n  text-align: center;\n}\n\n#p12battle .v7-mvp-stage {\n  position: relative;\n  align-self: center;\n  width: clamp(200px, 28cqw, 330px);\n  flex: 1 1 auto;\n  min-height: 130px;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n}\n#p12battle .v7-mvp-disc {\n  position: absolute;\n  bottom: 6px;\n  width: clamp(190px, 26cqw, 296px);\n  height: clamp(50px, 8cqh, 80px);\n  border-radius: 50%;\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.82) 0%, rgba(224, 244, 255, 0.88) 55%, #00c2ff 70%, #1b2340 75%, transparent 77%);\n  box-shadow: 0 14px 28px rgba(27, 35, 64, 0.32);\n}\n#p12battle .v7-mvp-stage .beast {\n  position: relative;\n  z-index: 2;\n  width: clamp(150px, 22cqw, 268px);\n  height: clamp(140px, 26cqh, 268px);\n  margin-bottom: 18px;\n}\n\n#p12battle .sendcap {\n  position: relative;\n  z-index: 6;\n  border: 2.5px solid var(--navy);\n  background: linear-gradient(135deg, var(--sun), #ff8533);\n  color: #fff;\n  padding: 12px 24px;\n  font: 900 clamp(13px, 1.35cqw, 15px)/1.1 var(--sans);\n  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);\n  box-shadow: 5px 5px 0 var(--navy);\n  cursor: pointer;\n  transition: transform 0.13s;\n}\n#p12battle .sendcap:hover {\n  transform: translate(-2px, -2px);\n}\n#p12battle .report-action-mobile {\n  display: none;\n}\n\n@keyframes p12sway {\n  50% { transform: translateY(-5px); }\n}\n@keyframes p12spinSlow {\n  to { transform: rotate(360deg); }\n}\n@keyframes p12danmakuFly {\n  from { transform: translateX(0) rotate(-1.5deg); }\n  to { transform: translateX(calc(-100cqw - 140%)) rotate(-1.5deg); }\n}\n@keyframes p12qteShake {\n  25% { transform: translate(-4px, 2px); }\n  75% { transform: translate(4px, -2px); }\n}\n@media (prefers-reduced-motion: reduce) {\n  #p12battle .beast,\n  #p12battle .manga-speedlines { animation: none !important; }\n}\n\n/* ==========================================================================\n   9. 窄屏 / 手机竖屏自适应（<= 760px 自动切竖向对战流，满屏清晰好点）\n   ========================================================================== */\n@media (max-width: 760px) {\n  #p12battle {\n    padding: 0;\n  }\n  #p12battle .b-stage {\n    border: 0;\n    clip-path: none;\n    max-width: none;\n    max-height: none;\n  }\n  #p12battle .scene.b-fight.on {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n    padding: 8px 10px 12px;\n    gap: 8px;\n  }\n  #p12battle .v7-bs-topbar {\n    padding-right: 62px;\n    gap: 5px;\n  }\n  #p12battle .v7-arena-grid {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    flex: 1 0 auto;\n  }\n  #p12battle .v7-col-left,\n  #p12battle .v7-col-right {\n    display: contents;\n  }\n  #p12battle .v7-hud-foe {\n    order: 1;\n    width: 100%;\n  }\n  #p12battle .pn.foe.v7-pos-foe {\n    order: 2;\n    align-self: flex-end;\n    align-items: flex-end;\n    margin-right: 6px;\n    min-height: 124px;\n    width: 58%;\n  }\n  #p12battle .pn.foe.v7-pos-foe .v7-disc {\n    bottom: 4px;\n    margin-top: 0;\n  }\n  #p12battle .pn.me.v7-pos-me {\n    order: 3;\n    align-self: flex-start;\n    margin-left: 6px;\n    margin-top: -18px;\n    min-height: 138px;\n    width: 64%;\n  }\n  #p12battle .v7-bs-rightstack {\n    order: 4;\n    width: 100%;\n  }\n  #p12battle .mvb {\n    min-height: 48px;\n  }\n  #p12battle .v7-bottom-bar {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 6px;\n  }\n  #p12battle .bottom-grit-bar {\n    flex: none;\n  }\n  #p12battle .side {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 5px;\n  }\n  #p12battle .side > div,\n  #p12battle .side > button {\n    min-height: 40px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    padding: 6px 4px;\n    text-align: center;\n  }\n  #p12battle .qte-bottom-rig {\n    grid-template-columns: 1fr auto;\n    padding: 10px 12px;\n  }\n  #p12battle .qte-timer-box {\n    grid-column: 1 / -1;\n    border-right: 0;\n    border-bottom: 1px dashed rgba(255, 208, 0, 0.35);\n    padding: 0 0 6px;\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px;\n  }\n  #p12battle .qte-decay-note {\n    display: none;\n  }\n  #p12battle .v7-victory-poster {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n  }\n  #p12battle .v7-vp-slash {\n    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 249, 255, 0.92) 68%, rgba(223, 240, 255, 0.86) 100%);\n  }\n  #p12battle .v7-vp-bg {\n    width: 100%;\n    opacity: 0.25;\n  }\n  #p12battle .v7-vp-left {\n    padding: 16px 14px 8px;\n    overflow: visible;\n  }\n  #p12battle .v7-vp-right {\n    padding: 8px 14px 18px;\n    align-items: stretch;\n    gap: 12px;\n  }\n  #p12battle .v7-foe-defeated {\n    display: none;\n  }\n  #p12battle .v7-mvp-stage {\n    min-height: 150px;\n  }\n  #p12battle .sendcap {\n    width: 100%;\n    text-align: center;\n  }\n  #p12battle .report-action-desktop {\n    display: none;\n  }\n  #p12battle .report-action-mobile {\n    display: inline;\n  }\n}\n";
+window.P12_BATTLE_CSS="/* ==========================================================================\n   WT-v7 · 明亮少年漫机能对战台 & 定格结算海报 (Fluid Responsive Edition)\n   架构铁律：向《晓之夜歌》看齐，废除 1280×800 锁死画布与 scale(--k) 硬缩黑框！\n   全程采用 container-type: size + 三层响应式 CSS Grid + clamp() 流体自适应。\n   ========================================================================== */\n#p12battle {\n  --navy: #1b2340;\n  --navy-2: #253056;\n  --ceramic: #ffffff;\n  --ceramic-2: #f1f6fd;\n  --ice-line: #cfe0f5;\n  --sun: #ff6b2b;\n  --sky: #1da1f2;\n  --cyan: #00c2ff;\n  --mint: #10b981;\n  --gold: #ffb800;\n  --hot: #ff3b5c;\n  --ink: #1b2340;\n  --ink2: #52607a;\n  --line: #dbe6f3;\n  --sans: \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --mono: \"Bahnschrift\", \"DIN Alternate\", \"JetBrains Mono\", Consolas, monospace;\n\n  position: fixed;\n  inset: 0;\n  z-index: 99990;\n  display: none;\n  padding: clamp(6px, 1.4vmin, 18px);\n  box-sizing: border-box;\n  background: rgba(20, 28, 48, 0.46);\n  backdrop-filter: blur(8px);\n  -webkit-backdrop-filter: blur(8px);\n  color: var(--ink);\n  font-family: var(--sans);\n  -webkit-font-smoothing: antialiased;\n}\n#p12battle.on {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n#p12battle * {\n  box-sizing: border-box;\n}\n\n/* 自适应流体主容器：随页面平滑伸缩，无死宽死高 */\n#p12battle .b-stage {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  max-width: min(1680px, 100%);\n  max-height: min(1000px, 100%);\n  container-type: size;\n  background: linear-gradient(180deg, #dff0ff 0%, #eef6ff 55%, #f5f9ff 100%);\n  border: 3px solid var(--navy);\n  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));\n  overflow: hidden;\n  box-shadow: 0 24px 52px rgba(20, 28, 48, 0.32);\n}\n\n#p12battle .b-close {\n  position: absolute;\n  right: clamp(10px, 1.4cqw, 20px);\n  top: clamp(9px, 1.4cqh, 15px);\n  z-index: 40;\n  border: 2px solid var(--navy);\n  background: var(--navy);\n  color: #fff;\n  font: 900 12px/1 var(--sans);\n  padding: 7px 14px;\n  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);\n  cursor: pointer;\n  letter-spacing: 0.06em;\n  transition: transform 0.14s, background 0.14s;\n}\n#p12battle .b-close:hover {\n  background: var(--hot);\n  transform: translateY(-1px);\n}\n\n#p12battle .scene {\n  position: absolute;\n  inset: 0;\n  display: none;\n}\n#p12battle .scene.b-fight.on {\n  display: grid;\n  grid-template-rows: auto minmax(0, 1fr) auto;\n  gap: clamp(6px, 1.1cqh, 12px);\n  padding: clamp(10px, 1.6cqh, 16px) clamp(12px, 1.8cqw, 24px);\n}\n#p12battle .scene.b-report.on {\n  display: block;\n}\n\n/* ==========================================================================\n   1. 背景与晴空光照层（保留原地形明快饱和度，绝不压黑雾）\n   ========================================================================== */\n#p12battle .battle-background {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center 52%;\n  filter: saturate(1.08) brightness(1.03);\n  z-index: 0;\n  pointer-events: none;\n}\n#p12battle .terrain-shade {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 24%, transparent 72%, rgba(27, 35, 64, 0.24) 100%);\n}\n#p12battle .default-sky-decor {\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n  pointer-events: none;\n  background:\n    radial-gradient(ellipse at 72% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(191, 228, 255, 0.35) 45%, transparent 72%),\n    linear-gradient(180deg, #bfe4ff 0%, #e5f3ff 54%, #dce9f7 54.5%, #eef5fc 100%);\n}\n#p12battle .has-background .default-sky-decor {\n  display: none;\n}\n\n/* ==========================================================================\n   2. 顶部少年漫竞技转播横条（对局标题 + 车轮战队伍小牌 + 地形铭牌）\n   ========================================================================== */\n#p12battle .v7-bs-topbar {\n  position: relative;\n  z-index: 12;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  padding-right: 76px; /* 为右上角收起按钮留出干净余量 */\n}\n#p12battle .battlehead {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  background: var(--navy);\n  color: #fff;\n  border-left: 5px solid var(--sun);\n  padding: 6px 16px 6px 12px;\n  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%);\n  font-size: clamp(12.5px, 1.25cqw, 14.5px);\n  font-weight: 900;\n  box-shadow: 0 6px 16px rgba(27, 35, 64, 0.2);\n}\n#p12battle .battlehead em {\n  background: var(--sun);\n  color: #fff;\n  padding: 2px 7px;\n  font: 900 11px/1.1 var(--mono);\n  font-style: normal;\n  letter-spacing: 0.06em;\n}\n#p12battle .v7-brawl-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  background: var(--hot);\n  border: 2px solid #fff;\n  color: #fff;\n  padding: 4px 10px;\n  font: 900 11.5px/1.1 var(--sans);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  box-shadow: 3px 3px 0 var(--navy);\n}\n\n#p12battle .battle-teams {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 3px;\n  margin: 0 auto;\n}\n#p12battle .battle-teams-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 6px 10px;\n}\n#p12battle .strip {\n  display: inline-flex;\n  gap: 5px;\n  flex-wrap: wrap;\n  align-items: center;\n}\n#p12battle .chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border: 2px solid #b9cde5;\n  background: rgba(255, 255, 255, 0.94);\n  color: var(--navy);\n  font: 800 11px/1.5 var(--sans);\n  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);\n  transition: transform 0.12s, border-color 0.12s;\n}\n#p12battle .chip.on {\n  border-color: var(--navy);\n  border-left: 4px solid var(--sun);\n  background: #fff9f0;\n  box-shadow: 2px 2px 0 var(--navy);\n}\n#p12battle .chip.down {\n  background: #eef2f7;\n  color: #94a3b8;\n  text-decoration: line-through;\n}\n#p12battle .chip[draggable=\"true\"] {\n  cursor: grab;\n}\n#p12battle .chip small {\n  color: var(--ink2);\n  font: 800 10.5px/1 var(--mono);\n}\n#p12battle .chip em {\n  font: 900 10.5px/1 var(--mono);\n  font-style: normal;\n  color: var(--navy);\n}\n#p12battle .chip em.low {\n  color: var(--hot);\n}\n#p12battle .drag-hint {\n  font: 800 10.5px/1.4 var(--sans);\n  color: var(--navy);\n  background: rgba(255, 255, 255, 0.9);\n  border: 1.5px solid var(--ice-line);\n  padding: 1px 9px;\n  border-radius: 999px;\n}\n\n#p12battle .field.terrain-plate {\n  display: inline-flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  background: rgba(255, 255, 255, 0.95);\n  border: 2px solid var(--navy);\n  padding: 5px 12px;\n  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);\n  font-size: clamp(11px, 1.05cqw, 12.5px);\n  font-weight: 900;\n  color: var(--navy);\n  box-shadow: 3px 3px 0 var(--navy);\n}\n#p12battle .field.terrain-plate span.hl {\n  color: #0369a1;\n}\n#p12battle .field.terrain-plate span:not(.hl) {\n  background: #fff3cd;\n  border: 1.5px solid var(--gold);\n  color: #92400e;\n  padding: 1px 6px;\n  font-size: 11px;\n}\n\n/* ==========================================================================\n   3. 中央宝可梦对角战场网格（左上敌牌+战况 / 右上远景圆盘 / 左下近景大圆盘 / 右下我牌+招式）\n   ========================================================================== */\n#p12battle .v7-arena-grid {\n  position: relative;\n  z-index: 6;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: minmax(260px, 1fr) clamp(310px, 42cqw, 490px);\n  gap: clamp(10px, 2cqw, 26px);\n  align-items: stretch;\n}\n#p12battle .v7-col-left,\n#p12battle .v7-col-right {\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: clamp(8px, 1.4cqh, 14px);\n}\n\n/* 亮白陶瓷切角机能状态牌 */\n#p12battle .v7-hud-foe {\n  width: min(100%, clamp(260px, 31cqw, 368px));\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n#p12battle .plate {\n  background: rgba(255, 255, 255, 0.96);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--plate-c, var(--hot));\n  padding: clamp(8px, 1.3cqh, 12px) clamp(11px, 1.4cqw, 16px);\n  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);\n  box-shadow: 0 10px 24px rgba(27, 35, 64, 0.16), 4px 4px 0 rgba(27, 35, 64, 0.2);\n}\n#p12battle .me .plate {\n  --plate-c: var(--sun);\n}\n#p12battle .v7-tp-row1 {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n#p12battle .v7-type-icons {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n#p12battle .v7-type-ico {\n  width: clamp(19px, 2cqw, 24px);\n  height: clamp(19px, 2cqw, 24px);\n  object-fit: contain;\n  flex: none;\n}\n#p12battle .plate .nm {\n  font-size: clamp(15px, 1.65cqw, 19px);\n  font-weight: 900;\n  color: var(--navy);\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  flex: 1;\n  min-width: 0;\n}\n#p12battle .v7-tp-stg {\n  font-size: 10.5px;\n  font-weight: 800;\n  color: var(--ink2);\n  background: var(--ceramic-2);\n  border: 1px solid var(--ice-line);\n  padding: 1px 6px;\n  white-space: nowrap;\n}\n#p12battle .v7-tp-lv {\n  margin-left: auto;\n  background: var(--navy);\n  color: #fff;\n  padding: 3px 8px;\n  font: 900 11.5px/1 var(--mono);\n  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px);\n  white-space: nowrap;\n}\n/* 14 段斜切装甲体力灯槽 */\n#p12battle .v7-tp-hpwrap {\n  margin: clamp(6px, 0.9cqh, 9px) 0 clamp(5px, 0.7cqh, 7px);\n  display: grid;\n  grid-template-columns: repeat(14, 1fr);\n  gap: 3px;\n  height: clamp(8px, 1.2cqh, 11px);\n}\n#p12battle .v7-tp-hpwrap i {\n  display: block;\n  transform: skewX(-20deg);\n  background: #e2ecf9;\n  transition: background 0.22s;\n}\n#p12battle .v7-tp-hpwrap i.full {\n  background: linear-gradient(180deg, #34d399, #10b981);\n}\n#p12battle .v7-tp-hpwrap.warn i.full {\n  background: linear-gradient(180deg, #fcd34d, #f59e0b);\n}\n#p12battle .v7-tp-hpwrap.low i.full {\n  background: linear-gradient(180deg, #ff6b2b, #ff3b5c);\n}\n#p12battle .v7-tp-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  font: 800 11px/1.2 var(--mono);\n  color: var(--ink2);\n}\n#p12battle .v7-balls {\n  display: inline-flex;\n  gap: 4px;\n  align-items: center;\n}\n#p12battle .v7-balls s {\n  width: 8.5px;\n  height: 8.5px;\n  border-radius: 50%;\n  background: #dbe6f5;\n  border: 1.5px solid #94a3b8;\n  display: inline-block;\n  text-decoration: none;\n}\n#p12battle .v7-balls s.alive {\n  background: var(--sun);\n  border-color: var(--navy);\n}\n#p12battle .v7-overdrive-tag {\n  color: var(--hot);\n  font-weight: 900;\n}\n\n/* 少年漫切角战况播报条 */\n#p12battle .battle-log {\n  background: rgba(255, 255, 255, 0.94);\n  border: 2px solid var(--navy);\n  border-left: 5px solid var(--sun);\n  padding: 7px 12px;\n  font: 700 clamp(11.5px, 1.1cqw, 12.5px)/1.55 var(--sans);\n  color: var(--navy);\n  box-shadow: 4px 4px 0 rgba(27, 35, 64, 0.18);\n  max-height: clamp(64px, 12cqh, 108px);\n  overflow-y: auto;\n}\n#p12battle .terrain-mark {\n  display: inline-block;\n  font: 800 11px/1.3 var(--sans);\n  padding: 0 5px;\n  border-radius: 3px;\n  background: #dcfce7;\n  color: #166534;\n}\n#p12battle .terrain-mark.is-weaken {\n  background: #ffedd5;\n  color: #9a3412;\n}\n\n/* ==========================================================================\n   4. 宝可梦经典上下景深透视光环圆盘 + 智能面对面镜像 + 完整全身共斗同盘\n   ========================================================================== */\n#p12battle .pn {\n  position: relative;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  min-height: 0;\n}\n/* 右上远景敌方圆盘舞台：稳居上半区水岸黄金远景位 */\n#p12battle .pn.foe.v7-pos-foe {\n  flex: 1 1 auto;\n  align-self: center;\n  align-items: center;\n  width: min(100%, clamp(230px, 31cqw, 380px));\n  min-height: clamp(140px, 26cqh, 270px);\n  margin-right: clamp(8px, 3cqw, 48px);\n}\n#p12battle .pn.foe.v7-pos-foe .stage-pair {\n  position: relative;\n  padding-bottom: clamp(16px, 2.6cqh, 26px);\n  margin-bottom: 0;\n}\n#p12battle .pn.foe.v7-pos-foe .v7-disc {\n  bottom: auto;\n  margin-top: clamp(96px, 15.5cqh, 158px);\n}\n#p12battle .pn.foe.v7-pos-foe.is-duo .v7-disc {\n  margin-top: clamp(122px, 19.5cqh, 196px);\n}\n#p12battle .pn.foe.v7-pos-foe .bond-link-tag {\n  bottom: auto;\n  margin-top: clamp(168px, 26cqh, 256px);\n}\n/* 左下近景我方大圆盘舞台 */\n#p12battle .pn.me.v7-pos-me {\n  flex: 1 1 auto;\n  align-self: center;\n  width: min(100%, clamp(260px, 38cqw, 470px));\n  min-height: clamp(165px, 33cqh, 350px);\n  margin-left: clamp(4px, 2cqw, 36px);\n  padding-bottom: 4px;\n}\n\n#p12battle .v7-disc {\n  position: absolute;\n  bottom: 4px;\n  left: 50%;\n  transform: translateX(-50%);\n  border-radius: 50%;\n  pointer-events: none;\n  z-index: 1;\n}\n#p12battle .v7-disc::before {\n  content: \"\";\n  position: absolute;\n  inset: 15% 11%;\n  border-radius: 50%;\n  border: 2px dashed rgba(27, 35, 64, 0.34);\n}\n#p12battle .v7-disc.foe-disc {\n  width: clamp(235px, 29cqw, 360px);\n  height: clamp(60px, 9.2cqh, 96px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(224, 247, 255, 0.45) 0%, rgba(16, 40, 82, 0.48) 52%, rgba(244, 63, 94, 0.86) 69%, #0d2042 74%, transparent 77%);\n  box-shadow: 0 12px 26px rgba(7, 19, 41, 0.42), 0 0 24px rgba(244, 63, 94, 0.34);\n}\n#p12battle .v7-disc.me-disc {\n  width: clamp(280px, 35cqw, 440px);\n  height: clamp(72px, 11.2cqh, 114px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(224, 247, 255, 0.62) 0%, rgba(14, 52, 108, 0.50) 52%, #7deaff 69%, #0d2042 74%, transparent 77%);\n  box-shadow: 0 16px 32px rgba(7, 19, 41, 0.46), 0 0 28px rgba(56, 189, 248, 0.45);\n}\n#p12battle .v7-disc.me-disc.disc-duo {\n  width: clamp(325px, 41cqw, 505px);\n  height: clamp(82px, 12.2cqh, 128px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.72) 0%, rgba(14, 52, 108, 0.56) 48%, #f2d594 65%, #7deaff 72%, #0d2042 76%, transparent 78%);\n  box-shadow: 0 18px 36px rgba(7, 19, 41, 0.50), 0 0 34px rgba(242, 213, 148, 0.52);\n}\n#p12battle .v7-disc.foe-disc.disc-duo {\n  width: clamp(275px, 34cqw, 420px);\n  height: clamp(70px, 10.2cqh, 106px);\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 224, 232, 0.66) 0%, rgba(25, 20, 56, 0.56) 50%, #f43f5e 68%, #0d2042 74%, transparent 77%);\n  box-shadow: 0 14px 28px rgba(7, 19, 41, 0.46), 0 0 26px rgba(244, 63, 94, 0.42);\n}\n#p12battle .v7-disc.disc-overdrive {\n  width: clamp(250px, 32cqw, 386px);\n  height: clamp(66px, 9.8cqh, 104px);\n  background:\n    radial-gradient(ellipse at 50% 45%, #ffffff 0%, #80f3ff 38%, #ff6a00 64%, #ffd000 73%, transparent 77%);\n  box-shadow: 0 0 46px #ff5500, 0 0 76px #00e5ff;\n}\n\n/* 异兽舞台容器与立绘 */\n#p12battle .pn .stage-pair {\n  position: relative;\n  z-index: 3;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  margin-bottom: clamp(16px, 2.8cqh, 28px);\n}\n#p12battle .pn.foe .beast {\n  width: clamp(190px, 26cqw, 340px);\n  height: clamp(185px, 40cqh, 355px);\n  animation: p12sway 2.6s ease-in-out infinite;\n}\n#p12battle .pn.me .beast {\n  width: clamp(220px, 30cqw, 395px);\n  height: clamp(210px, 46cqh, 405px);\n  animation: p12sway 2.9s ease-in-out infinite;\n}\n#p12battle .beast {\n  position: relative;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  border-radius: 50%;\n  background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.55), rgba(0, 194, 255, 0.16) 58%, transparent 72%);\n}\n#p12battle .beast.has-portrait {\n  background: none;\n  border-radius: 0;\n}\n#p12battle .beast.is-emblem-fallback {\n  width: clamp(96px, 12cqw, 132px) !important;\n  height: clamp(96px, 12cqw, 132px) !important;\n  border-radius: 50%;\n  border: 3px solid var(--navy);\n  background: linear-gradient(145deg, #ffffff, #dbeafe);\n  box-shadow: 0 10px 22px rgba(27, 35, 64, 0.25);\n  align-items: center;\n}\n#p12battle .beast.is-emblem-fallback::after {\n  content: attr(data-emblem-label);\n  font: 900 22px/1 var(--sans);\n  color: var(--navy);\n}\n#p12battle .portrait-image {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  object-position: center bottom;\n  filter: drop-shadow(0 13px 11px rgba(27, 35, 64, 0.4));\n  transition: transform 0.18s ease;\n}\n#p12battle .portrait-image.is-flipped {\n  transform: scaleX(-1);\n}\n#p12battle .portrait-image.is-overdrive {\n  filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px #ffd000);\n}\n#p12battle .portrait-image.is-card {\n  background: #fff;\n  outline: 3.5px solid var(--navy);\n  border-radius: 8px;\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.32);\n}\n\n/* 朝向微调小钮（悬停显现，解决任意自定义生图朝向） */\n#p12battle .flip-btn {\n  position: absolute;\n  right: 2px;\n  bottom: 2px;\n  z-index: 8;\n  opacity: 0;\n  border: 1.5px solid var(--navy);\n  background: rgba(255, 255, 255, 0.92);\n  color: var(--navy);\n  font: 900 11px/1 var(--mono);\n  padding: 3px 6px;\n  border-radius: 4px;\n  cursor: pointer;\n  transition: opacity 0.15s;\n}\n#p12battle .pn:hover .flip-btn {\n  opacity: 0.88;\n}\n#p12battle .flip-btn:hover {\n  opacity: 1 !important;\n  background: var(--gold);\n}\n\n/* 100% 完整全身立绘双脚踩盘（人物高挑修长，同盘中小型异兽按阶段收敛体型以突显真实身高差！） */\n#p12battle .tamer-full-spr {\n  position: relative;\n  z-index: 2;\n  width: auto;\n  object-fit: contain;\n  object-position: center bottom;\n  filter: drop-shadow(0 12px 10px rgba(20, 26, 51, 0.5));\n}\n#p12battle .pn.me .tamer-full-spr {\n  height: clamp(124px, 24.5cqh, 206px);\n  max-width: clamp(92px, 13cqw, 156px);\n  margin-right: clamp(-36px, -2.8cqw, -14px);\n}\n#p12battle .pn.foe .tamer-full-spr {\n  height: clamp(108px, 21cqh, 178px);\n  max-width: clamp(80px, 11cqw, 136px);\n  margin-right: clamp(-28px, -2.2cqw, -10px);\n}\n/* 同盘有人类全身立绘做身高参照时：幼年/成长期娇小到腰胯，成熟期到胸肩，完全体/究极体压倒性高大！ */\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"xs\"] .beast {\n  width: clamp(96px, 12.5cqw, 146px);\n  height: clamp(90px, 14.5cqh, 138px);\n}\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"sm\"] .beast {\n  width: clamp(132px, 17.5cqw, 204px);\n  height: clamp(124px, 21cqh, 192px);\n}\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"md\"] .beast {\n  width: clamp(168px, 22.5cqw, 272px);\n  height: clamp(160px, 31cqh, 268px);\n}\n#p12battle .pn.me .stage-pair.has-tamer[data-stage-scale=\"lg\"] .beast {\n  width: clamp(220px, 30cqw, 395px);\n  height: clamp(210px, 46cqh, 405px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"xs\"] .beast {\n  width: clamp(78px, 10cqw, 118px);\n  height: clamp(74px, 12cqh, 112px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"sm\"] .beast {\n  width: clamp(106px, 14cqw, 162px);\n  height: clamp(98px, 16.5cqh, 152px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"md\"] .beast {\n  width: clamp(142px, 19cqw, 226px);\n  height: clamp(134px, 26cqh, 224px);\n}\n#p12battle .pn.foe .stage-pair.has-tamer[data-stage-scale=\"lg\"] .beast {\n  width: clamp(190px, 26cqw, 340px);\n  height: clamp(185px, 40cqh, 355px);\n}\n\n/* 60fps Canvas 21 属性独立特效层 + 浮空伤害 + 受击不残留发光动画 */\n#p12battle .b-scene-wrap {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  display: flex;\n  flex-direction: column;\n  z-index: 2;\n}\n#p12battle canvas.p12-vfx-canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  z-index: 18;\n}\n#p12battle .p12-dmg-float {\n  position: absolute;\n  transform: translate(-50%, 0);\n  pointer-events: none;\n  z-index: 24;\n  font: italic 900 clamp(22px, 3cqw, 36px)/1 var(--mono);\n  color: #fef08a;\n  text-shadow: -2px -2px 0 #071329, 2px -2px 0 #071329, 0 4px 16px rgba(245, 158, 11, 0.85);\n  white-space: nowrap;\n  animation: p12DmgBurst 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n}\n#p12battle .p12-dmg-float.tone-crit { color: #ff6b81; text-shadow: -2px -2px 0 #071329, 2px -2px 0 #071329, 0 4px 18px rgba(244, 63, 94, 0.9); }\n#p12battle .p12-dmg-float.tone-super { color: #7deaff; text-shadow: -2px -2px 0 #071329, 2px -2px 0 #071329, 0 4px 18px rgba(56, 189, 248, 0.9); }\n#p12battle .p12-dmg-float.tone-gold { color: #f2d594; text-shadow: -2px -2px 0 #071329, 2px -2px 0 #071329, 0 4px 18px rgba(242, 213, 148, 0.95); }\n@keyframes p12DmgBurst {\n  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.65); }\n  18% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }\n  68% { opacity: 1; transform: translate(-50%, -32px) scale(1); }\n  100% { opacity: 0; transform: translate(-50%, -52px) scale(0.92); }\n}\n#p12battle .beast.anim-lunge-me { animation: p12LungeMe 420ms cubic-bezier(0.22, 1, 0.36, 1) !important; }\n#p12battle .beast.anim-lunge-foe { animation: p12LungeFoe 420ms cubic-bezier(0.22, 1, 0.36, 1) !important; }\n#p12battle .beast.anim-hit { animation: p12HitRecoil 320ms cubic-bezier(0.22, 1, 0.36, 1) !important; }\n@keyframes p12LungeMe {\n  0%, 100% { transform: translate(0, 0) scale(1); }\n  32% { transform: translate(38px, -16px) scale(1.06); }\n}\n@keyframes p12LungeFoe {\n  0%, 100% { transform: translate(0, 0) scale(1); }\n  32% { transform: translate(-38px, 14px) scale(1.06); }\n}\n@keyframes p12HitRecoil {\n  0%, 100% { transform: translateX(0) scale(1); filter: none; }\n  22% { transform: translateX(14px) rotate(2.5deg) scale(0.95); filter: brightness(1.65) drop-shadow(0 0 18px #7deaff); }\n  58% { transform: translateX(-8px) rotate(-1.5deg) scale(0.98); filter: brightness(1.16); }\n}\n#p12battle .b-stage.fx-shake-sm { animation: p12ShakeSm 240ms ease; }\n#p12battle .b-stage.fx-shake-lg { animation: p12ShakeLg 420ms ease; }\n@keyframes p12ShakeSm {\n  0%, 100% { transform: translate(0, 0); }\n  25% { transform: translate(-4px, 3px); }\n  55% { transform: translate(4px, -2px); }\n  80% { transform: translate(-2px, 1px); }\n}\n@keyframes p12ShakeLg {\n  0%, 100% { transform: translate(0, 0); }\n  15% { transform: translate(-9px, 5px); }\n  35% { transform: translate(8px, -6px); }\n  55% { transform: translate(-6px, 4px); }\n  75% { transform: translate(5px, -3px); }\n}\n/* 无全身图时的帅气斜切协战横幅（绝不摆半截身体在圆盘上） */\n#p12battle .tamer-assist-cutin {\n  position: absolute;\n  top: 4px;\n  left: 50%;\n  transform: translateX(-50%) skewX(-10deg);\n  z-index: 7;\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  background: linear-gradient(95deg, var(--navy) 0%, #253668 100%);\n  border: 2px solid var(--gold);\n  color: #fff;\n  padding: 4px 11px;\n  white-space: nowrap;\n  box-shadow: 4px 4px 0 rgba(20, 26, 51, 0.32);\n}\n#p12battle .tamer-assist-cutin img {\n  width: 26px;\n  height: 26px;\n  border-radius: 4px;\n  border: 1.5px solid var(--gold);\n  object-fit: cover;\n  transform: skewX(10deg);\n}\n#p12battle .tamer-assist-cutin span {\n  font: 900 11px/1.1 var(--sans);\n  color: var(--gold);\n  transform: skewX(10deg);\n}\n#p12battle .bond-link-tag {\n  position: absolute;\n  bottom: 6px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 7;\n  background: var(--navy);\n  border: 1.5px solid var(--gold);\n  color: var(--gold);\n  padding: 3px 11px;\n  font: 900 10.5px/1.2 var(--mono);\n  white-space: nowrap;\n  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);\n}\n\n/* ==========================================================================\n   5. 右下纵向操控栈（我方陶瓷机能牌 + 驯兽师辅助/异兽 2x2 招式双步无缝切换）\n   ========================================================================== */\n#p12battle .v7-bs-rightstack {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: clamp(6px, 1.1cqh, 10px);\n}\n#p12battle .cmd {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: clamp(6px, 0.9cqw, 9px);\n}\n#p12battle .mvb {\n  position: relative;\n  background: rgba(255, 255, 255, 0.97);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--mc, var(--cyan));\n  padding: clamp(7px, 1.1cqh, 11px) clamp(9px, 1.1cqw, 13px);\n  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--navy);\n  text-align: left;\n  box-shadow: 4px 4px 0 rgba(27, 35, 64, 0.22);\n  cursor: pointer;\n  min-width: 0;\n  transition: transform 0.13s, box-shadow 0.13s, background 0.13s;\n}\n#p12battle .mvb:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 6px 6px 0 var(--navy);\n  background: #ffffff;\n}\n#p12battle .mvb.eff {\n  background: linear-gradient(95deg, #ffffff 0%, #fffbeb 100%);\n}\n#p12battle .mvb .mv-main {\n  flex: 1;\n  min-width: 0;\n}\n#p12battle .mvb b {\n  display: block;\n  font-size: clamp(13.5px, 1.35cqw, 16px);\n  font-weight: 900;\n  color: var(--navy);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n#p12battle .mvb small {\n  display: block;\n  margin-top: 2px;\n  font: 800 10.5px/1.2 var(--mono);\n  color: var(--ink2);\n}\n#p12battle .mvb .eff-chip {\n  margin-left: auto;\n  background: #fff3cd;\n  border: 1.5px solid var(--gold);\n  color: #b45309;\n  padding: 2px 5px;\n  font: 900 9.5px/1 var(--mono);\n  font-style: normal;\n  white-space: nowrap;\n}\n\n/* 驯兽师辅助 Buff 第 1 步面板 + 第 2 步已挂提示条 */\n#p12battle .tamer-step-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: var(--navy);\n  color: #fff;\n  border-left: 4px solid var(--gold);\n  padding: 5px 10px;\n  font: 900 11.5px/1.2 var(--sans);\n}\n#p12battle .tamer-step-head button {\n  border: 1px solid rgba(255, 255, 255, 0.45);\n  background: transparent;\n  color: #fde68a;\n  font: 800 11px/1 var(--sans);\n  padding: 3px 8px;\n  cursor: pointer;\n}\n#p12battle .coop-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 7px;\n}\n#p12battle .coop-card {\n  background: rgba(255, 255, 255, 0.97);\n  border: 2.5px solid var(--navy);\n  border-left: 6px solid var(--sun);\n  padding: 8px 11px;\n  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);\n  box-shadow: 4px 4px 0 rgba(20, 26, 51, 0.22);\n  text-align: left;\n  cursor: pointer;\n  transition: transform 0.12s;\n}\n#p12battle .coop-card:hover:not(.locked) {\n  transform: translate(-2px, -2px);\n}\n#p12battle .coop-card.ult {\n  grid-column: 1 / -1;\n  background: linear-gradient(95deg, #fffbeb 0%, #ffedd5 100%);\n  border-left: 7px solid var(--hot);\n}\n#p12battle .coop-card.locked {\n  opacity: 0.58;\n  cursor: not-allowed;\n  filter: grayscale(0.4);\n}\n#p12battle .coop-card b {\n  font-size: 13.5px;\n  font-weight: 900;\n  color: var(--navy);\n  display: block;\n}\n#p12battle .coop-card small {\n  font-size: 11px;\n  font-weight: 700;\n  color: var(--ink2);\n  display: block;\n  margin-top: 2px;\n}\n#p12battle .tamer-armed-bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  background: linear-gradient(90deg, #fffbeb, #ffedd5);\n  border: 2px solid var(--navy);\n  border-left: 5px solid var(--sun);\n  padding: 5px 10px;\n  font: 900 11.5px/1.2 var(--sans);\n  color: var(--navy);\n}\n#p12battle .tamer-armed-bar button {\n  border: 1.5px solid var(--navy);\n  background: #fff;\n  color: var(--navy);\n  font: 800 10.5px/1 var(--sans);\n  padding: 3px 7px;\n  cursor: pointer;\n}\n\n/* ==========================================================================\n   6. 底部战术副指令船坞 + 常驻 GRIT 气势槽（第 3 行流式并列，零遮挡）\n   ========================================================================== */\n#p12battle .v7-bottom-bar {\n  position: relative;\n  z-index: 12;\n  display: flex;\n  align-items: center;\n  gap: clamp(8px, 1.2cqw, 14px);\n  flex-wrap: wrap;\n}\n#p12battle .side {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n#p12battle .side > div,\n#p12battle .side > button {\n  border: 2px solid var(--navy);\n  background: #ffffff;\n  color: var(--navy);\n  padding: 8px 13px;\n  font: 900 12px/1 var(--sans);\n  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);\n  box-shadow: 3px 3px 0 var(--navy);\n  cursor: pointer;\n  letter-spacing: 0.04em;\n  transition: transform 0.12s;\n}\n#p12battle .side > div:hover,\n#p12battle .side > button:hover {\n  transform: translateY(-1px);\n}\n#p12battle .side > div.sync {\n  background: linear-gradient(135deg, var(--sun), var(--hot));\n  color: #fff;\n}\n#p12battle .side > div.sync.used {\n  background: #e2e8f0;\n  color: #64748b;\n}\n#p12battle .side > button.tamer-join-btn {\n  background: linear-gradient(135deg, #fffbeb, #fde68a);\n  color: var(--navy);\n  border-color: var(--navy);\n}\n#p12battle .side > button.tamer-join-btn.active {\n  background: var(--navy);\n  color: var(--gold);\n}\n#p12battle .v7-formal-lock {\n  display: inline-flex;\n  align-items: center;\n  padding: 6px 10px;\n  border: 1.5px dashed #64748b;\n  background: rgba(255, 255, 255, 0.82);\n  color: #475569;\n  font: 800 11px/1 var(--sans);\n}\n\n#p12battle .bottom-grit-bar {\n  flex: 1 1 280px;\n  min-height: 34px;\n  background: rgba(20, 26, 51, 0.95);\n  border: 2px solid #fff;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 4px 14px;\n  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  box-shadow: 0 6px 16px rgba(20, 26, 51, 0.24);\n}\n#p12battle .bottom-grit-bar b {\n  font: 900 11.5px/1 var(--mono);\n  color: var(--gold);\n  letter-spacing: 0.08em;\n  white-space: nowrap;\n}\n#p12battle .grit-track {\n  flex: 1;\n  min-width: 60px;\n  height: 11px;\n  background: rgba(255, 255, 255, 0.16);\n  transform: skewX(-18deg);\n  overflow: hidden;\n}\n#p12battle .grit-track i {\n  display: block;\n  height: 100%;\n  background: linear-gradient(90deg, #00c2ff, #ff6b2b, #ffd000);\n  transition: width 0.25s ease;\n}\n#p12battle .bottom-grit-bar span {\n  font-size: 11px;\n  font-weight: 800;\n  color: #f8fafc;\n  white-space: nowrap;\n}\n\n/* 口令 / 换兽 / 投球 子浮层面板 */\n#p12battle .p12b-sub {\n  position: absolute;\n  left: clamp(14px, 2cqw, 28px);\n  bottom: clamp(58px, 9cqh, 76px);\n  z-index: 32;\n  background: #ffffff;\n  border: 3px solid var(--navy);\n  border-left: 6px solid var(--sun);\n  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);\n  box-shadow: 0 16px 36px rgba(20, 28, 48, 0.28), 6px 6px 0 var(--navy);\n  padding: 12px 16px;\n  font: 700 13px/1.8 var(--sans);\n  max-width: min(440px, calc(100% - 28px));\n  max-height: 68%;\n  overflow-y: auto;\n}\n#p12battle .b-sub-close {\n  float: right;\n  margin-left: 10px;\n  border: 1.5px solid var(--navy);\n  background: var(--navy);\n  color: #fff;\n  font: 800 11px/1 var(--sans);\n  padding: 4px 9px;\n  cursor: pointer;\n}\n\n/* 兼容属性文字胶囊（无图标极端回退用） */\n#p12battle .t {\n  display: inline-block;\n  font-size: 11px;\n  font-weight: 800;\n  color: #fff;\n  padding: 2px 8px;\n  transform: skewX(-10deg);\n  background: #64748b;\n}\n#p12battle .t > i {\n  display: inline-block;\n  font-style: normal;\n  transform: skewX(10deg);\n}\n#p12battle .t.ice { background: #06b6d4; }\n#p12battle .t.gnd { background: #d97706; }\n#p12battle .t.wat { background: #2563eb; }\n#p12battle .t.fgt { background: #dc2626; }\n#p12battle .t.fire { background: #ea580c; }\n#p12battle .t.gra { background: #16a34a; }\n#p12battle .t.ele { background: #eab308; color: #1b2340; }\n#p12battle .t.poi { background: #9333ea; }\n#p12battle .t.fly { background: #6366f1; }\n#p12battle .t.psy { background: #ec4899; }\n#p12battle .t.bug { background: #65a30d; }\n#p12battle .t.roc { background: #a16207; }\n#p12battle .t.gho { background: #4f46e5; }\n#p12battle .t.dra { background: #4338ca; }\n#p12battle .t.dar { background: #334155; }\n#p12battle .t.ste { background: #475569; }\n#p12battle .t.fai { background: #f472b6; }\n#p12battle .t.mec { background: #0284c7; }\n#p12battle .t.ero { background: #4d7c0f; }\n#p12battle .t.san { background: #9f1239; }\n\n/* ==========================================================================\n   7. 核爆级【绝境燃魂应援 QTE · 满屏三层咆哮弹幕洪流 × 雷霆苍炎觉醒】\n   ========================================================================== */\n#p12battle .v7-qte-overlay {\n  position: absolute;\n  inset: 0;\n  z-index: 35;\n  overflow: hidden;\n  cursor: pointer;\n  user-select: none;\n}\n#p12battle .v7-qte-overlay.pulse {\n  animation: p12qteShake 0.14s ease;\n}\n#p12battle .overdrive-flare {\n  position: absolute;\n  inset: 0;\n  background:\n    radial-gradient(circle at 28% 62%, rgba(255, 255, 255, 0.65) 0%, rgba(0, 229, 255, 0.48) 18%, rgba(255, 94, 0, 0.42) 38%, rgba(20, 26, 51, 0.55) 72%),\n    radial-gradient(ellipse at center, transparent 28%, rgba(255, 77, 0, 0.52) 82%, rgba(255, 0, 55, 0.85) 100%);\n  box-shadow: inset 0 0 80px #ff3300, inset 0 0 32px #ffd000;\n  pointer-events: none;\n}\n#p12battle .manga-speedlines {\n  position: absolute;\n  inset: -30%;\n  width: 160%;\n  height: 160%;\n  pointer-events: none;\n  background:\n    repeating-conic-gradient(from 4deg at 29% 63%, rgba(255, 255, 255, 0.85) 0deg 0.5deg, transparent 0.5deg 3.4deg),\n    repeating-conic-gradient(from 0deg at 29% 63%, rgba(255, 208, 0, 0.72) 0deg 0.4deg, transparent 0.4deg 4.9deg);\n  mask-image: radial-gradient(circle at 29% 63%, transparent 0 16%, rgba(0, 0, 0, 0.45) 30%, #000 52%);\n  -webkit-mask-image: radial-gradient(circle at 29% 63%, transparent 0 16%, rgba(0, 0, 0, 0.45) 30%, #000 52%);\n  animation: p12spinSlow 26s linear infinite;\n}\n#p12battle .pillar-outer {\n  position: absolute;\n  left: clamp(5%, 10cqw, 14%);\n  top: 0;\n  bottom: 120px;\n  width: clamp(200px, 28cqw, 340px);\n  background: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.45) 22%, rgba(255, 255, 255, 0.86) 50%, rgba(255, 145, 0, 0.55) 78%, transparent 100%);\n  filter: blur(10px);\n  pointer-events: none;\n}\n#p12battle .lightning-svg {\n  position: absolute;\n  left: clamp(4%, 9cqw, 12%);\n  top: 0;\n  width: clamp(220px, 32cqw, 390px);\n  height: 82%;\n  pointer-events: none;\n  filter: drop-shadow(0 0 14px #ffd000) drop-shadow(0 0 26px #ff4d00);\n}\n#p12battle .tamer-cutin {\n  position: absolute;\n  left: -6px;\n  top: clamp(12px, 2.2cqh, 22px);\n  width: min(92%, 520px);\n  min-height: 78px;\n  z-index: 4;\n  background: linear-gradient(95deg, #141a33 0%, #ff1e4d 68%, #ffd000 100%);\n  border-top: 3px solid #fff;\n  border-bottom: 3px solid #fff;\n  transform: rotate(-1.8deg);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 28px 8px 20px;\n  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);\n}\n#p12battle .tamer-cutin img {\n  width: 66px;\n  height: 66px;\n  border: 2.5px solid #ffd000;\n  background: #fff;\n  object-fit: cover;\n  object-position: center 14%;\n  transform: skewX(-10deg);\n  flex: none;\n}\n#p12battle .tamer-cutin-txt small {\n  display: inline-block;\n  background: #ffd000;\n  color: #141a33;\n  font: 900 10px/1 var(--mono);\n  padding: 2px 7px;\n  letter-spacing: 0.12em;\n}\n#p12battle .tamer-cutin-txt b {\n  display: block;\n  margin-top: 4px;\n  font-size: clamp(15px, 1.8cqw, 20px);\n  font-weight: 900;\n  font-style: italic;\n  color: #fff;\n  text-shadow: 2px 2px 0 #141a33;\n}\n#p12battle .combo-explosion {\n  position: absolute;\n  left: clamp(16px, 2.5cqw, 28px);\n  top: clamp(108px, 19cqh, 168px);\n  z-index: 5;\n  transform: rotate(-6deg);\n  pointer-events: none;\n}\n#p12battle .combo-num {\n  font: 900 clamp(44px, 6.2cqw, 72px)/0.88 var(--mono);\n  font-style: italic;\n  color: #ffd000;\n  text-shadow: -3px -3px 0 #141a33, 3px -3px 0 #141a33, -3px 3px 0 #141a33, 3px 3px 0 #141a33, 5px 5px 0 #ff1e4d, 0 0 24px #ff6a00;\n}\n#p12battle .combo-num small {\n  font-size: clamp(18px, 2.2cqw, 26px);\n  color: #fff;\n  margin-left: 4px;\n}\n#p12battle .combo-sync {\n  margin-top: 4px;\n  display: inline-block;\n  background: linear-gradient(90deg, #ff1e4d, #ff7700);\n  border: 2px solid #fff;\n  color: #fff;\n  padding: 3px 10px;\n  font: 900 12px/1.1 var(--mono);\n  box-shadow: 4px 4px 0 #141a33;\n}\n\n/* 9 轨飞掠弹幕层 */\n#p12battle .danmaku-layer {\n  position: absolute;\n  inset: 0 0 clamp(118px, 20cqh, 142px) 0;\n  z-index: 6;\n  pointer-events: none;\n  overflow: hidden;\n}\n#p12battle .dm {\n  position: absolute;\n  left: 100%;\n  white-space: nowrap;\n  font-weight: 900;\n  font-style: italic;\n  letter-spacing: 0.02em;\n  animation: p12danmakuFly var(--dm-dur, 2.6s) linear forwards;\n}\n#p12battle .dm::after {\n  content: \"\";\n  position: absolute;\n  left: 100%;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 120px;\n  height: 3px;\n  background: linear-gradient(90deg, currentColor, transparent);\n  opacity: 0.65;\n}\n#p12battle .dm.live {\n  font-size: clamp(12.5px, 1.3cqw, 15px);\n  color: #ffffff;\n  background: rgba(20, 26, 51, 0.78);\n  border: 1.5px solid rgba(255, 255, 255, 0.48);\n  border-left: 4px solid #ffd000;\n  padding: 3px 12px;\n  border-radius: 999px;\n  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);\n}\n#p12battle .dm.live em {\n  font-style: normal;\n  color: #ffd000;\n  font-family: var(--mono);\n  margin-right: 5px;\n}\n#p12battle .dm.memory {\n  font-size: clamp(15px, 1.7cqw, 19px);\n  color: #e0fbff;\n  text-shadow: -2px -2px 0 #092c4c, 2px -2px 0 #092c4c, -2px 2px 0 #092c4c, 2px 2px 0 #092c4c, 0 0 16px #00e5ff;\n}\n#p12battle .dm.roar {\n  font-size: clamp(20px, 2.5cqw, 30px);\n  color: #fffbe6;\n  text-shadow: -3px -3px 0 #141a33, 3px -3px 0 #141a33, -3px 3px 0 #141a33, 3px 3px 0 #141a33, 5px 5px 0 #ff1e4d, 0 0 24px #ff6a00;\n}\n#p12battle .dm.roar-xl {\n  font-size: clamp(24px, 3.1cqw, 36px);\n  color: #ffd000;\n  text-shadow: -3.5px -3.5px 0 #141a33, 3.5px -3.5px 0 #141a33, -3.5px 3.5px 0 #141a33, 3.5px 3.5px 0 #141a33, 6px 6px 0 #ff0044, 0 0 32px #ffd000;\n}\n\n/* 底部熔岩超载 QTE 操控舱 */\n#p12battle .qte-bottom-rig {\n  position: absolute;\n  left: clamp(10px, 1.6cqw, 20px);\n  right: clamp(10px, 1.6cqw, 20px);\n  bottom: clamp(10px, 1.6cqh, 16px);\n  min-height: 112px;\n  z-index: 10;\n  background: linear-gradient(90deg, rgba(20, 26, 51, 0.97) 0%, rgba(42, 18, 38, 0.97) 65%, rgba(68, 22, 18, 0.97) 100%);\n  border: 3px solid #ffd000;\n  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));\n  box-shadow: 0 0 40px rgba(255, 102, 0, 0.75);\n  display: grid;\n  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 150px;\n  align-items: center;\n  gap: clamp(10px, 1.6cqw, 18px);\n  padding: 10px 18px;\n}\n#p12battle .qte-timer-box {\n  border-right: 2px dashed rgba(255, 208, 0, 0.35);\n  padding-right: 12px;\n}\n#p12battle .qte-danger-tag {\n  display: inline-block;\n  background: #ff1e4d;\n  border: 1.5px solid #fff;\n  color: #fff;\n  font: 900 10px/1.1 var(--sans);\n  padding: 2px 7px;\n  margin-bottom: 4px;\n}\n#p12battle .qte-clock {\n  font: 900 clamp(32px, 4cqw, 44px)/0.92 var(--mono);\n  color: #ffd000;\n  text-shadow: 3px 3px 0 #ff1e4d, 0 0 20px #ff8800;\n}\n#p12battle .qte-clock small {\n  font-size: 15px;\n  color: #fff;\n  margin-left: 2px;\n}\n#p12battle .qte-decay-note {\n  font-size: 10.5px;\n  font-weight: 700;\n  color: #fde68a;\n  margin-top: 3px;\n}\n#p12battle .qte-bar-zone {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n}\n#p12battle .qte-bar-head {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  gap: 8px;\n}\n#p12battle .qte-bar-head b {\n  font-size: clamp(12.5px, 1.35cqw, 15.5px);\n  font-weight: 900;\n  color: #fff;\n  text-shadow: 0 2px 8px #ff4d00;\n}\n#p12battle .qte-bar-head span {\n  font: 900 clamp(20px, 2.4cqw, 26px)/1 var(--mono);\n  color: #ffd000;\n  text-shadow: 2px 2px 0 #ff1e4d;\n}\n#p12battle .qte-mega-track {\n  position: relative;\n  height: 28px;\n  background: #090d1a;\n  border: 2.5px solid #fff;\n  transform: skewX(-16deg);\n  overflow: hidden;\n  box-shadow: 0 0 20px rgba(255, 208, 0, 0.5);\n}\n#p12battle .qte-mega-fill {\n  height: 100%;\n  background: repeating-linear-gradient(-45deg, #00e5ff 0px, #00e5ff 14px, #ff5500 14px, #ffd000 28px);\n  box-shadow: 0 0 26px #ffd000;\n  transition: width 0.06s linear;\n}\n#p12battle .qte-sub-hint {\n  font-size: 11.5px;\n  font-weight: 800;\n  color: #7dd3fc;\n}\n#p12battle .qte-ring-btn {\n  position: relative;\n  height: 92px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n#p12battle .ring-shrinking {\n  position: absolute;\n  width: 92px;\n  height: 92px;\n  border-radius: 50%;\n  border: 3.5px dashed #ffd000;\n  pointer-events: none;\n}\n#p12battle .ring-sweetspot {\n  position: absolute;\n  width: 68px;\n  height: 68px;\n  border-radius: 50%;\n  border: 4px solid #00f0ff;\n  box-shadow: 0 0 16px #00f0ff;\n  pointer-events: none;\n}\n#p12battle .ring-core {\n  position: relative;\n  z-index: 2;\n  width: 56px;\n  height: 56px;\n  border-radius: 50%;\n  background: radial-gradient(circle at 35% 30%, #fff7cc, #ff4d00 75%);\n  border: 3px solid #fff;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  color: #141a33;\n  font-weight: 900;\n  box-shadow: 0 0 26px #ffd000;\n}\n#p12battle .ring-core b {\n  font-size: 14px;\n  line-height: 1;\n}\n#p12battle .ring-core small {\n  font-size: 9px;\n  font-family: var(--mono);\n}\n#p12battle .perfect-pop {\n  position: absolute;\n  right: 0;\n  top: -4px;\n  z-index: 5;\n  background: #ffd000;\n  border: 2px solid #141a33;\n  color: #141a33;\n  font: 900 11px/1 var(--mono);\n  padding: 3px 7px;\n  transform: rotate(10deg);\n  box-shadow: 3px 3px 0 #ff1e4d;\n  opacity: 0;\n  transition: opacity 0.12s;\n}\n#p12battle .perfect-pop.on {\n  opacity: 1;\n}\n\n/* ==========================================================================\n   8. 赛后战报：WT-v7 明亮晴空少年漫定格结算海报（无表格 · 双栏流式零挤压）\n   ========================================================================== */\n#p12battle .v7-victory-poster {\n  position: relative;\n  width: 100%;\n  height: 100%;\n  background: #ffffff;\n  overflow: hidden;\n  display: grid;\n  grid-template-columns: minmax(320px, 53%) minmax(260px, 47%);\n}\n#p12battle .v7-vp-bg {\n  position: absolute;\n  right: 0;\n  top: 0;\n  width: 64%;\n  height: 100%;\n  object-fit: cover;\n  filter: saturate(1.1) brightness(1.04);\n  pointer-events: none;\n  z-index: 0;\n}\n#p12battle .v7-vp-slash {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  background:\n    linear-gradient(106deg, #ffffff 0%, #f4f9ff 50%, #ff6b2b 50.1%, #ff6b2b 51.3%, rgba(255, 255, 255, 0.14) 51.5%, rgba(223, 240, 255, 0.25) 100%);\n}\n#p12battle .v7-vp-watermark {\n  position: absolute;\n  left: -6px;\n  top: 22px;\n  z-index: 2;\n  font: 900 clamp(72px, 10cqw, 128px)/0.85 var(--mono);\n  color: rgba(29, 161, 242, 0.08);\n  pointer-events: none;\n  user-select: none;\n  white-space: nowrap;\n}\n\n#p12battle .v7-vp-left {\n  position: relative;\n  z-index: 5;\n  padding: clamp(22px, 4cqh, 42px) clamp(20px, 3.2cqw, 42px);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: clamp(14px, 2.6cqh, 26px);\n  overflow-y: auto;\n  min-height: 0;\n}\n#p12battle .v7-vp-kicker {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n  font: 900 11px/1 var(--mono);\n  letter-spacing: 0.14em;\n  color: var(--sky);\n}\n#p12battle .v7-vp-kicker span {\n  background: var(--sun);\n  color: #fff;\n  padding: 4px 9px;\n  transform: skewX(-12deg);\n}\n#p12battle .win {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 14px;\n}\n#p12battle .win .ttl {\n  font-size: clamp(44px, 5.8cqw, 68px);\n  font-weight: 900;\n  line-height: 1;\n  color: var(--navy);\n  text-shadow: 4px 4px 0 #ffc93c;\n}\n#p12battle .v7-vp-rounds {\n  border-left: 4px solid var(--sun);\n  padding-left: 12px;\n}\n#p12battle .v7-vp-rounds b {\n  display: block;\n  font: 900 clamp(17px, 2cqw, 22px)/1.1 var(--mono);\n  color: var(--sun);\n}\n#p12battle .v7-vp-rounds small {\n  font-size: 12.5px;\n  font-weight: 800;\n  color: var(--ink2);\n}\n\n/* 决胜镜头明亮切角横幅 */\n#p12battle .v7-highlight-strip {\n  background: var(--navy);\n  color: #fff;\n  border-left: 6px solid var(--gold);\n  padding: 11px 16px;\n  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);\n  box-shadow: 5px 5px 0 rgba(255, 107, 43, 0.28);\n}\n#p12battle .v7-highlight-strip small {\n  display: block;\n  font: 900 10px/1 var(--mono);\n  letter-spacing: 0.16em;\n  color: var(--gold);\n  margin-bottom: 4px;\n}\n#p12battle .v7-highlight-strip b {\n  font-size: clamp(13px, 1.3cqw, 14.5px);\n  font-weight: 800;\n  line-height: 1.45;\n  display: block;\n}\n\n/* 12 段装甲能量灯槽 */\n#p12battle .v7-armor-hud {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n}\n#p12battle .v7-armor-top {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n#p12battle .v7-armor-top strong {\n  font-size: clamp(16px, 1.7cqw, 20px);\n  font-weight: 900;\n  color: var(--navy);\n}\n#p12battle .v7-chip-sync {\n  margin-left: auto;\n  background: #fff7ed;\n  border: 1.5px solid var(--sun);\n  color: var(--sun);\n  padding: 3px 9px;\n  font: 900 11px/1.1 var(--mono);\n}\n#p12battle .v7-seg-bar {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 5px;\n  height: 13px;\n}\n#p12battle .v7-seg-bar i {\n  display: block;\n  transform: skewX(-18deg);\n  background: #e2ecf9;\n  border: 1.5px solid #cbd5e1;\n}\n#p12battle .v7-seg-bar i.on {\n  background: linear-gradient(180deg, #34d399, #10b981);\n  border-color: var(--navy);\n}\n#p12battle .v7-seg-bar i.lost {\n  background: #ffe4e8;\n  border-color: #fda4af;\n}\n\n/* 亮白陶瓷晋升台 + SVG 双环仪表盘 */\n#p12battle .settle.v7-levelup-rig {\n  background: #ffffff;\n  border: 2.5px solid var(--navy);\n  padding: 11px 16px;\n  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);\n  box-shadow: 6px 6px 0 #bfe4ff;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n#p12battle .v7-settle-kicker {\n  display: flex;\n  justify-content: space-between;\n  font: 900 10.5px/1 var(--mono);\n  color: var(--ink2);\n  letter-spacing: 0.08em;\n}\n#p12battle .v7-rig-main {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 14px;\n}\n#p12battle .v7-lv-jump {\n  display: flex;\n  align-items: baseline;\n  gap: 7px;\n  padding-right: 14px;\n  border-right: 1.5px dashed var(--ice-line);\n}\n#p12battle .v7-lv-upbadge {\n  background: var(--sun);\n  color: #fff;\n  font: 900 10px/1 var(--mono);\n  padding: 3px 6px;\n}\n#p12battle .v7-lv-jump b {\n  font: 900 clamp(26px, 3.2cqw, 36px)/0.95 var(--mono);\n  color: var(--navy);\n}\n#p12battle .v7-gauges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  align-items: center;\n}\n#p12battle .v7-ring-gauge {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n#p12battle .v7-ring-gauge svg {\n  width: 42px;\n  height: 42px;\n  transform: rotate(-90deg);\n  flex: none;\n}\n#p12battle .v7-ring-meta b {\n  display: block;\n  font: 900 13.5px/1.1 var(--mono);\n  color: var(--navy);\n}\n#p12battle .v7-ring-meta span {\n  font-size: 10.5px;\n  font-weight: 700;\n  color: var(--ink2);\n}\n#p12battle .v7-sub-settle {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  padding-top: 6px;\n  border-top: 1px dashed var(--ice-line);\n}\n#p12battle .v7-sub-pill {\n  background: var(--ceramic-2);\n  border: 1px solid var(--ice-line);\n  padding: 3px 8px;\n  font: 800 11px/1.3 var(--sans);\n  color: var(--navy);\n}\n\n/* 战报右栏：右上败方拍立得 + 中间主力搭档大圆盘 + 右下独立发送大按钮 */\n#p12battle .v7-vp-right {\n  position: relative;\n  z-index: 5;\n  padding: clamp(44px, 6cqh, 56px) clamp(16px, 2.5cqw, 28px) clamp(16px, 2.8cqh, 24px);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  min-height: 0;\n}\n#p12battle .v7-foe-defeated {\n  position: relative;\n  width: clamp(136px, 16cqw, 174px);\n  min-height: clamp(136px, 22cqh, 186px);\n  background: rgba(255, 255, 255, 0.93);\n  backdrop-filter: blur(8px);\n  border: 2.5px solid var(--navy);\n  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 8px;\n  box-shadow: 6px 6px 0 rgba(27, 35, 64, 0.22);\n}\n#p12battle .v7-foe-defeated .beast {\n  width: clamp(82px, 10cqw, 110px);\n  height: clamp(82px, 12cqh, 110px);\n  filter: grayscale(0.82) opacity(0.72);\n}\n#p12battle .v7-ko-stamp {\n  position: absolute;\n  top: 38%;\n  transform: rotate(-12deg);\n  background: var(--hot);\n  border: 2px solid var(--navy);\n  color: #fff;\n  font: 900 12px/1 var(--mono);\n  letter-spacing: 0.12em;\n  padding: 3px 9px;\n}\n#p12battle .v7-foe-cap {\n  margin-top: 5px;\n  font: 800 11px/1.2 var(--sans);\n  color: var(--ink2);\n  text-align: center;\n}\n\n#p12battle .v7-mvp-stage {\n  position: relative;\n  align-self: center;\n  width: clamp(200px, 28cqw, 330px);\n  flex: 1 1 auto;\n  min-height: 130px;\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n}\n#p12battle .v7-mvp-disc {\n  position: absolute;\n  bottom: 6px;\n  width: clamp(190px, 26cqw, 296px);\n  height: clamp(50px, 8cqh, 80px);\n  border-radius: 50%;\n  background:\n    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.82) 0%, rgba(224, 244, 255, 0.88) 55%, #00c2ff 70%, #1b2340 75%, transparent 77%);\n  box-shadow: 0 14px 28px rgba(27, 35, 64, 0.32);\n}\n#p12battle .v7-mvp-stage .beast {\n  position: relative;\n  z-index: 2;\n  width: clamp(150px, 22cqw, 268px);\n  height: clamp(140px, 26cqh, 268px);\n  margin-bottom: 18px;\n}\n\n#p12battle .sendcap {\n  position: relative;\n  z-index: 6;\n  border: 2.5px solid var(--navy);\n  background: linear-gradient(135deg, var(--sun), #ff8533);\n  color: #fff;\n  padding: 12px 24px;\n  font: 900 clamp(13px, 1.35cqw, 15px)/1.1 var(--sans);\n  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);\n  box-shadow: 5px 5px 0 var(--navy);\n  cursor: pointer;\n  transition: transform 0.13s;\n}\n#p12battle .sendcap:hover {\n  transform: translate(-2px, -2px);\n}\n#p12battle .report-action-mobile {\n  display: none;\n}\n\n@keyframes p12sway {\n  50% { transform: translateY(-5px); }\n}\n@keyframes p12spinSlow {\n  to { transform: rotate(360deg); }\n}\n@keyframes p12danmakuFly {\n  from { transform: translateX(0) rotate(-1.5deg); }\n  to { transform: translateX(calc(-100cqw - 140%)) rotate(-1.5deg); }\n}\n@keyframes p12qteShake {\n  25% { transform: translate(-4px, 2px); }\n  75% { transform: translate(4px, -2px); }\n}\n@media (prefers-reduced-motion: reduce) {\n  #p12battle .beast,\n  #p12battle .manga-speedlines { animation: none !important; }\n}\n\n/* ==========================================================================\n   9. 窄屏 / 手机竖屏自适应（<= 760px 自动切竖向对战流，满屏清晰好点）\n   ========================================================================== */\n@media (max-width: 760px) {\n  #p12battle {\n    padding: 0;\n  }\n  #p12battle .b-stage {\n    border: 0;\n    clip-path: none;\n    max-width: none;\n    max-height: none;\n  }\n  #p12battle .scene.b-fight.on {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n    padding: 8px 10px 12px;\n    gap: 8px;\n  }\n  #p12battle .v7-bs-topbar {\n    padding-right: 62px;\n    gap: 5px;\n  }\n  #p12battle .v7-arena-grid {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    flex: 1 0 auto;\n  }\n  #p12battle .v7-col-left,\n  #p12battle .v7-col-right {\n    display: contents;\n  }\n  #p12battle .v7-hud-foe {\n    order: 1;\n    width: 100%;\n  }\n  #p12battle .pn.foe.v7-pos-foe {\n    order: 2;\n    align-self: flex-end;\n    align-items: flex-end;\n    margin-right: 6px;\n    min-height: 124px;\n    width: 58%;\n  }\n  #p12battle .pn.foe.v7-pos-foe .v7-disc {\n    bottom: 4px;\n    margin-top: 0;\n  }\n  #p12battle .pn.me.v7-pos-me {\n    order: 3;\n    align-self: flex-start;\n    margin-left: 6px;\n    margin-top: -18px;\n    min-height: 138px;\n    width: 64%;\n  }\n  #p12battle .v7-bs-rightstack {\n    order: 4;\n    width: 100%;\n  }\n  #p12battle .mvb {\n    min-height: 48px;\n  }\n  #p12battle .v7-bottom-bar {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 6px;\n  }\n  #p12battle .bottom-grit-bar {\n    flex: none;\n  }\n  #p12battle .side {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 5px;\n  }\n  #p12battle .side > div,\n  #p12battle .side > button {\n    min-height: 40px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    padding: 6px 4px;\n    text-align: center;\n  }\n  #p12battle .qte-bottom-rig {\n    grid-template-columns: 1fr auto;\n    padding: 10px 12px;\n  }\n  #p12battle .qte-timer-box {\n    grid-column: 1 / -1;\n    border-right: 0;\n    border-bottom: 1px dashed rgba(255, 208, 0, 0.35);\n    padding: 0 0 6px;\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n    gap: 8px;\n  }\n  #p12battle .qte-decay-note {\n    display: none;\n  }\n  #p12battle .v7-victory-poster {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n  }\n  #p12battle .v7-vp-slash {\n    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 249, 255, 0.92) 68%, rgba(223, 240, 255, 0.86) 100%);\n  }\n  #p12battle .v7-vp-bg {\n    width: 100%;\n    opacity: 0.25;\n  }\n  #p12battle .v7-vp-left {\n    padding: 16px 14px 8px;\n    overflow: visible;\n  }\n  #p12battle .v7-vp-right {\n    padding: 8px 14px 18px;\n    align-items: stretch;\n    gap: 12px;\n  }\n  #p12battle .v7-foe-defeated {\n    display: none;\n  }\n  #p12battle .v7-mvp-stage {\n    min-height: 150px;\n  }\n  #p12battle .sendcap {\n    width: 100%;\n    text-align: center;\n  }\n  #p12battle .report-action-desktop {\n    display: none;\n  }\n  #p12battle .report-action-mobile {\n    display: inline;\n  }\n}\n";
 ;
 // 对战块的读与写：从 AI 回复里取 [对战建立]{json}[/对战建立]，把战报包成 [对战结算]。
 // 只做解析和规整，不结算、不碰 DOM。
@@ -868,10 +868,17 @@ window.P12_BATTLE_CSS="/* ======================================================
   var hpFloor = function (st, side) { return side === 'foe' && st.phaseLocked ? 1 : 0; };
 
   // 克制倍率：双属性相乘后限制0.5～2；免疫仍0，未知属性按1。
+  var normTypeAlias = function (t) {
+    var s = String(t || '').replace(/属性$/, '').trim();
+    if (s === '普通') return '一般';
+    if (s === '超能') return '超能力';
+    return s;
+  };
   var effOf = function (chart, moveType, defTypes) {
-    if (!chart || !chart[moveType]) return 1;
-    var row = chart[moveType], out = 1;
-    (defTypes || []).forEach(function (t) { var v = row[String(t).replace(/属性$/, '')]; if (typeof v === 'number') out *= v; });
+    var mt = normTypeAlias(moveType);
+    if (!chart || !chart[mt]) return 1;
+    var row = chart[mt], out = 1;
+    (defTypes || []).forEach(function (t) { var v = row[normTypeAlias(t)]; if (typeof v === 'number') out *= v; });
     return out === 0 ? 0 : clamp(out, 0.5, 2);
   };
 
@@ -1031,15 +1038,20 @@ window.P12_BATTLE_CSS="/* ======================================================
     enforceRules(st); markEntered(st);
   };
 
-  // ---------- 场地变化（按回合触发） ----------
+  // ---------- 场地变化（按回合去重触发） ----------
   var applyFieldChange = function (st) {
+    st.appliedFieldRounds = st.appliedFieldRounds || {};
+    if (st.appliedFieldRounds[st.round]) return;
+    var applied = false;
     (st.field.changes || []).forEach(function (c) {
       if (+c['回合'] !== st.round) return;
+      applied = true;
       var eff = String(c['效果'] || '');
       var m = eff.match(/命中\s*([+-]\d+)/);
       if (m) { st.hitMod.me += +m[1]; st.hitMod.foe += +m[1]; }
       st.log.push({ round: st.round, kind: 'field', text: '场地：' + (c['事件'] || '变化') + (eff ? '（' + eff + '）' : '') });
     });
+    if (applied) st.appliedFieldRounds[st.round] = true;
   };
 
   var keyOf = function (st, text) { if (st.key.length < 12) st.key.push({ round: st.round, text: text }); };
@@ -1081,6 +1093,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     if (di >= 0) st.foe.defeated.splice(di, 1);
     st.me.gritBoost = true;
     st.me.sureHit = true;
+    st.me.lastOverkill = 0;
     st.me.bondBonus = (st.me.bondBonus || 0) + 2;
     st.gritRevives = (st.gritRevives || 0) + 1;
     st.grit = 35;
@@ -1158,7 +1171,8 @@ window.P12_BATTLE_CSS="/* ======================================================
         }
         st.grit = clamp((st.grit || 0) - 80, 0, 100);
         st.tamerBuff = 'surge'; st.tamerStep = 'move';
-        st.me.sureHit = true; st.me.bondBonus = (st.me.bondBonus || 0) + 3;
+        st.me.sureHit = true;
+        if (!st.surgeBondGranted) { st.surgeBondGranted = true; st.me.bondBonus = (st.me.bondBonus || 0) + 3; }
         st.log.push({ round: st.round, kind: 'tamer', text: '🔥 羁绊燃魂鼓舞！气势全开加持，' + st.me.nick + ' 本轮招式必中且威力×1.5！' });
         keyOf(st, '第' + st.round + '回合 人兽燃魂共鸣强袭');
         return st;
@@ -1198,7 +1212,7 @@ window.P12_BATTLE_CSS="/* ======================================================
       if (success) {
         st.me.fatigue = clamp(st.me.fatigue + 3, 0, 100);
         st.over = true; st.result = '胜（结契）';
-        st.capture = { '异兽': st.foe.nick, '物种': st.foe.species, '阶段': st.foe.stage, 'Lv': st.foe.level, '成长': 0, '羁绊': 20, '方式': '投球', '球': ball.name, '去向': st.teamSize >= 6 ? '仓库' : '队伍' };
+        st.capture = { '异兽': st.foe.nick, '物种': st.foe.species, '阶段': st.foe.stage, '属性': (st.foe.types || []).slice(), '招式': (st.foe.moves || []).map(function (m) { return m.name ? (m.name + '（' + (m.type || '一般') + '·' + (m.tier || '中') + '）') : String(m); }), 'Lv': st.foe.level, '成长': 0, '羁绊': 20, '方式': '投球', '球': ball.name, '去向': st.teamSize >= 6 ? '仓库' : '队伍' };
         st.log.push({ round: st.round, kind: 'end', text: '对战结束：结契成功' }); return st;
       }
     }
@@ -1298,9 +1312,11 @@ window.P12_BATTLE_CSS="/* ======================================================
       if (st.me.syncHit) st.me.syncHit = false;
     }
     st.tamerBuff = null;
+    if (st.me) st.me.tamerCrit = false;
     if (acted.foe) st.foe.fatigue = clamp(st.foe.fatigue + 3, 0, 100);
     checkDown(st);
-    if (!st.over && st.enableGritQte && st.me.hp <= 0 && canGritQte(st)) {
+    var foeAllDown = st.foeTeam.every(function (b) { return b.hp <= 0; });
+    if (!st.over && !foeAllDown && st.enableGritQte && st.me.hp <= 0 && canGritQte(st)) {
       st.gritPending = gritSpec(st);
       return st;
     }
@@ -1353,10 +1369,7 @@ window.P12_BATTLE_CSS="/* ======================================================
       }
     }
 
-    if (st.lastExchange !== st.round) {
-      st.lastExchange = st.round;
-      st.effectiveTurns = (st.effectiveTurns || 0) + 1;
-    }
+    if (atk.hp <= 0) return;
     var cost = (who === 'me' && atk.gritBoost) ? 0 : (COST[mv.tier] || 5);
     atk.hp = clamp(atk.hp - cost, hpFloor(st, who), 100);
 
@@ -1367,6 +1380,10 @@ window.P12_BATTLE_CSS="/* ======================================================
       st.log.push({ round: st.round, kind: 'miss', text: atk.nick + ' 的 ' + mv.name + ' 落空' });
       if (who === 'me') { atk.sureHit = false; atk.gritBoost = false; atk.tamerCrit = false; }
       return;
+    }
+    if (st.lastExchange !== st.round) {
+      st.lastExchange = st.round;
+      st.effectiveTurns = (st.effectiveTurns || 0) + 1;
     }
 
     var critRoll = rnd();
@@ -1404,7 +1421,8 @@ window.P12_BATTLE_CSS="/* ======================================================
     var suffix = (crit ? '（会心）' : '') + (r.typeEff >= 2 ? '（' + effWord(r.typeEff) + '）' : (r.typeEff < 1 ? '（' + effWord(r.typeEff) + '）' : ''));
     var txt = damageText + (terrainTag ? '（' + terrainTag + '）' : '') + suffix;
     st.log.push({ round: st.round, kind: 'hit', text: txt, damageText: damageText, suffix: suffix,
-      side: who, damage: r.dmg, terrain: r.terrain, terrainFactor: r.terrainFactor, terrainTag: terrainTag });
+      side: who, damage: r.dmg, terrain: r.terrain, terrainFactor: r.terrainFactor, terrainTag: terrainTag,
+      moveType: mv.type || '一般', moveTier: mv.tier || '中', moveName: mv.name || '', crit: !!crit, typeEff: r.typeEff });
     if (terrainTag && !st.terrainEvent) {
       st.terrainEvent = { round: st.round, terrain: r.terrain, text: '第' + st.round + '回合 ' + mv.name + ' 受' + TERRAIN[r.terrain].name + (r.terrainFactor > 1 ? '加强' : '削弱') };
       keyOf(st, st.terrainEvent.text);
@@ -1413,7 +1431,6 @@ window.P12_BATTLE_CSS="/* ======================================================
     if (r.typeEff >= 2) keyOf(st, '第' + st.round + '回合 ' + mv.name + ' 效果拔群');
     if (def.hp <= 0) keyOf(st, '第' + st.round + '回合 ' + mv.name + ' 收尾');
     if (mv.tier === '绝') atk.fatigue += 8;
-    if (mv.tier === '绝') atk.hp = clamp(atk.hp - 0, 0, 100);
   };
 
   // 对手选招：按打法加权，克制招 70% 优先，血少考虑换兽
@@ -1446,7 +1463,7 @@ window.P12_BATTLE_CSS="/* ======================================================
     // 首次地形效果必须出现在战报，仍保持最多3条关键。
     if (st.terrainEvent) key = [st.terrainEvent.text].concat(key.filter(function (x) { return x !== st.terrainEvent.text; }).slice(-2));
     var won = /^胜/.test(st.result || ''), surrendered = /认输/.test(st.result || '');
-    var rewarded = st.over && st.result !== '逃脱' && !(surrendered && (st.effectiveTurns || 0) < 2);
+    var rewarded = st.over && st.result !== '逃脱' && !surrendered && (st.effectiveTurns || 0) >= 1;
     function account(b, i, enemy) {
       var entered = b.entered == null ? i === 0 : b.entered, opponents = enemy ? my : foes;
       var victory = st.result !== '平局' && (enemy ? !won : won);
@@ -1509,6 +1526,851 @@ window.P12_BATTLE_CSS="/* ======================================================
     setChart: function (c) { api.chart = c; }
   };
   root.P12BattleEngine = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// hook/battle/vfx.js — 60fps Canvas 21 属性独立专属特效引擎（P12BattleVFX × 6 档招式）
+// 兼容纯 Node 单测环境（无 DOM / 无 Canvas 2D / 无 rAF 时自动安全降级 no-op）。
+(function (root) {
+  'use strict';
+
+  var ALL_21_TYPES = [
+    { type: '一般', move: '动能冲撞', palette: ['#FFFFFF', '#E2E8F0', '#F2D594'], accent: '#E2E8F0' },
+    { type: '火', move: '螺旋爆焰', palette: ['#FEF08A', '#FB923C', '#EF4444'], accent: '#FB923C' },
+    { type: '水', move: '潮汐水龙柱', palette: ['#E0F7FF', '#38BDF8', '#0284C7'], accent: '#38BDF8' },
+    { type: '草', move: '旋风飞叶刃', palette: ['#DCFCE7', '#4ADE80', '#16A34A'], accent: '#4ADE80' },
+    { type: '电', move: '九霄落雷', palette: ['#FFFFFF', '#FEF08A', '#FACC15'], accent: '#FACC15' },
+    { type: '冰', move: '霜刃极裂', palette: ['#FFFFFF', '#7DEAFF', '#38BDF8'], accent: '#7DEAFF' },
+    { type: '格斗', move: '赤阳裂拳', palette: ['#FEE2E2', '#F97316', '#DC2626'], accent: '#EF4444' },
+    { type: '毒', move: '腐雾毒泡弹', palette: ['#F3E8FF', '#C084FC', '#7E22CE'], accent: '#A855F7' },
+    { type: '地面', move: '震岳地裂', palette: ['#FEF3C7', '#D97706', '#92400E'], accent: '#D97706' },
+    { type: '飞行', move: '双镰疾风刃', palette: ['#FFFFFF', '#BAE6FD', '#67E8F9'], accent: '#67E8F9' },
+    { type: '超能力', move: '星环念力波', palette: ['#FCE7F3', '#E879F9', '#9333EA'], accent: '#E879F9' },
+    { type: '虫', move: '蜂群针雨', palette: ['#ECFCCB', '#A3E635', '#4D7C0F'], accent: '#A3E635' },
+    { type: '岩石', move: '陨岩崩落', palette: ['#F5F5F4', '#A8A29E', '#78716C'], accent: '#A8A29E' },
+    { type: '幽灵', move: '鬼火噬影', palette: ['#E0E7FF', '#818CF8', '#312E81'], accent: '#818CF8' },
+    { type: '龙', move: '双螺旋龙息', palette: ['#7DEAFF', '#6366F1', '#F2D594'], accent: '#38BDF8' },
+    { type: '恶', move: '暗影裂爪', palette: ['#FCA5A5', '#991B1B', '#1E1B4B'], accent: '#F43F5E' },
+    { type: '钢', move: '十字合金斩', palette: ['#FFFFFF', '#CBD5E1', '#64748B'], accent: '#CBD5E1' },
+    { type: '妖精', move: '星瀑幻光', palette: ['#FFFFFF', '#FBCFE8', '#F472B6'], accent: '#F472B6' },
+    { type: '机械', move: '锁定聚焦激光', palette: ['#FFFFFF', '#22D3EE', '#F43F5E'], accent: '#22D3EE' },
+    { type: '侵蚀', move: '故障裂隙波', palette: ['#99F6E4', '#14B8A6', '#0F172A'], accent: '#2DD4BF' },
+    { type: '噬血', move: '血月回流斩', palette: ['#FFE4E6', '#F43F5E', '#881337'], accent: '#E11D48' }
+  ];
+  var TYPE_FX_MAP = {};
+  for (var ti = 0; ti < ALL_21_TYPES.length; ti++) TYPE_FX_MAP[ALL_21_TYPES[ti].type] = ALL_21_TYPES[ti];
+
+  var TIER_CFG = {
+    '轻': { scale: 0.72, count: 0.7, width: 0.75, rings: 1, shake: 'none' },
+    '中': { scale: 0.95, count: 1.0, width: 1.0, rings: 1, shake: 'sm' },
+    '重': { scale: 1.18, count: 1.35, width: 1.28, rings: 2, shake: 'sm' },
+    '绝': { scale: 1.52, count: 2.0, width: 1.65, rings: 3, shake: 'lg' },
+    '防守': { scale: 1.0, count: 1.0, width: 1.0, rings: 1, shake: 'none' },
+    '状态': { scale: 1.0, count: 1.0, width: 1.0, rings: 2, shake: 'none' }
+  };
+
+  var stage = null;
+  var cv = null;
+  var ctx = null;
+  var ro = null;
+  var rafId = 0;
+  var W = 1, H = 1, dpr = 1;
+  var lastBurstAt = 0;
+  var ambient = [];
+  var particles = [];
+  var rings = [];
+  var beams = [];
+  var slashes = [];
+  var crescents = [];
+  var bolts = [];
+  var projectiles = [];
+  var reticles = [];
+  var cracks = [];
+  var shields = [];
+  var flashes = [];
+  var speedlines = [];
+  var pendingTimers = [];
+  var animTimers = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  var nowMs = function () {
+    return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  };
+  var hasDom = function () {
+    return typeof document !== 'undefined' && typeof requestAnimationFrame === 'function';
+  };
+  var normType = function (t) {
+    return String(t || '一般').trim().replace(/属性$/, '') || '一般';
+  };
+
+  function later(fn, ms) {
+    var id = setTimeout(function () {
+      var idx = pendingTimers.indexOf(id);
+      if (idx >= 0) pendingTimers.splice(idx, 1);
+      try { fn(); } catch (e) {}
+    }, ms);
+    pendingTimers.push(id);
+    return id;
+  }
+
+  function clearTimers() {
+    while (pendingTimers.length) clearTimeout(pendingTimers.pop());
+  }
+
+  function spriteElOf(side) {
+    if (!stage || !stage.querySelector) return null;
+    if (side && typeof side === 'object' && side.classList) return side;
+    var s = side === 'foe' ? 'foe' : 'me';
+    return stage.querySelector('.pn.' + s + ' .beast') || null;
+  }
+
+  function triggerAnim(el, cls, clearList, ms) {
+    if (!el || !el.classList) return;
+    if (animTimers) {
+      var prev = animTimers.get(el);
+      if (prev) clearTimeout(prev);
+    }
+    for (var i = 0; i < clearList.length; i++) el.classList.remove(clearList[i]);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    var tid = setTimeout(function () {
+      try { el.classList.remove(cls); } catch (e) {}
+      if (animTimers && animTimers.get(el) === tid) animTimers.delete(el);
+    }, ms);
+    if (animTimers) animTimers.set(el, tid);
+  }
+
+  function clearSpriteAnims() {
+    if (!stage || !stage.querySelectorAll) return;
+    stage.querySelectorAll('.anim-hit, .anim-lunge-me, .anim-lunge-foe').forEach(function (el) {
+      if (animTimers) {
+        var prev = animTimers.get(el);
+        if (prev) { clearTimeout(prev); animTimers.delete(el); }
+      }
+      el.classList.remove('anim-hit', 'anim-lunge-me', 'anim-lunge-foe');
+    });
+    stage.classList.remove('fx-shake-sm', 'fx-shake-lg');
+  }
+
+  function resize() {
+    if (!stage || !cv || !ctx) return;
+    var r = stage.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initAmbient() {
+    if (ambient.length) return;
+    for (var i = 0; i < 34; i++) {
+      ambient.push({
+        x: Math.random(), y: Math.random(),
+        r: 1.1 + Math.random() * 2.2,
+        vx: -0.012 - Math.random() * 0.018,
+        vy: 0.022 + Math.random() * 0.035,
+        a: 0.22 + Math.random() * 0.45
+      });
+    }
+  }
+
+  function centerOf(sideOrEl) {
+    var el = spriteElOf(sideOrEl);
+    if (!stage || !el || !el.getBoundingClientRect) {
+      return sideOrEl === 'foe' ? { x: W * 0.72, y: H * 0.38 } : { x: W * 0.28, y: H * 0.62 };
+    }
+    var sr = stage.getBoundingClientRect();
+    var r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) {
+      return sideOrEl === 'foe' ? { x: W * 0.72, y: H * 0.38 } : { x: W * 0.28, y: H * 0.62 };
+    }
+    return { x: r.left - sr.left + r.width * 0.5, y: r.top - sr.top + r.height * 0.48 };
+  }
+
+  function shake(mode) {
+    if (!stage || !mode || mode === 'none') return;
+    var big = mode === 'lg' || mode === true;
+    stage.classList.remove('fx-shake-sm', 'fx-shake-lg');
+    void stage.offsetWidth;
+    stage.classList.add(big ? 'fx-shake-lg' : 'fx-shake-sm');
+    later(function () { if (stage) stage.classList.remove('fx-shake-sm', 'fx-shake-lg'); }, big ? 440 : 260);
+  }
+
+  function addRing(x, y, c, maxR, ryRatio, lw) {
+    rings.push({ x: x, y: y, r: 10, maxR: maxR, c: c, ryRatio: ryRatio == null ? 0.56 : ryRatio, lw: lw || 4, life: 1 });
+  }
+  function addFlash(c, alpha) {
+    flashes.push({ c: c, alpha: alpha == null ? 0.22 : alpha, life: 1 });
+  }
+
+  function burst(x, y, colors, count, speed, opts) {
+    lastBurstAt = nowMs();
+    var o = opts || {};
+    var shape = o.shape || 'dot';
+    var grav = o.grav == null ? 0.12 : o.grav;
+    var decayBase = o.decay == null ? 0.018 : o.decay;
+    for (var i = 0; i < count; i++) {
+      var ang = o.angle != null ? (o.angle + (Math.random() - 0.5) * (o.spread || 1.2)) : Math.random() * Math.PI * 2;
+      var spd = (0.32 + Math.random() * 0.88) * speed;
+      particles.push({
+        x: x + (Math.random() - 0.5) * (o.jitter || 10),
+        y: y + (Math.random() - 0.5) * (o.jitter || 10),
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd + (o.vyBias == null ? -0.5 : o.vyBias),
+        r: (o.rMin || 2.4) + Math.random() * (o.rSpan || 4.8),
+        life: 1,
+        decay: decayBase + Math.random() * 0.016,
+        c: colors[i % colors.length],
+        shape: o.shapes ? o.shapes[i % o.shapes.length] : (shape === 'mixed' ? (i % 3 === 0 ? 'shard' : 'dot') : shape),
+        grav: grav,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.24,
+        homing: o.homing || null
+      });
+    }
+  }
+
+  function makeBolt(x1, y1, x2, y2, c, width, jagged, depth) {
+    var d = depth || 0, j = jagged || 34;
+    var segs = d === 0 ? 11 : 6;
+    var pts = [{ x: x1, y: y1 }];
+    for (var i = 1; i < segs; i++) {
+      var t = i / segs;
+      pts.push({
+        x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * j * (1 - Math.abs(t - 0.5) * 0.4),
+        y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * (j * 0.35)
+      });
+    }
+    pts.push({ x: x2, y: y2 });
+    bolts.push({ pts: pts, c: c, width: width, life: 1 });
+    if (d === 0) {
+      for (var k = 2; k < segs - 2; k += 2) {
+        var p = pts[k];
+        var ang = Math.PI * 0.5 + (Math.random() > 0.5 ? 0.55 : -0.55) + (Math.random() - 0.5) * 0.3;
+        var len = 46 + Math.random() * 72;
+        makeBolt(p.x, p.y, p.x + Math.cos(ang) * len, p.y + Math.sin(ang) * len, c, width * 0.48, 22, 1);
+      }
+    }
+  }
+
+  function makeCracks(x, y, c1, c2, branches, radius, glitch) {
+    var lines = [];
+    for (var i = 0; i < branches; i++) {
+      var ang = (i / branches) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+      var pts = [{ x: x, y: y }];
+      var cx = x, cy = y;
+      var steps = glitch ? 6 : 5;
+      for (var s = 1; s <= steps; s++) {
+        var stepLen = (radius / steps) * (0.8 + Math.random() * 0.5);
+        var jitter = glitch ? (Math.random() - 0.5) * 0.9 : (Math.random() - 0.5) * 0.48;
+        cx += Math.cos(ang + jitter) * stepLen;
+        cy += Math.sin(ang + jitter) * stepLen * (glitch ? 0.85 : 0.48);
+        pts.push({ x: cx, y: cy });
+      }
+      lines.push(pts);
+    }
+    cracks.push({ lines: lines, c1: c1, c2: c2, glitch: !!glitch, life: 1 });
+  }
+
+  function hitTarget(dstSide, dst, cfg, cols, ringR) {
+    var el = spriteElOf(dstSide);
+    if (el) triggerAnim(el, 'anim-hit', ['anim-hit', 'anim-lunge-me', 'anim-lunge-foe'], 340);
+    for (var i = 0; i < cfg.rings; i++) {
+      (function (idx) {
+        later(function () { addRing(dst.x, dst.y, cols[idx % cols.length], (ringR || 128) * cfg.scale * (0.78 + idx * 0.28)); }, idx * 55);
+      })(i);
+    }
+    shake(cfg.shake);
+  }
+
+  function spawnFloatDmg(sideOrEl, text, tone) {
+    if (!stage || typeof document === 'undefined' || !text) return;
+    var p = centerOf(sideOrEl);
+    var div = document.createElement('div');
+    div.className = 'p12-dmg-float' + (tone ? ' tone-' + tone : '');
+    div.textContent = String(text);
+    div.style.left = Math.round(p.x) + 'px';
+    div.style.top = Math.round(Math.max(24, p.y - 44)) + 'px';
+    stage.appendChild(div);
+    setTimeout(function () { if (div.parentNode) div.remove(); }, 860);
+  }
+
+  function playCaptureArc(success) {
+    if (!ctx) return;
+    resize();
+    var src = centerOf('me'), dst = centerOf('foe');
+    lastBurstAt = nowMs();
+    projectiles.push({ kind: 'ball', x: src.x, y: src.y, sx: src.x, sy: src.y - 16, tx: dst.x, ty: dst.y, t: 0, dur: 0.42, r: 16, cols: ['#FF4D4F', '#FFFFFF', '#7DEAFF'], arc: -115 });
+    later(function () {
+      if (success) {
+        addRing(dst.x, dst.y, '#F2D594', 155, 0.72, 5);
+        burst(dst.x, dst.y, ['#F2D594', '#7DEAFF', '#FFFFFF'], 44, 6.8, { shape: 'star', grav: -0.02, rMin: 4, rSpan: 6 });
+        spawnFloatDmg('foe', '★ 结契成功!', 'gold');
+      } else {
+        addRing(dst.x, dst.y, '#FB7185', 110, 0.7, 4);
+        burst(dst.x, dst.y, ['#FB7185', '#FFFFFF'], 24, 5.5, { shape: 'shard' });
+        spawnFloatDmg('foe', '挣脱!', 'crit');
+      }
+    }, 410);
+  }
+
+  function playTypeSkill(type, tier, fromMe) {
+    var normT = normType(type);
+    var spec = TYPE_FX_MAP[normT] || TYPE_FX_MAP['一般'];
+    var tKey = tier && TIER_CFG[tier] ? tier : '中';
+    var cfg = TIER_CFG[tKey];
+    lastBurstAt = nowMs();
+    if (!ctx || !stage) return spec;
+
+    resize();
+    var cols = spec.palette;
+    var srcSide = fromMe === false ? 'foe' : 'me';
+    var dstSide = fromMe === false ? 'me' : 'foe';
+    var srcEl = spriteElOf(srcSide);
+    var src = centerOf(srcSide);
+    var dst = centerOf(dstSide);
+    var dir = fromMe === false ? -1 : 1;
+    var n = function (base) { return Math.max(4, Math.round(base * cfg.count)); };
+
+    if (tKey === '防守') {
+      shields.push({ x: src.x, y: src.y + 6, r: Math.min(W, H) * 0.18, c: cols[1], cCore: cols[0], kind: 'hex', life: 1 });
+      burst(src.x, src.y + 42, cols, 22, 3.6, { shape: 'shard', angle: -Math.PI / 2, spread: 1.5, grav: -0.05, vyBias: -1.4 });
+      addRing(src.x, src.y + 52, cols[0], 115, 0.36, 3.5);
+      return spec;
+    }
+    if (tKey === '状态') {
+      shields.push({ x: src.x, y: src.y + 10, r: Math.min(W, H) * 0.16, c: cols[1], cCore: cols[0], kind: 'buff', life: 1 });
+      addRing(src.x, src.y + 58, cols[1], 130, 0.34, 4);
+      later(function () { addRing(src.x, src.y + 20, cols[0], 110, 0.32, 3); }, 120);
+      later(function () { addRing(src.x, src.y - 22, cols[2], 95, 0.30, 2.5); }, 240);
+      burst(src.x, src.y + 50, cols, 26, 3.8, { shape: 'star', angle: -Math.PI / 2, spread: 1.8, grav: -0.08, vyBias: -2.0, decay: 0.015 });
+      return spec;
+    }
+
+    if (srcEl) {
+      triggerAnim(srcEl, fromMe === false ? 'anim-lunge-foe' : 'anim-lunge-me', ['anim-lunge-me', 'anim-lunge-foe', 'anim-hit'], 430);
+    }
+    if (tKey === '绝') {
+      addFlash(cols[1], 0.24);
+      addRing(src.x, src.y, cols[0], 140 * cfg.scale, 0.85, 5);
+    }
+
+    switch (normT) {
+      case '一般': {
+        for (var i = 0; i < 6 + (tKey === '绝' ? 5 : 0); i++) {
+          speedlines.push({ x: src.x + (Math.random() - 0.5) * 40, y: src.y + (Math.random() - 0.5) * 90, tx: dst.x + dir * 24, ty: dst.y + (Math.random() - 0.5) * 70, c: i % 2 ? '#FFFFFF' : '#F2D594', w: (2.5 + Math.random() * 3) * cfg.width, life: 1 });
+        }
+        projectiles.push({ kind: 'tackle', x: src.x, y: src.y, sx: src.x, sy: src.y, tx: dst.x, ty: dst.y, t: 0, dur: 0.22, r: 24 * cfg.scale, cols: cols, arc: -18 });
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 130); burst(dst.x, dst.y, cols, n(26), 7.2 * cfg.scale, { shape: 'spark' }); addRing(dst.x, dst.y, '#FFFFFF', 95 * cfg.scale, 0.9, 5); }, 160);
+        break;
+      }
+      case '火': {
+        var orbs = tKey === '绝' ? 4 : (tKey === '重' ? 3 : (tKey === '中' ? 2 : 1));
+        for (var fi = 0; fi < orbs; fi++) {
+          (function (idx) {
+            later(function () { projectiles.push({ kind: 'fireball', x: src.x, y: src.y, sx: src.x, sy: src.y - 10, tx: dst.x + (Math.random() - 0.5) * 26, ty: dst.y + (Math.random() - 0.5) * 26, t: 0, dur: 0.28, r: (16 + idx * 3) * cfg.scale, cols: cols, arc: -42 + idx * 28, trail: [] }); }, idx * 65);
+          })(fi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 145); addRing(dst.x, dst.y, '#FB923C', 115 * cfg.scale, 0.65, 6); burst(dst.x, dst.y, ['#FEF08A', '#FB923C', '#EF4444', '#FFFFFF'], n(34), 6.8 * cfg.scale, { shape: 'dot', grav: -0.06, vyBias: -1.8, rMin: 3.5, rSpan: 6.5 }); burst(dst.x, dst.y, ['#FEF08A', '#FB923C'], n(16), 8.2 * cfg.scale, { shape: 'spark', grav: 0.08 }); }, 210);
+        break;
+      }
+      case '水': {
+        beams.push({ style: 'wave', x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, w: 30 * cfg.width, c: '#0284C7', c2: '#E0F7FF', life: 1.05 });
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 140); burst(dst.x, dst.y, ['#E0F7FF', '#38BDF8', '#0284C7'], n(30), 6.5 * cfg.scale, { shape: 'bubble', grav: 0.14, vyBias: -2.6, rMin: 4, rSpan: 8 }); burst(dst.x, dst.y, ['#FFFFFF', '#7DEAFF'], n(20), 7.0 * cfg.scale, { shape: 'dot', grav: 0.2 }); }, 145);
+        break;
+      }
+      case '草': {
+        var lcnt = tKey === '绝' ? 12 : (tKey === '重' ? 8 : (tKey === '中' ? 6 : 4));
+        for (var li = 0; li < lcnt; li++) {
+          (function (idx) {
+            later(function () { projectiles.push({ kind: 'leaf', x: src.x, y: src.y, sx: src.x, sy: src.y + (Math.random() - 0.5) * 40, tx: dst.x + (Math.random() - 0.5) * 38, ty: dst.y + (Math.random() - 0.5) * 38, t: 0, dur: 0.28 + Math.random() * 0.08, r: 12 * cfg.scale, cols: cols, arc: (idx % 2 ? -1 : 1) * (48 + Math.random() * 34), rot: Math.random() * 6 }); }, idx * 32);
+          })(li);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 125); burst(dst.x, dst.y, ['#DCFCE7', '#4ADE80', '#16A34A', '#FDE68A'], n(26), 5.6 * cfg.scale, { shape: 'leaf', grav: 0.05, rMin: 5, rSpan: 5 }); }, 190);
+        break;
+      }
+      case '电': {
+        var strikes = tKey === '绝' ? 3 : (tKey === '重' ? 2 : 1);
+        for (var ei = 0; ei < strikes; ei++) {
+          (function (idx) {
+            later(function () {
+              var ox = (idx - (strikes - 1) / 2) * 38;
+              makeBolt(dst.x + ox * 0.7 + (Math.random() - 0.5) * 60, 0, dst.x + ox, dst.y + 18, '#FEF08A', 7.5 * cfg.width, 38, 0);
+              if (idx === 0) addFlash('#FEF08A', tKey === '绝' ? 0.26 : 0.14);
+              burst(dst.x + ox, dst.y, ['#FFFFFF', '#FEF08A', '#FACC15'], n(16), 8.2 * cfg.scale, { shape: 'spark', grav: 0.06 });
+            }, idx * 75);
+          })(ei);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 138); addRing(dst.x, dst.y + 38, '#FACC15', 145 * cfg.scale, 0.32, 4.5); }, 105);
+        break;
+      }
+      case '冰': {
+        var scnt = tKey === '绝' ? 5 : (tKey === '重' ? 3 : 2);
+        for (var ii = 0; ii < scnt; ii++) {
+          (function (idx) {
+            var off = (idx - (scnt - 1) / 2) * 28;
+            later(function () { slashes.push({ x1: dst.x - 102 * cfg.scale + off, y1: dst.y - 96 * cfg.scale, x2: dst.x + 98 * cfg.scale + off, y2: dst.y + 92 * cfg.scale, c: cols[idx % cols.length], w: 11 * cfg.width, life: 1 }); burst(dst.x + off * 0.4, dst.y, cols, n(12), 6.2 * cfg.scale, { shape: 'shard' }); }, idx * 58);
+          })(ii);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 140); }, 130);
+        break;
+      }
+      case '格斗': {
+        var punches = tKey === '绝' ? 4 : (tKey === '重' ? 3 : 2);
+        for (var pi = 0; pi < punches; pi++) {
+          (function (idx) {
+            later(function () {
+              var px = dst.x + (Math.random() - 0.5) * 44, py = dst.y + (Math.random() - 0.5) * 34;
+              addRing(px, py, idx % 2 ? '#F97316' : '#FFFFFF', 95 * cfg.scale, 0.9, 6);
+              slashes.push({ x1: px - 58 * cfg.scale, y1: py, x2: px + 58 * cfg.scale, y2: py, c: '#FEF08A', w: 9 * cfg.width, life: 0.9 });
+              slashes.push({ x1: px, y1: py - 58 * cfg.scale, x2: px, y2: py + 58 * cfg.scale, c: '#EF4444', w: 9 * cfg.width, life: 0.9 });
+              burst(px, py, ['#FFFFFF', '#FDE68A', '#EF4444'], n(14), 8.6 * cfg.scale, { shape: 'spark' });
+            }, idx * 85);
+          })(pi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 148); }, 120);
+        break;
+      }
+      case '毒': {
+        var shots = tKey === '绝' ? 5 : 3;
+        for (var pdi = 0; pdi < shots; pdi++) {
+          (function (idx) {
+            later(function () { projectiles.push({ kind: 'poison', x: src.x, y: src.y, sx: src.x, sy: src.y, tx: dst.x + (Math.random() - 0.5) * 36, ty: dst.y + (Math.random() - 0.5) * 30, t: 0, dur: 0.28, r: 12 * cfg.scale, cols: cols, arc: -60 - idx * 10 }); }, idx * 60);
+          })(pdi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 128); burst(dst.x, dst.y + 12, ['#F3E8FF', '#C084FC', '#7E22CE', '#22C55E'], n(26), 3.6 * cfg.scale, { shape: 'bubble', grav: -0.09, vyBias: -1.8, rMin: 5, rSpan: 11, decay: 0.012 }); }, 200);
+        break;
+      }
+      case '地面': {
+        makeCracks(dst.x, dst.y + 58, '#FEF3C7', '#92400E', tKey === '绝' ? 10 : 7, 130 * cfg.scale, false);
+        hitTarget(dstSide, dst, cfg, cols, 155);
+        burst(dst.x, dst.y + 52, ['#D97706', '#92400E', '#B45309', '#FDE68A'], n(26), 7.8 * cfg.scale, { shape: 'rock', angle: -Math.PI / 2, spread: 1.5, grav: 0.28, vyBias: -3.2, rMin: 6, rSpan: 9 });
+        addRing(dst.x, dst.y + 58, '#D97706', 165 * cfg.scale, 0.28, 6);
+        break;
+      }
+      case '飞行': {
+        crescents.push({ x: dst.x, y: dst.y, r: 95 * cfg.scale, ang: -0.65, arc: 2.3, w: 18 * cfg.width, c1: '#FFFFFF', c2: '#67E8F9', life: 1, spin: 0.08 });
+        later(function () { crescents.push({ x: dst.x, y: dst.y, r: 108 * cfg.scale, ang: 2.4, arc: 2.3, w: 16 * cfg.width, c1: '#E0F7FF', c2: '#38BDF8', life: 1, spin: -0.08 }); }, 75);
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 135); burst(dst.x, dst.y, ['#FFFFFF', '#BAE6FD', '#67E8F9'], n(22), 5.8 * cfg.scale, { shape: 'feather', grav: 0.02, rMin: 5, rSpan: 6, decay: 0.013 }); }, 120);
+        break;
+      }
+      case '超能力': {
+        for (var psi = 0; psi < (tKey === '绝' ? 4 : 3); psi++) {
+          (function (idx) {
+            later(function () { projectiles.push({ kind: 'psyring', x: src.x, y: src.y, sx: src.x, sy: src.y, tx: dst.x, ty: dst.y, t: 0, dur: 0.34, r: (18 + idx * 7) * cfg.scale, cols: cols, arc: 0 }); }, idx * 75);
+          })(psi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 148); addRing(dst.x, dst.y, '#E879F9', 150 * cfg.scale, 0.9, 5); addRing(dst.x, dst.y, '#9333EA', 112 * cfg.scale, 0.45, 3.5); burst(dst.x, dst.y, ['#FCE7F3', '#E879F9', '#9333EA'], n(24), 5.2 * cfg.scale, { shape: 'star', grav: -0.02, rMin: 4, rSpan: 5 }); }, 210);
+        break;
+      }
+      case '虫': {
+        var needles = tKey === '绝' ? 16 : (tKey === '重' ? 12 : 8);
+        for (var bi = 0; bi < needles; bi++) {
+          (function (idx) {
+            later(function () {
+              var lane = (Math.random() - 0.5) * 90;
+              projectiles.push({ kind: 'needle', x: src.x, y: src.y + lane * 0.4, sx: src.x, sy: src.y + lane * 0.5, tx: dst.x + (Math.random() - 0.5) * 38, ty: dst.y + (Math.random() - 0.5) * 44, t: 0, dur: 0.2, r: 10 * cfg.scale, cols: cols, arc: lane * 0.8 });
+            }, idx * 24);
+          })(bi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 120); burst(dst.x, dst.y, ['#ECFCCB', '#A3E635', '#4D7C0F'], n(22), 6.2 * cfg.scale, { shape: 'dot', grav: 0.03 }); }, 170);
+        break;
+      }
+      case '岩石': {
+        var rocks = tKey === '绝' ? 5 : (tKey === '重' ? 3 : 2);
+        for (var ri = 0; ri < rocks; ri++) {
+          (function (idx) {
+            later(function () {
+              var ox = (Math.random() - 0.5) * 62;
+              projectiles.push({ kind: 'rock', x: dst.x + ox - 90 * dir, y: -40, sx: dst.x + ox - 110 * dir, sy: -40, tx: dst.x + ox, ty: dst.y + 30, t: 0, dur: 0.26, r: (22 + Math.random() * 10) * cfg.scale, cols: cols, arc: 0, rot: Math.random() * 6 });
+            }, idx * 75);
+          })(ri);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 152); makeCracks(dst.x, dst.y + 52, '#E7E5E4', '#57534E', 6, 105 * cfg.scale, false); burst(dst.x, dst.y + 30, ['#F5F5F4', '#A8A29E', '#78716C'], n(28), 7.6 * cfg.scale, { shape: 'rock', grav: 0.25, vyBias: -2.4, rMin: 5, rSpan: 8 }); }, 220);
+        break;
+      }
+      case '幽灵': {
+        var wisps = tKey === '绝' ? 7 : 5;
+        for (var gi = 0; gi < wisps; gi++) {
+          var ang = (gi / wisps) * Math.PI * 2;
+          projectiles.push({ kind: 'wisp', x: dst.x + Math.cos(ang) * 140, y: dst.y + Math.sin(ang) * 95, sx: dst.x + Math.cos(ang) * 140, sy: dst.y + Math.sin(ang) * 95, tx: dst.x, ty: dst.y, t: 0, dur: 0.34, r: 12 * cfg.scale, cols: cols, arc: 28 * (gi % 2 ? 1 : -1) });
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 136); slashes.push({ x1: dst.x - 56, y1: dst.y - 68, x2: dst.x + 62, y2: dst.y + 62, c: '#312E81', w: 13 * cfg.width, life: 1 }); slashes.push({ x1: dst.x - 36, y1: dst.y - 78, x2: dst.x + 76, y2: dst.y + 44, c: '#818CF8', w: 7 * cfg.width, life: 1 }); burst(dst.x, dst.y, ['#E0E7FF', '#818CF8', '#312E81'], n(28), 5.0 * cfg.scale, { shape: 'dot', grav: -0.05 }); }, 260);
+        break;
+      }
+      case '龙': {
+        beams.push({ style: 'helix', x1: src.x, y1: src.y - 8, x2: dst.x, y2: dst.y, w: 38 * cfg.width, c: '#38BDF8', c2: '#F2D594', life: 1.2 });
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 165); addRing(dst.x, dst.y, '#F2D594', 175 * cfg.scale, 0.72, 5.5); burst(dst.x, dst.y, ['#7DEAFF', '#6366F1', '#F2D594', '#FFFFFF'], n(40), 8.2 * cfg.scale, { shape: 'mixed' }); }, 150);
+        break;
+      }
+      case '恶': {
+        slashes.push({ x1: dst.x - 95 * cfg.scale, y1: dst.y - 88 * cfg.scale, x2: dst.x + 95 * cfg.scale, y2: dst.y + 88 * cfg.scale, c: '#1E1B4B', w: 22 * cfg.width, life: 1.05 });
+        slashes.push({ x1: dst.x - 95 * cfg.scale, y1: dst.y - 88 * cfg.scale, x2: dst.x + 95 * cfg.scale, y2: dst.y + 88 * cfg.scale, c: '#F43F5E', w: 6 * cfg.width, life: 1 });
+        later(function () { slashes.push({ x1: dst.x + 95 * cfg.scale, y1: dst.y - 88 * cfg.scale, x2: dst.x - 95 * cfg.scale, y2: dst.y + 88 * cfg.scale, c: '#1E1B4B', w: 22 * cfg.width, life: 1.05 }); slashes.push({ x1: dst.x + 95 * cfg.scale, y1: dst.y - 88 * cfg.scale, x2: dst.x - 95 * cfg.scale, y2: dst.y + 88 * cfg.scale, c: '#FCA5A5', w: 6 * cfg.width, life: 1 }); hitTarget(dstSide, dst, cfg, cols, 140); burst(dst.x, dst.y, ['#FCA5A5', '#991B1B', '#1E1B4B'], n(30), 7.2 * cfg.scale, { shape: 'shard' }); }, 90);
+        break;
+      }
+      case '钢': {
+        slashes.push({ x1: dst.x - 108 * cfg.scale, y1: dst.y, x2: dst.x + 108 * cfg.scale, y2: dst.y, c: '#CBD5E1', w: 12 * cfg.width, life: 1 });
+        slashes.push({ x1: dst.x, y1: dst.y - 108 * cfg.scale, x2: dst.x, y2: dst.y + 108 * cfg.scale, c: '#FFFFFF', w: 10 * cfg.width, life: 1 });
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 134); burst(dst.x, dst.y, ['#FFFFFF', '#E2E8F0', '#FDE68A', '#64748B'], n(32), 9.4 * cfg.scale, { shape: 'spark', grav: 0.16 }); }, 105);
+        break;
+      }
+      case '妖精': {
+        var stars = tKey === '绝' ? 14 : 9;
+        for (var yi = 0; yi < stars; yi++) {
+          (function (idx) {
+            later(function () { projectiles.push({ kind: 'star', x: src.x, y: src.y, sx: src.x + (Math.random() - 0.5) * 40, sy: src.y - 60 + (Math.random() - 0.5) * 40, tx: dst.x + (Math.random() - 0.5) * 48, ty: dst.y + (Math.random() - 0.5) * 42, t: 0, dur: 0.34, r: (10 + Math.random() * 6) * cfg.scale, cols: cols, arc: -85 - Math.random() * 45, rot: Math.random() * 6 }); }, idx * 32);
+          })(yi);
+        }
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 145); addRing(dst.x, dst.y, '#FBCFE8', 150 * cfg.scale, 0.86, 4); burst(dst.x, dst.y, ['#FFFFFF', '#FBCFE8', '#F472B6', '#FDE68A'], n(30), 5.6 * cfg.scale, { shape: 'star', grav: 0.02, rMin: 4, rSpan: 6, decay: 0.015 }); }, 190);
+        break;
+      }
+      case '机械': {
+        reticles.push({ x: dst.x, y: dst.y, r: 96 * cfg.scale, life: 1.0 });
+        later(function () { beams.push({ style: 'laser', x1: src.x, y1: src.y - 6, x2: dst.x, y2: dst.y, w: 22 * cfg.width, c: '#22D3EE', c2: '#FFFFFF', life: 0.95 }); hitTarget(dstSide, dst, cfg, cols, 128); burst(dst.x, dst.y, ['#FFFFFF', '#22D3EE', '#F43F5E', '#FDE68A'], n(28), 8.8 * cfg.scale, { shape: 'spark' }); }, 160);
+        break;
+      }
+      case '侵蚀': {
+        makeCracks(dst.x, dst.y, '#99F6E4', '#0F172A', tKey === '绝' ? 10 : 7, 138 * cfg.scale, true);
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 142); burst(dst.x, dst.y, ['#99F6E4', '#14B8A6', '#0F172A', '#38BDF8'], n(34), 6.2 * cfg.scale, { shape: 'pixel', grav: 0.02, rMin: 5, rSpan: 8, decay: 0.015 }); addRing(dst.x, dst.y, '#14B8A6', 142 * cfg.scale, 0.72, 4.5); }, 90);
+        break;
+      }
+      case '噬血': {
+        crescents.push({ x: dst.x, y: dst.y, r: 102 * cfg.scale, ang: -0.9, arc: 2.8, w: 20 * cfg.width, c1: '#FFE4E6', c2: '#E11D48', life: 1.05, spin: 0.14 });
+        later(function () { hitTarget(dstSide, dst, cfg, cols, 138); burst(dst.x, dst.y, ['#FFE4E6', '#F43F5E', '#881337'], n(22), 6.8 * cfg.scale, { shape: 'shard' }); burst(dst.x, dst.y, ['#F43F5E', '#FFE4E6', '#FB7185'], n(18), 4.8, { shape: 'dot', grav: 0, decay: 0.008, homing: { x: src.x, y: src.y } }); }, 115);
+        break;
+      }
+    }
+    return spec;
+  }
+
+  function burstAt(sideOrEl, colorList, count) {
+    lastBurstAt = nowMs();
+    if (!ctx || !stage) return;
+    resize();
+    var p = centerOf(sideOrEl);
+    burst(p.x, p.y, colorList || ['#7DEAFF', '#F2D594', '#FFFFFF'], count || 28, 6.5, { shape: 'mixed' });
+    addRing(p.x, p.y, (colorList && colorList[0]) || '#7DEAFF', 135);
+  }
+
+  function drawStar(c, x, y, r) {
+    c.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var a = (i * Math.PI) / 5 - Math.PI / 2;
+      var rad = i % 2 === 0 ? r : r * 0.44;
+      var px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+      if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.fill();
+  }
+
+  function loop() {
+    if (!ctx || !stage || !cv || !cv.isConnected) { rafId = 0; return; }
+    ctx.clearRect(0, 0, W, H);
+    var now = nowMs();
+
+    for (var ai = 0; ai < ambient.length; ai++) {
+      var a = ambient[ai];
+      a.x += a.vx * 0.008; a.y += a.vy * 0.008;
+      if (a.y > 1.05) { a.y = -0.05; a.x = Math.random(); }
+      if (a.x < -0.05) a.x = 1.05;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + a.a + ')';
+      ctx.arc(a.x * W, a.y * H, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (var fi = flashes.length - 1; fi >= 0; fi--) {
+      var fl = flashes[fi]; fl.life -= 0.065;
+      if (fl.life <= 0) { flashes.splice(fi, 1); continue; }
+      ctx.save(); ctx.globalAlpha = fl.alpha * fl.life;
+      var fg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.22, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+      fg.addColorStop(0, 'transparent'); fg.addColorStop(1, fl.c);
+      ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H); ctx.restore();
+    }
+
+    for (var sli = speedlines.length - 1; sli >= 0; sli--) {
+      var sl = speedlines[sli]; sl.life -= 0.09;
+      if (sl.life <= 0) { speedlines.splice(sli, 1); continue; }
+      ctx.save(); ctx.globalAlpha = sl.life * 0.85; ctx.strokeStyle = sl.c; ctx.lineWidth = sl.w * sl.life; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sl.x, sl.y); ctx.lineTo(sl.tx, sl.ty); ctx.stroke(); ctx.restore();
+    }
+
+    for (var bi = beams.length - 1; bi >= 0; bi--) {
+      var b = beams[bi]; b.life -= 0.04;
+      if (b.life <= 0) { beams.splice(bi, 1); continue; }
+      var alpha = Math.min(1, b.life);
+      var dx = b.x2 - b.x1, dy = b.y2 - b.y1;
+      var len = Math.hypot(dx, dy) || 1;
+      var nx = -dy / len, ny = dx / len;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.lineCap = 'round';
+      if (b.style === 'wave' || b.style === 'helix') {
+        var steps = 26, amp = b.style === 'helix' ? 24 : 15;
+        var drawStrand = function (phase, col, lw) {
+          ctx.strokeStyle = col; ctx.lineWidth = lw * alpha; ctx.shadowColor = col; ctx.shadowBlur = 22;
+          ctx.beginPath();
+          for (var s = 0; s <= steps; s++) {
+            var t = s / steps, env = Math.sin(t * Math.PI);
+            var off = Math.sin(t * 11 - now * 0.018 + phase) * amp * env;
+            var px = b.x1 + dx * t + nx * off, py = b.y1 + dy * t + ny * off;
+            if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        };
+        drawStrand(0, b.c, b.w * 0.72);
+        drawStrand(Math.PI, b.c2, b.w * (b.style === 'helix' ? 0.56 : 0.34));
+      } else {
+        ctx.strokeStyle = b.c; ctx.lineWidth = b.w * alpha; ctx.shadowColor = b.c; ctx.shadowBlur = 24;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+        ctx.strokeStyle = b.c2; ctx.lineWidth = b.w * 0.4 * alpha;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (var ci = cracks.length - 1; ci >= 0; ci--) {
+      var ck = cracks[ci]; ck.life -= 0.022;
+      if (ck.life <= 0) { cracks.splice(ci, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, ck.life * 1.2); ctx.lineJoin = 'miter';
+      for (var cli = 0; cli < ck.lines.length; cli++) {
+        var pts = ck.lines[cli];
+        ctx.strokeStyle = ck.c2; ctx.lineWidth = ck.glitch ? 7 : 6;
+        ctx.beginPath(); pts.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p.x + (ck.glitch ? (Math.random() - 0.5) * 4 : 0), p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke();
+        ctx.strokeStyle = ck.c1; ctx.lineWidth = 2.4;
+        ctx.beginPath(); pts.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (var bti = bolts.length - 1; bti >= 0; bti--) {
+      var bt = bolts[bti]; bt.life -= 0.065;
+      if (bt.life <= 0) { bolts.splice(bti, 1); continue; }
+      ctx.save(); ctx.globalAlpha = bt.life; ctx.lineCap = 'round'; ctx.lineJoin = 'miter';
+      ctx.strokeStyle = '#FACC15'; ctx.lineWidth = bt.width * 1.5 * bt.life; ctx.shadowColor = '#FEF08A'; ctx.shadowBlur = 24;
+      ctx.beginPath(); bt.pts.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = bt.width * 0.55 * bt.life;
+      ctx.beginPath(); bt.pts.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke();
+      ctx.restore();
+    }
+
+    for (var pi = projectiles.length - 1; pi >= 0; pi--) {
+      var p = projectiles[pi]; p.t += 0.016 / p.dur;
+      if (p.t >= 1) { projectiles.splice(pi, 1); continue; }
+      var u = p.t;
+      var px = p.sx + (p.tx - p.sx) * u;
+      var py = p.sy + (p.ty - p.sy) * u + Math.sin(u * Math.PI) * p.arc;
+      p.x = px; p.y = py;
+      ctx.save();
+      if (p.kind === 'ball') {
+        ctx.translate(px, py); ctx.rotate(u * 14);
+        ctx.beginPath(); ctx.arc(0, 0, p.r, Math.PI, 0); ctx.fillStyle = '#FF4D4F'; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#0D2042'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, p.r * 0.34, 0, Math.PI * 2); ctx.fillStyle = '#7DEAFF'; ctx.fill(); ctx.stroke();
+      } else if (p.kind === 'fireball') {
+        p.trail.push({ x: px, y: py }); if (p.trail.length > 8) p.trail.shift();
+        for (var trI = 0; trI < p.trail.length; trI++) {
+          ctx.fillStyle = trI > 4 ? '#FEF08A' : '#FB923C';
+          ctx.globalAlpha = (trI + 1) / p.trail.length * 0.72;
+          ctx.beginPath(); ctx.arc(p.trail[trI].x, p.trail[trI].y, p.r * ((trI + 1) / p.trail.length), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1; ctx.shadowColor = '#EF4444'; ctx.shadowBlur = 24;
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px, py, p.r * 0.65, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'leaf') {
+        ctx.translate(px, py); ctx.rotate((p.rot || 0) + u * 12);
+        ctx.fillStyle = p.cols[1]; ctx.strokeStyle = p.cols[0]; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.3, p.r * 0.45, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (p.kind === 'needle') {
+        ctx.translate(px, py); ctx.rotate(Math.atan2(p.ty - p.sy, p.tx - p.sx));
+        ctx.shadowColor = '#A3E635'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.moveTo(-p.r * 1.2, 0); ctx.lineTo(p.r * 1.8, 0); ctx.lineWidth = 3.5; ctx.strokeStyle = '#A3E635'; ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, -1.5, p.r * 1.4, 3);
+      } else if (p.kind === 'rock') {
+        ctx.translate(px, py); ctx.rotate((p.rot || 0) + u * 5);
+        ctx.fillStyle = '#78716C'; ctx.strokeStyle = '#E7E5E4'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var ang = (k / 6) * Math.PI * 2, rr = p.r * (k % 2 ? 0.78 : 1.05);
+          if (k === 0) ctx.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr); else ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (p.kind === 'poison') {
+        ctx.fillStyle = '#A855F7'; ctx.shadowColor = '#C084FC'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F3E8FF'; ctx.beginPath(); ctx.arc(px - p.r * 0.28, py - p.r * 0.28, p.r * 0.32, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'wisp') {
+        ctx.fillStyle = '#818CF8'; ctx.shadowColor = '#6366F1'; ctx.shadowBlur = 22;
+        ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#E0E7FF'; ctx.beginPath(); ctx.arc(px, py, p.r * 0.45, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'psyring') {
+        ctx.strokeStyle = '#E879F9'; ctx.lineWidth = 4; ctx.shadowColor = '#9333EA'; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.ellipse(px, py, p.r * 0.7, p.r * 1.15, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (p.kind === 'star') {
+        ctx.translate(px, py); ctx.rotate(u * 8); ctx.fillStyle = p.cols[1]; ctx.shadowColor = '#F472B6'; ctx.shadowBlur = 14;
+        drawStar(ctx, 0, 0, p.r);
+      } else if (p.kind === 'tackle') {
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.shadowColor = '#F2D594'; ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (var rti = reticles.length - 1; rti >= 0; rti--) {
+      var rt = reticles[rti]; rt.life -= 0.028;
+      if (rt.life <= 0) { reticles.splice(rti, 1); continue; }
+      var lockP = Math.min(1, (1 - rt.life) * 3.2);
+      var sz = rt.r * (1.28 - 0.56 * lockP);
+      var col = lockP > 0.72 ? '#F43F5E' : '#22D3EE';
+      ctx.save(); ctx.translate(rt.x, rt.y); ctx.rotate((1 - lockP) * 0.65); ctx.globalAlpha = Math.min(1, rt.life * 1.4);
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.shadowColor = col; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(0, 0, sz * 0.74, 0, Math.PI * 2); ctx.stroke();
+      var br = sz * 0.34;
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function (pair) {
+        var sx = pair[0], sy = pair[1];
+        ctx.beginPath(); ctx.moveTo(sx * sz, sy * (sz - br)); ctx.lineTo(sx * sz, sy * sz); ctx.lineTo(sx * (sz - br), sy * sz); ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    for (var si = slashes.length - 1; si >= 0; si--) {
+      var s = slashes[si]; s.life -= 0.055;
+      if (s.life <= 0) { slashes.splice(si, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, s.life); ctx.lineCap = 'round';
+      ctx.strokeStyle = s.c; ctx.lineWidth = (s.w || 10) * Math.min(1, s.life); ctx.shadowColor = s.c; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(2, (s.w || 10) * 0.32 * Math.min(1, s.life));
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      ctx.restore();
+    }
+
+    for (var cri = crescents.length - 1; cri >= 0; cri--) {
+      var cr = crescents[cri]; cr.life -= 0.045; cr.ang += cr.spin || 0;
+      if (cr.life <= 0) { crescents.splice(cri, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, cr.life); ctx.lineCap = 'round';
+      ctx.strokeStyle = cr.c2; ctx.lineWidth = cr.w * Math.min(1, cr.life); ctx.shadowColor = cr.c2; ctx.shadowBlur = 22;
+      ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, cr.ang, cr.ang + cr.arc); ctx.stroke();
+      ctx.strokeStyle = cr.c1; ctx.lineWidth = cr.w * 0.34 * Math.min(1, cr.life);
+      ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, cr.ang + 0.12, cr.ang + cr.arc - 0.12); ctx.stroke();
+      ctx.restore();
+    }
+
+    for (var rgi = rings.length - 1; rgi >= 0; rgi--) {
+      var r = rings[rgi]; r.life -= 0.038; r.r += (r.maxR - r.r) * 0.16;
+      if (r.life <= 0) { rings.splice(rgi, 1); continue; }
+      ctx.save(); ctx.globalAlpha = r.life; ctx.strokeStyle = r.c; ctx.lineWidth = (r.lw || 4) * r.life;
+      ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * (r.ryRatio || 0.56), 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+
+    for (var shi = shields.length - 1; shi >= 0; shi--) {
+      var sh = shields[shi]; sh.life -= 0.017;
+      if (sh.life <= 0) { shields.splice(shi, 1); continue; }
+      ctx.save(); ctx.globalAlpha = sh.life * 0.88;
+      if (sh.kind === 'hex') {
+        ctx.strokeStyle = sh.cCore; ctx.fillStyle = sh.c + '2E'; ctx.lineWidth = 3.2; ctx.shadowColor = sh.c; ctx.shadowBlur = 18;
+        ctx.beginPath();
+        for (var hk = 0; hk < 6; hk++) {
+          var hang = hk * Math.PI / 3 - Math.PI / 6;
+          var hx = sh.x + Math.cos(hang) * sh.r, hy = sh.y + Math.sin(hang) * sh.r * 0.92;
+          if (hk === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        var yOff = (1 - sh.life) * -90;
+        ctx.strokeStyle = sh.c; ctx.lineWidth = 3.5; ctx.shadowColor = sh.c; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.ellipse(sh.x, sh.y + 42 + yOff, sh.r * 0.95, sh.r * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    for (var pti = particles.length - 1; pti >= 0; pti--) {
+      var pt = particles[pti];
+      if (pt.homing) {
+        var hx2 = pt.homing.x - pt.x, hy2 = pt.homing.y - pt.y;
+        var dist = Math.hypot(hx2, hy2) || 1;
+        pt.vx += (hx2 / dist) * 0.62; pt.vy += (hy2 / dist) * 0.62;
+        pt.vx *= 0.92; pt.vy *= 0.92;
+        if (dist < 22) { particles.splice(pti, 1); continue; }
+      } else {
+        pt.vy += pt.grav;
+      }
+      pt.x += pt.vx; pt.y += pt.vy; pt.rot += pt.vrot; pt.life -= pt.decay;
+      if (pt.life <= 0) { particles.splice(pti, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, pt.life); ctx.fillStyle = pt.c; ctx.strokeStyle = pt.c;
+      if (pt.shape === 'shard') {
+        ctx.translate(pt.x, pt.y); ctx.rotate(Math.atan2(pt.vy, pt.vx));
+        ctx.beginPath(); ctx.moveTo(-pt.r, 0); ctx.lineTo(0, -pt.r * 0.5); ctx.lineTo(pt.r * 1.7, 0); ctx.lineTo(0, pt.r * 0.5); ctx.closePath(); ctx.fill();
+      } else if (pt.shape === 'spark') {
+        ctx.lineWidth = Math.max(1.5, pt.r * 0.35);
+        ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - pt.vx * 2.4, pt.y - pt.vy * 2.4); ctx.stroke();
+      } else if (pt.shape === 'leaf' || pt.shape === 'feather') {
+        ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot);
+        ctx.beginPath(); ctx.ellipse(0, 0, pt.r * 1.25, pt.r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (pt.shape === 'star') {
+        ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot); drawStar(ctx, 0, 0, pt.r);
+      } else if (pt.shape === 'bubble') {
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * (1.2 - pt.life * 0.25), 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = pt.life * 0.28; ctx.fill();
+      } else if (pt.shape === 'pixel') {
+        var szp = pt.r * 1.3; ctx.fillRect(pt.x - szp * 0.5, pt.y - szp * 0.5, szp, szp);
+      } else if (pt.shape === 'rock') {
+        ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot); ctx.fillRect(-pt.r * 0.55, -pt.r * 0.45, pt.r * 1.1, pt.r * 0.9);
+      } else {
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, Math.max(0.8, pt.r * pt.life), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function attach(stageEl) {
+    if (!hasDom() || !stageEl) return;
+    if (stage === stageEl && cv && cv.isConnected && ctx) { resize(); if (!rafId) rafId = requestAnimationFrame(loop); return; }
+    detach();
+    stage = stageEl;
+    cv = stage.querySelector('canvas.p12-vfx-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.className = 'p12-vfx-canvas';
+      stage.appendChild(cv);
+    }
+    try { ctx = cv.getContext && cv.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return;
+    initAmbient();
+    resize();
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(resize);
+      ro.observe(stage);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function detach() {
+    clearTimers();
+    clearSpriteAnims();
+    if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (ro) { try { ro.disconnect(); } catch (e) {} ro = null; }
+    stage = null; cv = null; ctx = null;
+  }
+
+  var api = {
+    ALL_21_TYPES: ALL_21_TYPES,
+    attach: attach,
+    detach: detach,
+    resize: resize,
+    playTypeSkill: playTypeSkill,
+    playCaptureArc: playCaptureArc,
+    burstAt: burstAt,
+    spawnFloatDmg: spawnFloatDmg,
+    clearSpriteAnims: clearSpriteAnims,
+    getLastBurstAt: function () { return lastBurstAt; },
+    particleCount: function () { return particles.length; }
+  };
+  root.P12BattleVFX = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1581,17 +2443,39 @@ window.P12_BATTLE_CSS="/* ======================================================
   var localFlips = {}; // fallback flip map when host doesn't supply flipOf
   var domImgCache = {}; // { key: HTMLImageElement } 跨回合复用已解码立绘，彻底根除闪烁
   var qteRuntime = null; // { raf, startAt, spec, gauge, hits, perfects, trackCursor, done }
+  var vfxTrack = { sid: '', logLen: 0 };
+  var vfxTimers = [];
+  var clearVfxTimers = function () {
+    while (vfxTimers.length) clearTimeout(vfxTimers.pop());
+  };
 
   var stopQte = function () {
-    if (qteRuntime && qteRuntime.raf) cancelAnimationFrame(qteRuntime.raf);
+    if (qteRuntime) {
+      if (qteRuntime.raf) cancelAnimationFrame(qteRuntime.raf);
+      if (qteRuntime.popTimer) clearTimeout(qteRuntime.popTimer);
+      if (qteRuntime.reviveTimer) clearTimeout(qteRuntime.reviveTimer);
+    }
     qteRuntime = null;
+  };
+  var boundDocs = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var trimDomImgCache = function () {
+    var ks = Object.keys(domImgCache);
+    if (ks.length > 20) {
+      ks.slice(0, ks.length - 20).forEach(function (k) { delete domImgCache[k]; });
+    }
   };
 
   var ensure = function (doc) {
-    if (host && host.el && host.el.isConnected) return host.el;
+    if (host && host.el && host.el.isConnected) {
+      if (!host.el.querySelector('.b-scene-wrap')) {
+        var stOld = host.el.querySelector('.b-stage');
+        if (stOld) stOld.innerHTML = '<div class="b-scene-wrap"></div><canvas class="p12-vfx-canvas"></canvas>';
+      }
+      return host.el;
+    }
     var el = doc.createElement('div');
     el.id = 'p12battle';
-    el.innerHTML = '<style></style><div class="b-stage"></div>';
+    el.innerHTML = '<style></style><div class="b-stage"><div class="b-scene-wrap"></div><canvas class="p12-vfx-canvas"></canvas></div>';
     var stl = el.querySelector('style');
     if (stl && root.P12_BATTLE_CSS) stl.textContent = root.P12_BATTLE_CSS;
     doc.body.appendChild(el);
@@ -2193,7 +3077,7 @@ window.P12_BATTLE_CSS="/* ======================================================
           qteRuntime.done = true;
           if (hintEl) hintEl.textContent = '★ 羁绊突破极限！！锁血燃魂觉醒！！';
           spawnDanmaku(layer, 'roar-xl', '「听见了——我们绝不会在这里倒下！！！」');
-          setTimeout(function () {
+          qteRuntime.reviveTimer = setTimeout(function () {
             var cbs = host && host.cbs;
             stopQte();
             if (cbs && cbs.onAct) cbs.onAct({ kind: 'grit_revive' });
@@ -2245,19 +3129,71 @@ window.P12_BATTLE_CSS="/* ======================================================
         domImgCache['bg::' + img.getAttribute('data-p12-bg')] = img;
       }
     });
+    trimDomImgCache();
+  };
+
+  var triggerLogVfx = function (stage, isReport) {
+    var V = root.P12BattleVFX;
+    if (!V || !st || isReport) return;
+    if (typeof V.attach === 'function') V.attach(stage);
+    var sid = String(st.settlementId || st.name || 'battle');
+    var logs = Array.isArray(st.log) ? st.log : [];
+    if (vfxTrack.sid !== sid || logs.length < vfxTrack.logLen) {
+      vfxTrack = { sid: sid, logLen: logs.length };
+      return;
+    }
+    if (logs.length === vfxTrack.logLen) return;
+    var added = logs.slice(vfxTrack.logLen);
+    vfxTrack.logLen = logs.length;
+    var delay = 0;
+    added.forEach(function (ev) {
+      if (!ev || !ev.kind) return;
+      if (ev.kind === 'hit') {
+        var d = delay;
+        delay += 220;
+        var tid = setTimeout(function () {
+          try {
+            var fromMe = ev.side !== 'foe';
+            V.playTypeSkill(ev.moveType || '一般', ev.moveTier || '中', fromMe);
+            if (ev.damage > 0) {
+              var tone = ev.crit ? 'crit' : ((ev.typeEff || 1) >= 2 ? 'super' : '');
+              V.spawnFloatDmg(fromMe ? 'foe' : 'me', '-' + ev.damage + (ev.crit ? '!' : ''), tone);
+            }
+          } catch (e) {}
+        }, d);
+        vfxTimers.push(tid);
+      } else if (ev.kind === 'ball') {
+        var ok = /成功/.test(String(ev.text || ''));
+        var tid2 = setTimeout(function () { try { V.playCaptureArc(ok); } catch (e) {} }, delay);
+        vfxTimers.push(tid2);
+        delay += 180;
+      } else if (ev.kind === 'sync' || ev.kind === 'grit' || ev.kind === 'tamer') {
+        var tid3 = setTimeout(function () { try { V.burstAt('me', ['#F2D594', '#7DEAFF', '#FFFFFF'], 28); } catch (e) {} }, delay);
+        vfxTimers.push(tid3);
+      }
+    });
   };
 
   var render = function () {
     if (!host || !st) return;
     var stage = host.el.querySelector('.b-stage');
+    var wrap = stage.querySelector('.b-scene-wrap');
+    if (!wrap) {
+      stage.innerHTML = '<div class="b-scene-wrap"></div><canvas class="p12-vfx-canvas"></canvas>';
+      wrap = stage.querySelector('.b-scene-wrap');
+    }
     var stl = host.el.querySelector('style');
     if (stl && root.P12_BATTLE_CSS && !stl.textContent) stl.textContent = root.P12_BATTLE_CSS;
 
-    stashLoadedImages(stage);
+    stashLoadedImages(wrap);
     var showReport = st.over && st.report;
-    if (showReport) stopQte();
+    if (showReport) {
+      stopQte();
+      clearVfxTimers();
+      if (root.P12BattleVFX && typeof root.P12BattleVFX.clearSpriteAnims === 'function') root.P12BattleVFX.clearSpriteAnims();
+    }
 
-    stage.innerHTML = '<button type="button" class="b-close" data-p12close="1">收起</button>' +
+    wrap.innerHTML = '<button type="button" class="b-close" data-p12close="1">收起</button>' +
       '<section class="scene b-fight' + (showReport ? '' : ' on') + '">' + (showReport ? '' : fightHtml()) + '</section>' +
       '<section class="scene b-report' + (showReport ? ' on' : '') + '">' + (showReport ? reportHtml() : '') + '</section>';
 
@@ -2325,12 +3261,15 @@ window.P12_BATTLE_CSS="/* ======================================================
 
     host.el.classList.add('on');
     bootQteIfNeeded();
+    triggerLogVfx(stage, showReport);
   };
 
   var api = {
     open: function (doc, state, o) {
       ensure(doc);
+      clearVfxTimers();
       st = state;
+      vfxTrack = { sid: String((state && (state.settlementId || state.name)) || 'battle'), logLen: (state && Array.isArray(state.log) ? state.log.length : 0) };
       opts = Object.assign({ spriteOf: null, artOf: null, tamerArtOf: null, flipOf: null, onFlipToggle: null, playerName: '', bg: null, team: [] }, o || {});
       if (opts.enableGritQte && st) st.enableGritQte = true;
       render();
@@ -2338,6 +3277,8 @@ window.P12_BATTLE_CSS="/* ======================================================
     },
     close: function () {
       stopQte();
+      clearVfxTimers();
+      if (root.P12BattleVFX && typeof root.P12BattleVFX.detach === 'function') root.P12BattleVFX.detach();
       if (host && host.el) host.el.classList.remove('on');
     },
     isOpen: function () { return !!(host && host.el && host.el.classList.contains('on')); },
@@ -2439,14 +3380,17 @@ window.P12_BATTLE_CSS="/* ======================================================
         if (mv) { cbs.onAct && cbs.onAct({ kind: 'move', move: +mv.getAttribute('data-p12mv') }); return; }
       });
 
-      // QTE 期间按空格或回车也能狂飙弹幕充能！
-      doc.addEventListener('keydown', function (ev) {
-        if (!api.isOpen() || !qteRuntime || qteRuntime.done) return;
-        if (ev.code === 'Space' || ev.key === ' ' || ev.key === 'Enter') {
-          ev.preventDefault();
-          qteRuntime.tap();
-        }
-      });
+      // QTE 期间按空格或回车也能狂飙弹幕充能（WeakSet 防重复绑定）
+      if (!boundDocs || !boundDocs.has(doc)) {
+        if (boundDocs) boundDocs.add(doc);
+        doc.addEventListener('keydown', function (ev) {
+          if (!api.isOpen() || !qteRuntime || qteRuntime.done) return;
+          if (ev.code === 'Space' || ev.key === ' ' || ev.key === 'Enter') {
+            ev.preventDefault();
+            qteRuntime.tap();
+          }
+        });
+      }
 
       // 开战前拖动排我方出战顺序
       var dragFrom = null;
