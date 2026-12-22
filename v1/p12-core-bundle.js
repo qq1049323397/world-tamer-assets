@@ -212,7 +212,7 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
       id: 'standard', label: '标准',
       normal: '2500–3500 字', normalMin: '2200 字',
       important: '3500–4800 字', importantMin: '3000 字',
-      opening: '5000–6500 字', openingMin: '4500 字',
+      opening: '2800–4000 字', openingMin: '2500 字',
       battle: '600–1200 字',
       desc: '普通场景约 2500–3500 字，重要场景 3500–4800 字（契约之城默认）。只存在这台设备，卡更新后照旧'
     },
@@ -249,7 +249,7 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
       '- 普通日常和剧情：目标 ' + tier.normal + '，最低 ' + tier.normalMin + '。\n' +
       '- 重要场景（道馆战前后、重大转折、关系重要进展）：目标 ' + tier.important + '，最低 ' + tier.importantMin + '。\n' +
       '- 开局首轮（序章）：目标 ' + tier.opening + '，最低 ' + tier.openingMin + '。\n' +
-      '- 对战每回合：目标 ' + tier.battle + '。\n' +
+      '- 开战建局 / 野外探索轮：目标 ' + tier.battle + '（以快速进入互动台为先）。\n' +
       '- {{user}}明确要求短回复时不受此限。\n' +
       '【/篇幅档位】';
   }
@@ -2452,6 +2452,9 @@ window.__p12S4BProseLocked=true;
         st.saveGlobalUiTemplateRuntimeForCharacter(st.currentCharacter, st.currentStoryBranch && st.currentStoryBranch.id);
       }
     } catch (e) {}
+    try {
+      if (typeof st.saveData === 'function') st.saveData();
+    } catch (e) {}
   }
 
   // 一键强制开启宿主 UI 模板与主模型分析
@@ -2705,11 +2708,13 @@ window.__p12S4BProseLocked=true;
     return state;
   }
 
-  function rollbackToTurn(st, targetTurn, baseline) {
+  function rollbackToTurn(st, targetTurn, baseline, opts) {
     var tpl = findTemplate(st);
     if (!tpl || !Number.isInteger(targetTurn) || targetTurn < 0) return { ok: false };
+    var inclusive = !!(opts && opts.inclusive);
+    var isRolled = function (c) { return inclusive ? c.turn >= targetTurn : c.turn > targetTurn; };
     var log = Array.isArray(tpl.changeLog) ? tpl.changeLog : [];
-    var future = log.filter(function (c) { return c.turn > targetTurn; });
+    var future = log.filter(isRolled);
     var precise = future.length && future.every(function (c) { return c.source === SOURCE_TAG && canRestore(c); });
     var state = clone(tpl.variableState || {});
     if (precise) {
@@ -2721,13 +2726,13 @@ window.__p12S4BProseLocked=true;
       if (baseline === undefined) return { ok: false, reason: '缺少回退基线，无法撤销' };
       var ids = state._settledIds;
       if (!precise) {
-        var last = log.find(function (c) { return c.turn <= targetTurn && c.changes && c.changes._settledIds; });
+        var last = log.find(function (c) { return !isRolled(c) && c.changes && c.changes._settledIds; });
         ids = last && last.changes._settledIds.to;
       }
       state = sanitizeBaseToSchema(baseline);
       if (Array.isArray(ids)) state._settledIds = clone(ids);
     }
-    tpl.changeLog = log.filter(function (c) { return !(c.turn > targetTurn); });
+    tpl.changeLog = log.filter(function (c) { return !isRolled(c); });
     tpl.variableState = state;
     touchCharacterUiTemplates(st);
     broadcastSnapshot(st, state);
@@ -2979,7 +2984,9 @@ window.__p12S4BProseLocked=true;
     if (obj['结算ID'] != null && obj['结算ID'] !== '') return prefix + ':' + obj['结算ID'];
     var fields = prefix === 'bat'
       ? ['名称','回合','结果','我方','对方','道具','背包','新异兽','驯兽师参战']
-      : ['区域','地形','已探格数','剩余行动力','队伍残余','背包变动','新结契'];
+      : (prefix === 'tame'
+        ? ['物种','阶段','结果','最终信任','最终警戒','消耗物品']
+        : ['区域','地形','已探格数','剩余行动力','队伍残余','背包变动','新结契']);
     var str = JSON.stringify(fields.map(function (k) { return obj[k]; }), function (_, value) {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
       var sorted = Object.create(null);
@@ -2995,7 +3002,7 @@ window.__p12S4BProseLocked=true;
     var key = stableSettlementKey(prefix, obj);
     var ids = Array.isArray(cur._settledIds) ? cur._settledIds : [];
     if (ids.indexOf(key) >= 0) return { ok: true, duplicate: true,
-      summary: prefix === 'bat' ? '该战报已同步，无需重复入账' : '该野外结算已同步，无需重复入账' };
+      summary: prefix === 'bat' ? '该战报已同步，无需重复入账' : (prefix === 'tame' ? '该安抚结算已同步，无需重复入账' : '该野外结算已同步，无需重复入账') };
     return { ids: ids.concat(key).slice(-100) };
   }
 
@@ -3107,7 +3114,8 @@ window.__p12S4BProseLocked=true;
         if (p.growth != null && Number.isFinite(Number(p.growth))) dst.growth = clamp(p.growth, 0, 100);
         if (p.bond != null && Number.isFinite(Number(p.bond))) dst.bond = clamp(p.bond, 0, 100);
         if (p.bondTier) dst.bondTier = p.bondTier;
-        if (p.bottleneck) dst.bottleneck = true;
+        if (p.injury) dst.injury = String(p.injury);
+        if (p.bottleneck !== undefined) dst.bottleneck = p.bottleneck ? '是' : null;
       });
       patch.team = team;
     }
@@ -3131,6 +3139,34 @@ window.__p12S4BProseLocked=true;
     if (!Object.keys(patch).length) return { ok: false, reason: '无可同步字段' };
     patch._settledIds = lock.ids;
     return commit(st, patch, label, { baseState: baseState });
+  }
+
+  // 独立双轨安抚结束后同步背包消耗与新结契异兽
+  function syncTameResult(st, baseState, payload) {
+    if (!payload || typeof payload !== 'object') return { ok: false, reason: '无安抚结算载荷' };
+    if (getHostStatus(st).locked) return { ok: false, locked: true };
+    var cur = workingState(st, baseState);
+    var patch = {};
+    var lock = settlement(cur, 'tame', payload);
+    if (lock.duplicate) return lock;
+    var team = Array.isArray(cur.team) ? clone(cur.team) : [];
+    var used = Array.isArray(payload['消耗物品']) ? payload['消耗物品'] : [];
+    if (used.length) {
+      var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
+      used.forEach(function (name) {
+        if (!name) return;
+        var hit = bag.find(function (x) { return x && x.name === name; });
+        if (hit) hit.qty = Math.max(0, (hit.qty == null ? 1 : Number(hit.qty)) - 1);
+      });
+      patch.bag = bag.filter(function (x) { return x && (x.qty == null || x.qty > 0); });
+    }
+    var outcome = String(payload['结果'] || '');
+    if (/结契/.test(outcome) && payload['物种']) {
+      addPartner(cur, patch, team, payload, false);
+    }
+    if (!Object.keys(patch).length) return { ok: false, reason: '无可同步字段' };
+    patch._settledIds = lock.ids;
+    return commit(st, patch, '安抚结契实时同步（' + (payload['物种'] || outcome || '已结束') + '）', { baseState: baseState });
   }
 
   var api = {
@@ -3161,6 +3197,7 @@ window.__p12S4BProseLocked=true;
     setDifficulty: setDifficulty,
     syncBattleResult: syncBattleResult,
     syncWildResult: syncWildResult,
+    syncTameResult: syncTameResult,
     findTemplate: findTemplate,
     workingState: workingState
   };
@@ -3230,9 +3267,18 @@ window.__p12HookBoot = function () {
     return PARSER && typeof PARSER.body === 'function' ? PARSER.body(t) : String(t == null ? '' : t);
   };
   // 只切 AI 回复。用户消息里可能整段引用格式说明（含 </cot> 示例），切了会把正文一起切掉。
+  var msgText = function (c) {
+    if (typeof c === 'string') return c;
+    if (Array.isArray(c)) {
+      return c.map(function (p) { return (p && typeof p === 'object' && typeof p.text === 'string') ? p.text : (typeof p === 'string' ? p : ''); }).join('\n');
+    }
+    return '';
+  };
   var msgBody = function (m) {
-    if (!m || typeof m.content !== 'string') return '';
-    return m.role === 'assistant' ? bodyText(m.content) : m.content;
+    if (!m) return '';
+    var txt = msgText(m.content);
+    if (!txt) return '';
+    return m.role === 'assistant' ? bodyText(txt) : txt;
   };
 
   var H = window.__p12hook = { ver: VER, alive: true, log: [], cfg: cfg };
@@ -3732,7 +3778,7 @@ window.__p12HookBoot = function () {
     if (!o || typeof o !== 'object') return false;
     if (tplScope && tplScope !== scope()) syncTemplateScope();
     if (o.version != null && +o.version !== UIS.ver) { UIS.src = 'badver'; return false; }
-    if (!uiScopeOk(o.scope)) { UIS.scope = o.scope == null ? null : String(o.scope); uiDrop('scope'); return false; }
+    if (!uiScopeOk(o.scope)) return false;
     var seq = +o.seq, sc = String(o.scope).trim();
     if (UIS.src !== 'cache' && !o.forceRefresh && isFinite(seq) && seq <= UIS.seq && sc === String(UIS.scope)) return false; // 同一个 seq 只处理一次
     if (o.ready === false) {
@@ -3758,13 +3804,29 @@ window.__p12HookBoot = function () {
       if (o && uiScopeOk(o.scope) && seen.indexOf(o) < 0) { seen.push(o); uiAdopt(o, 'window'); }
     });
   };
+  var isTrustedFrame = function (srcWin) {
+    if (!srcWin || srcWin === window) return true;
+    try {
+      var frames = document.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) {
+        if (frames[i].contentWindow === srcWin) return true;
+      }
+    } catch (e) {}
+    return false;
+  };
   var uiEvent = function (ev) {
     var d = ev && ev.detail;
     if (d && typeof d === 'object' && (d.version != null || d.fields)) { uiAdopt(d, 'event'); return; }
     var m = ev && ev.data;
     if (!m || typeof m !== 'object') return;
+    if (ev && ev.type === 'message') {
+      var orig = ev.origin;
+      var sameOrigin = !orig || orig === window.location.origin;
+      var trustedNull = orig === 'null' && isTrustedFrame(ev.source);
+      if (!sameOrigin && !trustedNull) return;
+    }
     if (m.p12UiState) { uiAdopt(m.p12UiState, 'message'); return; }
-    if (m.type === 'p12-ui-state' || (+m.version === 2)) uiAdopt(m.fields ? m : (m.detail || null), 'message');
+    if (m.type === 'p12-ui-state') uiAdopt(m.fields ? m : (m.detail || null), 'message');
   };
   try { window.addEventListener('p12-ui-state', uiEvent); window.addEventListener('message', uiEvent); } catch (e) {}
   // 刷新后先认缓存，但缓存必须同 scope；不同局的一律清成 notready。
@@ -4182,10 +4244,10 @@ window.__p12HookBoot = function () {
     trackedTpl = tpl; tplScope = sc; tplSnapshot = '';
     cacheTemplate();
   };
-  var rollbackTemplate = function (turn, rec) {
+  var rollbackTemplate = function (turn, rec, opts) {
     var iv = window.P12InstantVars;
     if (!iv || !iv.rollbackToTurn || !trackedTpl) return;
-    iv.rollbackToTurn(st, turn, rec || {});
+    iv.rollbackToTurn(st, turn, rec || {}, opts);
     UIS.fields = null;
     uiAdopt({ scope: scope(), fields: trackedTpl.variableState, ready: !!trackedTpl.variableState.name,
       seq: UIS.seq + 1, forceRefresh: true }, 'rollback');
@@ -4252,10 +4314,26 @@ window.__p12HookBoot = function () {
       });
       H.state = kept[kept.length - 1] || null;
       save(scopeK('led'), kept);
+      // 删楼或同轮重Roll时，若旧战局与当前最新 AI 回复不再匹配，立即清理残留战局与悬浮钮
+      if (BAT && BAT.key && window.P12BattleParse) {
+        var curLastMsg = idx >= 0 ? h[idx] : null;
+        var curKey = curLastMsg ? window.P12BattleParse.keyOf(curLastMsg) : null;
+        if (!curKey || curKey !== BAT.key) {
+          BAT = batRecord({ key: null, state: null, opened: false, before: null });
+          batSave();
+          try { if (batView && batView.close) batView.close(); } catch (e) {}
+          var oldEnt = document.getElementById && document.getElementById('p12-battle-entry');
+          if (oldEnt) oldEnt.remove();
+        }
+      }
       ingSig = '';
     }
     if (idx < 0) {
-      if (deleted) rollbackTemplate(effTurn, H.state);
+      if (deleted) {
+        save(scopeK('dex'), []);
+        H.dex = [];
+        rollbackTemplate(effTurn, H.state, { inclusive: true });
+      }
       return null;
     }
     var raw = h[idx].content, txt = bodyText(raw);
@@ -4291,7 +4369,7 @@ window.__p12HookBoot = function () {
     list = list.slice(-LED_MAX);
     save(scopeK('led'), list);
     H.state = list[list.length - 1];
-    if (deleted) rollbackTemplate(effTurn, rec);
+    if (deleted) rollbackTemplate(effTurn, rec, { inclusive: !!(sameIdRegen || idChangedSameTurn) });
 
     // 图鉴卡：删楼撤掉被删那几轮；同一轮重生成时整轮重记。
     var cards = parseCards(txt);
@@ -5023,45 +5101,83 @@ window.__p12HookBoot = function () {
 
 
   // ---------- 拦请求 ----------
+  // 精准识别并跳过宿主辅助请求（独立副模型 UI 模板分析 / 记忆总结 / 档案提炼），避免污染副模型请求或空耗冷却
+  var isAuxRequest = function (messages, reqUrl) {
+    if (!Array.isArray(messages) || !messages.length) return true;
+    var sCfg = st && st.settings;
+    if (sCfg && sCfg.uiTemplateApiUrl && sCfg.apiUrl && sCfg.uiTemplateApiUrl !== sCfg.apiUrl) {
+      var uiBase = String(sCfg.uiTemplateApiUrl).trim().replace(/\/+$/, '').replace(/\/(?:chat\/completions|models|v\d+)$/i, '');
+      if (uiBase && reqUrl.indexOf(uiBase) === 0) return true;
+    }
+    var mCfg = st && st.memorySettings;
+    if (mCfg && mCfg.apiUrl && sCfg && sCfg.apiUrl && mCfg.apiUrl !== sCfg.apiUrl) {
+      var memBase = String(mCfg.apiUrl).trim().replace(/\/+$/, '').replace(/\/(?:chat\/completions|models|v\d+)$/i, '');
+      if (memBase && reqUrl.indexOf(memBase) === 0) return true;
+    }
+    var sysText = '', userFirst = '';
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      if (!m) continue;
+      var t = msgText(m.content);
+      if (m.role === 'system') sysText += '\n' + t;
+      else if (m.role === 'user' && !userFirst) userFirst = t.trim();
+    }
+    // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}
+    if (/^\{\s*"recentMessages"\s*:/.test(userFirst)) return true;
+    // 2. 不含本卡主对话世界书标记，且命中副模型变量分析 / 记忆总结系统指令
+    var hasMainCard = /运行·输出总契约|运行·状态栏契约|契约之城|World Tamer/.test(sysText);
+    if (!hasMainCard) {
+      if (/(?:UI模板|ui_template|variableSchema|currentVariables|JSON\s*Patch|只返回\s*JSON|只输出\s*JSON)/i.test(sysText)) return true;
+      if (messages.length <= 3 && /(?:高密度记忆|逐轮总结|第三人称.*记忆|提炼人物档案|故事纪事|二次压缩|对话总结|摘要生成)/.test(sysText)) return true;
+    }
+    return false;
+  };
   var wrapped = function (url, opt) {
     var reqUrl = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : String(url || '');
     if (H.alive && cfg.on && opt && typeof opt.body === 'string' && /chat\/completions/.test(reqUrl)) {
       var rec = { at: new Date().toLocaleTimeString(), turn: turnNo() };
       var touched = false;
+      var isAux = false;
       try {
         var body = JSON.parse(opt.body);
         if (Array.isArray(body.messages)) {
-          touched = prunePromptHistory(body.messages);
-          doRumors(body, rec);
-          if (rec.block !== undefined) touched = true;
-          doEvents(body, rec);
-          if (rec.pools.event.injectedChars || rec.pools.enc.injectedChars) touched = true;
-          rec.wild = drawWild(body);
-          if (rec.wild.injectedChars) touched = true;
-          // 先算首次登场补详档 doMeet，再算 doPull（避免已被 doMeet 补了完整详档的人再被 doPull 重复补一份简档）
-          var meetRes = doMeet(body, rec);
-          var meetMap = {};
-          if (meetRes && meetRes.items) {
-            meetRes.items.forEach(function (s) {
-              var m = String(s || '').match(/^\[([^\]\n]+)\]/);
-              if (m) meetMap[m[1]] = 1;
-            });
+          if (isAuxRequest(body.messages, reqUrl)) {
+            isAux = true;
+          } else {
+            touched = prunePromptHistory(body.messages);
+            doRumors(body, rec);
+            if (rec.block !== undefined) touched = true;
+            doEvents(body, rec);
+            if (rec.pools.event.injectedChars || rec.pools.enc.injectedChars) touched = true;
+            rec.wild = drawWild(body);
+            if (rec.wild.injectedChars) touched = true;
+            // 先算首次登场补详档 doMeet，再算 doPull（避免已被 doMeet 补了完整详档的人再被 doPull 重复补一份简档）
+            var meetRes = doMeet(body, rec);
+            var meetMap = {};
+            if (meetRes && meetRes.items) {
+              meetRes.items.forEach(function (s) {
+                var m = String(s || '').match(/^\[([^\]\n]+)\]/);
+                if (m) meetMap[m[1]] = 1;
+              });
+            }
+            var blocks = [doDex(body, rec), doCal(rec), doTime(rec), doPull(body, rec, meetMap), meetRes].concat(doDice(body, rec));
+            applyInj(body, rec, blocks);
+            if (rec.dexInjected || rec.calInjected || rec.timeInjected || rec.pullInjected || rec.meetInjected || rec.fateInjected) touched = true;
+            if (touched) opt = Object.assign({}, opt, { body: JSON.stringify(body) });
           }
-          var blocks = [doDex(body, rec), doCal(rec), doTime(rec), doPull(body, rec, meetMap), meetRes].concat(doDice(body, rec));
-          applyInj(body, rec, blocks);
-          if (rec.dexInjected || rec.calInjected || rec.timeInjected || rec.pullInjected || rec.meetInjected || rec.fateInjected) touched = true;
-          if (touched) opt = Object.assign({}, opt, { body: JSON.stringify(body) });
         }
       } catch (e) { rec.err = String(e && e.message || e); }
-      H.lastRec = rec;
-      var poolHit = rec.pools && (rec.pools.event.injectedChars || rec.pools.enc.injectedChars);
-      var wildHit = rec.wild && rec.wild.injectedChars;
-      // 主对话请求（认出了场景行）都记一条，面板才看得到「这一轮为什么没动」
-      var sceneHit = rec.scene
-        || (rec.pools && ((rec.pools.event && rec.pools.event.scene) || (rec.pools.enc && rec.pools.enc.scene)))
-        || (rec.wild && rec.wild.scene);
-      if (rec.err || rec.nativeCount || sceneHit || rec.dexInjected || rec.dexSeen || rec.meetInjected || rec.meetSeen || poolHit || wildHit) {
-        H.log.unshift(rec); H.log = H.log.slice(0, 20); render(); if (touched) flash();
+      if (!isAux) {
+        H.lastRec = rec;
+        var poolHit = rec.pools && (rec.pools.event.injectedChars || rec.pools.enc.injectedChars);
+        var wildHit = rec.wild && rec.wild.injectedChars;
+        // 主对话请求（认出了场景行）都记一条，面板才看得到「这一轮为什么没动」
+        var sceneHit = rec.scene
+          || (rec.pools && ((rec.pools.event && rec.pools.event.scene) || (rec.pools.enc && rec.pools.enc.scene)))
+          || (rec.wild && rec.wild.scene);
+        if (rec.err || rec.nativeCount || sceneHit || rec.dexInjected || rec.dexSeen || rec.meetInjected || rec.meetSeen || poolHit || wildHit) {
+          H.log.unshift(rec); H.log = H.log.slice(0, 20); render(); if (touched) flash();
+        }
       }
     }
     return origFetch.apply(this, [url, opt].concat([].slice.call(arguments, 2)));
@@ -5072,7 +5188,7 @@ window.__p12HookBoot = function () {
   // 造型：深蓝夜色的圆球，金色外沿；外圈 21 道刻度（21 种属性）缓慢转动；中间一枚菱形印，印里是「契」字。
   // 核心光：青绿=在工作；灰=已暂停；琥珀=出过错。每次改写请求，印会亮一下、刻度圈闪一圈。
   // 右下角小圆牌 = 这一轮抽中的传闻条数。
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ORB = 86;
   // WT-v7 冰川白钛明亮机能手环样式表（随页面自适应缩放，彻底根治 641–1024px 预览窗出屏顽疾）
   var MASTER_CSS = `/* === WT-v7 冰川白钛手环 CSS 开始 === */
@@ -7639,12 +7755,12 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     var origin = scope(), finished = false;
     if (!E || !view) {
       if (typeof window.__p12CloudLoad === 'function') {
-        v3Toast('正在加载对战模块…', true);
+        v3Toast('正在加载对战模块…', false, false);
         window.__p12CloudLoad('p12-battle-bundle.js', function () {
           try { batReady(); } catch (e) {}
           wildBattle(spec, doneCb, team, runBag);
         }, function () {
-          v3Toast('对战模块加载失败，请稍后重试', false);
+          v3Toast('对战模块加载失败，请稍后重试', false, true);
         });
       }
       return;
@@ -7694,15 +7810,25 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
           bond: Math.max(0, Math.min(100, (b.bond || 0) + (b.bondBonus || 0)))
         });
       });
-      if (rep && Array.isArray(rep['我方结算'])) {
-        rep['我方结算'].forEach(function (rs, idx) {
-          var tp = teamProgress[idx];
-          if (!tp || !rs) return;
-          if (rs['等级'] != null) tp.level = rs['等级'];
-          if (rs['经验'] != null) tp.exp = rs['经验'];
-          if (rs['升级所需'] != null) tp.expNeed = rs['升级所需'];
-          if (rs['成长'] != null) tp.growth = rs['成长'];
-          if (rs['羁绊'] != null) tp.bond = rs['羁绊'];
+      var repMine = rep && (Array.isArray(rep['我方']) ? rep['我方'] : (Array.isArray(rep['我方结算']) ? rep['我方结算'] : null));
+      if (repMine) {
+        repMine.forEach(function (rs, idx) {
+          if (!rs) return;
+          var pos = rs['队伍位置'] != null ? Number(rs['队伍位置']) : idx;
+          var tp = teamProgress.find(function (p) { return p.sourceIndex === pos; })
+            || (rs['昵称'] ? teamProgress.find(function (p) { return p.nick === rs['昵称']; }) : null)
+            || teamProgress[idx];
+          if (!tp) return;
+          if (rs['Lv'] != null) tp.level = Number(rs['Lv']);
+          else if (rs['等级'] != null) tp.level = Number(rs['等级']);
+          if (rs['经验当前'] != null) tp.exp = Number(rs['经验当前']);
+          else if (rs['经验'] != null) tp.exp = Number(rs['经验']);
+          if (rs['升级所需'] != null) tp.expNeed = Number(rs['升级所需']);
+          if (rs['成长终值'] != null) tp.growth = Number(rs['成长终值']);
+          else if (rs['成长'] != null) tp.growth = Number(rs['成长']);
+          if (rs['羁绊终值'] != null) tp.bond = Number(rs['羁绊终值']);
+          else if (rs['羁绊'] != null) tp.bond = Number(rs['羁绊']);
+          if (rs['伤势']) tp.injury = String(rs['伤势']);
           if (rs['瓶颈']) tp.bottleneck = true;
         });
       }
@@ -7820,9 +7946,16 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       try {
         var retT = window.P12WildView.mountTame(host, spec, {
           team: team,
+          bag: (vs && vs.bag) || [],
           saveKey: LS + key,
-          onFinish: function (capsule) {
+          onFinish: function (capsule, payload) {
             if (origin !== scope() || !H.allowFloor(d)) return false;
+            if (window.P12InstantVars && typeof window.P12InstantVars.syncTameResult === 'function' && payload) {
+              try {
+                var tSync = window.P12InstantVars.syncTameResult(st, viewState(), payload);
+                if (tSync && tSync.ok) v3Toast(tSync.duplicate ? tSync.summary : '✓ ' + tSync.summary, !tSync.duplicate);
+              } catch (e) {}
+            }
             if (typeof fillInput === 'function') fillInput(capsule);
             return true;
           }
@@ -7925,8 +8058,9 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     var tpl = iv.findTemplate(st);
     var inline = iv.getHostStatus(st).readyToWrite && tpl && /wt-terminal-root/.test(tpl.htmlTemplate);
-    var nativeFrame = row.querySelector('.ui-template-message-block-bottom:not(#p12-s4b-fallback) iframe');
-    if (nativeFrame) {
+    var nativeBlock = row.querySelector('.ui-template-message-block-bottom:not(#p12-s4b-fallback)');
+    var pendingRun = st && st.uiTemplateUpdateStatus && st.uiTemplateUpdateStatus.state === 'running';
+    if (nativeBlock || pendingRun) {
       if (old) old.remove();
       return;
     }

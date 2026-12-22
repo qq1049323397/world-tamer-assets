@@ -99,14 +99,17 @@ window.P12_BATTLE_CSS="/* ======================================================
 
   var toReport = function (obj) { return ROPEN + JSON.stringify(obj) + RCLOSE; };
 
-  // 对局身份：同一条回复里的块只算一次（消息 id 优先，没有 id 就用内容摘要）
+  // 对局身份：同一条回复里的块只算一次；同时拼入内容短哈希，防止同消息 ID 重Roll 后继续沿用旧战局
   var keyOf = function (msgLike) {
     if (!msgLike) return null;
-    if (msgLike.id) return 'm:' + msgLike.id;
     var c = String(msgLike.content || '');
+    var g = grab(c, OPEN, CLOSE);
+    var src = g ? g.body : c;
     var h = 5381;
-    for (var i = 0; i < c.length; i++) h = ((h << 5) + h + c.charCodeAt(i)) | 0;
-    return 'h:' + ((h >>> 0).toString(36)) + ':' + c.length;
+    for (var i = 0; i < src.length; i++) h = ((h << 5) + h + src.charCodeAt(i)) | 0;
+    var sig = ((h >>> 0).toString(36)) + ':' + src.length;
+    if (msgLike.id) return 'm:' + msgLike.id + ':' + sig;
+    return 'h:' + sig;
   };
 
   root.P12BattleParse = {

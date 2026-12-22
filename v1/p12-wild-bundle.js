@@ -77,14 +77,41 @@ window.P12_WILD_CSS="/* ========================================================
 
   function pick(arr, rnd) { return arr[Math.floor(rnd() * arr.length)]; }
 
+  function normTypes(val) {
+    var list = Array.isArray(val)
+      ? val
+      : (typeof val === 'string' && val.trim() ? val.split(/[\/／、,，|｜·\s]+/) : []);
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var s = String(list[i] || '').trim().replace(/(?:属性|系)$/g, '');
+      if (s === '超能') s = '超能力';
+      if (s && out.indexOf(s) < 0) out.push(s);
+      if (out.length >= 2) break;
+    }
+    return out.length ? out : ['一般'];
+  }
+
+  function normTrait(val) {
+    var s = String(val || '').trim();
+    if (!s) return '警惕胆小';
+    if (TRAIT_MODS[s]) return s;
+    if (/打服|敬畏|屈服/.test(s)) return '打服敬畏';
+    if (/受伤|负伤|创伤|戒备|虚弱/.test(s)) return '受伤戒备';
+    if (/馋|亲人|温顺|温和|好奇|贪吃|亲近|粘人|活泼/.test(s)) return '馋嘴亲人';
+    if (/傲娇|好胜|骄傲|高傲|不服|好战|倔强/.test(s)) return '傲娇好胜';
+    if (/暴躁|护领地|凶悍|凶猛|护巢|护穴|狂躁|攻击|霸道|领地/.test(s)) return '暴躁护领地';
+    if (/警惕|胆小|害羞|怯生|警觉|谨慎|敏感|怕生|怯/.test(s)) return '警惕胆小';
+    return '警惕胆小';
+  }
+
   function normSpecies(raw) {
     if (!raw || typeof raw !== 'object') return DEFAULT_WILD[0];
     return {
       species: String(raw['物种'] || raw.species || raw['名称'] || '野生异兽'),
       stage: String(raw['阶段'] || raw.stage || '成长期'),
-      types: Array.isArray(raw['属性'] || raw.types) ? (raw['属性'] || raw.types).slice(0, 2) : ['一般'],
+      types: normTypes(raw['属性'] || raw.types || raw.type),
       rarity: String(raw['稀有'] || raw.rarity || '常见'),
-      trait: String(raw['性情'] || raw.trait || '警惕胆小'),
+      trait: normTrait(raw['性情'] || raw['特性'] || raw.trait),
       habit: String(raw['习性'] || raw.habit || '正警觉地打量四周动静'),
       status: String(raw['状态'] || raw.status || '健康'),
       moves: Array.isArray(raw['招式'] || raw.moves) ? (raw['招式'] || raw.moves) : null
@@ -569,7 +596,7 @@ window.P12_WILD_CSS="/* ========================================================
       '名称': run.zone + ' · ' + (isBoss ? '霸主遭遇战' : '野外遭遇战'),
       '场合': '野外',
       '野生': true,
-      '性质': isBoss ? '正式' : '比试',
+      '性质': '野外',
       '场地': { '名': run.zone, '地形': run.terrain, '标签': m.types.slice(0, 1), '可借': ['湿滑地面', '高大草丛'] },
       '对方': [{
         '驯兽师': '野生',
@@ -763,6 +790,8 @@ window.P12_WILD_CSS="/* ========================================================
     ROW_Y: ROW_Y,
     MUTATORS: MUTATORS,
     createRun: createRun,
+    normTeam: normTeam,
+    normSpecies: normSpecies,
     setLead: setLead,
     moveTo: moveTo,
     markCleared: markCleared,
@@ -1187,6 +1216,7 @@ window.P12_WILD_CSS="/* ========================================================
               '<button type="button" class="p12-w-act" data-w-tact="partner"><strong>🐾 派先导「' + esc(lead ? lead.nick : '搭档') + '」搭话</strong><span>同属性搭档额外加分</span></button>' +
               '<button type="button" class="p12-w-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-w-tact="food"><strong>🍖 投喂随身干粮（剩 ' + foodN + '）</strong><span>稳定拉升信任</span></button>' +
               '<button type="button" class="p12-w-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-w-tact="bait"><strong>✨ 投喂「夜光甜果饵」（剩 ' + baitN + '）</strong><span>现场调配奇效：大幅增信降警</span></button>' +
+              '<button type="button" class="p12-w-act" data-w-tact="care"><strong>🩹 轻声照料安抚</strong><span>温和缓解戒备，对「受伤戒备」奇效</span></button>' +
               '<button type="button" class="p12-w-act pri" ' + (t.trust >= 70 ? '' : 'disabled') + ' data-w-tact="bond">' + (t.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '✦ 信任达 70% 解锁伸手结契') + '</button>' +
             '</div>'));
     }
@@ -1244,7 +1274,14 @@ window.P12_WILD_CSS="/* ========================================================
           launch(bSpec, function (res) {
             var ar = E.applyBattleResult(run, n.id, res);
             renderHud();
-            if (ar.won) {
+            if (ar.captured) {
+              var capName = (res && res.captured && (res.captured['物种'] || res.captured['异兽'])) || (n.mon ? n.mon.species : n.title);
+              openDrawer(n.type, 'CAPTURED // 契约球收服成功', capName + ' 已收入契约球',
+                '<p class="p12-w-drdesc">✦ 契约球闪烁定格！你已在战斗中成功收服「' + esc(capName) + '」，战利品「' + esc(ar.loot) + '」也已同步入袋。</p>' +
+                '<div class="p12-w-btns">' +
+                  '<button type="button" class="p12-w-act pri" data-w-clear="' + esc(n.id) + '"><strong>✦ 收好新伙伴与战利品，继续探索</strong></button>' +
+                '</div>');
+            } else if (ar.won) {
               openDrawer(n.type, 'VICTORY // 战果同步', (n.mon ? n.mon.species : n.title) + ' 被打服',
                 '<p class="p12-w-drdesc">战斗胜利！战利品「' + esc(ar.loot) + '」已实时入袋。现在可顺势伸手缔结契约，或继续推进地图。</p>' +
                 '<div class="p12-w-btns">' +
@@ -1445,16 +1482,18 @@ window.P12_WILD_CSS="/* ========================================================
       types: Array.isArray(target['属性'] || target.types)
         ? (target['属性'] || target.types)
         : String(target['属性'] || target.type || '一般').split(/[\/、,，\s]+/).filter(Boolean),
-      trait: target['特性'] || target.trait || '警惕胆小',
+      trait: target['性情'] || target['特性'] || target.trait || '警惕胆小',
       fromBattle: !!(target.fromBattle || target['来源'] === '打服'),
       status: target['状态'] || target.status || '',
       habit: target['习性'] || target.habit || target.hint || spec.hint || '它正谨慎地打量你的动作。'
     };
-    var team = (Array.isArray(opts.team) ? opts.team : []).map(function (b, i) {
-      var nick = (b && (b.nick || b['昵称'] || b.species || b['物种'] || b.name)) || ('搭档' + (i + 1));
-      var types = Array.isArray(b && b.types) ? b.types : (Array.isArray(b && b['属性']) ? b['属性'] : ['一般']);
-      return { id: String((b && b.id) || ('m' + i)), nick: nick, types: types, passiveCode: b && b.passiveCode || '' };
-    });
+    var team = typeof E.normTeam === 'function'
+      ? E.normTeam(opts.team)
+      : (Array.isArray(opts.team) ? opts.team : []).map(function (b, i) {
+          var nick = (b && (b.nick || b['昵称'] || b.species || b['物种'] || b.name)) || ('搭档' + (i + 1));
+          var types = Array.isArray(b && b.types) ? b.types : (Array.isArray(b && b['属性']) ? b['属性'] : ['一般']);
+          return { id: String((b && b.id) || ('m' + i)), nick: nick, types: types, passiveCode: b && b.passiveCode || '' };
+        });
     var fakeBag = {};
     if (Array.isArray(opts.bag)) {
       opts.bag.forEach(function (it) { if (it && it.name && (it.qty == null || Number(it.qty) > 0)) fakeBag[it.name] = it.qty == null ? 1 : Number(it.qty); });
