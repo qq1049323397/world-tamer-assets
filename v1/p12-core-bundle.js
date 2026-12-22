@@ -1106,6 +1106,347 @@ window.P12_ICONS = window.P12_ICONS || (() => {
 })();
 
 ;
+// hook/npc-wardrobe.js — 通用 NPC 剧情自动换装与多皮肤联动引擎（单一真相源）
+// 支持：1) 逐楼解析 <status>【在场】与正文明确换衣句（天然支持续穿、删楼回退、重Roll回滚）
+//      2) 双模式：auto（默认跟随剧情自动换装，每楼保留当时衣着） / lock（手动锁定外观或自定义图床）
+//      3) 通用注册表架构：后续新增任意高定角色多皮肤，只需在 REGISTRY 新增一项即可全站自动联动
+(function (root) {
+  'use strict';
+
+  var REGISTRY = {
+    celeste: {
+      id: 'celeste',
+      name: '塞蕾丝',
+      aliases: ['塞蕾丝', '塞蕾丝·维尔', 'Celeste', 'Celeste Vale'],
+      defaultId: 'C00',
+      // 匹配优先序：特化装优先于日常风衣，避免「脱下风衣换上睡裙」误判
+      detectOrder: ['C07', 'C01', 'C02', 'C06', 'C05', 'C04', 'C03', 'C00'],
+      outfits: [
+        {
+          id: 'C00',
+          short: '日常风衣',
+          label: '日常·象牙白立领长裙风衣',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797903854153_n16-01-full_f2de2c93.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797903854673_n16-01-head_3daca26c.webp',
+          w: 832, h: 1216, face: { x: 267, y: -59, w: 316 },
+          statusRe: /日常风衣|长裙风衣|立领风衣|象牙白[^，。,；;）)]{0,10}风衣|风衣|日常装|便装/,
+          proseRe: /(?:换回|换上|换了|穿着|身着|披上|披着|一身|一袭)[^。！？\n]{0,20}(?:日常风衣|立领长裙风衣|长裙风衣|象牙白[^，。！？\n]{0,10}风衣|原本那件风衣|常穿的风衣|日常装)/g
+        },
+        {
+          id: 'C01',
+          short: '居家睡裙',
+          label: '居家·月白真丝睡裙',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920292306_celeste-c01-full_ffcaafee.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920295660_celeste-c01-head_c58f8f78.webp',
+          w: 832, h: 1216, face: { x: 263, y: 1, w: 327 },
+          statusRe: /居家睡裙|真丝睡裙|月白睡裙|吊带睡裙|睡裙|睡衣|居家服|羊绒开衫/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|披着|披上|套上|一身|一袭)[^。！？\n]{0,22}(?:居家睡裙|真丝睡裙|月白[^，。！？\n]{0,8}睡裙|吊带睡裙|睡裙|睡衣|居家服|羊绒[^，。！？\n]{0,6}开衫)/g
+        },
+        {
+          id: 'C02',
+          short: '晚宴礼服',
+          label: '晚宴·冷银雾紫礼服',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920323772_celeste-c02-full_f1913a2e.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920319471_celeste-c02-head_58ae833b.webp',
+          w: 832, h: 1216, face: { x: 344, y: 0, w: 300 },
+          statusRe: /晚宴礼服|鱼尾礼服|露肩礼服|雾紫礼服|冷银礼服|晚礼服|礼服/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|一身|一袭)[^。！？\n]{0,22}(?:晚宴礼服|鱼尾礼服|露肩礼服|晚礼服|冷银[^，。！？\n]{0,8}礼服|雾紫[^，。！？\n]{0,8}礼服|礼服长裙|礼服)/g
+        },
+        {
+          id: 'C03',
+          short: '城市约会',
+          label: '约会·丁香针织百褶裙',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920345933_celeste-c03-full_a9cd5b83.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920347329_celeste-c03-head_aa955e3c.webp',
+          w: 832, h: 1216, face: { x: 281, y: -8, w: 326 },
+          statusRe: /城市约会|约会装|丁香针织|针织开衫|格纹百褶|百褶短裙|百褶裙|学院风|约会裙/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|一身|一袭)[^。！？\n]{0,24}(?:城市约会|约会装|浅?丁香[^，。！？\n]{0,12}(?:针织|百褶|开衫|裙)|针织开衫[^，。！？\n]{0,12}百褶|格纹百褶|百褶短裙|百褶裙)/g
+        },
+        {
+          id: 'C04',
+          short: '雨夜斗篷',
+          label: '雨夜·烟灰羊毛斗篷',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920369262_celeste-c04-full_caf42ec2.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920374760_celeste-c04-head_52055c99.webp',
+          w: 832, h: 1216, face: { x: 273, y: -3, w: 321 },
+          statusRe: /雨夜斗篷|羊毛斗篷|烟灰斗篷|披肩斗篷|斗篷|烟灰[^，。,；;）)]{0,8}大衣|酒红[^，。,；;）)]{0,8}围巾/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|披着|披上|裹着|一身)[^。！？\n]{0,22}(?:雨夜斗篷|羊毛斗篷|烟灰[^，。！？\n]{0,8}(?:斗篷|披肩|大衣)|酒红[^，。！？\n]{0,8}围巾|斗篷)/g
+        },
+        {
+          id: 'C05',
+          short: '海滨薄纱',
+          label: '海滨·珍珠白薄纱裙',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920394871_celeste-c05-full_0cae408f.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920392907_celeste-c05-head_f7ec1658.webp',
+          w: 832, h: 1216, face: { x: 296, y: -4, w: 300 },
+          statusRe: /海滨薄纱|珍珠白薄纱|薄纱裙|薄纱长裙|雪纺吊带|沙滩裙|度假长裙|海滨裙/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|一身|一袭)[^。！？\n]{0,22}(?:海滨薄纱|珍珠白[^，。！？\n]{0,8}薄纱|薄纱吊带|薄纱长裙|薄纱裙|雪纺吊带|沙滩裙|度假长裙)/g
+        },
+        {
+          id: 'C06',
+          short: '温泉浴衣',
+          label: '温泉·淡藤紫浴衣',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920417670_celeste-c06-full_2b5db3ec.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920415077_celeste-c06-head_c54632e5.webp',
+          w: 832, h: 1216, face: { x: 351, y: 3, w: 329 },
+          statusRe: /温泉浴衣|淡藤紫浴衣|藤紫浴衣|暗纹浴衣|浴衣/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|披着|一身|一袭)[^。！？\n]{0,22}(?:温泉浴衣|淡藤紫[^，。！？\n]{0,8}浴衣|暗纹浴衣|浴衣)/g
+        },
+        {
+          id: 'C07',
+          short: '白衬衫',
+          label: '独处·宽大男友白衬衫',
+          url: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920440019_celeste-c07-full_b0acef03.webp',
+          headUrl: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920441984_celeste-c07-head_ecb4ddc7.webp',
+          w: 832, h: 1216, face: { x: 304, y: -1, w: 300 },
+          statusRe: /男友白衬衫|宽大白衬衫|大号白衬衫|白衬衫|衬衫裙|男友衬衫|你的白衬衫|你的衬衫/,
+          proseRe: /(?:换上|换了|换穿|穿着|身着|套上|披着|裹着|只穿|穿着一件)[^。！？\n]{0,22}(?:男友白衬衫|宽大[^，。！？\n]{0,8}白衬衫|大号[^，。！？\n]{0,8}白衬衫|你的[^，。！？\n]{0,6}白衬衫|白衬衫|男友衬衫)/g
+        }
+      ]
+    }
+  };
+
+  var ALIAS_TO_CHAR = Object.create(null);
+  Object.keys(REGISTRY).forEach(function (cid) {
+    var c = REGISTRY[cid];
+    ALIAS_TO_CHAR[cid] = c;
+    ALIAS_TO_CHAR[c.name] = c;
+    c.aliases.forEach(function (a) { ALIAS_TO_CHAR[a] = c; ALIAS_TO_CHAR[a.toLowerCase()] = c; });
+  });
+
+  function findChar(nameOrId) {
+    var k = String(nameOrId || '').trim();
+    if (!k) return null;
+    return ALIAS_TO_CHAR[k] || ALIAS_TO_CHAR[k.toLowerCase()] || null;
+  }
+
+  function findOutfit(charObj, outfitId) {
+    if (!charObj) return null;
+    for (var i = 0; i < charObj.outfits.length; i++) {
+      if (charObj.outfits[i].id === outfitId) return charObj.outfits[i];
+    }
+    return charObj.outfits[0] || null;
+  }
+
+  function escapeRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function matchStatusNote(charObj, noteText) {
+    var t = String(noteText || '').trim();
+    if (!t || !charObj) return null;
+    var order = charObj.detectOrder || charObj.outfits.map(function (o) { return o.id; });
+    for (var i = 0; i < order.length; i++) {
+      var o = findOutfit(charObj, order[i]);
+      if (o && o.statusRe && o.statusRe.test(t)) return o.id;
+    }
+    return null;
+  }
+
+  function extractPresentNoteForChar(content, charObj) {
+    var s = String(content || '');
+    var statusBlocks = s.match(/<status>[\s\S]*?<\/status>/gi);
+    var blk = statusBlocks && statusBlocks.length ? statusBlocks[statusBlocks.length - 1] : s;
+    var m = blk.match(/(?:^|\n)[ \t*]*【在场】[：: \t]*([^\n]+(?:\n[ \t]*[-·•][^\n]+)*)/);
+    if (!m) return '';
+    var seg = m[1];
+    var aliasPat = charObj.aliases.map(escapeRe).join('|');
+    var re = new RegExp('(?:' + aliasPat + ')[ \\t]*(?:[（(]([^）)\\n]{1,120})[）)]|[：:][ \\t]*([^、，,;；\\n]{1,120}))');
+    var hit = seg.match(re);
+    return hit ? String(hit[1] || hit[2] || '').trim() : '';
+  }
+
+  var NEG_BEFORE_RE = /(?:没|不|别|不必|不用|并非|不是|以后|下次|改天|想买|打算买|回忆|记得昨晚|忘了|脱掉|脱下|脱去)[^，。！？\n]{0,8}$/;
+
+  function stripNonProse(content) {
+    return String(content || '')
+      .replace(/<check>[\s\S]*?<\/check>/gi, '\n')
+      .replace(/<status>[\s\S]*?<\/status>/gi, '\n')
+      .replace(/<progress>[\s\S]*?<\/progress>/gi, '\n')
+      .replace(/<roster>[\s\S]*?<\/roster>/gi, '\n')
+      .replace(/<快讯>[\s\S]*?<\/快讯>/gi, '\n')
+      .replace(/<选项>[\s\S]*?<\/选项>/gi, '\n')
+      .replace(/```[\s\S]*?```/g, '\n');
+  }
+
+  function matchProseChange(charObj, content) {
+    var prose = stripNonProse(content);
+    if (!prose) return null;
+    var aliasPat = charObj.aliases.map(escapeRe).join('|');
+    if (!(new RegExp(aliasPat, 'i')).test(prose)) return null;
+    // 取本楼正文中位置最靠后的明确换衣/身着描写，解决「脱下风衣换上睡裙」
+    var bestIdx = -1;
+    var bestId = null;
+    var order = charObj.detectOrder || charObj.outfits.map(function (o) { return o.id; });
+    for (var i = 0; i < order.length; i++) {
+      var o = findOutfit(charObj, order[i]);
+      if (!o || !o.proseRe) continue;
+      o.proseRe.lastIndex = 0;
+      var m;
+      while ((m = o.proseRe.exec(prose)) !== null) {
+        var before = prose.slice(Math.max(0, m.index - 18), m.index);
+        if (NEG_BEFORE_RE.test(before)) continue;
+        // 确保附近窗口（前 90 字或后 40 字）与该角色相关，避免把路人穿礼服安到塞蕾丝头上
+        var win = prose.slice(Math.max(0, m.index - 95), Math.min(prose.length, m.index + m[0].length + 45));
+        if (!(new RegExp(aliasPat + '|她', 'i')).test(win)) continue;
+        var scorePos = m.index + m[0].length;
+        if (scorePos > bestIdx || (scorePos === bestIdx && i < order.indexOf(bestId))) {
+          bestIdx = scorePos;
+          bestId = o.id;
+        }
+      }
+    }
+    return bestId;
+  }
+
+  function resolveTimeline(nameOrId, history, livePresentNote) {
+    var charObj = findChar(nameOrId);
+    if (!charObj) return null;
+    var cur = charObj.defaultId;
+    var curSrc = 'default';
+    var byAssistIdx = [];
+    var byMsgId = Object.create(null);
+    var byHistIdx = Object.create(null);
+    var hist = Array.isArray(history) ? history : [];
+    var aIdx = 0;
+
+    for (var i = 0; i < hist.length; i++) {
+      var m = hist[i];
+      if (!m || m.role !== 'assistant' || typeof m.content !== 'string') continue;
+      // 跳过第 0 楼开场白注册表单（避免把开场白介绍误认成换装）
+      var isOpening = aIdx === 0 && /wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(m.content) && !/<status>/i.test(m.content);
+      var hitId = null;
+      var src = 'carry';
+      if (!isOpening) {
+        var note = extractPresentNoteForChar(m.content, charObj);
+        if (note) {
+          hitId = matchStatusNote(charObj, note);
+          if (hitId) src = 'status';
+        }
+        if (!hitId) {
+          hitId = matchProseChange(charObj, m.content);
+          if (hitId) src = 'prose';
+        }
+      }
+      if (hitId) {
+        cur = hitId;
+        curSrc = src;
+      } else {
+        src = (aIdx === 0 && cur === charObj.defaultId) ? 'default' : 'carry';
+      }
+      var rec = { outfitId: cur, source: src, assistIdx: aIdx, histIdx: i, msgId: m.id != null ? String(m.id) : null };
+      byAssistIdx.push(rec);
+      byHistIdx[i] = rec;
+      if (rec.msgId) byMsgId[rec.msgId] = rec;
+      aIdx++;
+    }
+
+    // 若 UI 变量里已有最新一轮的 livePresentNote 且能精确命中，覆盖最新状态
+    if (livePresentNote) {
+      var liveHit = matchStatusNote(charObj, livePresentNote);
+      if (liveHit) {
+        cur = liveHit;
+        curSrc = 'live-status';
+        if (byAssistIdx.length) {
+          var lastRec = byAssistIdx[byAssistIdx.length - 1];
+          lastRec.outfitId = liveHit;
+          lastRec.source = 'live-status';
+        }
+      }
+    }
+
+    var latestOutfit = findOutfit(charObj, cur);
+    return {
+      charId: charObj.id,
+      latest: {
+        outfitId: cur,
+        source: curSrc,
+        assistCount: byAssistIdx.length,
+        floorSig: byAssistIdx.length ? (byAssistIdx[byAssistIdx.length - 1].msgId || ('a' + (byAssistIdx.length - 1))) : 'none',
+        outfit: latestOutfit
+      },
+      byAssistIdx: byAssistIdx,
+      byMsgId: byMsgId,
+      byHistIdx: byHistIdx
+    };
+  }
+
+  function resolveEffective(nameOrId, kind, opts) {
+    var charObj = findChar(nameOrId);
+    if (!charObj) return null;
+    var o = opts || {};
+    var kd = kind === 'full' ? 'full' : 'head';
+    var cfg = o.cfg || {};
+    var customUrl = String(cfg.customCelesteUrl || '').trim();
+    if (customUrl && (/^https?:\/\//i.test(customUrl) || /^data:image\//i.test(customUrl))) {
+      return { url: customUrl, outfitId: 'custom', mode: 'custom', source: 'custom', label: '自定义图床立绘' };
+    }
+    var mode = cfg.celesteOutfitMode === 'lock' ? 'lock' : 'auto';
+    if (mode === 'lock') {
+      var locked = findOutfit(charObj, cfg.celesteOutfitId || charObj.defaultId);
+      return {
+        url: kd === 'full' ? locked.url : (locked.headUrl || locked.url),
+        outfitId: locked.id, mode: 'lock', source: 'lock', label: locked.label, outfit: locked
+      };
+    }
+
+    var tl = o.timeline || resolveTimeline(charObj.id, o.history || [], o.livePresentNote || '');
+    var chosenId = tl ? tl.latest.outfitId : charObj.defaultId;
+    var chosenSrc = tl ? tl.latest.source : 'default';
+    var latestFloorSig = tl ? tl.latest.floorSig : 'none';
+    var isTargetLatest = true;
+
+    if (tl && (o.msgId != null || o.histIdx != null || o.assistIdx != null)) {
+      var rec = (o.msgId != null && tl.byMsgId[String(o.msgId)])
+        || (o.histIdx != null && tl.byHistIdx[o.histIdx])
+        || (o.assistIdx != null && tl.byAssistIdx[o.assistIdx])
+        || null;
+      if (rec) {
+        chosenId = rec.outfitId;
+        chosenSrc = rec.source;
+        isTargetLatest = (rec.assistIdx === tl.byAssistIdx.length - 1);
+      }
+    }
+
+    // 自动模式下，若玩家在「当前最新这一楼」临时手动点了某套衣服预览/切换，则优先显示所点皮肤；
+    // 一旦进入下一楼新剧情，自动重新交回剧情接管
+    if (isTargetLatest && cfg.celesteManualFloor && cfg.celesteManualFloor === latestFloorSig && cfg.celesteOutfitId) {
+      chosenId = cfg.celesteOutfitId;
+      chosenSrc = 'manual-floor';
+    }
+
+    var hit = findOutfit(charObj, chosenId);
+    return {
+      url: kd === 'full' ? hit.url : (hit.headUrl || hit.url),
+      outfitId: hit.id,
+      mode: 'auto',
+      source: chosenSrc,
+      label: hit.label,
+      outfit: hit,
+      floorSig: latestFloorSig
+    };
+  }
+
+  var api = {
+    REGISTRY: REGISTRY,
+    findChar: findChar,
+    findOutfit: findOutfit,
+    outfitsOf: function (nameOrId) {
+      var c = findChar(nameOrId);
+      return c ? c.outfits.slice() : [];
+    },
+    matchStatusNote: matchStatusNote,
+    extractPresentNoteForChar: extractPresentNoteForChar,
+    matchProseChange: matchProseChange,
+    resolveTimeline: resolveTimeline,
+    resolveEffective: resolveEffective
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.P12Wardrobe = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+
+;
 // S4-B · The RP-Hub capsule is the source of truth, including external edits.
 (function (root) {
   'use strict';
@@ -1439,7 +1780,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     win.classList.toggle('is-ambient-win', !photo);
     win.style.backgroundImage = photo ? 'url(' + JSON.stringify(photo) + ')' : '';
     const pills = people.map(({name}, i) => {
-      const av = heads[i] ? `<img src="${esc(heads[i])}" alt="${esc(name)}">`
+      const av = heads[i] ? `<img src="${esc(heads[i])}" alt="${esc(name)}" data-p12-av-who="${esc(name)}">`
         : `<span class="wt-who-av-txt">${esc(name.slice(0,1))}</span>`;
       return `<span class="wt-who-pill">${av}<span>${esc(name)}</span></span>`;
     });
@@ -1477,7 +1818,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       const avatar = ctx.avatarOf?.(who, '', 'head');
       if (!known && avatar?.kind !== 'person') continue;
       const head = urlOf(avatar);
-      const av = head ? `<img class="p12-dlg-avatar" src="${esc(head)}" alt="${esc(who)}">`
+      const av = head ? `<img class="p12-dlg-avatar" src="${esc(head)}" alt="${esc(who)}" data-p12-av-who="${esc(who)}">`
         : `<span class="p12-dlg-avatar-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="p12-dlg-avatar">${esc(who.slice(0,1))}</span>`;
       const row = p.ownerDocument.createElement('div');
       row.className = 'p12-dlg';
@@ -1860,7 +2201,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
               <span class="notif-time tabular">刚刚</span>
             </div>
             <div class="notif-body">
-              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
+              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}" data-p12-av-who="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
               <div class="notif-content">
                 <div class="notif-sender">${esc(who)}</div>
                 <p class="notif-text">${esc(msg)}</p>
@@ -1897,7 +2238,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
               <span class="notif-time tabular">${esc(callTime)}</span>
             </div>
             <div class="notif-body">
-              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
+              ${head ? `<img class="notif-av" src="${esc(head)}" alt="${esc(who)}" data-p12-av-who="${esc(who)}">` : `<span class="notif-av notif-av-txt" data-p12-want-av="${esc(who)}" data-p12-av-cls="notif-av">${esc(who.slice(0, 1))}</span>`}
               <div class="notif-content">
                 <div class="notif-sender">${esc(who)}</div>
                 <p class="notif-text">${esc(note)}</p>
@@ -2302,6 +2643,28 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     const scaleStr = Number.isFinite(rawScale) && rawScale > 0
       ? (Math.max(70, Math.min(160, rawScale)) / 100).toFixed(2)
       : null;
+    // 预先算出真实剧情 assistant 楼层索引列表（跳过第 0 楼无状态栏开场白表单，便于每楼精准匹配当时着装）
+    const W = root.P12Wardrobe;
+    const histArr = Array.isArray(st?.chatHistory) ? st.chatHistory : [];
+    const storyAssistIndices = [];
+    if (histArr.length) {
+      let aCnt = 0;
+      for (let hi = 0; hi < histArr.length; hi++) {
+        const hm = histArr[hi];
+        if (!hm || hm.role !== 'assistant' || typeof hm.content !== 'string') continue;
+        const isOpeningForm = aCnt === 0 && /wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(hm.content) && !/<status>/i.test(hm.content);
+        if (!isOpeningForm) storyAssistIndices.push({ assistIdx: aCnt, histIdx: hi, msgId: hm.id != null ? String(hm.id) : null });
+        aCnt++;
+      }
+    }
+    const readScopeCfg = () => {
+      try {
+        const sc = scope(ctx, st);
+        const raw = root.localStorage?.getItem('p12_hero_cfg:' + sc) || root.localStorage?.getItem('p12_hero_cfg:' + sc.replace('|', ':'));
+        return raw ? JSON.parse(raw) : {};
+      } catch { return {}; }
+    };
+    const scopeCfg = readScopeCfg();
     for (const [i,story] of stories.entries()) {
       if (story.dataset.theme !== theme) story.dataset.theme = theme;
       if (story.dataset.proseFont !== font) story.dataset.proseFont = font;
@@ -2313,28 +2676,55 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       setOrClear('--prose-thought-color', rPrefs?.thought);
       setOrClear('--prose-term-color', rPrefs?.term);
       const floor = scope(ctx, st) + ':m' + floorKey(story, ctx, st, i);
+      // 定位本 .p12-story 对应的聊天楼层信息（用于按楼层渲染塞蕾丝等角色当时穿的衣服）
+      const domFloor = story.closest('[data-msg-index],[data-message-index],[data-chat-index],[data-message-id],[data-msg-id]');
+      const fd = domFloor?.dataset || {};
+      const mappedRec = storyAssistIndices[i] || (storyAssistIndices.length ? storyAssistIndices[storyAssistIndices.length - 1] : null);
+      const floorOpts = {
+        msgId: fd.messageId ?? fd.msgId ?? mappedRec?.msgId ?? null,
+        histIdx: (fd.msgIndex ?? fd.messageIndex ?? fd.chatIndex) != null ? Number(fd.msgIndex ?? fd.messageIndex ?? fd.chatIndex) : (mappedRec?.histIdx ?? null),
+        assistIdx: mappedRec?.assistIdx ?? null
+      };
+      const floorCtx = {
+        ...ctx,
+        avatarOf: (who, note, kind) => {
+          if (W && W.findChar(who)) {
+            const eff = W.resolveEffective(who, kind || 'head', { history: histArr, cfg: scopeCfg, ...floorOpts });
+            if (eff && eff.url) return { url: eff.url, kind: 'person' };
+          }
+          return ctx.avatarOf?.(who, note, kind, floorOpts);
+        }
+      };
       const people = present(story, i === stories.length - 1 ? ctx.state : null);
       const pool = people.concat((ctx.state?.favor || []).map(person));
       paragraphs(story);
-      story.querySelectorAll('.wt-scene-broadcast').forEach(el => scene(el, people, ctx));
-      story.querySelectorAll(':scope > p').forEach(el => dialogue(el, pool, ctx));
+      story.querySelectorAll('.wt-scene-broadcast').forEach(el => scene(el, people, floorCtx));
+      story.querySelectorAll(':scope > p').forEach(el => dialogue(el, pool, floorCtx));
       for (const meter of story.querySelectorAll('.wt-fighter meter:not([value])')) meter.value = parseInt(meter.textContent,10) || 0;
       for (const host of story.querySelectorAll('.wt-news-brief,.wt-phone.wt-notif-stack,[data-p12-mini]')) {
         const k = floor + ':' + host.dataset.p12Mini;
         const index = counts.get(k) || 0;
         counts.set(k, index + 1);
-        hydrate(host, ctx, floor, index);
+        hydrate(host, floorCtx, floor, index);
       }
       for (const ph of story.querySelectorAll('[data-p12-want-av]')) {
         const who = ph.dataset.p12WantAv;
-        const u = urlOf(ctx.avatarOf?.(who, '', 'head'));
+        const u = urlOf(floorCtx.avatarOf?.(who, '', 'head'));
         if (u) {
           const img = doc.createElement('img');
           img.className = ph.dataset.p12AvCls || 'p12-dlg-avatar';
           img.src = u;
           img.alt = who;
+          img.dataset.p12AvWho = who;
           ph.replaceWith(img);
         }
+      }
+      // 实时原地刷新当前已渲染头像（支持手环手动切换 / 锁定解锁 / 剧情换装后立刻生效）
+      for (const img of story.querySelectorAll('img[data-p12-av-who]')) {
+        const who = img.dataset.p12AvWho;
+        if (!who || !W?.findChar?.(who)) continue;
+        const u = urlOf(floorCtx.avatarOf?.(who, '', 'head'));
+        if (u && img.src !== u) img.src = u;
       }
       for (const ph of story.querySelectorAll('[data-p12-want-spr]')) {
         const sp = ph.dataset.p12WantSpr;
@@ -3990,24 +4380,14 @@ window.__p12HookBoot = function () {
     });
     return hit;
   };
-  // 塞蕾丝官方高定换装与玩家自定义覆盖表（与 s4b-terminal-data.js 同源）
-  var CELESTE_OUTFITS = {
-    C00: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797903854153_n16-01-full_f2de2c93.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797903854673_n16-01-head_3daca26c.webp' },
-    C01: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920292306_celeste-c01-full_ffcaafee.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920295660_celeste-c01-head_c58f8f78.webp' },
-    C02: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920323772_celeste-c02-full_f1913a2e.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920319471_celeste-c02-head_58ae833b.webp' },
-    C03: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920345933_celeste-c03-full_a9cd5b83.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920347329_celeste-c03-head_aa955e3c.webp' },
-    C04: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920369262_celeste-c04-full_caf42ec2.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920374760_celeste-c04-head_52055c99.webp' },
-    C05: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920394871_celeste-c05-full_0cae408f.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920392907_celeste-c05-head_f7ec1658.webp' },
-    C06: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920417670_celeste-c06-full_2b5db3ec.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920415077_celeste-c06-head_c54632e5.webp' },
-    C07: { full: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920440019_celeste-c07-full_b0acef03.webp', head: 'https://42ddc630.wanxiangdengta.pages.dev/file/1797920441984_celeste-c07-head_ecb4ddc7.webp' }
-  };
-  var readCelesteOverride = function (kd) {
+  // 通用 NPC 剧情自动换装与自定义外观读取（委托给单一真相源 window.P12Wardrobe）
+  var readNpcWardrobeCfg = function () {
     try {
       var colonScope = typeof scope === 'function' ? scope() : '';
       var c0 = st && st.currentCharacter;
       var cid = (c0 && (c0.uuid || c0.name)) || 'card';
       var pipeScope = cid + '|' + (typeof branchId === 'function' ? branchId() : 'main');
-      var cfgObj = null, cand = [];
+      var cand = [];
       [pipeScope, colonScope].forEach(function (sk) {
         if (!sk) return;
         try {
@@ -4016,24 +4396,40 @@ window.__p12HookBoot = function () {
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) cand.push(parsed);
         } catch (e) {}
       });
-      if (cand.length === 1) cfgObj = cand[0];
-      else if (cand.length >= 2) cfgObj = ((Number(cand[1].updatedAt) || 0) > (Number(cand[0].updatedAt) || 0)) ? cand[1] : cand[0];
-      if (!cfgObj) return null;
-      var cu = String(cfgObj.customCelesteUrl || '').trim();
-      if (cu && (/^https?:\/\//i.test(cu) || /^data:image\//i.test(cu))) return cu;
-      var oid = String(cfgObj.celesteOutfitId || '').trim();
-      if (oid && CELESTE_OUTFITS[oid]) return CELESTE_OUTFITS[oid][kd] || CELESTE_OUTFITS[oid].full;
+      if (cand.length === 1) return cand[0];
+      if (cand.length >= 2) return ((Number(cand[1].updatedAt) || 0) > (Number(cand[0].updatedAt) || 0)) ? cand[1] : cand[0];
+    } catch (e) {}
+    return {};
+  };
+  var readWardrobeOverride = function (name, kd, floorOpts) {
+    try {
+      var W = window.P12Wardrobe;
+      if (!W || !W.findChar(name)) return null;
+      var cfg = readNpcWardrobeCfg();
+      var hist = (st && Array.isArray(st.chatHistory)) ? st.chatHistory : [];
+      var liveNote = '';
+      try {
+        var curPres = (window.P12UiState && window.P12UiState.ready && window.P12UiState.fields && window.P12UiState.fields.present)
+          || (state && state.present) || [];
+        if (Array.isArray(curPres)) {
+          for (var pi = 0; pi < curPres.length; pi++) {
+            var it = curPres[pi];
+            var nm = typeof it === 'string' ? it : (it && it.name);
+            if (nm && W.findChar(nm) === W.findChar(name)) { liveNote = String((it && it.note) || ''); break; }
+          }
+        }
+      } catch (e) {}
+      var res = W.resolveEffective(name, kd, Object.assign({ history: hist, cfg: cfg, livePresentNote: liveNote }, floorOpts || {}));
+      return res && res.url ? res.url : null;
     } catch (e) {}
     return null;
   };
-  // 人物立绘：先按名字查，查不到再扫 person 条目的 alias；kind 只认 head|full，缺那张就 null。
-  var personGet = function (s, kind) {
+  // 人物立绘：先查通用衣橱覆盖（支持按楼层自动换装与手动锁定），再按名字/alias 查主清单；kind 只认 head|full。
+  var personGet = function (s, kind, floorOpts) {
     var k = sprName(s), kd = kind === 'full' ? 'full' : 'head';
     if (!k) return null;
-    if (k === '塞蕾丝' || k === '塞蕾丝·维尔' || k === 'Celeste' || k === 'Celeste Vale') {
-      var ov = readCelesteOverride(kd);
-      if (ov) return ov;
-    }
+    var ov = readWardrobeOverride(k, kd, floorOpts);
+    if (ov) return ov;
     if (!SPR.map) return null;
     var v = Object.prototype.hasOwnProperty.call(SPR.map, k) ? SPR.map[k] : null;
     if (!sprIsPerson(v)) {
@@ -4211,8 +4607,9 @@ window.__p12HookBoot = function () {
     var map = rebuildPersonMeta();
     return map[k] || '';
   };
-  var avatarOf = function (name, note, kind) {
+  var avatarOf = function (name, note, kind, floorOpts) {
     var kd = kind === 'full' ? 'full' : 'head';
+    var pGet = floorOpts ? function (n, k2) { return personGet(n, k2, floorOpts); } : personGet;
     var hue = sprHue(name);
     var m = PA();
     var meta = personMeta(name);
@@ -4220,7 +4617,7 @@ window.__p12HookBoot = function () {
     if (m && typeof m.selectAvatar === 'function') {
       try {
         var r = m.selectAvatar(sprName(name), mergedNote,
-          { kind: kd, personGet: personGet, genericGet: genericGet, hue: sprHue });
+          { kind: kd, personGet: pGet, genericGet: genericGet, hue: sprHue });
         if (r && typeof r === 'object') {
           if (r.hue == null) r.hue = hue;
           if (r.url == null && r.key) r.url = genericGet(r.key, kd);
