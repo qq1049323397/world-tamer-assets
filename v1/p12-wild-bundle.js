@@ -1475,7 +1475,9 @@ window.P12_WILD_CSS="/* ========================================================
       return null;
     }
     spec = spec && typeof spec === 'object' ? spec : {};
-    var target = (spec.target && typeof spec.target === 'object') ? spec.target : spec;
+    var target = (spec['目标'] && typeof spec['目标'] === 'object')
+      ? spec['目标']
+      : ((spec.target && typeof spec.target === 'object') ? spec.target : spec);
     var normSpec = {
       species: target['物种'] || target.species || target.name || '野生异兽',
       stage: target['阶段'] || target.stage || '幼年期二',

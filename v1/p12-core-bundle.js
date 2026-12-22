@@ -7941,7 +7941,9 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       var host = document.createElement('div');
       host.className = 'p12-tame-host';
       d.insertAdjacentElement('afterend', host);
-      var tg = (spec.target && typeof spec.target === 'object') ? spec.target : spec;
+      var tg = (spec['目标'] && typeof spec['目标'] === 'object')
+        ? spec['目标']
+        : ((spec.target && typeof spec.target === 'object') ? spec.target : spec);
       var key = 'tame:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(tg['物种'] || tg.species || tg.name || '');
       try {
         var retT = window.P12WildView.mountTame(host, spec, {
