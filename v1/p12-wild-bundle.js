@@ -4,7 +4,7 @@
 ;
 if(window.__p12WildLoaded)return;
 ;
-window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽（紧凑流体比例 × 四档视口 0 溢出自适应） */\n.p12-wild-root {\n  --navy: #1b2340;\n  --navy-2: #253056;\n  --ceramic: #ffffff;\n  --ceramic-soft: rgba(255, 255, 255, 0.94);\n  --sun: #ff6b2b;\n  --sky: #0ea5e9;\n  --mint: #10b981;\n  --gold: #f59e0b;\n  --hot: #ff3b5c;\n  --mono: \"Bahnschrift\", \"DIN Alternate\", Consolas, monospace;\n  --sans: \"HarmonyOS Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));\n  --cut-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));\n\n  position: relative;\n  width: 100%;\n  max-width: 1080px;\n  height: clamp(470px, 66vh, 630px);\n  margin: 10px auto;\n  overflow: hidden;\n  border: 2.5px solid var(--navy);\n  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));\n  background: #dcecf8;\n  color: var(--navy);\n  font-family: var(--sans);\n  box-shadow: 0 14px 34px rgba(27, 35, 64, 0.16);\n  container-type: size;\n  user-select: none;\n  box-sizing: border-box;\n}\n.p12-wild-root *, .p12-wild-root *::before, .p12-wild-root *::after { box-sizing: border-box; }\n\n.p12-wild-bg {\n  position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px);\n  object-fit: cover; pointer-events: none;\n  transition: transform .42s cubic-bezier(.22,1,.36,1), filter .7s ease;\n}\n.p12-wild-root.drawer-open .p12-wild-bg { transform: translateX(-16px) scale(1.02); }\n.p12-wild-root.rainy .p12-wild-bg { filter: brightness(.9) saturate(1.12) hue-rotate(8deg); }\n\n.p12-wild-rain {\n  position: absolute; inset: -32px; pointer-events: none; opacity: 0; transition: opacity .5s;\n  background: repeating-linear-gradient(112deg, rgba(56,189,248,.22) 0 1.5px, transparent 1.5px 22px);\n  animation: p12WildRainFall 0.48s linear infinite;\n}\n@keyframes p12WildRainFall { from { transform: translate(0, -24px); } to { transform: translate(-12px, 24px); } }\n.p12-wild-root.rainy .p12-wild-rain { opacity: 1; }\n.p12-w-svg path, .p12-w-svg line { stroke-dasharray: 8 6; animation: p12RouteDash 1.9s linear infinite; }\n@keyframes p12RouteDash { to { stroke-dashoffset: -28; } }\n.p12-w-ap::before {\n  content: \"\"; position: absolute; inset: 3px; border-radius: 50%;\n  border: 1.5px dashed rgba(56,189,248,.72); pointer-events: none;\n  animation: p12CompassSpin 24s linear infinite;\n}\n@keyframes p12CompassSpin { to { transform: rotate(360deg); } }\n.p12-w-node.reachable .p12-w-orb {\n  border-color: #f2d594; background: #fff9eb;\n  box-shadow: 0 0 0 4px rgba(56,189,248,.38), 0 0 22px rgba(242,213,148,.65), 0 8px 18px rgba(7,19,41,.3);\n  animation: p12NodePulse 1.85s ease-in-out infinite;\n}\n@keyframes p12NodePulse {\n  0%, 100% { box-shadow: 0 0 0 3px rgba(56,189,248,.42), 0 0 18px rgba(242,213,148,.58), 0 8px 18px rgba(7,19,41,.28); }\n  50% { box-shadow: 0 0 0 8px rgba(56,189,248,.18), 0 0 30px rgba(242,213,148,.88), 0 8px 18px rgba(7,19,41,.28); }\n}\n\n/* 顶栏：紧凑贴边 */\n.p12-wild-top {\n  position: absolute; top: 0; left: 0; right: 0; z-index: 25;\n  padding: 8px 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;\n}\n.p12-w-grp { display: flex; align-items: center; gap: 6px; min-width: 0; }\n.p12-w-btn {\n  height: 34px; padding: 0 10px; background: var(--ceramic-soft);\n  border: 2px solid var(--navy); color: var(--navy); cursor: pointer;\n  font-weight: 900; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px;\n  clip-path: var(--cut-sm); white-space: nowrap; transition: .15s;\n}\n.p12-w-btn:hover { background: var(--navy); color: #fff; }\n.p12-w-btn.sun { background: var(--sun); color: #fff; }\n\n.p12-w-zone {\n  background: linear-gradient(180deg, rgba(10,26,54,.94), rgba(16,40,82,.90)); color: #fff; border: 1.5px solid rgba(125,211,252,.55);\n  border-bottom: 3px solid #f2d594; padding: 4px 16px; text-align: center;\n  clip-path: var(--cut-sm); min-width: 0; box-shadow: 0 6px 18px rgba(7,19,41,.26);\n}\n.p12-w-zone b { display: block; font-size: clamp(12.5px, 1.5cqw, 15px); font-weight: 900; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.p12-w-zone small { display: block; font: 800 9.5px/1 var(--mono); color: #7dd3fc; margin-top: 2px; }\n\n.p12-w-mut {\n  height: 36px; padding: 0 10px; background: #fff7ed; border: 2px solid var(--sun);\n  display: flex; flex-direction: column; justify-content: center; clip-path: var(--cut-sm);\n  cursor: pointer; max-width: 240px;\n}\n.p12-w-mut b { font-size: 11px; color: #c2410c; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.p12-w-mut span { font-size: 10px; color: #7c2d12; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n\n/* 右上角行动力仪表环（紧致流体尺寸） */\n.p12-w-ap {\n  position: absolute; top: 52px; right: 16px; z-index: 24;\n  width: clamp(66px, 8.2cqw, 84px); height: clamp(66px, 8.2cqw, 84px); border-radius: 50%;\n  background: radial-gradient(circle at 30% 25%, #fff, #e8f2fc);\n  border: 2.5px solid var(--navy);\n  box-shadow: 0 0 0 3px rgba(255,255,255,.78), 0 8px 18px rgba(27,35,64,.2);\n  display: flex; flex-direction: column; align-items: center; justify-content: center;\n  transition: right .34s cubic-bezier(.22,1,.36,1);\n}\n.p12-w-ap::before {\n  content: \"\"; position: absolute; inset: 3px; border-radius: 50%;\n  border: 1.5px dashed rgba(255,107,43,.55); pointer-events: none;\n}\n.p12-wild-root.drawer-open .p12-w-ap { right: min(410px, 48cqw); }\n.p12-w-ap .ap-l { font-size: 9px; color: #52607a; font-weight: 900; }\n.p12-w-ap .ap-n { font: 900 clamp(22px, 2.8cqw, 28px)/1 var(--mono); color: var(--navy); }\n.p12-w-ap .ap-n.low { color: var(--sun); }\n.p12-w-ap .ap-s { font-size: 8.5px; color: var(--sun); font-weight: 800; }\n\n.p12-w-toast {\n  position: absolute; top: 52px; left: 50%; transform: translateX(-50%); z-index: 22;\n  background: rgba(255,255,255,.95); color: var(--navy);\n  border: 1.5px solid var(--navy); border-left: 4px solid var(--sun);\n  padding: 4px 12px; font-size: 11.5px; font-weight: 800; clip-path: var(--cut-sm);\n  max-width: 68%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;\n  pointer-events: none; box-shadow: 0 4px 12px rgba(27,35,64,.12);\n}\n\n/* 中央紧凑正交路网（拉大地图有效占比，缩小多余留白！） */\n.p12-w-viewport {\n  position: absolute; top: 56px; bottom: 60px; left: 10px; right: 10px; z-index: 12;\n  display: grid; place-items: center;\n  transition: transform .34s cubic-bezier(.22,1,.36,1);\n}\n.p12-wild-root.drawer-open .p12-w-viewport { transform: translateX(-14cqw); }\n\n.p12-w-board { position: relative; width: 96%; height: 94%; }\n.p12-w-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }\n\n.p12-w-dot {\n  position: absolute; transform: translate(-50%, -50%);\n  width: clamp(18px, 2.2cqw, 24px); height: clamp(18px, 2.2cqw, 24px); border-radius: 50%;\n  background: #fff; border: 2.5px solid var(--navy);\n  display: grid; place-items: center; cursor: pointer; z-index: 14;\n  box-shadow: 0 3px 8px rgba(27,35,64,.22); transition: .18s;\n}\n.p12-w-dot::after { content: \"\"; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); }\n.p12-w-dot.reachable { border-color: var(--sun); box-shadow: 0 0 0 4px rgba(255,107,43,.28); transform: translate(-50%,-50%) scale(1.18); }\n.p12-w-dot.reachable::after { background: var(--sun); }\n.p12-w-dot.visited { border-color: var(--sky); background: #e0f2fe; }\n.p12-w-dot.visited::after { background: var(--sky); }\n\n/* 饱满流体圆形节点徽章（解决底图太大、图标太小的问题！） */\n.p12-w-node {\n  position: absolute; transform: translate(-50%, -50%);\n  display: flex; flex-direction: column; align-items: center;\n  cursor: pointer; z-index: 15; transition: left .4s ease, top .4s ease, transform .18s ease;\n}\n.p12-w-node:hover { transform: translate(-50%, -55%) scale(1.08); }\n.p12-w-node.locked { opacity: .8; filter: saturate(.65); }\n.p12-w-node.done .p12-w-orb { filter: saturate(.45) brightness(.92); }\n\n.p12-w-orb {\n  position: relative;\n  width: clamp(48px, 7.6cqw, 74px); height: clamp(48px, 7.6cqw, 74px);\n  border-radius: 50%; padding: 2.5px; background: #fff; border: 2.5px solid var(--navy);\n  display: grid; place-items: center; box-shadow: 0 6px 14px rgba(27,35,64,.24); transition: .2s;\n}\n.p12-w-node.type-boss .p12-w-orb { width: clamp(56px, 8.6cqw, 84px); height: clamp(56px, 8.6cqw, 84px); border-width: 3px; }\n.p12-w-orb img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }\n.p12-w-node.reachable .p12-w-orb {\n  border-color: var(--sun); background: #fff5ef;\n  box-shadow: 0 0 0 4px rgba(255,107,43,.32), 0 8px 18px rgba(255,107,43,.4);\n}\n.p12-w-node.selected .p12-w-orb { border-color: var(--sun); background: var(--sun); transform: scale(1.08); }\n\n.p12-w-chk {\n  position: absolute; bottom: -2px; right: -2px; width: 19px; height: 19px; border-radius: 50%;\n  background: var(--mint); color: #fff; font-size: 11px; font-weight: 900;\n  display: grid; place-items: center; border: 2px solid #fff;\n}\n.p12-w-clue {\n  position: absolute; top: -5px; right: -5px; background: var(--sky); color: #fff;\n  font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 9px; border: 1.5px solid #fff;\n}\n.p12-w-cap {\n  margin-top: 4px; font-size: clamp(10px, 1.15cqw, 11.5px); font-weight: 900;\n  background: rgba(27,35,64,.92); color: #fff; padding: 1.5px 7px; clip-path: var(--cut-sm);\n  white-space: nowrap;\n}\n.p12-w-node.selected .p12-w-cap { background: var(--sun); }\n\n.p12-w-pin {\n  position: absolute; transform: translate(-50%, -50%); z-index: 22; pointer-events: none;\n  transition: left .34s cubic-bezier(.22,1,.36,1), top .34s cubic-bezier(.22,1,.36,1);\n  display: flex; flex-direction: column; align-items: center;\n}\n.p12-w-pin span {\n  background: var(--sun); color: #fff; font: 900 9px/1 var(--mono); letter-spacing: .1em;\n  padding: 2px 6px; clip-path: var(--cut-sm); margin-bottom: 2px;\n}\n.p12-w-pin svg { width: 20px; height: 26px; filter: drop-shadow(0 2px 5px rgba(27,35,64,.55)); }\n\n/* 底部陶瓷统一栏 */\n.p12-wild-bot {\n  position: absolute; left: 0; right: 0; bottom: 0; height: 58px; z-index: 26;\n  background: rgba(255,255,255,.95); border-top: 2.5px solid var(--navy);\n  padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;\n}\n.p12-w-bsec { display: flex; align-items: center; gap: 8px; min-width: 0; }\n.p12-w-meta { display: flex; flex-direction: column; align-items: center; padding-right: 9px; border-right: 2px solid #dbe6f4; flex-shrink: 0; }\n.p12-w-meta b { font: 900 16px/1 var(--mono); color: var(--navy); }\n.p12-w-meta span { font-size: 9.5px; color: #52607a; font-weight: 800; margin-top: 2px; }\n\n.p12-w-loot { display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 48cqw; scrollbar-width: none; }\n.p12-w-loot::-webkit-scrollbar { display: none; }\n.p12-w-slot {\n  height: 34px; padding: 0 9px; background: #f4f8ff; border: 1.5px solid var(--navy);\n  color: var(--navy); display: inline-flex; align-items: center; gap: 4px;\n  font-size: 11px; font-weight: 900; cursor: pointer; clip-path: var(--cut-sm); white-space: nowrap; flex-shrink: 0;\n}\n.p12-w-slot.relic { background: #fffbeb; border-color: var(--gold); color: #92400e; }\n.p12-w-slot.craft { background: var(--sun); color: #fff; border-color: var(--navy); }\n\n.p12-w-squad { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }\n.p12-w-sq {\n  padding: 4px 8px; background: #f4f8ff; border: 1.5px solid #cbd8eb;\n  cursor: pointer; min-width: 78px; clip-path: var(--cut-sm); flex-shrink: 0;\n}\n.p12-w-sq.lead { border-color: var(--sun); background: #fff4ed; }\n.p12-w-sq .st { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; gap: 4px; }\n.p12-w-sq .sh { height: 3.5px; background: #dbe6f4; margin-top: 4px; }\n.p12-w-sq .sh i { display: block; height: 100%; background: var(--mint); transition: width .25s; }\n.p12-w-sq .sh i.low { background: var(--hot); }\n\n/* 右侧透明羽化渐变抽屉（桌面/平板） */\n.p12-w-drawer {\n  position: absolute; top: 0; right: 0; bottom: 58px; width: min(390px, 48cqw); min-width: 310px;\n  z-index: 30; pointer-events: none; color: var(--navy);\n  transform: translateX(100%); opacity: 0;\n  transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .22s ease;\n  background: linear-gradient(90deg, rgba(244,248,255,0) 0%, rgba(244,248,255,.92) 14%, rgba(255,255,255,.98) 28%, #ffffff 100%);\n  padding: 20px 20px 18px 54px; display: flex; flex-direction: column;\n}\n.p12-w-drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }\n.p12-w-drhd { display: flex; align-items: center; gap: 10px; }\n.p12-w-drico { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--navy); padding: 2px; background: #fff; flex-shrink: 0; }\n.p12-w-drk { font: 900 10px/1 var(--mono); letter-spacing: .14em; color: var(--sun); margin-bottom: 4px; }\n.p12-w-drt { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.2; }\n.p12-w-drx { margin-left: auto; width: 30px; height: 30px; background: #f1f5f9; border: 2px solid var(--navy); color: var(--navy); cursor: pointer; font-weight: 900; clip-path: var(--cut-sm); flex-shrink: 0; }\n.p12-w-drx:hover { background: var(--sun); border-color: var(--sun); color: #fff; }\n.p12-w-drln { height: 2.5px; margin: 12px 0; background: linear-gradient(90deg, var(--sun), var(--navy) 45%, transparent); }\n.p12-w-drbd { flex: 1; overflow-y: auto; padding-right: 2px; }\n.p12-w-drdesc { font-size: 12.5px; line-height: 1.65; color: #334155; font-weight: 600; margin: 0 0 14px; }\n\n.p12-w-btns { display: flex; flex-direction: column; gap: 8px; }\n.p12-w-act {\n  width: 100%; min-height: 44px; text-align: left; padding: 9px 12px; cursor: pointer;\n  background: #f4f8ff; border: 2px solid var(--navy); border-left: 5px solid var(--navy);\n  color: var(--navy); clip-path: var(--cut-sm); transition: .15s;\n}\n.p12-w-act:hover:not(:disabled) { background: #fff4ed; border-color: var(--sun); }\n.p12-w-act.pri { background: var(--sun); color: #fff; text-align: center; font-weight: 900; font-size: 13px; }\n.p12-w-act:disabled { opacity: .42; cursor: not-allowed; }\n.p12-w-act strong { display: block; font-size: 12.5px; font-weight: 900; }\n.p12-w-act span { display: block; font-size: 10.5px; color: #52607a; font-weight: 700; margin-top: 2px; }\n\n.p12-w-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }\n.p12-w-meter { background: #f4f8ff; border: 1.5px solid #cbd8eb; padding: 7px 9px; clip-path: var(--cut-sm); }\n.p12-w-mhd { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; margin-bottom: 4px; }\n.p12-w-mtr { height: 6px; background: #dbe6f4; }\n.p12-w-mtr i { display: block; height: 100%; transition: width .25s; }\n.p12-w-quote { background: #fffbeb; border-left: 4px solid var(--gold); padding: 8px 10px; font-size: 12px; font-weight: 700; line-height: 1.55; color: #78350f; margin-bottom: 10px; }\n.p12-w-json { background: var(--navy); color: #7dd3fc; padding: 10px; font-size: 10.5px; overflow: auto; max-height: 160px; user-select: text; clip-path: var(--cut-sm); }\n\n/* 手机竖屏 / 窄容器（≤600px）自动折紧凑布局 + 底部上滑抽屉，0 横向溢出！ */\n@container (max-width: 600px) {\n  .p12-wild-top { flex-wrap: wrap; padding: 6px 8px 0; }\n  .p12-w-mut { display: none; }\n  .p12-w-toast { top: 46px; font-size: 10.5px; max-width: 88%; }\n  .p12-w-ap { top: 48px; right: 8px; width: 58px; height: 58px; }\n  .p12-wild-root.drawer-open .p12-w-ap { right: 8px; }\n  .p12-wild-root.drawer-open .p12-w-viewport { transform: none; }\n  .p12-w-viewport { top: 50px; bottom: 56px; left: 4px; right: 4px; }\n  .p12-w-orb { width: 42px; height: 42px; }\n  .p12-w-node.type-boss .p12-w-orb { width: 48px; height: 48px; }\n  .p12-w-cap { font-size: 9.5px; padding: 1px 5px; }\n  .p12-wild-bot { height: 54px; padding: 0 8px; }\n  .p12-w-meta { display: none; }\n  .p12-w-loot { max-width: 52cqw; }\n  .p12-w-sq { min-width: 66px; padding: 3px 6px; }\n  .p12-w-drawer {\n    top: auto; left: 0; right: 0; bottom: 54px; width: 100%; min-width: 0; max-height: 68%;\n    transform: translateY(100%); padding: 16px 14px 14px;\n    background: linear-gradient(180deg, rgba(244,248,255,.94) 0%, #ffffff 18%);\n    border-top: 3px solid var(--sun);\n  }\n  .p12-w-drawer.open { transform: translateY(0); }\n}\n\n@media (max-width: 600px) {\n  .p12-wild-root { height: clamp(500px, 76vh, 640px); border-width: 2px; }\n}\n\n/* 独立 [安抚建立] 卡片自适应样式 */\n.p12-tame-host { container-type: inline-size; margin: 10px 0; }\n.p12-tame-card {\n  border: 1.5px solid rgba(14, 165, 233, .36);\n  border-radius: 14px;\n  padding: 14px 16px;\n  background: linear-gradient(155deg, rgba(248, 252, 255, .96), rgba(235, 246, 255, .94));\n  color: #162238;\n  box-shadow: 0 10px 26px rgba(15, 23, 42, .08);\n  display: grid; gap: 10px;\n}\n.p12-tame-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.p12-tame-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #0284c7; }\n.p12-tame-title { margin: 2px 0 0; font-size: clamp(14px, 2.8cqi, 17px); font-weight: 800; color: #0f172a; }\n.p12-tame-round { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(14,165,233,.12); color: #0369a1; white-space: nowrap; }\n.p12-tame-toast { padding: 6px 10px; border-radius: 8px; background: #0f172a; color: #f8fafc; font-size: 12px; font-weight: 700; }\n.p12-tame-logs { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #475569; }\n.p12-tame-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }\n.p12-tame-over { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }\n@container (max-width: 440px) {\n  .p12-tame-card { padding: 12px; }\n  .p12-tame-acts { grid-template-columns: 1fr; }\n}\n";
+window.P12_WILD_CSS="/* ==========================================================================\n   hook/wild/wild.css — S4-B 晴空星轨测绘野外沙盘 & 双轨安抚全息观测仪\n   1:1 对齐定稿预览工坊（深海星蓝毛玻璃 × 冰青 #7DEAFF × 香槟金 #F2D594 × 自转星轨罗盘 × 零溢出流体自适应）\n   ========================================================================== */\n.p12-wild-root {\n  --navy: #0d2042;\n  --navy-deep: #071329;\n  --navy-glass: rgba(10, 26, 54, 0.90);\n  --sky: #1769c2;\n  --cyan: #38bdf8;\n  --cyan-ice: #7deaff;\n  --mint: #10b981;\n  --gold: #d9b36c;\n  --gold-bright: #f2d594;\n  --coral: #fb7185;\n  --hot: #f43f5e;\n  --cta-grad: linear-gradient(100deg, #1769c2 0%, #0ea5e9 52%, #d9b36c 100%);\n  --mono: \"DIN Alternate\", \"Bahnschrift\", \"JetBrains Mono\", Consolas, monospace;\n  --sans: \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\n\n  position: relative;\n  width: 100%;\n  max-width: 1180px;\n  aspect-ratio: 16 / 9;\n  min-height: 500px;\n  max-height: 700px;\n  margin: 12px auto;\n  border-radius: 16px;\n  overflow: hidden;\n  border: 1.5px solid rgba(56, 189, 248, 0.48);\n  background: #dcecf8;\n  color: #f4f9ff;\n  font-family: var(--sans);\n  box-shadow: 0 20px 48px rgba(7, 19, 41, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.36);\n  container-type: size;\n  isolation: isolate;\n  user-select: none;\n  box-sizing: border-box;\n}\n.p12-wild-root *, .p12-wild-root *::before, .p12-wild-root *::after {\n  box-sizing: border-box;\n}\n\n/* 1. 实景测绘底图 + 细等高测绘网格 + 骤雨动画层 */\n.p12-wild-bg {\n  position: absolute;\n  inset: -6px;\n  width: calc(100% + 12px);\n  height: calc(100% + 12px);\n  object-fit: cover;\n  z-index: 0;\n  pointer-events: none;\n  transition: transform 0.42s var(--ease-out), filter 0.5s ease;\n}\n.p12-wild-root.drawer-open .p12-wild-bg {\n  transform: translateX(-14px) scale(1.02);\n}\n.p12-wild-root.rainy .p12-wild-bg {\n  filter: brightness(0.86) saturate(1.12) hue-rotate(6deg);\n}\n.p12-wild-grid {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  opacity: 0.16;\n  background-image:\n    linear-gradient(to right, #0d2042 1px, transparent 1px),\n    linear-gradient(to bottom, #0d2042 1px, transparent 1px);\n  background-size: 56px 56px;\n}\n.p12-wild-rain {\n  position: absolute;\n  inset: -40px;\n  z-index: 2;\n  pointer-events: none;\n  opacity: 0;\n  background: repeating-linear-gradient(112deg, rgba(56, 189, 248, 0.30) 0 1.5px, transparent 1.5px 24px);\n  transition: opacity 0.35s ease;\n  animation: p12WildRainFall 0.48s linear infinite;\n}\n@keyframes p12WildRainFall {\n  from { transform: translate(0, -28px); }\n  to { transform: translate(-12px, 28px); }\n}\n.p12-wild-root.rainy .p12-wild-rain {\n  opacity: 1;\n}\n\n/* 2. 顶部 S4-B 深海星蓝毛玻璃导航条 */\n.p12-wild-top {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  z-index: 25;\n  padding: 10px 16px 0;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  pointer-events: none;\n}\n.p12-wild-top > * {\n  pointer-events: auto;\n}\n.p12-w-grp {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.p12-w-btn {\n  min-height: 36px;\n  padding: 0 13px;\n  background: rgba(10, 26, 54, 0.88);\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  border: 1px solid rgba(125, 211, 252, 0.42);\n  color: #f4f9ff;\n  cursor: pointer;\n  font: 700 12px/1 var(--sans);\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);\n  white-space: nowrap;\n  box-shadow: 0 6px 16px rgba(4, 12, 28, 0.24);\n  transition: border-color 0.16s, background 0.16s, transform 0.14s;\n}\n.p12-w-btn:hover {\n  border-color: var(--gold-bright);\n  background: rgba(17, 43, 86, 0.96);\n  transform: translateY(-1px);\n}\n.p12-w-btn.sun {\n  background: linear-gradient(135deg, rgba(23, 105, 194, 0.94), rgba(14, 116, 178, 0.92));\n  border-color: var(--gold-bright);\n  color: #ffffff;\n}\n\n.p12-w-zone {\n  padding: 6px 24px 8px;\n  background: linear-gradient(180deg, rgba(10, 26, 54, 0.93), rgba(16, 40, 82, 0.89));\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  border: 1px solid rgba(125, 211, 252, 0.45);\n  border-bottom: 2.5px solid var(--cyan);\n  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%);\n  text-align: center;\n  min-width: 0;\n  box-shadow: 0 8px 22px rgba(7, 19, 41, 0.30);\n}\n.p12-w-zone b {\n  display: block;\n  font-size: clamp(13.5px, 1.55cqw, 17.5px);\n  font-weight: 900;\n  color: #ffffff;\n  letter-spacing: 0.06em;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-w-zone small {\n  display: block;\n  font: 700 10.5px/1.1 var(--mono);\n  color: var(--cyan-ice);\n  margin-top: 2px;\n  letter-spacing: 0.05em;\n}\n\n.p12-w-mut {\n  min-height: 36px;\n  padding: 3px 14px;\n  border-radius: 999px;\n  background: rgba(254, 243, 199, 0.94);\n  border: 1.5px solid #d97706;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  cursor: pointer;\n  max-width: 220px;\n  box-shadow: 0 6px 14px rgba(7, 19, 41, 0.16);\n  transition: transform 0.14s, border-color 0.16s;\n}\n.p12-w-mut:hover {\n  transform: translateY(-1px);\n}\n.p12-w-mut b {\n  font-size: 11px;\n  color: #78350f;\n  font-weight: 900;\n  line-height: 1.15;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-w-mut span {\n  font-size: 10px;\n  color: #92400e;\n  font-weight: 700;\n  line-height: 1.15;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-wild-root.rainy .p12-w-mut {\n  background: rgba(14, 116, 144, 0.93);\n  border-color: var(--cyan-ice);\n}\n.p12-wild-root.rainy .p12-w-mut b,\n.p12-wild-root.rainy .p12-w-mut span {\n  color: #f0f9ff;\n}\n\n/* 3. 右上角 SVG 自转星轨刻度行动力罗盘 */\n.p12-w-ap {\n  position: absolute;\n  top: 64px;\n  right: 18px;\n  z-index: 24;\n  width: clamp(78px, 8.6cqw, 102px);\n  height: clamp(78px, 8.6cqw, 102px);\n  display: grid;\n  place-items: center;\n  text-align: center;\n  pointer-events: none;\n  filter: drop-shadow(0 10px 22px rgba(7, 19, 41, 0.28));\n  transition: right 0.34s var(--ease-out);\n}\n.p12-wild-root.drawer-open .p12-w-ap {\n  right: min(370px, 34cqw);\n}\n.p12-w-ap svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.p12-w-ap .ap-bg {\n  fill: rgba(244, 249, 255, 0.92);\n  stroke: #38bdf8;\n  stroke-width: 2.2;\n}\n.p12-w-ap .ap-dash {\n  stroke: #0d2042;\n  stroke-opacity: 0.30;\n  transform-origin: 60px 60px;\n  animation: p12CompassSpin 26s linear infinite;\n}\n@keyframes p12CompassSpin {\n  to { transform: rotate(360deg); }\n}\n.p12-w-ap .ap-tick {\n  fill: #0d2042;\n  fill-opacity: 0.72;\n}\n.p12-w-ap .w-ap-inner {\n  position: relative;\n  z-index: 2;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.p12-w-ap .ap-l {\n  display: block;\n  font-size: 10px;\n  font-weight: 800;\n  color: #0d2042;\n  line-height: 1.1;\n}\n.p12-w-ap .ap-n {\n  display: block;\n  font: 900 clamp(24px, 2.7cqw, 32px)/1 var(--mono);\n  color: #071329;\n}\n.p12-w-ap .ap-n.low {\n  color: #e11d48;\n}\n.p12-w-ap .ap-s {\n  display: inline-block;\n  margin-top: 2px;\n  padding: 1px 6px;\n  border-radius: 99px;\n  background: rgba(10, 26, 54, 0.88);\n  color: var(--gold-bright);\n  font-size: 9.5px;\n  font-weight: 800;\n  white-space: nowrap;\n}\n\n/* 顶部状态提示胶囊 */\n.p12-w-toast {\n  position: absolute;\n  top: 58px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 22;\n  background: rgba(10, 26, 54, 0.86);\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  color: #eaf4ff;\n  border: 1px solid rgba(125, 211, 252, 0.42);\n  border-radius: 999px;\n  padding: 5px 15px;\n  font-size: 11.5px;\n  font-weight: 700;\n  max-width: 64%;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  pointer-events: none;\n  box-shadow: 0 8px 18px rgba(4, 12, 28, 0.28);\n}\n\n/* 4. 中央星轨测绘路网 + 呼吸脉冲圆节点 + 冰青 TAMER 全息信标 */\n.p12-w-viewport {\n  position: absolute;\n  top: 58px;\n  bottom: 58px;\n  left: 10px;\n  right: 10px;\n  z-index: 12;\n  display: grid;\n  place-items: center;\n  transition: transform 0.34s var(--ease-out);\n}\n.p12-wild-root.drawer-open .p12-w-viewport {\n  transform: translateX(-13cqw);\n}\n.p12-w-board {\n  position: relative;\n  width: 96%;\n  height: 94%;\n}\n.p12-w-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  overflow: visible;\n}\n.p12-w-svg path.w-route-flow {\n  animation: p12RouteDash 1.8s linear infinite;\n}\n@keyframes p12RouteDash {\n  to { stroke-dashoffset: -36; }\n}\n\n.p12-w-dot {\n  position: absolute;\n  transform: translate(-50%, -50%);\n  width: clamp(18px, 2.1cqw, 23px);\n  height: clamp(18px, 2.1cqw, 23px);\n  border-radius: 50%;\n  background: rgba(244, 249, 255, 0.94);\n  border: 2px solid #0d2042;\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  z-index: 14;\n  box-shadow: 0 4px 10px rgba(7, 19, 41, 0.28);\n  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;\n}\n.p12-w-dot::after {\n  content: \"\";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: #0d2042;\n}\n.p12-w-dot.reachable {\n  border-color: var(--gold-bright);\n  background: #ffffff;\n  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.36), 0 0 14px rgba(242, 213, 148, 0.72);\n  transform: translate(-50%, -50%) scale(1.18);\n}\n.p12-w-dot.reachable::after {\n  background: var(--sky);\n}\n.p12-w-dot.visited {\n  border-color: var(--cyan);\n  background: #e0f2fe;\n}\n.p12-w-dot.visited::after {\n  background: var(--sky);\n}\n\n.p12-w-node {\n  position: absolute;\n  transform: translate(-50%, -50%);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 4px;\n  cursor: pointer;\n  z-index: 15;\n  transition: left 0.4s ease, top 0.4s ease, transform 0.18s var(--ease-out);\n}\n.p12-w-node:hover {\n  transform: translate(-50%, -54%) scale(1.07);\n}\n.p12-w-node.locked {\n  opacity: 0.86;\n  filter: saturate(0.75);\n}\n.p12-w-node.done .p12-w-orb {\n  filter: saturate(0.58) brightness(0.95);\n}\n\n.p12-w-orb {\n  position: relative;\n  width: clamp(50px, 6.2cqw, 72px);\n  height: clamp(50px, 6.2cqw, 72px);\n  border-radius: 50%;\n  padding: 3px;\n  background: rgba(255, 255, 255, 0.94);\n  border: 2px solid rgba(56, 189, 248, 0.65);\n  display: grid;\n  place-items: center;\n  box-shadow: 0 8px 22px rgba(7, 19, 41, 0.34);\n  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;\n}\n.p12-w-node.type-boss .p12-w-orb {\n  width: clamp(60px, 7.2cqw, 82px);\n  height: clamp(60px, 7.2cqw, 82px);\n  border-color: var(--gold-bright);\n  border-width: 2.5px;\n}\n.p12-w-orb img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  border-radius: 50%;\n  display: block;\n}\n.p12-w-node.reachable .p12-w-orb,\n.p12-w-node.current .p12-w-orb {\n  border-color: var(--gold-bright);\n  background: #ffffff;\n  animation: p12NodePulse 1.8s ease-in-out infinite;\n}\n@keyframes p12NodePulse {\n  0%, 100% {\n    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.52), 0 0 22px rgba(242, 213, 148, 0.72), 0 8px 22px rgba(7, 19, 41, 0.40);\n  }\n  50% {\n    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.20), 0 0 32px rgba(242, 213, 148, 0.96), 0 8px 22px rgba(7, 19, 41, 0.40);\n  }\n}\n.p12-w-node.selected .p12-w-orb {\n  border-color: var(--cyan-ice);\n  box-shadow: 0 0 0 4px rgba(125, 234, 255, 0.48), 0 10px 26px rgba(7, 19, 41, 0.44);\n  transform: scale(1.08);\n}\n\n.p12-w-chk {\n  position: absolute;\n  bottom: -2px;\n  right: -2px;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: var(--mint);\n  color: #ffffff;\n  font-size: 11px;\n  font-weight: 900;\n  display: grid;\n  place-items: center;\n  border: 2px solid #ffffff;\n}\n.p12-w-clue {\n  position: absolute;\n  top: -4px;\n  right: -4px;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: var(--gold-bright);\n  color: #071329;\n  font-size: 11px;\n  font-weight: 900;\n  display: grid;\n  place-items: center;\n  border: 1.5px solid #ffffff;\n}\n.p12-w-cap {\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: rgba(9, 23, 48, 0.90);\n  border: 1px solid rgba(125, 211, 252, 0.38);\n  color: #ffffff;\n  font-size: clamp(10px, 1.1cqw, 11.5px);\n  font-weight: 800;\n  white-space: nowrap;\n  box-shadow: 0 4px 10px rgba(4, 12, 28, 0.28);\n}\n.p12-w-node.selected .p12-w-cap,\n.p12-w-node.current .p12-w-cap {\n  background: var(--sky);\n  border-color: var(--gold-bright);\n}\n\n.p12-w-pin {\n  position: absolute;\n  transform: translate(-50%, -88%);\n  z-index: 22;\n  pointer-events: none;\n  transition: left 0.36s var(--ease-out), top 0.36s var(--ease-out);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  animation: p12PinBob 1.6s ease-in-out infinite;\n}\n@keyframes p12PinBob {\n  0%, 100% { margin-top: 0; }\n  50% { margin-top: -5px; }\n}\n.p12-w-pin span {\n  display: block;\n  padding: 1px 6px;\n  border-radius: 4px;\n  background: rgba(9, 23, 48, 0.92);\n  border: 1px solid rgba(125, 234, 255, 0.45);\n  color: var(--gold-bright);\n  font: 900 10px/1.2 var(--mono);\n  letter-spacing: 0.08em;\n  margin-bottom: 2px;\n}\n.p12-w-pin svg {\n  width: 22px;\n  height: 18px;\n  filter: drop-shadow(0 3px 6px rgba(7, 19, 41, 0.55));\n}\n\n/* 5. 底部 S4-B 深海星蓝毛玻璃收获与先导小队栏 */\n.p12-wild-bot {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  min-height: 54px;\n  z-index: 26;\n  background: rgba(8, 22, 46, 0.90);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border-top: 1.5px solid rgba(56, 189, 248, 0.40);\n  padding: 7px 16px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  color: #f4f9ff;\n}\n.p12-w-bsec {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.p12-w-meta {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 4px;\n  padding-right: 10px;\n  border-right: 1px solid rgba(255, 255, 255, 0.22);\n  flex-shrink: 0;\n  white-space: nowrap;\n}\n.p12-w-meta span {\n  font-size: 12px;\n  color: rgba(203, 224, 255, 0.92);\n  font-weight: 800;\n}\n.p12-w-meta b {\n  font: 900 15px/1 var(--mono);\n  color: var(--gold-bright);\n}\n\n.p12-w-loot {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  overflow-x: auto;\n  max-width: 46cqw;\n  scrollbar-width: none;\n}\n.p12-w-loot::-webkit-scrollbar {\n  display: none;\n}\n.p12-w-slot {\n  min-height: 32px;\n  padding: 0 11px;\n  border-radius: 999px;\n  background: rgba(255, 255, 255, 0.10);\n  border: 1px solid rgba(125, 211, 252, 0.36);\n  color: #eaf4ff;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11.5px;\n  font-weight: 700;\n  cursor: pointer;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background 0.15s;\n}\n.p12-w-slot:hover {\n  border-color: var(--cyan-ice);\n  background: rgba(56, 189, 248, 0.20);\n}\n.p12-w-slot.relic {\n  background: rgba(242, 213, 148, 0.16);\n  border-color: var(--gold-bright);\n  color: var(--gold-bright);\n}\n.p12-w-slot.craft {\n  background: linear-gradient(100deg, #b47818, #f2d594);\n  color: #071329;\n  border-color: #ffffff;\n  font-weight: 900;\n}\n\n.p12-w-squad {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  overflow-x: auto;\n  scrollbar-width: none;\n}\n.p12-w-squad::-webkit-scrollbar {\n  display: none;\n}\n.p12-w-sq {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 4px 11px 4px 7px;\n  background: rgba(20, 44, 86, 0.84);\n  border: 1px solid rgba(125, 211, 252, 0.32);\n  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n  color: #ffffff;\n  cursor: pointer;\n  min-width: 84px;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background 0.15s;\n}\n.p12-w-sq.lead {\n  border-color: var(--gold-bright);\n  background: rgba(20, 56, 108, 0.95);\n}\n.p12-w-sq img.sq-ico {\n  width: 30px;\n  height: 30px;\n  border-radius: 6px;\n  object-fit: contain;\n  background: rgba(255, 255, 255, 0.12);\n  flex: none;\n}\n.p12-w-sq .sq-info {\n  min-width: 58px;\n  flex: 1;\n}\n.p12-w-sq .st {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  font-size: 11px;\n  font-weight: 800;\n  gap: 5px;\n  white-space: nowrap;\n}\n.p12-w-sq .st em {\n  font: 700 10px/1 var(--mono);\n  font-style: normal;\n  color: var(--cyan-ice);\n}\n.p12-w-sq.lead .st em {\n  color: var(--gold-bright);\n}\n.p12-w-sq .sh {\n  height: 4px;\n  background: rgba(255, 255, 255, 0.18);\n  border-radius: 99px;\n  overflow: hidden;\n  margin-top: 3px;\n}\n.p12-w-sq .sh i {\n  display: block;\n  height: 100%;\n  background: var(--mint);\n  border-radius: 99px;\n  transition: width 0.25s;\n}\n.p12-w-sq .sh i.low {\n  background: var(--hot);\n}\n\n/* 6. 右侧悬浮圆角深海星蓝毛玻璃详情抽屉（1:1 预览工坊 S4-B 样式） */\n.p12-w-drawer {\n  position: absolute;\n  top: 64px;\n  right: 16px;\n  bottom: 66px;\n  width: min(344px, 33cqw);\n  min-width: 278px;\n  z-index: 30;\n  pointer-events: none;\n  padding: 16px 18px;\n  border-radius: 16px;\n  background: linear-gradient(155deg, rgba(10, 26, 54, 0.93), rgba(17, 39, 76, 0.89));\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border: 1.5px solid rgba(242, 213, 148, 0.50);\n  box-shadow: 0 20px 46px rgba(4, 12, 28, 0.50);\n  color: #f4f9ff;\n  transform: translateX(calc(100% + 24px));\n  opacity: 0;\n  transition: transform 0.32s var(--ease-out), opacity 0.22s ease;\n  display: flex;\n  flex-direction: column;\n}\n.p12-w-drawer.open {\n  transform: translateX(0);\n  opacity: 1;\n  pointer-events: auto;\n}\n.p12-w-drhd {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n}\n.p12-w-drico {\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n  border: 2px solid rgba(242, 213, 148, 0.65);\n  background: #0d2042;\n  object-fit: cover;\n  flex-shrink: 0;\n}\n.p12-w-drtitles {\n  min-width: 0;\n  flex: 1;\n}\n.p12-w-drk {\n  font: 800 10.5px/1 var(--mono);\n  letter-spacing: 0.08em;\n  color: var(--cyan-ice);\n  margin-bottom: 4px;\n}\n.p12-w-drt {\n  margin: 0;\n  font-size: 16.5px;\n  font-weight: 900;\n  line-height: 1.25;\n  color: #ffffff;\n}\n.p12-w-drx {\n  margin-left: auto;\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid rgba(125, 211, 252, 0.35);\n  color: #eaf4ff;\n  cursor: pointer;\n  font-weight: 900;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background 0.15s;\n}\n.p12-w-drx:hover {\n  border-color: var(--gold-bright);\n  background: rgba(244, 63, 94, 0.30);\n  color: #ffffff;\n}\n.p12-w-drln {\n  height: 1px;\n  margin: 11px 0;\n  background: linear-gradient(90deg, rgba(242, 213, 148, 0.65), rgba(125, 234, 255, 0.35) 55%, transparent);\n}\n.p12-w-drbd {\n  flex: 1;\n  overflow-y: auto;\n  padding-right: 2px;\n}\n.p12-w-drdesc {\n  font-size: 12.5px;\n  line-height: 1.62;\n  color: rgba(226, 240, 255, 0.92);\n  font-weight: 500;\n  margin: 0 0 11px;\n}\n.p12-w-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 0 0 12px;\n}\n.p12-w-pill {\n  padding: 3px 10px;\n  border-radius: 999px;\n  background: rgba(255, 255, 255, 0.10);\n  border: 1px solid rgba(255, 255, 255, 0.24);\n  font-size: 11px;\n  font-weight: 700;\n  color: #eaf4ff;\n}\n\n.p12-w-btns {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.p12-w-act {\n  width: 100%;\n  min-height: 43px;\n  text-align: left;\n  padding: 8px 12px;\n  border-radius: 10px;\n  cursor: pointer;\n  background: rgba(20, 46, 90, 0.78);\n  border: 1px solid rgba(125, 211, 252, 0.36);\n  color: #f4f9ff;\n  font-family: var(--sans);\n  transition: border-color 0.15s, background 0.15s, transform 0.12s;\n}\n.p12-w-act:hover:not(:disabled) {\n  background: rgba(28, 64, 122, 0.92);\n  border-color: var(--cyan-ice);\n  transform: translateY(-1px);\n}\n.p12-w-act.pri {\n  background: var(--cta-grad);\n  border: 1.5px solid var(--gold-bright);\n  color: #ffffff;\n  text-align: center;\n  font-weight: 900;\n  font-size: 13px;\n  box-shadow: 0 8px 20px rgba(7, 19, 41, 0.36);\n}\n.p12-w-act:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n  transform: none;\n}\n.p12-w-act strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 800;\n  color: #ffffff;\n}\n.p12-w-act span {\n  display: block;\n  font-size: 11px;\n  color: rgba(196, 224, 255, 0.84);\n  font-weight: 600;\n  margin-top: 2px;\n}\n\n.p12-w-meters {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  margin-bottom: 10px;\n}\n.p12-w-meter {\n  background: rgba(8, 20, 44, 0.68);\n  border: 1px solid rgba(125, 211, 252, 0.30);\n  border-radius: 10px;\n  padding: 7px 9px;\n}\n.p12-w-mhd {\n  display: flex;\n  justify-content: space-between;\n  font-size: 11px;\n  font-weight: 800;\n  color: #eaf4ff;\n  margin-bottom: 5px;\n}\n.p12-w-mtr {\n  height: 6px;\n  border-radius: 99px;\n  background: rgba(255, 255, 255, 0.14);\n  overflow: hidden;\n}\n.p12-w-mtr i {\n  display: block;\n  height: 100%;\n  border-radius: 99px;\n  transition: width 0.25s;\n}\n.p12-w-quote {\n  padding: 8px 11px;\n  border-radius: 9px;\n  background: rgba(56, 189, 248, 0.14);\n  border: 1px solid rgba(125, 211, 252, 0.40);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 1.55;\n  color: #e0f7ff;\n  margin-bottom: 10px;\n}\n.p12-w-json {\n  background: rgba(5, 13, 30, 0.88);\n  border: 1px solid rgba(125, 211, 252, 0.32);\n  border-radius: 10px;\n  color: var(--cyan-ice);\n  padding: 10px;\n  font: 600 10.5px/1.45 var(--mono);\n  overflow: auto;\n  max-height: 150px;\n  user-select: text;\n}\n\n/* 7. 手机竖屏 / 窄容器（≤640px）自动折紧凑布局 + 底部上滑圆角毛玻璃抽屉，0 横向溢出 */\n@container (max-width: 640px) {\n  .p12-wild-top {\n    flex-wrap: wrap;\n    padding: 7px 8px 0;\n    justify-content: space-between;\n    gap: 5px;\n  }\n  .p12-w-zone {\n    order: -1;\n    width: 100%;\n    padding: 5px 14px 6px;\n  }\n  .p12-w-mut {\n    max-width: 155px;\n    min-height: 32px;\n    padding: 2px 10px;\n  }\n  .p12-w-btn {\n    min-height: 32px;\n    padding: 0 9px;\n    font-size: 11px;\n  }\n  .p12-w-toast {\n    top: 86px;\n    left: 10px;\n    right: 78px;\n    transform: none;\n    max-width: none;\n    font-size: 10.5px;\n    padding: 4px 10px;\n  }\n  .p12-w-ap {\n    top: 82px;\n    right: 8px;\n    width: 64px;\n    height: 64px;\n  }\n  .p12-w-ap .ap-n {\n    font-size: 20px;\n  }\n  .p12-w-ap .ap-s {\n    display: none;\n  }\n  .p12-wild-root.drawer-open .p12-w-ap {\n    right: 8px;\n  }\n  .p12-wild-root.drawer-open .p12-w-viewport {\n    transform: none;\n  }\n  .p12-w-viewport {\n    top: 116px;\n    bottom: 54px;\n    left: 4px;\n    right: 4px;\n  }\n  .p12-w-orb {\n    width: 42px;\n    height: 42px;\n  }\n  .p12-w-node.type-boss .p12-w-orb {\n    width: 48px;\n    height: 48px;\n  }\n  .p12-w-cap {\n    font-size: 9.5px;\n    padding: 1px 6px;\n  }\n  .p12-wild-bot {\n    min-height: 50px;\n    padding: 6px 8px;\n    gap: 6px;\n  }\n  .p12-w-meta {\n    display: none;\n  }\n  .p12-w-loot {\n    max-width: 48cqw;\n  }\n  .p12-w-sq {\n    min-width: 70px;\n    padding: 3px 8px 3px 6px;\n  }\n  .p12-w-sq img.sq-ico {\n    width: 22px;\n    height: 22px;\n  }\n  .p12-w-drawer {\n    top: auto;\n    left: 8px;\n    right: 8px;\n    bottom: 56px;\n    width: auto;\n    min-width: 0;\n    max-height: 66%;\n    transform: translateY(calc(100% + 20px));\n    padding: 14px;\n  }\n  .p12-w-drawer.open {\n    transform: translateY(0);\n  }\n}\n\n@media (max-width: 640px) {\n  .p12-wild-root {\n    aspect-ratio: auto;\n    height: clamp(530px, 78vh, 660px);\n    max-height: none;\n  }\n}\n\n/* ==========================================================================\n   8. 独立 [安抚建立] S4-B 双轨安抚全息观测仪（左深海全息舱 × 右冰瓷仪表台）\n   ========================================================================== */\n.p12-tame-host {\n  container-type: inline-size;\n  margin: 12px 0;\n}\n.p12-tame-shell {\n  max-width: 960px;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 0.92fr 1.08fr;\n  border-radius: 18px;\n  overflow: hidden;\n  border: 1.5px solid rgba(56, 189, 248, 0.45);\n  box-shadow: 0 18px 42px rgba(7, 19, 41, 0.16);\n  background: rgba(247, 251, 255, 0.96);\n  color: #0d2042;\n  font-family: \"HarmonyOS Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n}\n.p12-tame-holo {\n  position: relative;\n  min-height: 360px;\n  background: radial-gradient(ellipse 75% 65% at 50% 42%, #1c4480 0%, #0a1d3d 70%, #061229 100%);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 24px 18px;\n  color: #f4f9ff;\n  overflow: hidden;\n}\n.p12-tame-spr {\n  position: relative;\n  z-index: 3;\n  max-height: 205px;\n  max-width: 82%;\n  object-fit: contain;\n  filter: drop-shadow(0 0 22px rgba(125, 211, 252, 0.55));\n  animation: p12TameFloat 2.8s ease-in-out infinite;\n}\n@keyframes p12TameFloat {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-8px); }\n}\n.p12-tame-orbit {\n  position: relative;\n  z-index: 2;\n  width: min(210px, 78%);\n  height: 32px;\n  margin-top: -10px;\n  border-radius: 50%;\n  border: 1.5px solid rgba(125, 211, 252, 0.68);\n  box-shadow: 0 0 26px rgba(56, 189, 248, 0.46);\n}\n.p12-tame-sp {\n  margin-top: 16px;\n  font-size: 19px;\n  font-weight: 900;\n  letter-spacing: 0.04em;\n  color: #ffffff;\n}\n.p12-tame-sub {\n  margin-top: 5px;\n  font-size: 12px;\n  color: #bae6fd;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.p12-tame-sub img.tame-type-ico {\n  width: 17px;\n  height: 17px;\n  object-fit: contain;\n}\n\n.p12-tame-panel {\n  padding: 20px 22px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  background: linear-gradient(155deg, rgba(248, 252, 255, 0.98), rgba(236, 246, 255, 0.95));\n}\n.p12-tame-hd {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.p12-tame-kicker {\n  display: block;\n  font-size: 10.5px;\n  font-weight: 800;\n  letter-spacing: 0.08em;\n  color: #0284c7;\n}\n.p12-tame-title {\n  margin: 2px 0 0;\n  font-size: clamp(16px, 2.6cqi, 19px);\n  font-weight: 900;\n  color: #0d2042;\n}\n.p12-tame-round {\n  padding: 3px 10px;\n  border-radius: 999px;\n  font-size: 11.5px;\n  font-weight: 800;\n  background: rgba(23, 105, 194, 0.12);\n  color: #1769c2;\n  border: 1px solid rgba(23, 105, 194, 0.30);\n  white-space: nowrap;\n}\n.p12-tame-toast {\n  padding: 7px 11px;\n  border-radius: 9px;\n  background: #0d2042;\n  color: #f4f9ff;\n  font-size: 12px;\n  font-weight: 700;\n}\n.p12-tame-meter {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n.p12-tame-mhd {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12.5px;\n  font-weight: 800;\n}\n.p12-tame-mhd .tm-trust {\n  color: #059669;\n}\n.p12-tame-mhd .tm-alert {\n  color: #d97706;\n}\n.p12-tame-mhd .tm-num {\n  font-family: \"DIN Alternate\", \"Bahnschrift\", Consolas, monospace;\n  color: #0d2042;\n}\n.p12-tame-track {\n  height: 10px;\n  border-radius: 99px;\n  background: #e6f0fb;\n  border: 1px solid rgba(23, 105, 194, 0.18);\n  overflow: hidden;\n}\n.p12-tame-track i {\n  display: block;\n  height: 100%;\n  border-radius: 99px;\n  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.p12-tame-quote {\n  padding: 10px 13px;\n  border-radius: 10px;\n  background: #eef6ff;\n  border: 1px solid rgba(56, 145, 218, 0.26);\n  font-size: 12.5px;\n  color: #1e3a5f;\n  line-height: 1.6;\n  font-weight: 600;\n}\n.p12-tame-logs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px 11px;\n  font-size: 11.5px;\n  color: #475d7a;\n}\n.p12-tame-btns {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n}\n.p12-tame-act {\n  min-height: 44px;\n  padding: 7px 11px;\n  border-radius: 10px;\n  border: 1px solid rgba(23, 105, 194, 0.28);\n  background: #ffffff;\n  color: #0d2042;\n  text-align: left;\n  cursor: pointer;\n  transition: border-color 0.15s, background 0.15s, transform 0.12s;\n}\n.p12-tame-act:hover:not(:disabled) {\n  border-color: #0ea5e9;\n  background: #f0f9ff;\n  transform: translateY(-1px);\n}\n.p12-tame-act:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.p12-tame-act strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 800;\n}\n.p12-tame-act small {\n  display: block;\n  font-size: 10.5px;\n  color: #526884;\n  margin-top: 1px;\n}\n.p12-tame-act.span2 {\n  grid-column: 1 / -1;\n  text-align: center;\n  background: linear-gradient(100deg, #1769c2 0%, #0ea5e9 52%, #d9b36c 100%);\n  border: 1.5px solid #f2d594;\n  color: #ffffff;\n  font-size: 13px;\n  font-weight: 900;\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.24);\n}\n.p12-tame-over {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n@container (max-width: 640px) {\n  .p12-tame-shell {\n    grid-template-columns: 1fr;\n  }\n  .p12-tame-holo {\n    min-height: 230px;\n    padding: 18px 14px;\n  }\n  .p12-tame-spr {\n    max-height: 145px;\n  }\n  .p12-tame-panel {\n    padding: 16px;\n  }\n  .p12-tame-btns {\n    grid-template-columns: 1fr;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-wild-root *, .p12-tame-shell * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n";
 ;
 // hook/wild/engine.js — WT-v7 野外微肉鸽（随机正交路网 × 4玩法词条）与双轨安抚结契纯函数引擎
 (function (root) {
@@ -788,9 +788,54 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-// hook/wild/view.js — WT-v7 晴空测绘沙盘微肉鸽与双轨安抚交互视图（支持四档流体缩放与 UI-1 真对战台联动）
+// hook/wild/view.js — S4-B 晴空星轨测绘野外沙盘与双轨安抚全息观测仪（流体自适应 × 零破图容灾 × S4-B 真对战台联动）
 (function (root) {
   'use strict';
+
+  var DEFAULT_CDN_BASE = 'https://fastly.jsdelivr.net/gh/qq1049323397/world-tamer-assets@main/v1';
+
+  // S4-B 深海星蓝迷雾雷达内联 SVG（彻底消除云端无 unknown.png 导致的破图，并作为所有节点图标 onerror 兜底）
+  var UNKNOWN_SVG_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+      '<defs>' +
+        '<radialGradient id="g" cx="50%" cy="38%" r="62%">' +
+          '<stop offset="0%" stop-color="#1E4B8F"/>' +
+          '<stop offset="68%" stop-color="#0D2042"/>' +
+          '<stop offset="100%" stop-color="#071329"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<circle cx="48" cy="48" r="46" fill="url(#g)" stroke="#7DEAFF" stroke-width="2.5"/>' +
+      '<circle cx="48" cy="48" r="35" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="6 5"/>' +
+      '<ellipse cx="48" cy="48" rx="40" ry="15" transform="rotate(-24 48 48)" fill="none" stroke="#F2D594" stroke-opacity="0.65" stroke-width="1.4"/>' +
+      '<text x="48" y="59" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="900" font-size="33" fill="#F2D594">?</text>' +
+    '</svg>'
+  );
+
+  // 双轨安抚观测舱在未命中图鉴透明立绘时的星轨异兽全息投影 SVG
+  var HOLO_BEAST_FALLBACK_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+      '<defs>' +
+        '<radialGradient id="hb" cx="50%" cy="45%" r="52%">' +
+          '<stop offset="0%" stop-color="#7DEAFF" stop-opacity="0.92"/>' +
+          '<stop offset="55%" stop-color="#38BDF8" stop-opacity="0.36"/>' +
+          '<stop offset="100%" stop-color="#0A1D3D" stop-opacity="0"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<circle cx="100" cy="96" r="76" fill="url(#hb)"/>' +
+      '<circle cx="100" cy="96" r="56" fill="none" stroke="#7DEAFF" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="8 6"/>' +
+      '<path d="M100 44 L114 80 L152 84 L122 108 L131 145 L100 124 L69 145 L78 108 L48 84 L86 80 Z" fill="#F2D594" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>' +
+    '</svg>'
+  );
+
+  var VALID_WILD_ICONS = { battle: 1, boss: 1, camp: 1, event: 1, gather: 1, merchant: 1, tame: 1 };
+
+  var ICON_KEY = {
+    '一般': 'type-normal', '草': 'type-grass', '火': 'type-fire', '水': 'type-water', '电': 'type-electric',
+    '冰': 'type-ice', '格斗': 'type-fighting', '毒': 'type-poison', '地面': 'type-ground', '飞行': 'type-flying',
+    '超能力': 'type-psychic', '虫': 'type-bug', '岩石': 'type-rock', '幽灵': 'type-ghost', '龙': 'type-dragon',
+    '恶': 'type-dark', '钢': 'type-steel', '妖精': 'type-fairy', '机械': 'type-machine', '侵蚀': 'type-erosion',
+    '噬血': 'type-blood'
+  };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -799,18 +844,52 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
   }
 
   function ensureStyle() {
-    if (document.getElementById('p12-wild-style')) return;
+    var existing = document.getElementById('p12-wild-style');
     var css = root.P12_WILD_CSS || '';
     if (!css) return;
+    if (existing) {
+      if (existing.textContent !== css) existing.textContent = css;
+      return;
+    }
     var st = document.createElement('style');
     st.id = 'p12-wild-style';
     st.textContent = css;
     document.head.appendChild(st);
   }
 
+  function resolveCloudBase() {
+    return String(root.__P12_CLOUD_BASE__ || root.__P12_CLOUD_FALLBACK_BASE__ || DEFAULT_CDN_BASE).replace(/\/$/, '');
+  }
+
   function assetUrl(rel, base) {
-    var b = base || root.__P12_WILD_ASSETS__ || (root.__P12_CLOUD_BASE__ ? root.__P12_CLOUD_BASE__ + '/assets-wild' : './assets-wild');
-    return b.replace(/\/$/, '') + '/' + rel;
+    var b = base || root.__P12_WILD_ASSETS__ || (resolveCloudBase() + '/assets-wild');
+    return String(b).replace(/\/$/, '') + '/' + rel;
+  }
+
+  function lookupSpriteUrl(speciesOrNick) {
+    var name = String(speciesOrNick || '').trim();
+    if (!name) return '';
+    try {
+      var hk = root.__p12hook;
+      if (hk && hk.sprites && typeof hk.sprites.get === 'function') {
+        var hit = hk.sprites.get(name);
+        if (typeof hit === 'string' && hit) return hit;
+        if (hit && typeof hit === 'object' && (hit.full || hit.url || hit.head)) return String(hit.full || hit.url || hit.head);
+      }
+      var ca = root.P12CreatureArt;
+      if (ca && typeof ca.resolve === 'function') {
+        var res = ca.resolve(name);
+        if (res && res.url) return String(res.url);
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function typeIconUrl(t) {
+    var clean = String(t || '').trim().replace(/属性$/, '');
+    var icons = root.P12_UI_ICONS || {};
+    var k = ICON_KEY[clean];
+    return (k && icons[k]) ? String(icons[k]) : '';
   }
 
   function mountWild(hostEl, spec, opts) {
@@ -818,7 +897,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     opts = opts || {};
     var E = root.P12WildEngine;
     if (!E) {
-      hostEl.innerHTML = '<div style="padding:14px;border:2px solid #1b2340;background:#fff;">野外引擎未就绪</div>';
+      hostEl.innerHTML = '<div style="padding:14px;border-radius:12px;border:1.5px solid rgba(56,189,248,.45);background:#0a1a36;color:#f4f9ff;">野外引擎未就绪</div>';
       return null;
     }
 
@@ -840,8 +919,14 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     }
 
     var assetsBase = opts.assetsBase || null;
+    var terrainMap = root.P12_TERRAIN_ASSETS || {};
+    var terrainFallback = terrainMap[run.terrain] || terrainMap.grass || terrainMap.lake || '';
     var bgSrc = assetUrl('map-bg.jpg', assetsBase);
-    var iconSrc = function (k) { return assetUrl((k || 'unknown') + '.png', assetsBase); };
+    var iconSrc = function (k) {
+      var key = String(k || '').trim();
+      if (!key || key === 'unknown' || !VALID_WILD_ICONS[key]) return UNKNOWN_SVG_URI;
+      return assetUrl(key + '.png', assetsBase);
+    };
 
     var selId = null;
     var activeTame = null;
@@ -849,40 +934,48 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
 
     hostEl.innerHTML =
       '<div class="p12-wild-root">' +
-        '<img class="p12-wild-bg" src="' + esc(bgSrc) + '" alt="map" />' +
-        '<div class="p12-wild-rain"></div>' +
+        '<img class="p12-wild-bg" src="' + esc(bgSrc) + '" alt="野外测绘地形" />' +
+        '<div class="p12-wild-grid" aria-hidden="true"></div>' +
+        '<div class="p12-wild-rain" aria-hidden="true"></div>' +
         '<div class="p12-wild-top">' +
           '<div class="p12-w-grp">' +
             '<button type="button" class="p12-w-btn" data-w-exit>⎋ 撤离结算</button>' +
             (opts.allowReroll ? '<button type="button" class="p12-w-btn sun" data-w-reroll>🎲 换新局</button>' : '') +
           '</div>' +
+          '<div class="p12-w-zone"><b data-w-zname></b><small data-w-zsub></small></div>' +
           '<div class="p12-w-grp">' +
-            '<div class="p12-w-zone"><b data-w-zname></b><small data-w-zsub></small></div>' +
             '<div class="p12-w-mut" data-w-mut><b data-w-mt></b><span data-w-ms></span></div>' +
+            '<button type="button" class="p12-w-btn" data-w-craft>🧪 调配</button>' +
           '</div>' +
-          '<div class="p12-w-grp"><button type="button" class="p12-w-btn" data-w-craft>🧪 调配</button></div>' +
         '</div>' +
-        '<div class="p12-w-ap"><span class="ap-l">行动力</span><span class="ap-n" data-w-ap>6</span><span class="ap-s">折返0耗</span></div>' +
+        '<div class="p12-w-ap" aria-label="行动力星轨罗盘">' +
+          '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+            '<circle class="ap-bg" cx="60" cy="60" r="52"/>' +
+            '<circle class="ap-dash" cx="60" cy="60" r="44" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>' +
+            '<ellipse cx="60" cy="60" rx="56" ry="20" transform="rotate(-26 60 60)" fill="none" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.3"/>' +
+            '<path class="ap-tick" d="M60 2 L63 14 L57 14 Z M60 118 L63 106 L57 106 Z M2 60 L14 57 L14 63 Z M118 60 L106 57 L106 63 Z"/>' +
+          '</svg>' +
+          '<div class="w-ap-inner"><span class="ap-l">行动力</span><strong class="ap-n" data-w-ap>6</strong><span class="ap-s">折返0耗</span></div>' +
+        '</div>' +
         '<div class="p12-w-toast" data-w-toast>点击相连发光节点自由探索 · 靠近自动显形</div>' +
         '<div class="p12-w-viewport" data-w-vp>' +
           '<div class="p12-w-board" data-w-board>' +
             '<svg class="p12-w-svg" data-w-svg viewBox="0 0 1000 500" preserveAspectRatio="none"></svg>' +
             '<div data-w-nodes></div>' +
             '<div class="p12-w-pin" data-w-pin><span>TAMER</span>' +
-              '<svg viewBox="0 0 24 34"><circle cx="12" cy="7" r="4.4" fill="#ff6b2b" stroke="#1b2340" stroke-width="2"/>' +
-              '<path d="M7 13h10l2 9h-3l-1-6v15h-2.5v-8h-1v8H9V16l-1 6H5l2-9z" fill="#fff" stroke="#1b2340" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+              '<svg viewBox="0 0 24 20" aria-hidden="true"><polygon points="12,19 2,2 22,2" fill="#7DEAFF" stroke="#0D2042" stroke-width="2"/></svg>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<div class="p12-wild-bot">' +
-          '<div class="p12-w-bsec"><div class="p12-w-meta"><b data-w-bcnt>0</b><span>收获</span></div><div class="p12-w-loot" data-w-loot></div></div>' +
+          '<div class="p12-w-bsec"><div class="p12-w-meta"><span>收获</span><b data-w-bcnt>0</b></div><div class="p12-w-loot" data-w-loot></div></div>' +
           '<div class="p12-w-bsec"><div class="p12-w-squad" data-w-squad></div></div>' +
         '</div>' +
         '<aside class="p12-w-drawer" data-w-dr>' +
           '<div class="p12-w-drhd">' +
             '<img class="p12-w-drico" data-w-drico src="' + esc(iconSrc('gather')) + '" alt="" />' +
-            '<div><div class="p12-w-drk" data-w-drk></div><h3 class="p12-w-drt" data-w-drt></h3></div>' +
-            '<button type="button" class="p12-w-drx" data-w-drx>✕</button>' +
+            '<div class="p12-w-drtitles"><div class="p12-w-drk" data-w-drk></div><h3 class="p12-w-drt" data-w-drt></h3></div>' +
+            '<button type="button" class="p12-w-drx" data-w-drx aria-label="关闭详情">✕</button>' +
           '</div>' +
           '<div class="p12-w-drln"></div>' +
           '<div class="p12-w-drbd" data-w-drbd></div>' +
@@ -891,6 +984,32 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
 
     var box = hostEl.querySelector('.p12-wild-root');
     var q = function (s) { return box.querySelector(s); };
+
+    // 背景与抽屉图标加载失败时无缝回退，彻底杜绝破图白板
+    var bgImg = q('.p12-wild-bg');
+    if (bgImg && terrainFallback) {
+      bgImg.addEventListener('error', function onBgErr() {
+        bgImg.removeEventListener('error', onBgErr);
+        bgImg.src = terrainFallback;
+      });
+    }
+    var drIco = q('[data-w-drico]');
+    if (drIco) {
+      drIco.addEventListener('error', function () {
+        if (drIco.src !== UNKNOWN_SVG_URI) drIco.src = UNKNOWN_SVG_URI;
+      });
+    }
+
+    function bindNodeImgFallbacks() {
+      var imgs = box.querySelectorAll('[data-w-nodes] img');
+      for (var i = 0; i < imgs.length; i++) {
+        (function (img) {
+          img.addEventListener('error', function () {
+            if (img.src !== UNKNOWN_SVG_URI) img.src = UNKNOWN_SVG_URI;
+          });
+        })(imgs[i]);
+      }
+    }
 
     function setToast(m) { q('[data-w-toast]').textContent = m; }
 
@@ -914,10 +1033,10 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     function renderHud() {
       box.classList.toggle('rainy', !!run.rainy);
       q('[data-w-zname]').textContent = run.zone;
-      q('[data-w-zsub]').textContent = 'TAMER·LINK // ' + run.terrain.toUpperCase() + ' · ' + run.slot;
+      q('[data-w-zsub]').textContent = String(run.terrain || 'FIELD').toUpperCase() + ' · ' + (run.slot || '观测区');
       q('[data-w-mt]').textContent = run.mutator.icon + ' ' + run.mutator.name;
       if (run.mutator.id === 'track') q('[data-w-ms]').textContent = run.bossTracked ? '✓ 已锁定霸主' : ('脚印 ' + run.clues + '/2');
-      else if (run.mutator.id === 'rain') q('[data-w-ms]').textContent = run.rainy ? '🌧️ 骤雨：采集×2' : '☀️ 晴朗';
+      else if (run.mutator.id === 'rain') q('[data-w-ms]').textContent = run.rainy ? '骤雨 · 采集×2' : '晴朗观测';
       else if (run.mutator.id === 'greed') q('[data-w-ms]').textContent = '背包 ' + E.bagTotal(run) + '/7';
       else q('[data-w-ms]').textContent = run.mutator.short;
 
@@ -935,11 +1054,22 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       q('[data-w-bcnt]').textContent = E.bagTotal(run);
 
       q('[data-w-squad]').innerHTML = run.team.map(function (m) {
-        return '<div class="p12-w-sq ' + (m.id === run.leadId ? 'lead' : '') + '" data-w-lead="' + esc(m.id) + '">' +
-          '<div class="st"><span>' + esc(m.nick) + '</span><span style="color:var(--sun);font-size:10px">' + (m.id === run.leadId ? '先导' : m.hp + '%') + '</span></div>' +
-          '<div class="sh"><i class="' + (m.hp < 45 ? 'low' : '') + '" style="width:' + m.hp + '%"></i></div>' +
+        var isLead = m.id === run.leadId;
+        var spr = lookupSpriteUrl(m.species || m.nick);
+        return '<div class="p12-w-sq ' + (isLead ? 'lead' : '') + '" data-w-lead="' + esc(m.id) + '">' +
+          (spr ? '<img class="sq-ico" src="' + esc(spr) + '" alt="' + esc(m.nick) + '" />' : '') +
+          '<div class="sq-info">' +
+            '<div class="st"><span>' + esc((isLead ? '先导 · ' : '') + m.nick) + '</span><em>' + m.hp + '%</em></div>' +
+            '<div class="sh"><i class="' + (m.hp < 45 ? 'low' : '') + '" style="width:' + m.hp + '%"></i></div>' +
+          '</div>' +
         '</div>';
       }).join('');
+      var sqImgs = box.querySelectorAll('.p12-w-sq img.sq-ico');
+      for (var i = 0; i < sqImgs.length; i++) {
+        (function (im) {
+          im.addEventListener('error', function () { im.style.display = 'none'; });
+        })(sqImgs[i]);
+      }
       persist();
     }
 
@@ -950,12 +1080,17 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
         var a = E.byId(run, e[0]), b = E.byId(run, e[1]);
         if (!a || !b) return;
         var x1 = E.COL_X[a.c], y1 = E.ROW_Y[a.r], x2 = E.COL_X[b.c], y2 = E.ROW_Y[b.r];
+        var mx = (x1 + x2) / 2;
+        var my = (y1 + y2) / 2 - (Math.abs(x1 - x2) > 10 ? 16 : 0);
+        var mxOff = Math.abs(y1 - y2) > 10 && Math.abs(x1 - x2) <= 10 ? mx + 14 : mx;
         var lit = run.visited.indexOf(e[0]) >= 0 && run.visited.indexOf(e[1]) >= 0;
         var near = e[0] === run.curId || e[1] === run.curId;
-        svg += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(27,35,64,0.82)" stroke-width="' + (near || lit ? 8 : 5.5) + '" stroke-linecap="round" />';
-        var col = lit ? '#0ea5e9' : (near ? '#ff6b2b' : '#ffffff');
-        var dash = (lit || near) ? '' : 'stroke-dasharray="9,6"';
-        svg += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (near || lit ? 3.5 : 2.4) + '" ' + dash + ' stroke-linecap="round" />';
+        var dAttr = 'M' + x1 + ',' + y1 + ' Q' + mxOff + ',' + my + ' ' + x2 + ',' + y2;
+        svg += '<path d="' + dAttr + '" fill="none" stroke="rgba(10,24,52,0.62)" stroke-width="' + (near || lit ? 8 : 5) + '" stroke-linecap="round" />';
+        var col = lit ? '#F2D594' : (near ? '#7DEAFF' : 'rgba(255,255,255,0.82)');
+        var cls = near ? ' class="w-route-flow"' : '';
+        var dash = lit ? '' : 'stroke-dasharray="10 8"';
+        svg += '<path' + cls + ' d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (near || lit ? 3.5 : 2.2) + '" ' + dash + ' stroke-linecap="round" />';
       });
       q('[data-w-svg]').innerHTML = svg;
 
@@ -967,27 +1102,29 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
         var isVis = run.visited.indexOf(n.id) >= 0;
         var isDone = run.cleared.indexOf(n.id) >= 0;
         var isSel = selId === n.id;
+        var isCur = run.curId === n.id;
 
         if (n.kind === 'dot') {
           html += '<div class="p12-w-dot ' + (isReach ? 'reachable ' : '') + (isVis ? 'visited' : '') + '" style="left:' + left + ';top:' + top + '" data-w-nid="' + esc(n.id) + '"></div>';
         } else {
           var ik = n.revealed ? n.type : 'unknown';
           var cap = n.revealed ? n.label : '未探明';
-          var cls = 'p12-w-node type-' + esc(n.type) + (isReach ? ' reachable' : (!isVis ? ' locked' : '')) + (isDone ? ' done' : '') + (isSel ? ' selected' : '');
+          var cls = 'p12-w-node type-' + esc(n.type) + (isReach ? ' reachable' : (!isVis ? ' locked' : '')) + (isCur ? ' current' : '') + (isDone ? ' done' : '') + (isSel ? ' selected' : '');
           html += '<div class="' + cls + '" style="left:' + left + ';top:' + top + '" data-w-nid="' + esc(n.id) + '">' +
             '<div class="p12-w-orb"><img src="' + esc(iconSrc(ik)) + '" alt="' + esc(cap) + '" />' +
-              (n.clue && !isDone ? '<span class="p12-w-clue">🐾</span>' : '') +
+              (n.clue && !isDone ? '<span class="p12-w-clue">!</span>' : '') +
               (isDone ? '<span class="p12-w-chk">✓</span>' : '') +
             '</div><div class="p12-w-cap">' + esc(cap) + '</div></div>';
         }
       });
       q('[data-w-nodes]').innerHTML = html;
+      bindNodeImgFallbacks();
 
       var cur = E.byId(run, run.curId);
       if (cur) {
         var pin = q('[data-w-pin]');
         pin.style.left = (E.COL_X[cur.c] / 1000 * 100).toFixed(2) + '%';
-        pin.style.top = ((E.ROW_Y[cur.r] - (cur.kind === 'icon' ? 42 : 24)) / 500 * 100).toFixed(2) + '%';
+        pin.style.top = ((E.ROW_Y[cur.r] - (cur.kind === 'icon' ? 44 : 24)) / 500 * 100).toFixed(2) + '%';
       }
     }
 
@@ -1006,24 +1143,30 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       var isDone = run.cleared.indexOf(n.id) >= 0;
       var cost = isVis ? 0 : 1;
       if (!n.revealed) {
-        openDrawer('unknown', 'SIGNAL // UNCHARTED', '未探明区域',
-          '<p class="p12-w-drdesc">前方被地形雾气遮蔽，走到相邻路径时会自动显形。</p>' +
+        openDrawer('unknown', 'SIGNAL // UNCHARTED', '雾海未探明区',
+          '<p class="p12-w-drdesc">前方被地形水雾遮蔽，推进至相邻航线节点时将自动显形。</p>' +
+          '<div class="p12-w-pills"><span class="p12-w-pill">消耗 ' + cost + ' AP</span><span class="p12-w-pill">随机生态信号</span></div>' +
           '<div class="p12-w-btns">' +
             (isReach
-              ? '<button type="button" class="p12-w-act pri" ' + (run.ap >= cost ? '' : 'disabled') + ' data-w-go="' + esc(n.id) + '">消耗 ' + cost + ' 行动力踏入探明</button>'
-              : '<button type="button" class="p12-w-act" disabled><strong>尚未抵达相邻路径</strong><span>请先沿导航轨推进</span></button>') +
+              ? '<button type="button" class="p12-w-act pri" ' + (run.ap >= cost ? '' : 'disabled') + ' data-w-go="' + esc(n.id) + '">✦ 消耗 ' + cost + ' 行动力踏入探明</button>'
+              : '<button type="button" class="p12-w-act" disabled><strong>尚未抵达相邻路径</strong><span>请先沿发光航迹推进</span></button>') +
           '</div>');
         return;
       }
+      var pills = '<div class="p12-w-pills">' +
+        (n.mon && n.mon.stage ? '<span class="p12-w-pill">' + esc(n.mon.stage) + '</span>' : '') +
+        '<span class="p12-w-pill">' + (isDone ? '已完成 · 折返 0 AP' : ('消耗 ' + cost + ' AP')) + '</span>' +
+      '</div>';
       openDrawer(n.type, 'NODE // ' + String(n.type || '').toUpperCase(), n.title || n.label,
         '<p class="p12-w-drdesc">' + esc(n.desc || '') + '</p>' +
-        (n.clue && !isDone ? '<div class="p12-w-quote">🐾 发现发光脚印！探索此处可推进「生态追踪」。</div>' : '') +
+        (n.clue && !isDone ? '<div class="p12-w-quote"><span>🐾 发现发光脚印 · 生态追踪</span><b>' + (run.clues || 0) + '/2</b></div>' : '') +
+        pills +
         '<div class="p12-w-btns">' +
           (isReach
             ? (isDone
                 ? '<button type="button" class="p12-w-act" data-w-go="' + esc(n.id) + '"><strong>👣 免费折返（0 行动力）</strong><span>已探明区域可自由折返</span></button>'
                 : '<button type="button" class="p12-w-act pri" ' + (run.ap >= cost ? '' : 'disabled') + ' data-w-go="' + esc(n.id) + '">' + (run.ap >= cost ? '✦ 前往并探索（耗 ' + cost + ' 行动力）' : '行动力不足 · 请撤离结算') + '</button>')
-            : '<button type="button" class="p12-w-act" disabled><strong>' + (n.id === run.curId ? '当前正位于此' : '未直接相连') + '</strong><span>点击相邻高亮节点推进</span></button>') +
+            : '<button type="button" class="p12-w-act" disabled><strong>' + (n.id === run.curId ? '当前正位于此节点' : '未直接相连') + '</strong><span>点击相邻发光节点推进</span></button>') +
         '</div>');
     }
 
@@ -1033,17 +1176,17 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       var foodN = run.bag['随身干粮'] || 0, baitN = run.bag['夜光甜果饵'] || 0;
       openDrawer('tame', 'BOND // ' + t.trait, t.species + ' · ' + t.stage,
         '<div class="p12-w-meters">' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:var(--sun)">🧡 信任</span><span>' + t.trust + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.trust + '%;background:var(--sun)"></i></div></div>' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:var(--hot)">🔴 警戒</span><span>' + t.alert + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.alert + '%;background:var(--hot)"></i></div></div>' +
+          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#34d399">✦ 信任</span><span>' + t.trust + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.trust + '%;background:linear-gradient(90deg,#10b981,#38bdf8)"></i></div></div>' +
+          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#fb7185">⚠ 警戒</span><span>' + t.alert + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.alert + '%;background:linear-gradient(90deg,#f59e0b,#f43f5e)"></i></div></div>' +
         '</div>' +
-        '<div class="p12-w-quote">💬 ' + esc(t.mood) + '</div>' +
+        '<div class="p12-w-quote">' + esc(t.mood) + '</div>' +
         (t.over
           ? '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-tame-done="' + esc(nodeId) + '">✓ 确认结果（' + esc(t.outcome) + '）</button></div>'
           : '<div class="p12-w-btns">' +
               '<button type="button" class="p12-w-act" data-w-tact="calm"><strong>🧎 蹲低收声</strong><span>降低警戒、温和拉近距离</span></button>' +
               '<button type="button" class="p12-w-act" data-w-tact="partner"><strong>🐾 派先导「' + esc(lead ? lead.nick : '搭档') + '」搭话</strong><span>同属性搭档额外加分</span></button>' +
               '<button type="button" class="p12-w-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-w-tact="food"><strong>🍖 投喂随身干粮（剩 ' + foodN + '）</strong><span>稳定拉升信任</span></button>' +
-              '<button type="button" class="p12-w-act" ' + (baitN > 0 ? '' : 'disabled') + ' style="border-left-color:var(--sun)" data-w-tact="bait"><strong>✨ 投喂「夜光甜果饵」（剩 ' + baitN + '）</strong><span>现场调配奇效：大幅增信降警</span></button>' +
+              '<button type="button" class="p12-w-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-w-tact="bait"><strong>✨ 投喂「夜光甜果饵」（剩 ' + baitN + '）</strong><span>现场调配奇效：大幅增信降警</span></button>' +
               '<button type="button" class="p12-w-act pri" ' + (t.trust >= 70 ? '' : 'disabled') + ' data-w-tact="bond">' + (t.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '✦ 信任达 70% 解锁伸手结契') + '</button>' +
             '</div>'));
     }
@@ -1054,10 +1197,10 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       var pct = Math.max(0, Math.round(b.hp / b.max * 100));
       openDrawer(node.type, 'COMBAT // 野外交锋', b.name,
         '<div class="p12-w-meters">' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>敌方</span><span>' + b.hp + '/' + b.max + '</span></div><div class="p12-w-mtr"><i style="width:' + pct + '%;background:var(--hot)"></i></div></div>' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>' + esc(lead.nick) + '</span><span>' + lead.hp + '/100</span></div><div class="p12-w-mtr"><i style="width:' + lead.hp + '%;background:var(--mint)"></i></div></div>' +
+          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>敌方</span><span>' + b.hp + '/' + b.max + '</span></div><div class="p12-w-mtr"><i style="width:' + pct + '%;background:#fb7185"></i></div></div>' +
+          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>' + esc(lead.nick) + '</span><span>' + lead.hp + '/100</span></div><div class="p12-w-mtr"><i style="width:' + lead.hp + '%;background:#10b981"></i></div></div>' +
         '</div>' +
-        '<div class="p12-w-quote">⚔️ （正在尝试连接对战台，暂用简化交锋兜底）' + esc(b.msg) + '</div>' +
+        '<div class="p12-w-quote">⚔️ ' + esc(b.msg) + '</div>' +
         '<div class="p12-w-btns">' +
           '<button type="button" class="p12-w-act" data-w-bact="heavy"><strong>⚡ 强攻压制</strong><span>高伤害，承受反击</span></button>' +
           '<button type="button" class="p12-w-act" data-w-bact="safe"><strong>🛡️ 稳守牵制</strong><span>中伤害，轻反击</span></button>' +
@@ -1069,7 +1212,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       if (n.type === 'gather') {
         openDrawer('gather', 'GATHER // 采集', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
-          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-gather="' + esc(n.id) + '">🧺 采摘并收入即时背包</button></div>');
+          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-gather="' + esc(n.id) + '">✦ 采摘并收入即时背包</button></div>');
       } else if (n.type === 'event') {
         openDrawer('event', 'ENCOUNTER // 抉择', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
@@ -1083,22 +1226,21 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
         openDrawer('merchant', 'MERCHANT // 货郎', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
           '<div class="p12-w-btns">' +
-            '<button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-shop="1:' + esc(n.id) + '">' + (ok ? '🤝 ' + esc(sp0) + ' ×1 → 换「✨ 夜光甜果饵」' : '缺少 ' + esc(sp0)) + '</button>' +
+            '<button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-shop="1:' + esc(n.id) + '">' + (ok ? '✦ ' + esc(sp0) + ' ×1 → 换「夜光甜果饵」' : '缺少 ' + esc(sp0)) + '</button>' +
             '<button type="button" class="p12-w-act" data-w-shop="0:' + esc(n.id) + '"><strong>➡️ 谢绝离开</strong><span>继续探索</span></button>' +
           '</div>');
       } else if (n.type === 'camp') {
         openDrawer('camp', 'CAMP // 休整', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
-          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-camp="' + esc(n.id) + '">🔥 全队 HP +30 · 行动力 +2</button></div>');
+          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-camp="' + esc(n.id) + '">✦ 全队 HP +30 · 行动力 +2</button></div>');
       } else if (n.type === 'tame') {
         activeTame = E.createTame(Object.assign({ isBoss: false }, n.mon || {}), run);
         drawTameDrawer(n.id);
       } else if (n.type === 'battle' || n.type === 'boss') {
-        // 优先无缝拉起外部真实 UI-1 对战台；若无外部回调则平滑回落抽屉迷你交锋
         var launch = opts.onBattle || opts.launchBattle;
         if (typeof launch === 'function') {
           var bSpec = E.buildBattleSetup(run, n);
-          setToast('⚔️ 正在原地拉起 WT-v7 对战台…');
+          setToast('⚔️ 正在拉起 S4-B 全息对战台…');
           launch(bSpec, function (res) {
             var ar = E.applyBattleResult(run, n.id, res);
             renderHud();
@@ -1106,7 +1248,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
               openDrawer(n.type, 'VICTORY // 战果同步', (n.mon ? n.mon.species : n.title) + ' 被打服',
                 '<p class="p12-w-drdesc">战斗胜利！战利品「' + esc(ar.loot) + '」已实时入袋。现在可顺势伸手缔结契约，或继续推进地图。</p>' +
                 '<div class="p12-w-btns">' +
-                  '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(n.id) + '">🤝 趁它被打服，进入定心结契</button>' +
+                  '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(n.id) + '">✦ 趁它被打服，进入定心结契</button>' +
                   '<button type="button" class="p12-w-act" data-w-clear="' + esc(n.id) + '"><strong>➡️ 收好战利品，继续探索</strong></button>' +
                 '</div>');
             } else {
@@ -1125,7 +1267,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     function openSummary() {
       var sum = E.buildWildSummary(run);
       openDrawer('boss', 'SUMMARY // 仅耗 1 轮 AI', '野外探索结算',
-        '<p class="p12-w-drdesc">点击下方按钮即可把整趟探险结果填入聊天框，AI 将立刻续写 1000+ 字高光回程剧情：</p>' +
+        '<p class="p12-w-drdesc">点击下方按钮即可把整趟探险结果填入聊天框，AI 将立刻续写高光回程剧情：</p>' +
         '<pre class="p12-w-json">' + esc(sum.capsule) + '</pre>' +
         '<div class="p12-w-btns" style="margin-top:10px">' +
           '<button type="button" class="p12-w-act pri" data-w-send>✦ 填入输入框并结束探险</button>' +
@@ -1171,8 +1313,8 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
         var sp = run.specialties;
         var ok = E.canCraftBait(run);
         openDrawer('gather', 'CRAFT // 野外调配', '现场合成诱饵',
-          '<div class="p12-w-quote">🧪 配方：<b>' + esc(sp[0]) + ' ×1 + ' + esc(sp[1]) + ' ×1 → ✨ 夜光甜果饵</b></div>' +
-          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-docraft>' + (ok ? '✨ 立即合成「夜光甜果饵」' : '材料不足') + '</button></div>');
+          '<div class="p12-w-quote"><span>🧪 ' + esc(sp[0]) + ' ×1 + ' + esc(sp[1]) + ' ×1 → 夜光甜果饵</span></div>' +
+          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-docraft>' + (ok ? '✦ 立即合成「夜光甜果饵」' : '材料不足') + '</button></div>');
         return;
       }
       if (el.hasAttribute('data-w-docraft')) {
@@ -1247,7 +1389,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
           openDrawer(activeBattle.node.type, 'VICTORY // 战利品入袋', activeBattle.name + ' 认输',
             '<p class="p12-w-drdesc">战斗收尾！获得「' + esc(ar.loot) + '」。你可以趁它被打服顺势缔结契约，或继续探索。</p>' +
             '<div class="p12-w-btns">' +
-              '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(activeBattle.node.id) + '">🤝 趁它被打服，进入定心结契</button>' +
+              '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(activeBattle.node.id) + '">✦ 趁它被打服，进入定心结契</button>' +
               '<button type="button" class="p12-w-act" data-w-clear="' + esc(activeBattle.node.id) + '"><strong>➡️ 收好战利品，继续探索</strong></button>' +
             '</div>');
         } else {
@@ -1292,7 +1434,7 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
     opts = opts || {};
     var E = root.P12WildEngine;
     if (!E) {
-      hostEl.innerHTML = '<div style="padding:14px;border:2px solid #1b2340;background:#fff;">安抚引擎未就绪</div>';
+      hostEl.innerHTML = '<div style="padding:14px;border-radius:12px;border:1.5px solid rgba(56,189,248,.45);background:#0a1a36;color:#f4f9ff;">安抚引擎未就绪</div>';
       return null;
     }
     spec = spec && typeof spec === 'object' ? spec : {};
@@ -1367,35 +1509,64 @@ window.P12_WILD_CSS="/* hook/wild/wild.css — WT-v7 晴空测绘沙盘微肉鸽
       var foodN = fakeRun.bag['随身干粮'] || 0;
       var baitN = fakeRun.bag['夜光甜果饵'] || 0;
       var sum = E.buildTameSummary(tame);
+      var sprUrl = lookupSpriteUrl(tame.species) || HOLO_BEAST_FALLBACK_URI;
+      var typeIconsHtml = (tame.types || []).map(function (tp) {
+        var u = typeIconUrl(tp);
+        return u ? '<img class="tame-type-ico" src="' + esc(u) + '" alt="' + esc(tp) + '" />' : '';
+      }).join('');
+      var statusText = tame.over ? (tame.outcome || '已结束') : (tame.trust >= 70 ? '可结契' : ('第 ' + tame.round + ' 回合 · 观察中'));
+
       hostEl.innerHTML =
-        '<div class="p12-tame-card">' +
-          '<div class="p12-tame-hd">' +
-            '<div><span class="p12-tame-kicker">BOND // ' + esc(tame.trait) + '</span>' +
-            '<h4 class="p12-tame-title">' + esc(tame.species) + ' · ' + esc(tame.stage) + '（' + esc((tame.types || []).join('/')) + '）</h4></div>' +
-            '<span class="p12-tame-round">第 ' + tame.round + ' 回合</span>' +
+        '<div class="p12-tame-shell p12-tame-card">' +
+          '<div class="p12-tame-holo">' +
+            '<img class="p12-tame-spr" src="' + esc(sprUrl) + '" alt="' + esc(tame.species) + '" />' +
+            '<div class="p12-tame-orbit" aria-hidden="true"></div>' +
+            '<strong class="p12-tame-sp">' + esc(tame.species) + '</strong>' +
+            '<div class="p12-tame-sub">' +
+              typeIconsHtml +
+              '<span>' + esc((tame.types || ['一般']).join(' / ')) + ' · ' + esc(tame.stage) + ' · ' + esc(tame.trait) + '</span>' +
+            '</div>' +
           '</div>' +
-          (toastMsg ? '<div class="p12-tame-toast">' + esc(toastMsg) + '</div>' : '') +
-          '<div class="p12-w-meters">' +
-            '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#d97706">🧡 信任度</span><span>' + tame.trust + '%</span></div><div class="p12-w-mtr"><i style="width:' + tame.trust + '%;background:#f59e0b"></i></div></div>' +
-            '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#dc2626">🔴 警戒值</span><span>' + tame.alert + '%</span></div><div class="p12-w-mtr"><i style="width:' + tame.alert + '%;background:#ef4444"></i></div></div>' +
+          '<div class="p12-tame-panel">' +
+            '<div class="p12-tame-hd">' +
+              '<div><span class="p12-tame-kicker">BOND // 定心结契 · 双轨观测</span>' +
+              '<h4 class="p12-tame-title">' + esc(tame.species) + ' · ' + esc(tame.stage) + '</h4></div>' +
+              '<span class="p12-tame-round">' + esc(statusText) + '</span>' +
+            '</div>' +
+            (toastMsg ? '<div class="p12-tame-toast">' + esc(toastMsg) + '</div>' : '') +
+            '<div class="p12-tame-meter">' +
+              '<div class="p12-tame-mhd"><span class="tm-trust">信任度（≥70% 解锁缔结）</span><b class="tm-num">' + tame.trust + '%</b></div>' +
+              '<div class="p12-tame-track"><i style="width:' + tame.trust + '%;background:linear-gradient(90deg,#10B981,#38BDF8)"></i></div>' +
+            '</div>' +
+            '<div class="p12-tame-meter">' +
+              '<div class="p12-tame-mhd"><span class="tm-alert">警戒值（100% 受惊逃脱）</span><b class="tm-num">' + tame.alert + '%</b></div>' +
+              '<div class="p12-tame-track"><i style="width:' + tame.alert + '%;background:linear-gradient(90deg,#F59E0B,#F43F5E)"></i></div>' +
+            '</div>' +
+            '<div class="p12-tame-quote">' + esc(tame.mood) + '</div>' +
+            (tame.log.length ? '<div class="p12-tame-logs">' + tame.log.slice(-3).map(function (l) { return '<span>• ' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
+            (tame.over
+              ? '<div class="p12-tame-over">' +
+                  '<strong>结果：' + esc(tame.outcome) + '</strong>' +
+                  '<button type="button" class="p12-tame-act span2" data-tame-send>✦ 写入安抚结算胶囊</button>' +
+                '</div>'
+              : '<div class="p12-tame-btns p12-tame-acts">' +
+                  '<button type="button" class="p12-tame-act" data-tame-act="calm"><strong>蹲低收声</strong><small>放缓动作降温降警</small></button>' +
+                  '<button type="button" class="p12-tame-act" data-tame-act="partner"><strong>派「' + esc(lead.nick) + '」搭话</strong><small>同属性亲和额外加分</small></button>' +
+                  '<button type="button" class="p12-tame-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-tame-act="food"><strong>随身干粮（剩 ' + foodN + '）</strong><small>稳步提升信任</small></button>' +
+                  '<button type="button" class="p12-tame-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-tame-act="bait"><strong>夜光甜果饵（剩 ' + baitN + '）</strong><small>大幅增信并降低警戒</small></button>' +
+                  '<button type="button" class="p12-tame-act" data-tame-act="care"><strong>轻声照料安抚</strong><small>温和缓解戒备</small></button>' +
+                  '<button type="button" class="p12-tame-act" data-tame-send><strong>结束并写入胶囊</strong><small>当前：' + esc(sum.payload['结果']) + '</small></button>' +
+                  '<button type="button" class="p12-tame-act span2" ' + (tame.trust >= 70 ? '' : 'disabled') + ' data-tame-act="bond">' + (tame.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '伸手邀约缔结契约（需信任 ≥70%）') + '</button>' +
+                '</div>') +
           '</div>' +
-          '<div class="p12-w-quote">💬 ' + esc(tame.mood) + '</div>' +
-          (tame.log.length ? '<div class="p12-tame-logs">' + tame.log.slice(-3).map(function (l) { return '<span>• ' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
-          (tame.over
-            ? '<div class="p12-tame-over">' +
-                '<strong>结果：' + esc(tame.outcome) + '</strong>' +
-                '<button type="button" class="p12-w-act pri" data-tame-send>✦ 写入安抚结算胶囊</button>' +
-              '</div>'
-            : '<div class="p12-w-btns p12-tame-acts">' +
-                '<button type="button" class="p12-w-act" data-tame-act="calm"><strong>🧎 蹲低收声</strong><span>放缓动作降温降警</span></button>' +
-                '<button type="button" class="p12-w-act" data-tame-act="partner"><strong>🐾 派「' + esc(lead.nick) + '」搭话</strong><span>同属性亲和额外加分</span></button>' +
-                '<button type="button" class="p12-w-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-tame-act="food"><strong>🍖 投喂干粮（剩 ' + foodN + '）</strong><span>稳步提升信任</span></button>' +
-                '<button type="button" class="p12-w-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-tame-act="bait"><strong>✨ 投喂甜果饵（剩 ' + baitN + '）</strong><span>大幅增信并降低警戒</span></button>' +
-                '<button type="button" class="p12-w-act" data-tame-act="care"><strong>🌿 轻声照料安抚</strong><span>温和缓解戒备</span></button>' +
-                '<button type="button" class="p12-w-act pri" ' + (tame.trust >= 70 ? '' : 'disabled') + ' data-tame-act="bond">' + (tame.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '✦ 信任达 70% 解锁伸手结契') + '</button>' +
-                '<button type="button" class="p12-w-act" data-tame-send><strong>⎋ 结束并写入胶囊</strong><span>当前状态：' + esc(sum.payload['结果']) + '</span></button>' +
-              '</div>') +
         '</div>';
+
+      var holoImg = hostEl.querySelector('.p12-tame-spr');
+      if (holoImg) {
+        holoImg.addEventListener('error', function () {
+          if (holoImg.src !== HOLO_BEAST_FALLBACK_URI) holoImg.src = HOLO_BEAST_FALLBACK_URI;
+        });
+      }
     }
 
     hostEl.addEventListener('click', function (ev) {

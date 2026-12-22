@@ -7531,7 +7531,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         b.id = 'p12-battle-entry';
         b.setAttribute('data-p12-battle-entry', '1');
         b.type = 'button';
-        b.style.cssText = 'position:fixed;right:22px;bottom:118px;z-index:99989;border:2px solid #1b2340;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:9px 16px;font:900 13px/1 system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff6b2b,#ff3b5c);box-shadow:4px 4px 0 #1b2340;cursor:pointer';
+        b.style.cssText = 'position:fixed;right:22px;bottom:118px;z-index:99989;border:1.5px solid #F2D594;border-radius:999px;padding:9px 18px;font:900 13px/1 system-ui,sans-serif;color:#fff;background:linear-gradient(100deg,#1769C2 0%,#0EA5E9 52%,#D9B36C 100%);box-shadow:0 8px 24px rgba(7,19,41,0.45),0 0 18px rgba(56,189,248,0.4);cursor:pointer';
         b.onclick = function () { batOpen(); };
         document.body.appendChild(b);
       }

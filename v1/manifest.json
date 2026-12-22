@@ -1,22 +1,22 @@
 {
   "version": "v1",
   "repo": "qq1049323397/world-tamer-assets",
-  "builtAt": "2026-12-22T01:55:18.516Z",
+  "builtAt": "2026-12-22T02:17:05.444Z",
   "files": {
     "p12-core-bundle.js": {
-      "bytes": 529377,
-      "sha256": "63d78fb64c92d851bf62a0b2615e482aaa33bc992f355dc611720caf51467c81",
-      "sri": "sha256-Y9ePtkyS2FG/YqCyYV5IKqozvJkvNV3GEXIMr1FGfIE="
+      "bytes": 529372,
+      "sha256": "b404d0b1beb3f899d44e9c654bb67a3816d54863131e83e8c16852fa2412a932",
+      "sri": "sha256-tATQsb6z+JnUTpxlS7Z6OBbVSGMTHoPowWhS+iQSqTI="
     },
     "p12-battle-bundle.js": {
-      "bytes": 244725,
-      "sha256": "3a974fad5243b85d94c923a7b912e9d42e7e4ddc55f1bb77e4ff2f2fa3672ecb",
-      "sri": "sha256-OpdPrVJDuF2UySOnuRLp1C5+TdxV8bt35P8vL6NnLss="
+      "bytes": 248798,
+      "sha256": "8947962ff50803cf27b762526312ba3b4b7fa5592c20e0e512e00937aa0a7064",
+      "sri": "sha256-iUeWL/UIA88nt2JSYxK6O0t/pVksIODlEuAJN6oKcGQ="
     },
     "p12-wild-bundle.js": {
-      "bytes": 91238,
-      "sha256": "c1608d40a85d5f4addce4e39607c95cb523d26265148fa6905f14ff03ed075a6",
-      "sri": "sha256-wWCNQKhdX0rdzk45YHyVy1I9JiZRSPppBfFP8D7QdaY="
+      "bytes": 111287,
+      "sha256": "a989ecd7ac438f85c4057b75f2973c79f8aa6da5cdd8b008d991fc9f37f08007",
+      "sri": "sha256-qYns16xDj4XEBXt18pc8efiqbaXN2LAI2ZH8nzfwgAc="
     }
   }
 }
