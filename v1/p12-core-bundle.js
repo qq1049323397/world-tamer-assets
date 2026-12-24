@@ -18,6 +18,8 @@ window.P12_AUDIO_ASSETS={"battleNormal":"https://42ddc630.wanxiangdengta.pages.d
 ;
 window.P12_SPRITE_DIRS={"360":"N","DeepSeek":"N","Kimi":"N","千问":"N","豆包":"N","文心":"N","MiMo":"N","RWKV":"N","阶跃":"N","智谱":"N","海螺":"N","元宝":"N","雪玉蚕":"L","冻土狼":"L","白泽":"N","冰绡茧":"L","机械光环蝶":"R","雪原鬃熊":"L","铁甲刃鳄":"L","云渊苍龙":"R","墨竹熊仔":"L","沙绳仔":"L","霓裳蛾":"N","覆浪巨鲸":"L","灰缫蛾":"L","趴蝮岩石兽":"L","镜钢武姬":"N","青细噬虫蛇":"R","霜角白鹿":"L","苍翎鸮":"R","迅捷电光鼠":"L","黄纹甜针蜂":"L","果浆雀":"R","翻土穿山甲":"L","金背锦鲤兽":"L","潮汐巨鳍兽":"L","翠羽岩鹰":"L","幽林香蕈怪":"L","金刚甲虫":"L","霜壳龟":"R","黑羽酱香鸭":"R","琉璃雀":"L","白猿":"R","海潮犬":"L","守卫獒":"L","甲鳞穿山兽":"L","绒毛松鼠":"R","红爪湿地水獭":"L","疾风狼":"L","刻冰狐":"L","柴火精":"L","霜鬃雪狼":"L","银羽雀":"R","点金画灵雀":"L","踏浪海豹":"R","铁角盘羊":"L","岩鳞巨蜥":"L","抚林灵象":"L","丝织蝶":"L","云锦雀":"L","素绢蛾":"R","辨角黑羊":"L","白翎海雕":"L","碧叶蝉":"L","古刹听经石龟":"R","巡夜纸灵妖":"L","金纹巨角鹿":"L","墨鳞锦鲤":"R","杭白菊清露雀":"L","磁针偶":"L","嗅灵獾":"R","导向发条蜂":"L","白绒灵蚕":"L","竹节猿":"R","金瞳狸":"L","嗅金獾":"R","冻霜灵狼":"L","裂岩地甲龙":"L","白石灵音雀":"R","紫砂红泥龟":"L","青霜草织蚕":"L","赤羽穿云隼":"R","高原狂风藏獒":"L","荧光岩壁蝾":"R","七彩拂面蝶":"L","青甲巨骨鲵":"L","冰晶彩溪鳟":"L","青角泥水牯":"L","镇水铁背鳌":"R","绒毛踏雪雪鸡":"L","金冠斑纹啸天犬":"R","白顶岩壁雕":"L","钢拳石猿":"L","重装智核机神":"L","绿鳞巨藤巨蜥":"L","高原雪原绒尾犬":"L","灵犀七彩蛙":"L","银鳞鳡鱼":"R","暗影斗犬":"L","改装齿轮犬":"L","回音鸣蝉":"L","火膛穿甲獾":"L","九节接骨木妖":"R","伊犁烈鬃金马":"L","白鹳苍鹤":"R","霜爪猞猁":"L","暗影贼猫":"R","斑腹巨鲵":"R","柴火暖胃犬":"L","赤焰松鼠":"L","苍藤游水蛇":"L","赤焰灶头雀":"R","沧浪灵龟":"L","赤铜打壶雀":"L","靛蓝蜡染蝶":"L","砥柱巨龟":"L","古墨残卷魂":"R","焊铁螳螂":"L","晶刺水母":"L","九死还魂草灵":"L","定流银甲鱼":"L","冷泉雪兔":"L","卤水黑晶兽":"L","缝纫布偶熊":"R","暖炕土泥猪":"L","踏浪青背蟾":"L","扫帚毛刺猬":"L","霜角雪牦牛":"L","绒毛沙狐":"L","威烈黑背獒":"L","微火烤肉獾":"R","转碟巧猴":"L","陶甲重卫":"L","风语隐纹燕":"L","彩羽灵锦雀":"L","白羽划水鹅":"L","律心明镜独角兽":"L","碧潮海音螺":"R","碧羽青竹雀":"R","糖霜暖绒蜂":"L","磁流涡轮飞蝠":"R","疾影灵狐":"L","茯苓药香貂":"L","裂空逆鳞蜥":"L","太湖叠石甲龟":"L","影织雀":"R","碧纹翡翠蜥":"R","电脉红冠雀":"L","高空金眼隼":"L","光影幻镜蝶":"L","红顶灶火雀":"R","金翎天山雕":"R","巡风砂雕":"L","铁背巨雪猿":"R","铁甲碎骨鳄":"L","狂暴钢牙鬃犬":"L","铜嘴通语八哥":"R","嵩岳罗汉猿":"L","裂风雪隼":"L","铁线伏虎犬":"R","熔岩泥傀儡":"L","灵角金斑羚":"R","青斑金丝雀":"L","铁臂金刚猿":"L","灵啄铁木雀":"L","雷速滑行犬":"L","熔火焊斑蜥":"L","紫绒幻音短毛猫":"R","影爪潜行猞猁":"L","七彩绒光蚕":"L","镇宅狮":"R","王可可":"L","肌肉金轮":"L","妲己":"L","真香饭仔":"L","芝士雪豹":"R","法外狂徒张三":"R","肥宅快乐兽":"R","铁铲灵":"R","留影冰镜":"L","苍蓝猿王":"L","幽冥灵猫":"L","邪眸白虎":"L","香肠兽":"L","白月兰灵":"L","鲨齿":"L","裁纸剪灵":"L","暖香壶灵":"L","御剪灵":"L","风缎剑灵":"L","纸梅灯灵":"L","潘达":"R","黄浦巨鲇":"R","橙光重炮":"L","汉墓陶甲兽":"L","冰晶凤雏":"L","青花瓷麟":"L","穿堂风雀":"L","震地巨猿":"L","萨姆":"L","焊锡蛛":"L","碧脉藤蔓精":"L","雪极熊":"L","磁力齿轮球":"R","白娘子":"L","治愈水波水母":"L","卷角褐岩羊":"L","巨鳌蟹":"R","磁灵机":"R","金刚岩石壁虎":"R","油锅狸":"L","素纹水游蛇":"L","糯米灵":"L","火吻蜥":"R","金毛醒狮":"L","皮影影木灵":"L","破浪青甲龟":"L","白霜驼":"L","金桔蜜蜂":"R","彩墨灵蝶":"L","甘草白眉猫":"R","青黛布灵妖":"L","黑鳍巡游鲨":"R","暗夜猎手":"L","脑波蝶":"L","猎风犬":"L","影光蝶":"L","灵羽雀":"R","金光斗猿":"L","碧翠螳螂":"R","苇莺水雉":"L","幻影蝶":"L","苍山雪青崖鹰":"R","白顶长颈鹭":"R","轮回朱雀":"L","定影蝠":"R","竹叶青尾鸠":"R","雪域霜角羚":"R","厚皮长角水牛":"L","泥铠赤腹螯":"L","负重铁角驴":"R","岩脊角羊":"L","浮萍绿背蛙":"L","珠峰踏冰铁角牦牛":"R","踏雪岩羊":"L","重岩穿山甲":"L","草鱼跳跳灵":"R","赤臂石猿":"L","碧木巨猿":"R","锻压钢骨熊":"R","黑斑松岩豹":"R","穿云岩燕":"L","红柳掘土穿山兽":"L","彩翎翠孔雀":"R","气泡水母":"L","锦鳞獭":"R","五香灵嗅狸":"R","紫青蜈蚣":"R","七彩灵香麝":"R","巨钳搬山蟹":"L","尖吻白鲟":"L","斑纹竹叶青":"L","刺蓬沙跳鼠":"L","夯土青背穿山兽":"L","冷凝白霜狐":"L","节拍低音蛙":"R","破浪白鳍豚":"L","青瓷凝乳蛙":"L","发条铜齿雀":"L","烈风黑柴犬":"L","青金石晶蝶":"L","铜壶沸泉雀":"R","铁壁青铜兽":"R","铜线织网蛛":"L","铁爪夜蝠":"R","铁脊穿山甲":"R","闸门沉水蟹":"L","中岳金刚凿":"L","细尾沙狐":"R","铁甲裂地蜥":"R","裂地穿山巨甲兽":"L","踏浪白鳍豚":"R","黑鳍刺豚":"R","烘炉暖气幼兽":"L","五彩经纬蚕":"L","裂波青甲巨鳍鲨":"R","霜甲残耳雪豹":"L","蜂巢微巡雀":"R","镇魂青铜偶":"R","磁锁潜水齿鳄":"L","幽魂啼夜蝠":"L","跃水跳跳蛙":"L","巡林雪獒":"R","凝露白鹤":"L","澜沧浪爪獭":"L","嗅金穿岩犬":"L","晶核凝露蝶":"R","五雷符灵":"L","骚猪皮皮虾":"L","奇门阵灵":"L","绿影潜水巨蜥":"R","胶囊机灵":"L","焚天金炎":"L","像素机灵":"L","翠鳞药蛇":"R","银鬃枪灵":"L","桃木剑灵":"R","玉衡雷印":"R","千机伞灵":"L","鱼丸":"L","沉江巨鳗":"L","凌渊巨鲟":"R","云纹小龙":"R","梅花镖灵":"R","炽尾熔岩犬":"L","警觉长耳狸":"L","裂岩沙蜥":"L","铁羽岩鹰":"L","千两茶叶精":"R","干风沙蜥":"R","青石佛光兽":"L","踏沙双峰驼":"L","润木长吻獭":"L","密林古藤蟒":"L","天子拔地笋":"L","雪绒小尾松鼠":"R","温水水蛭":"L","巨铠海龟":"L","雪斑斑头雁":"R","闸口铁臂蟹":"L","银线飞梭雀":"L","铜轴鸣笛雀":"R","金背正骨灵猿":"L","长喙黑脸琵鹭":"R","裂谷金丝猿":"R","松烟石精":"L","紫藤松鼠":"L","潜影暗鼬":"L","潮汐巨蜥":"R","激流箭燕":"R","酱泥厚甲蟹":"L","窥天灵隼":"L","青囊药灵草":"R","铁砂掌狒狒":"R","锚链海象":"L","墨甲看门獒":"L","墨甲铁掌熊":"R","清弦鸣水鹤":"L","青丝锦织蚕":"R","声波银蝶":"L","磁极合金球":"R","五彩描金雀":"L","冰晶海葵幼妖":"L","铁线影蛛":"L","幽蓝幻网蛛":"L","铁甲撞岩犀":"L","翠甲藤蔓蜥":"L","太极阴阳獬":"R","翠脉灵雀":"L","浮水青颈鸭":"R","钢角巨竹牛":"L","褐顶盘角羚":"L","花岗岩绝壁雕":"L","金瞳影刃豹":"R","锦翎翻江猿":"L","刻冰白狐":"L","衔香青背竹叶蛇":"R","镇宅傩面猿":"L","太湖潜波藻怪":"L","巡波海燕":"R","破浪海雕":"R","紫砂穿山鼠":"L","竹梢青羽鹰":"L","重踏披甲熊":"L","珊瑚愈伤水母":"L","熔金火甲蜥":"L","青甲水影鹭":"L","玄武青砖精":"L","盘根锦鳞蟒":"L","潜泥沙蟒":"L","林梢雀":"R","重装铁角搬运兽":"R","铁掌竹熊":"L","纸鸢雀":"L","藏狙柜":"L","锤背犰狳":"L","鎏金领航隼":"L","帝血战猴":"R","潮汐海灵":"L","百万贴吧网友":"L","金光炁灵":"L","桃溪花仙":"L","紫电刀灵":"L","钢刃剑灵":"L","青莲火灵":"L","风吟鹤":"L","蓝银皇":"L","九宝琉璃塔":"L","渊虹":"R","式神":"L","霜铃刀灵":"L","溯音迅刀":"L","金角龙灵":"L","炽棋火灵":"R","灵药藤":"L","豆宝宝":"N","晚秋喵":"N","零一":"N","星河晶灵":"L","言灵蝶":"L","星尘棒灵":"R","绽红花刃":"L","梅香生灵":"L","万象偶灵":"L","月华镜灵":"L","木鸢":"R","槐芽守护灵":"L","妖刀剑灵":"R","术杖灵":"R","钢甲螳螂":"L","铜芯啮鼠":"L","金鬃烈马":"L","青翼雨燕":"L","__sil:normal":"R","__sil:fire":"L","__sil:water":"R","__sil:grass":"L","__sil:electric":"L","__sil:ice":"L","__sil:fighting":"N","__sil:poison":"N","__sil:ground":"L","__sil:flying":"R","__sil:psychic":"R","__sil:bug":"L","__sil:rock":"R","__sil:ghost":"N","__sil:dragon":"L","__sil:dark":"L","__sil:steel":"R","__sil:fairy":"N","__sil:machine":"L","__sil:erosion":"L","__sil:bloodlust":"N"};
 ;
+window.P12_PULSE_INDEX={"version":1,"generatedAt":"2026-12-24T06:48:07.575Z","sourceCount":159,"indexedCount":113,"skippedSummary":46,"countries":["中国"],"items":[{"id":"q3700000","order":3700000,"country":"中国","cities":["杭州"],"title":"丝绸城失蚕","recallKey":"丝绸城失蚕","progressTag":"丝绸城失蚕｜","channel":"热帖","hook":"梅雨天的一个早上，郁美珍打开柜台底层的抽屉，竹篾盒空了：养了十一年的雪玉蚕「阿白」，连同盒里的六条小蚕一起不见了。","deadlineDays":2},{"id":"q3700010","order":3700010,"country":"中国","cities":["杭州"],"title":"皮影夜戏","recallKey":"皮影夜戏","progressTag":"皮影夜戏｜","channel":"热帖","hook":"连着三个晚上，清河坊皮影戏馆散戏以后，屠阿四锁好的皮影箱都被从里面顶开了一条缝，影木灵「小影」不见了，天亮前又自己回来，身上沾着巷子里的青苔。","deadlineDays":2},{"id":"q3700020","order":3700020,"country":"中国","cities":["杭州"],"title":"芦苇荡的网","recallKey":"芦苇荡的网","progressTag":"芦苇荡的网｜","channel":"热帖","hook":"西溪湿地一条不开放的深水汊里，骆志平巡查时捞上来一张细密的尼龙网，网眼里卡着三只死掉的野生水獭幼崽和几根白色的鸟羽。","deadlineDays":5},{"id":"q3700030","order":3700030,"country":"中国","cities":["北京"],"title":"后海寄放处的夜鸣","recallKey":"后海寄放处夜鸣","progressTag":"后海寄放处夜鸣｜","channel":"热帖","hook":"北京东城南锣鼓巷与什刹海后海一带。路过的驯兽师踏进黑漆木门小院寄放异兽，或在后海听老街坊念叨夜半怪响时撞见。","deadlineDays":2},{"id":"q3700035","order":3700035,"country":"中国","cities":["上海"],"title":"外滩引航灯下的迷途","recallKey":"外滩引航迷途","progressTag":"外滩引航迷途｜","channel":"热帖","hook":"上海黄浦外滩江堤观景平台至十六铺三号码头一带。路过的驯兽师登堤吹江风或走近浦江馆散货轮跳板时自然撞见。","deadlineDays":5},{"id":"q3700040","order":3700040,"country":"中国","cities":["成都"],"title":"宽窄巷子老茶碗的秘密","recallKey":"宽窄老茶碗秘闻","progressTag":"宽窄老茶碗秘闻｜","channel":"热帖","hook":"成都宽窄巷子老茶馆内坪，或锦江望江楼绿道岸边。路过的驯兽师坐茶馆品盖碗茶或撞见院落翻修声响时入局。","deadlineDays":2},{"id":"q3700045","order":3700045,"country":"中国","cities":["北京","广州"],"title":"北京路广彩窑火熄","recallKey":"北京路广彩窑火","progressTag":"北京路广彩窑火｜","channel":"热帖","hook":"广州越秀北京路步行街旁广彩工坊天井回廊。路过的驯兽师进老宅赏瓷或闻街坊议论老窑动静时自然撞见。","deadlineDays":5},{"id":"q3700050","order":3700050,"country":"中国","cities":["南京"],"title":"秦淮城砖夜啼","recallKey":"秦淮城砖夜啼","progressTag":"秦淮城砖夜啼｜","channel":"热帖","hook":"南京夫子庙秦淮河水上茶摊，或玄武湖明城墙马道一带。路过的驯兽师夜游画舫饮茶或驻足古城墙脚下时撞见。","deadlineDays":5},{"id":"q3700055","order":3700055,"country":"中国","cities":["苏州"],"title":"平江水巷的漏水摇橹船","recallKey":"平江漏水摇橹船","progressTag":"平江漏水摇橹船｜","channel":"热帖","hook":"苏州姑苏区平江路石板古巷水埠，或拙政园倒影楼回廊一带。路过的驯兽师清早散步准备坐摇橹船或逛园林时撞见。","deadlineDays":5},{"id":"q3700060","order":3700060,"country":"中国","cities":["武汉"],"title":"江汉一号夜渡惊涛","recallKey":"江汉一号夜渡","progressTag":"江汉一号夜渡｜","channel":"热帖","hook":"武汉长江轮渡江汉一号甲板，或武昌蛇山黄鹤楼前广场。路过的驯兽师赶末班渡轮横渡长江，或在黄鹤楼看游文彬打包拓片准备渡江时入局。","deadlineDays":5},{"id":"q3700065","order":3700065,"country":"中国","cities":["天津"],"title":"古文化街会跑的泥人","recallKey":"古文化街奔跑泥人","progressTag":"古文化街奔跑泥人｜","channel":"热帖","hook":"天津南开古文化街泥人张老作坊，或和平五大道民园广场环形跑道。","deadlineDays":2},{"id":"q3700070","order":3700070,"country":"中国","cities":["泉州"],"title":"蚵壳厝海风借宿客","recallKey":"蚵壳厝海风借宿","progressTag":"蚵壳厝海风借宿｜","channel":"热帖","hook":"福建泉州蟳埔村蚵壳厝巷道，或鲤城西街开元寺山门前润饼皮摊。","deadlineDays":5},{"id":"q3700075","order":3700075,"country":"中国","cities":["昆明"],"title":"斗南花市午夜异香","recallKey":"斗南花市午夜香","progressTag":"斗南花市午夜香｜","channel":"热帖","hook":"云南昆明斗南花卉市场交易大厅夜间花垛区，或滇池草海大堤野护站。","deadlineDays":5},{"id":"q3700080","order":3700080,"country":"中国","cities":["拉萨"],"title":"雅鲁藏布悬崖采蜜单","recallKey":"悬崖采蜜急单","progressTag":"悬崖采蜜急单｜","channel":"派单","hook":"西藏拉萨八廓街藏药材行，或林芝墨脱雅鲁藏布大峡谷南迦巴瓦悬崖路段。","deadlineDays":5},{"id":"q3700085","order":3700085,"country":"中国","cities":["敦煌"],"title":"沙州夜市的红柳烤串之争","recallKey":"沙州夜市烤串争","progressTag":"沙州夜市烤串争｜","channel":"热帖","hook":"甘肃敦煌沙州夜市红柳烤肉摊，或莫高窟微气候监测站旁。路过的驯兽师夜逛夜市吃串或听监测员聊起近风向时自然撞见。","deadlineDays":5},{"id":"q3700100","order":3700100,"country":"中国","cities":["北京"],"title":"哪都通加急失物单","recallKey":"哪都通加急失物单","progressTag":"哪都通加急失物单｜","channel":"派单","hook":"北京哪都通华北大区分部库房门口，大清早就听见铁皮门哐当乱响。","deadlineDays":5},{"id":"q3700110","order":3700110,"country":"中国","cities":["杭州"],"title":"兴欣午夜数据测","recallKey":"兴欣午夜数据测","progressTag":"兴欣午夜数据测｜","channel":"热帖","hook":"深夜一点半，杭州嘉世俱乐部斜对面的兴欣网吧二楼还亮着一排白炽灯。","deadlineDays":2},{"id":"q3700120","order":3700120,"country":"中国","cities":["杭州"],"title":"涂山脚下的红线欠条","recallKey":"涂山红线欠条","progressTag":"涂山红线欠条｜","channel":"私信","hook":"杭州西湖通往涂山的青石山道口，清晨挂出块新刷木牌，上头龙飞凤舞写着「欠债还钱」。","deadlineDays":5},{"id":"q3700130","order":3700130,"country":"中国","cities":["深圳"],"title":"今州外墙残象哨班","recallKey":"今州残象哨班","progressTag":"今州残象哨班｜","channel":"派单","hook":"深圳郊外今州城北侧石城墙下，天刚蒙蒙亮就围了几名披旧披风的轮值驯兽师，墙垛布告栏贴着一张印有令尹府红印的急募短笺。","deadlineDays":5},{"id":"q3700140","order":3700140,"country":"中国","cities":["重庆"],"title":"空中花园补给缆车停摆","recallKey":"空中花园缆车停摆","progressTag":"空中花园缆车停摆｜","channel":"热帖","hook":"傍晚渝江风急，吹得重庆上空漂浮巨兽背上的要塞「空中花园」底部探照灯连连晃动。","deadlineDays":5},{"id":"q3700150","order":3700150,"country":"中国","cities":["上海","苏州"],"title":"停站列车的失落留言页","recallKey":"星穹列车留言页","progressTag":"星穹列车留言页｜","channel":"热帖","hook":"三月上海清晨水汽微凉，停在老站台的银灰列车车头亮着暖灯。","deadlineDays":5},{"id":"q3700160","order":3700160,"country":"中国","cities":["上海","桂林"],"title":"胶囊公司的失灵龙珠雷达","recallKey":"失灵龙珠雷达","progressTag":"失灵龙珠雷达｜","channel":"热帖","hook":"上海胶囊公司顶层实验室玻璃窗后，清早就传出敲打铝壳的脆响。","deadlineDays":5},{"id":"q3700170","order":3700170,"country":"中国","cities":["北京","广州"],"title":"往生堂的清仓半价传单","recallKey":"往生堂半价传单","progressTag":"往生堂半价传单｜","channel":"热帖","hook":"三月广州回南天方歇，北京路口布告栏一夜冒出整墙大红打油诗传单：“春日大酬宾，最后一程不迷路！","deadlineDays":5},{"id":"q3700180","order":3700180,"country":"中国","cities":["广州"],"title":"会馆走失的登记证","recallKey":"会馆走失登记证","progressTag":"会馆走失登记证｜","channel":"私信","hook":"广州老街妖灵会馆石阶上，六岁模样的罗小黑急得缩成一团小黑猫打转，尾巴分出四只小黑咻满地乱滚。","deadlineDays":5},{"id":"q3700190","order":3700190,"country":"中国","cities":["珠海"],"title":"发廊的半价剪毛奇案","recallKey":"小鸡岛剪毛奇案","progressTag":"小鸡岛剪毛奇案｜","channel":"热帖","hook":"珠海小鸡岛日头正好，大保健发廊门框斜贴着张大红纸：“开春优惠！","deadlineDays":2},{"id":"q3700200","order":3700200,"country":"中国","cities":["成都"],"title":"史莱克夕阳双打约战","recallKey":"史莱克夕阳约战","progressTag":"史莱克夕阳约战｜","channel":"私信","hook":"傍晚成都晚霞铺满天边，史莱克学院斗魂场石柱投出长长影子。","deadlineDays":2},{"id":"q3700210","order":3700210,"country":"中国","cities":["乌鲁木齐"],"title":"云岚武馆的火兽淬炼试","recallKey":"云岚火兽淬炼试","progressTag":"云岚火兽淬炼试｜","channel":"热帖","hook":"乌鲁木齐城西云岚武馆平时剑气清冷，今天门上却挂了块“午后闭馆试炉”木牌，檐后飘出一缕辣苦药烟。","deadlineDays":5},{"id":"q3700220","order":3700220,"country":"中国","cities":["昆明","大理","丽江"],"title":"七玄门药园的一株异草","recallKey":"七玄门药园异草","progressTag":"七玄门药园异草｜","channel":"热帖","hook":"滇川深山清晨总罩着乳白山雾。七玄门药园石埂外，身穿青布衣的管事韩立蹲在田埂盯了整一个时辰，腰间药囊扣得死紧，臂上灵药藤微抬梢尖戒备。","deadlineDays":5},{"id":"q3700230","order":3700230,"country":"中国","cities":["长沙"],"title":"灵槐树下误闯的夜归人","recallKey":"灵槐夜归人","progressTag":"灵槐夜归人｜","channel":"热帖","hook":"长沙郊外夜里细雨绵绵，路灯昏黄照不清双黄线。那条只有特定人能瞧见的罗刹街口，只剩灵槐焚毁后的漆黑残桩与一枝刚抽绿的小嫩芽。","deadlineDays":2},{"id":"q3700240","order":3700240,"country":"中国","cities":["西安"],"title":"唐风药房的怪味兽粮","recallKey":"唐风药房怪味粮","progressTag":"唐风药房怪味粮｜","channel":"热帖","hook":"西安高墙深院的唐风宫苑里，清晨本只飘着石榴花与汤药气，今早翡翠宫西侧药房却冒出刺鼻甜焦酸味，门口几只精养的彩羽灵锦雀缩成毛团直打喷嚏。","deadlineDays":5},{"id":"q3700250","order":3700250,"country":"中国","cities":["西安"],"title":"平安京夜半自飞的纸鹤群","recallKey":"平安京夜飞纸鹤","progressTag":"平安京夜飞纸鹤｜","channel":"热帖","hook":"西安城外依唐长安复建的古城「平安京」今夜失了安宁。戌时刚过，数十只栖在城东「晴明」木牌老宅檐下的白色符纸鹤式神突然腾空乱飞，绕着城墙夜靶场与…","deadlineDays":2},{"id":"q3700260","order":3700260,"country":"中国","cities":["西安"],"title":"墨家机关兽走火风波","recallKey":"墨家机关走火","progressTag":"墨家机关走火｜","channel":"热帖","hook":"西安碑林旁墨家小院午后炸出一串铜轮撞击声，窗纸破开窟窿，一只木头发条送药机关雀扑棱木翅冲上屋顶，顺东南风没了影！","deadlineDays":5},{"id":"q3700270","order":3700270,"country":"中国","cities":["上海"],"title":"照相馆的一张旧赛场合影","recallKey":"旧赛场合影案","progressTag":"旧赛场合影案｜","channel":"热帖","hook":"上海老弄堂早点铺间的「时光照相馆」里，老挂钟咔嗒走得慢半拍。","deadlineDays":5},{"id":"q3700300","order":3700300,"country":"中国","cities":["杭州"],"title":"大肥鱼的深夜漂流记","recallKey":"大肥鱼深夜漂流","progressTag":"大肥鱼深夜漂流｜","channel":"热帖","hook":"深夜杭州西湖白堤风凉水静，柳梢垂进暗蓝湖面。岸边石凳摆着只掉漆铝饭盒与半碗凉白饭，几步外的浅水里，一条比人还长的海蓝色鲸鱼尾正晃着亮橙浮球轻…","deadlineDays":5},{"id":"q3700310","order":3700310,"country":"中国","cities":["北京"],"title":"景山四合院的催稿茶局","recallKey":"景山四合院催稿","progressTag":"景山四合院催稿｜","channel":"热帖","hook":"北京景山东街胡同深处，老四合院后窗正对神武门角楼。三月下旬全国签售巡回临近，院门外却聚了背大包的书迷与一位急得直转圈的编辑。","deadlineDays":2},{"id":"q3700320","order":3700320,"country":"中国","cities":["长沙"],"title":"湘江晚风里的灰猫耳","recallKey":"湘江晚风灰猫耳","progressTag":"湘江晚风灰猫耳｜","channel":"热帖","hook":"傍晚七点半的长沙，岳麓区桃子湖畔吹来微凉江风，桃子湖社区异兽诊所外的柳树道突然响起尖利炸毛声。","deadlineDays":5},{"id":"q3700330","order":3700330,"country":"中国","cities":["北京"],"title":"三棱镜折出的百万字长卷","recallKey":"三棱镜百万字长卷","progressTag":"三棱镜百万字长卷｜","channel":"热帖","hook":"北京海淀中关村创业大街一角的咖啡馆门外排着拐弯长队，玻璃窗上却贴着张「暂歇一刻钟」的便签。","deadlineDays":5},{"id":"q3700340","order":3700340,"country":"中国","cities":["杭州"],"title":"西溪园区的分身迷路乌龙","recallKey":"西溪分身迷路","progressTag":"西溪分身迷路｜","channel":"派单","hook":"杭州西溪园区相连西溪湿地的月亮门回廊下，午后穿堂风吹得水杉沙沙响。","deadlineDays":5},{"id":"q3700350","order":3700350,"country":"中国","cities":["北京","上海"],"title":"街头短片挑战赛的圆脸裁判","recallKey":"圆脸裁判短片赛","progressTag":"圆脸裁判短片赛｜","channel":"热帖","hook":"周末午后上海武康大楼转角街区（北京三里屯或王府井广场也常能遇上），梧桐影里支起一座热闹的「奇趣搭档短片擂台」。","deadlineDays":5},{"id":"q3700360","order":3700360,"country":"中国","cities":["北京"],"title":"老前辈的冬日暖茶与古籍局","recallKey":"老前辈冬日茶局","progressTag":"老前辈冬日茶局｜","channel":"热帖","hook":"北京海淀园区旁一处清幽茶舍的木廊尽头，窗外风凉，炭炉却熬着滚烫熟普。","deadlineDays":5},{"id":"q3700370","order":3700370,"country":"中国","cities":["杭州","深圳"],"title":"太极玉佩与南山红包雨","recallKey":"南山太极红包雨","progressTag":"南山太极红包雨｜","channel":"私信","hook":"深圳南山腾讯大楼一层临街茶铺外，午后日头正烈，铺檐树荫下却奇异飘着几粒细碎清雪。","deadlineDays":5},{"id":"q3700380","order":3700380,"country":"中国","cities":["北京"],"title":"清华园边上的文献抢救夜","recallKey":"清华园文献抢救夜","progressTag":"清华园文献抢救夜｜","channel":"热帖","hook":"夜幕下的北京海淀中关村东路，马路对面便是清华园高大静谧的老榆树影。","deadlineDays":5},{"id":"q3700390","order":3700390,"country":"中国","cities":["北京","杭州"],"title":"兔耳耳机的环园拉练赛","recallKey":"兔耳环园拉练","progressTag":"兔耳环园拉练｜","channel":"热帖","hook":"午后的北京海淀小米科技园南门连廊前，塑胶跑道晒得暖烘烘。","deadlineDays":5},{"id":"q3700400","order":3700400,"country":"中国","cities":["上海"],"title":"徐汇滨江的拟音外景团","recallKey":"徐汇拟音外景团","progressTag":"徐汇拟音外景团｜","channel":"热帖","hook":"傍晚六点前的上海徐汇滨江栈道，江风带着咸湿暖意扑面吹来。","deadlineDays":5},{"id":"q3700410","order":3700410,"country":"中国","cities":["北京","上海"],"title":"云锦路出逃的桌面呆毛","recallKey":"云锦路出逃呆毛","progressTag":"云锦路出逃呆毛｜","channel":"热帖","hook":"午后暖阳透进上海徐汇云锦路梧桐枝隙，共享写字铺门口摆着台长方形桌面显示屏，画面角落原本乖乖站着的小小身影不知何时没了踪影。","deadlineDays":5},{"id":"q3700420","order":3700420,"country":"中国","cities":["北京","上海","杭州"],"title":"旧掌机里的开源流浪孤女","recallKey":"旧掌机流浪孤女","progressTag":"旧掌机流浪孤女｜","channel":"私信","hook":"上海田子坊、杭州小河直街或北京胡同那些僻静老咖啡馆里，木吧台角落偶会留下一台掉了半圈漆的巴掌大旧款掌机。","deadlineDays":5},{"id":"q3700430","order":3700430,"country":"中国","cities":["北京"],"title":"酒仙桥红衣防骗实战课","recallKey":"酒仙桥防骗实战课","progressTag":"酒仙桥防骗实战课｜","channel":"暗网","hook":"北京朝阳酒仙桥360大厦广场前（隔条街便是798艺术区），红底白字的「街区防坑实战宣讲会」刚刚开锣。","deadlineDays":3},{"id":"q3700440","order":3700440,"country":"中国","cities":["北京","杭州"],"title":"演讲厅后失落的蓝页手卡","recallKey":"演讲厅失落手卡","progressTag":"演讲厅失落手卡｜","channel":"热帖","hook":"下午五点北京海淀某高校演讲厅刚散场，人群顺过道往外涌。讲台前花白头发、戴细框眼镜的李开复正耐心听学生发问，时不时夹一两个洋词温和指点；后台金…","deadlineDays":5},{"id":"q3700500","order":3700500,"country":"中国","cities":["北京"],"title":"龙翼之下不眠夜","recallKey":"龙翼之下不眠夜","progressTag":"龙翼之下不眠夜｜","channel":"私信","hook":"地点落于北京奥林匹克公园东侧国家队集训中心。【起因与冲突】 临近七月世界赛，有人把凌霄内部赛故意留手的几秒画面剪成慢放四处散播，嘲讽她全靠龙…","deadlineDays":5},{"id":"q3700510","order":3700510,"country":"中国","cities":["长沙","凤凰"],"title":"湘西雨夜引魂铃","recallKey":"湘西雨夜引魂铃","progressTag":"湘西雨夜引魂铃｜","channel":"暗网","hook":"地点落于湘西凤凰老巷与长沙太平街旧货市。【起因与冲突】 林氏那枚祖传引魂铜铃是镇抚山林旧灵的老信物，偏被混账堂兄偷摸典给流窜湘西与长沙的黑市…","deadlineDays":5},{"id":"q3700520","order":3700520,"country":"中国","cities":["上海"],"title":"十六铺码头的旧船票","recallKey":"十六铺码头的旧船票","progressTag":"十六铺码头的旧船票｜","channel":"热帖","hook":"地点落于上海十六铺外侧泊位与浦江馆万吨旧散货轮。【起因与冲突】 港口管委会新理事联手地产商嫌老散货轮有碍外滩观瞻，咬定浦江馆拿不出当年永久系…","deadlineDays":5},{"id":"q3700530","order":3700530,"country":"中国","cities":["哈尔滨"],"title":"零下三十度的未完冰雕","recallKey":"零下三十度的未完冰雕","progressTag":"零下三十度的未完冰雕｜","channel":"热帖","hook":"地点落于哈尔滨防洪纪念塔石砌工坊与松花江采冰场。【起因与冲突】 这座按老机车厂纪念样式雕刻的「松江铁桥与冰鹿」原用松花江心四十厘米厚头道透冰…","deadlineDays":5},{"id":"q3700540","order":3700540,"country":"中国","cities":["杭州"],"title":"断桥后台的一折清音","recallKey":"断桥后台的一折清音","progressTag":"断桥后台的一折清音｜","channel":"热帖","hook":"地点落于杭州西湖断桥馆水榭戏台与后台。【起因与冲突】 越剧名伶会演暨断桥馆考评在即，偏逢后台连续出怪：存衣箱莫名发潮起霉，水榭桩下湖水也飘出…","deadlineDays":5},{"id":"q3700550","order":3700550,"country":"中国","cities":["成都"],"title":"竹海夜巡与挑食滚滚","recallKey":"竹海夜巡与挑食滚滚","progressTag":"竹海夜巡与挑食滚滚｜","channel":"暗网","hook":"地点落于成都望江楼公园竹海馆后院与荷花池药材市。【起因与冲突】 这只左耳微缺的救助墨竹熊仔平日圆滚乖巧，近三天却突然变得格外挑嘴，不仅掀翻满…","deadlineDays":2},{"id":"q3700560","order":3700560,"country":"中国","cities":["上海"],"title":"安可后的夜宵摊","recallKey":"安可后的夜宵摊","progressTag":"安可后的夜宵摊｜","channel":"暗网","hook":"地点落于上海梅赛德斯奔驰文化中心暗巷、苏州河铁桥与福州路深夜面摊。","deadlineDays":5},{"id":"q3700570","order":3700570,"country":"中国","cities":["澳门"],"title":"新口岸的零赔率筹码","recallKey":"新口岸的零赔率筹码","progressTag":"新口岸的零赔率筹码｜","channel":"暗网","hook":"地点落于澳门新口岸老回力赌厅顶层贵宾包厢与路环海滨。【起因与冲突】 当年在十六浦教小美玲认骰子的老荷官早已退隐路环，偏偏他孙儿近日被一伙跨境…","deadlineDays":5},{"id":"q3700580","order":3700580,"country":"中国","cities":["无锡"],"title":"丁蜀镇雨夜开窑记","recallKey":"丁蜀镇雨夜开窑记","progressTag":"丁蜀镇雨夜开窑记｜","channel":"私信","hook":"地点落于江苏宜兴丁蜀镇紫砂陶土行与老龙窑山坡。【起因与冲突】 丁蜀后山老龙窑今夜正赶上一批稀罕的「含灵地脉紫砂壶」封火候温，谁料暴雨泡松背坡…","deadlineDays":2},{"id":"q3700590","order":3700590,"country":"中国","cities":["喀什"],"title":"东巴扎深夜急诊灯","recallKey":"东巴扎深夜急诊","progressTag":"东巴扎深夜急诊｜","channel":"热帖","hook":"地点落于喀什艾提尕尔广场东侧、东巴扎土陶街拐角边境诊所。","deadlineDays":5},{"id":"q3700600","order":3700600,"country":"中国","cities":["北京"],"title":"北体大操场的补考裁判哨","recallKey":"北体大裁判哨","progressTag":"北体大裁判哨｜","channel":"热帖","hook":"地点落于北京海淀北京体育大学田径场与训战坪。【起因与冲突】 大一这年周小满原想借着二级裁判底子再考过实操升档，谁料校内模拟考遇上个爱耍滑的高…","deadlineDays":5},{"id":"q3700610","order":3700610,"country":"中国","cities":["深圳"],"title":"前海断流两分钟","recallKey":"前海断流两分钟","progressTag":"前海断流两分钟｜","channel":"热帖","hook":"地点落于深圳前海馆全息解说台、前海跨海浮岛赛道与华强北市场。","deadlineDays":5},{"id":"q3700620","order":3700620,"country":"中国","cities":["重庆"],"title":"解放碑地下的缝合线与滚烫面","recallKey":"解放碑急救夜面","progressTag":"解放碑急救夜面｜","channel":"暗网","hook":"地点落于重庆解放碑地下防空洞格斗场医疗间与洞外石阶夜摊。","deadlineDays":5},{"id":"q3700630","order":3700630,"country":"中国","cities":["北京"],"title":"顺义五点钟的水上靶场","recallKey":"顺义五点水上靶场","progressTag":"顺义五点水上靶场｜","channel":"热帖","hook":"地点落于北京顺义天竺封闭训练营水上靶场。【起因与冲突】 远渡北来备战三连冠，干燥北方循环池水质与桑托斯海盐终差几分。","deadlineDays":5},{"id":"q3700640","order":3700640,"country":"中国","cities":["深圳"],"title":"前海顶楼的失控字符雨","recallKey":"前海顶楼失控夜","progressTag":"前海顶楼失控夜｜","channel":"私信","hook":"深圳前海馆顶层监控室及全息浮岛赛道（亦可因夜间推流异常断帧或陆子衡深夜私信入局）。","deadlineDays":5},{"id":"q3700650","order":3700650,"country":"中国","cities":["上海"],"title":"地下铁笼外的裂伤绷带","recallKey":"铁笼外裂伤绷带","progressTag":"铁笼外裂伤绷带｜","channel":"暗网","hook":"上海四川北路地下搏击场生铁梯转角、提篮桥后巷或苏州河夜道（亦可因陆大勇嘴漏或地下传出影刃夜叉重伤消息入局）。","deadlineDays":5},{"id":"q3700660","order":3700660,"country":"中国","cities":["北京","乌鲁木齐","伊犁","延庆"],"title":"天山风口的折翼金雕","recallKey":"天山风口折翼雕","progressTag":"天山风口折翼雕｜","channel":"暗网","hook":"北京延庆海坨山训练营风口，或新疆伊犁牧区、乌鲁木齐大巴扎一带。","deadlineDays":5},{"id":"q3700670","order":3700670,"country":"中国","cities":["杭州"],"title":"武林广场最晚熄灯的沙袋房","recallKey":"武林沙袋房夜灯","progressTag":"武林沙袋房夜灯｜","channel":"暗网","hook":"杭州武林广场地下俱乐部沙袋房、城站醒神水铺或黄龙中心外廊。","deadlineDays":2},{"id":"q3700680","order":3700680,"country":"中国","cities":["香港"],"title":"旺角霓虹下欠人情的茶餐厅","recallKey":"旺角霓虹茶餐厅","progressTag":"旺角霓虹茶餐厅｜","channel":"暗网","hook":"香港旺角西洋菜南街茶餐厅、阿Ken三楼水货铺阁楼或湾仔当铺。","deadlineDays":2},{"id":"q3700690","order":3700690,"country":"中国","cities":["苏州"],"title":"平江路断弦的三弦调","recallKey":"平江路断弦三弦","progressTag":"平江路断弦三弦｜","channel":"热帖","hook":"苏州平江路石板古巷琵琶语茶楼、山塘街玉涵堂码头或水巷石桥。","deadlineDays":5},{"id":"q3700700","order":3700700,"country":"中国","cities":["上海"],"title":"急救科通宵值班室的温咖啡","recallKey":"急救科通宵咖啡","progressTag":"急救科通宵咖啡｜","channel":"热帖","hook":"上海延安东路急救分站配药间、医疗中心值班室或雷暴夜张江跨区路段。","deadlineDays":5},{"id":"q3700710","order":3700710,"country":"中国","cities":["长沙"],"title":"解放西路午夜未发行的鼓点","recallKey":"解放西未发行鼓点","progressTag":"解放西未发行鼓点｜","channel":"暗网","hook":"长沙解放西路地下潮流俱乐部、坡子街火宫殿或太平街夜巷。【起因与冲突】 黄少波闭关半年打磨的新曲母盘前夜从后台失窃。","deadlineDays":5},{"id":"q3700720","order":3700720,"country":"中国","cities":["郑州"],"title":"嵩山晨钟与踢坏的旧木桩","recallKey":"嵩山晨钟旧木桩","progressTag":"嵩山晨钟旧木桩｜","channel":"暗网","hook":"河南登封少林寺塔林外演武场、嵩阳书院或郑州二七广场合记面馆。","deadlineDays":5},{"id":"q3701000","order":3701000,"country":"中国","cities":["上海"],"title":"大事件·熊猫TV风波","recallKey":"熊猫TV","progressTag":"大事件·熊猫TV风波｜","channel":"热帖","hook":"【这是什么】 熊猫TV 是王思聪在上海办的驯兽对战直播平台，签了一大批明星和主播，头牌是 PDD；开张起就跟斗鱼打得最凶，业内都说是「反斗鱼…","deadlineDays":5},{"id":"q3701010","order":3701010,"country":"中国","cities":["苏州"],"title":"大事件·姑苏夜跑讲师谈","recallKey":"姑苏夜跑讲师谈","progressTag":"大事件·姑苏夜跑讲师谈｜","channel":"热帖","hook":"【这是什么】 陆致远，原本是苏州一家民间考学规划院的名师。","deadlineDays":5},{"id":"q3701020","order":3701020,"country":"中国","cities":["重庆"],"title":"大事件·渝江大橘闹江","recallKey":"麦当劳","progressTag":"大事件·渝江大橘闹江｜","channel":"热帖","hook":"【这是什么】 重庆两江交汇的滚滚江水里，近来冒出了一只胖得惊人的水妖巨猫「胖橘猫」，水属性/一般属性，究极体巨型。","deadlineDays":5},{"id":"q3701030","order":3701030,"country":"中国","cities":["武汉"],"title":"大事件·斗鱼变天","recallKey":"斗鱼","progressTag":"大事件·斗鱼变天｜","channel":"热帖","hook":"【这是什么】 斗鱼是武汉的老牌驯兽对战直播平台，在纳斯达克上市，前几年还是全国游戏直播的头号。","deadlineDays":5},{"id":"q3701040","order":3701040,"country":"中国","cities":["重庆","澳门","佛山"],"title":"大事件·华夏江湖武林大擂台","recallKey":"华夏江湖武林大擂台","progressTag":"大事件·华夏江湖武林大擂台｜","channel":"暗网","hook":"【这是什么】 十年一度的「华夏江湖武林大擂台」原本只是岭南、中原、巴蜀与沪杭几脉民间拳馆和街头武人串起来的传统会武，守的是「以人御兽、气劲合…","deadlineDays":2},{"id":"q3701050","order":3701050,"country":"中国","cities":["上海","苏州"],"title":"大事件·浦江霓虹夜与歌姬拍卖","recallKey":"浦江霓虹夜与歌姬拍卖","progressTag":"大事件·浦江霓虹夜与歌姬拍卖｜","channel":"暗网","hook":"【这是什么】 霓虹倒映的黄浦江夜航道与苏州河莫干山路老冷库暗巷之间，正藏着一场极度凶险的黑市暗拍。","deadlineDays":5},{"id":"q3701060","order":3701060,"country":"中国","cities":["凤凰"],"title":"大事件·湘西凤凰百鬼裂隙","recallKey":"阴山折缝","progressTag":"大事件·湘西凤凰百鬼裂隙｜","channel":"热帖","hook":"【这是什么】 凤凰古城北门外十余里阴山断崖深处，掩着一道湘西古法巫傩封压了百余年的地气裂口，当地老人管那儿叫「阴山折缝」。","deadlineDays":5},{"id":"q3701070","order":3701070,"country":"中国","cities":["北京"],"title":"大事件·北京外卡赛黑芯干扰门","recallKey":"北京外卡赛黑芯干扰门","progressTag":"大事件·北京外卡赛黑芯干扰门｜","channel":"暗网","hook":"【这是什么】 二〇二六年六月中旬，第23届世界赛公开外卡赛在北京工人体育场及附属场馆正式拉开帷幕——年中排名跻身世界前两千的数千位强手蜂拥入…","deadlineDays":5},{"id":"q3701080","order":3701080,"country":"中国","cities":["哈尔滨"],"title":"大事件·冰城极夜暴雪围城","recallKey":"极夜","progressTag":"大事件·冰城极夜暴雪围城｜","channel":"热帖","hook":"【这是什么】 二月末春寒未退，一股滞留北疆上空的异常极地冷涡突然南压，将本该逐渐解冻的哈尔滨和大小兴安岭重新拖入接近零下四十度的极夜暴雪。","deadlineDays":2},{"id":"q3701090","order":3701090,"country":"中国","cities":["杭州","西安","敦煌"],"title":"大事件·长安地宫星宿匣异动","recallKey":"星宿匣","progressTag":"大事件·长安地宫星宿匣异动｜","channel":"暗网","hook":"【这是什么】 西安城墙永宁门与碑林三学街之间的市政管廊深孔钻探工程，夜间意外震裂了埋藏在地下两丈深处的一座汉唐合葬护陵夹室。","deadlineDays":2},{"id":"q3701990","order":3701990,"country":"中国","cities":["上海","苏州"],"title":"见闻总览·中国十大风云","recallKey":"中国十大风云","progressTag":"见闻总览·中国十大风云｜","channel":"暗网","hook":"当下全国十桩正在或可能发酵的公开风云与接头风声速查。当路过的驯兽师身在对应城市时，可由街谈巷议、快讯边角、手机热搜或熟人私信自然漏出一两条风…","deadlineDays":5},{"id":"q3702000","order":3702000,"country":"中国","cities":["宁波"],"title":"浦江夜航","recallKey":"浦江夜航","progressTag":"浦江夜航｜","channel":"暗网","hook":"有人借黄浦江的夜航道往外运异兽：都是没登记的幼崽，从苏北、皖南收来，在十六铺旧水上加油站底下的浮桥过一夜，再顺江出吴淞口，到宁波穿山港塞进集…","deadlineDays":4},{"id":"q3702010","order":3702010,"country":"中国","cities":["凤凰","漠河"],"title":"冰灯失窃","recallKey":"冰灯失窃","progressTag":"冰灯失窃｜","channel":"暗网","hook":"冰雪大世界的主塔是冰城馆馆主柯雪领着老冰雕工匠杜青山雕的，塔顶那只冰晶凤凰用的是松花江最深处采的老冰，里面冻着一只没醒的冰属性异兽卵，雕的时…","deadlineDays":5},{"id":"q3702020","order":3702020,"country":"中国","cities":["洛阳"],"title":"长安地宫","recallKey":"长安地宫","progressTag":"长安地宫｜","channel":"暗网","hook":"城南一处工地底下打穿了一座汉代地宫，夜里有人钻进去，把里面守墓的陶甲异兽一片一片敲下来，拿到三爻村黑市上卖。","deadlineDays":5},{"id":"q3702030","order":3702030,"country":"中国","cities":["成都","重庆"],"title":"山火擂台","recallKey":"山火擂台","progressTag":"山火擂台｜","channel":"暗网","hook":"洪崖洞底下的地下擂台被人做了局：外地来了一伙人，带着一个连胜的拳手，赛前往对手异兽的饮水里下一种让腿脚发软的草药，再在成都九眼桥地下擂台的盘…","deadlineDays":5},{"id":"q3702040","order":3702040,"country":"中国","cities":["广州","佛山"],"title":"醒狮采青","recallKey":"醒狮采青","progressTag":"醒狮采青｜","channel":"热帖","hook":"一年一度的岭南醒狮采青大会下周开锣，场地在广州荔湾。往年都是黄振邦的醒狮馆拿狮王，今年佛山祖庙的梁锦堂扎了三个新狮头，配上蔡李佛拳馆梁耀宗教…","deadlineDays":5},{"id":"q3702050","order":3702050,"country":"中国","cities":["全国"],"title":"前海蜂群","recallKey":"前海蜂群","progressTag":"前海蜂群｜","channel":"热帖","hook":"南山科技园的无人机蜂群归薛子涵的团队管，白天按排好的队形飞，夜里停在停机坪充电。","deadlineDays":2},{"id":"q3702060","order":3702060,"country":"中国","cities":["西安","武汉","郑州"],"title":"少林踢馆","recallKey":"少林踢馆","progressTag":"少林踢馆｜","channel":"热帖","hook":"一个外地来的驯兽师三天前进的登封，住在山门外的客栈里，每天清早到少林寺山门底下站着，身边跟着一只钢属性的钢甲螳螂。","deadlineDays":4},{"id":"q3702070","order":3702070,"country":"中国","cities":["广州","长沙"],"title":"洞庭鸟道","recallKey":"洞庭鸟道","progressTag":"洞庭鸟道｜","channel":"热帖","hook":"候鸟北归的时节到了，东洞庭的白鹳群正往北飞。巡护员谭国柱每天数鸟，这天数出少了一批幼鸟，脚环的信号最后一次出现，是在往长沙的方向。","deadlineDays":5},{"id":"q3702080","order":3702080,"country":"中国","cities":["武汉"],"title":"船闸困兽","recallKey":"船闸困兽","progressTag":"船闸困兽｜","channel":"热帖","hook":"葛洲坝大江船闸里卡进一只从上游顺江下来的沉江巨鳗：水属性的大兽，身子比闸室的检修通道还粗，尾巴扫断了一根缆绳，卡在人字闸门中间进退不得。","deadlineDays":5},{"id":"q3702090","order":3702090,"country":"中国","cities":["敦煌"],"title":"敦煌飞天","recallKey":"敦煌飞天","progressTag":"敦煌飞天｜","channel":"热帖","hook":"莫高窟一窟壁画里的飞天，夜里从墙上飘了出来。壁画修复室的樊晓春白天去看，飞天衣角那一块颜色淡了，颜料像是被谁轻轻揭走一层。","deadlineDays":5},{"id":"q3702100","order":3702100,"country":"中国","cities":["昆明"],"title":"象群北上","recallKey":"象群北上","progressTag":"象群北上｜","channel":"热帖","hook":"一群野生抚林灵象离开了野象谷保护区，沿澜沧江一路往北，已经走出西双版纳，往普洱、昆明方向去。","deadlineDays":3},{"id":"q3702110","order":3702110,"country":"中国","cities":["兰州"],"title":"黄河凌汛","recallKey":"黄河凌汛","progressTag":"黄河凌汛｜","channel":"热帖","hook":"开春黄河开河，上游的冰凌顺流而下，在包头河段卡成一座冰坝，水位顶着堤岸往上涨。","deadlineDays":3},{"id":"q3702120","order":3702120,"country":"中国","cities":["景德镇"],"title":"景德镇窑变","recallKey":"景德镇窑变","progressTag":"景德镇窑变｜","channel":"热帖","hook":"三宝村老柴窑开窑，大把桩徐长福把火看了一夜，开窑时一窑青花梅瓶里多了一只会动的瓷兽：一只青花瓷麟，瓷胎青花，走起路来叮当响，釉面上的纹路随着…","deadlineDays":4},{"id":"q3702130","order":3702130,"country":"中国","cities":["深圳","澳门"],"title":"旺角人形","recallKey":"旺角人形","progressTag":"旺角人形｜","channel":"暗网","hook":"旺角黑市中间人阿Ken放出风声，说手里有一只罕见的人形异兽，能站着走路，能听懂人话。","deadlineDays":3},{"id":"q3702140","order":3702140,"country":"中国","cities":["哈尔滨"],"title":"界江寻兽","recallKey":"界江寻兽","progressTag":"界江寻兽｜","channel":"派单","hook":"一名俄罗斯驯兽师阿廖沙过境来到黑河，说他的搭档霜尾银狐走丢了，一路追着足迹过了界江。","deadlineDays":2},{"id":"q3702150","order":3702150,"country":"中国","cities":["杭州"],"title":"Faker中国站","recallKey":"Faker中国站","progressTag":"Faker中国站｜","channel":"热帖","hook":"李相赫一国一国打道馆，走到中国，第一站挑了黄浦江上的浦江馆。","deadlineDays":5},{"id":"q3702160","order":3702160,"country":"中国","cities":["成都","卧龙"],"title":"竹海幼崽","recallKey":"竹海幼崽","progressTag":"竹海幼崽｜","channel":"热帖","hook":"卧龙繁育基地里一只草属性的墨竹熊幼崽，连着三夜翻出围栏，往宽窄巷子方向跑，跑到半路又自己回来。","deadlineDays":5},{"id":"q3702170","order":3702170,"country":"中国","cities":["厦门","福州","泉州"],"title":"台风夜","recallKey":"台风夜","progressTag":"台风夜｜","channel":"热帖","hook":"强台风正往厦门来，气象台说要正面登陆，鼓浪屿风琴博物馆那架老风琴自己响了一整夜。","deadlineDays":5},{"id":"q3702180","order":3702180,"country":"中国","cities":["呼和浩特","伊犁"],"title":"那达慕","recallKey":"那达慕","progressTag":"那达慕｜","channel":"热帖","hook":"全国驯兽马术大会在呼伦贝尔的敕勒川草原办，伊犁的马术队带来一匹谁也骑不住的金马：火属性的金鬃烈马，鬃毛像烧着的金线，脾气比它的鬃毛还烈。","deadlineDays":4},{"id":"q3702190","order":3702190,"country":"中国","cities":["拉萨"],"title":"珠峰雪崩","recallKey":"珠峰雪崩","progressTag":"珠峰雪崩｜","channel":"热帖","hook":"春季登山季，珠峰北坳一场雪崩，一支商业登山队连人带异兽被困在海拔七千米的雪线上，氧气只够撑两天。","deadlineDays":3},{"id":"q3702200","order":3702200,"country":"中国","cities":["长沙"],"title":"索道停摆","recallKey":"索道停摆","progressTag":"索道停摆｜","channel":"热帖","hook":"假期第一天，天子山索道满载运行，走到半空突然停摆。一个车厢卡在两根索塔之间，里头有七八名游客，还有一只受惊的飞行异兽——那是一只跟着主人上山…","deadlineDays":5},{"id":"q3702210","order":3702210,"country":"中国","cities":["延吉"],"title":"天池水怪","recallKey":"天池水怪","progressTag":"天池水怪｜","channel":"热帖","hook":"长白山天池边，一个游客用手机拍到水面上有个大家伙浮起来又沉下去，视频传到网上，一夜之间到处都是。","deadlineDays":4},{"id":"q3702220","order":3702220,"country":"中国","cities":["神农架"],"title":"神农架野人","recallKey":"神农架野人","progressTag":"神农架野人｜","channel":"热帖","hook":"有人在神农架拍到一个两米多高、浑身红毛的身影，视频传到网上，一下子炸了锅。","deadlineDays":5},{"id":"q3702230","order":3702230,"country":"中国","cities":["全国"],"title":"茅台酒曲","recallKey":"茅台酒曲","progressTag":"茅台酒曲｜","channel":"热帖","hook":"茅台镇一间老酒窖里，养了多年的赤曲温灵不见了。那只火属性的小兽鼻子贴着酒醅，香气一正，它一拱，酒醅里的热气就匀了。","deadlineDays":2},{"id":"q3702240","order":3702240,"country":"中国","cities":["南京"],"title":"金陵城砖","recallKey":"金陵城砖","progressTag":"金陵城砖｜","channel":"热帖","hook":"南京明城墙上，一段城墙的砖一块一块往外拱，砖缝越裂越宽。","deadlineDays":5},{"id":"q3702250","order":3702250,"country":"中国","cities":["上海","杭州"],"title":"浮囊獭寄放","recallKey":"浮囊獭寄放","progressTag":"浮囊獭寄放｜","channel":"热帖","hook":"上海黄浦一处寄放中心接收了一只浮囊獭：水属性的獭，腹侧生着一对浮囊，浮囊里鼓着气，浮在水面上的时候身子一高一低，潜下去时浮囊又收起来。","deadlineDays":5},{"id":"q3702260","order":3702260,"country":"中国","cities":["深圳"],"title":"缎扇蝶展演","recallKey":"缎扇蝶展演","progressTag":"缎扇蝶展演｜","channel":"热帖","hook":"深圳福田一家展演机构拿一只缎扇蝶打广告：妖精属性的蝶，翅膀像两面缎面折扇，展开时泛着缎光，收起来像一把小扇子。","deadlineDays":5},{"id":"q3702270","order":3702270,"country":"中国","cities":["澳门"],"title":"人形分支传闻","recallKey":"人形分支传闻","progressTag":"人形分支传闻｜","channel":"暗网","hook":"旺角的渡鸦在黑市里放话，说他能弄到韩国罕见的人形分支：天生人形异兽里的一支，韩国那边登记在册的个体，外形和人没两样，市面上几乎见不着。","deadlineDays":3},{"id":"q3702280","order":3702280,"country":"中国","cities":["延吉"],"title":"苇冠鹤落脚","recallKey":"苇冠鹤落脚","progressTag":"苇冠鹤落脚｜","channel":"热帖","hook":"一只苇冠鹤落在了东北的湿地边上。王建军巡护时看见了它，拍了照片：灰白的羽毛，头顶一丛芦苇色的冠羽，腿长，喙细，水属性/飞行属性，成熟期，中型。","deadlineDays":5},{"id":"q3702290","order":3702290,"country":"中国","cities":["武汉","长沙"],"title":"俱乐部外援兽","recallKey":"俱乐部外援兽","progressTag":"俱乐部外援兽｜","channel":"热帖","hook":"武汉江城俱乐部通过中间人弄来一只钢鬃巨犀，钢属性/土属性，完全体，大型，通体铁灰，鬃毛像钢丝，独角粗大，本想当外援兽。","deadlineDays":5},{"id":"q3702300","order":3702300,"country":"中国","cities":["昆明"],"title":"跨境寻搭档","recallKey":"跨境寻搭档","progressTag":"跨境寻搭档｜","channel":"热帖","hook":"一名东南亚来的驯兽师过境来到版纳，说他的搭档青羽信鹦走失了，一路追着找过来。","deadlineDays":5}],"globalTemplates":[{"channel":"热帖","titleTpl":"{city}郊外异常异兽目击贴","hookTpl":"本地论坛热议：昨夜有人在{city}外围拍到罕见异兽结群出没，巡查队正呼吁途经驯兽师留意脚印与气象变化。","deadlineDays":5},{"channel":"派单","titleTpl":"{city}协会外勤采样与护送单","hookTpl":"{city}地方协会挂出短期民事委托：需熟悉实战的驯兽师协助护送生态采样箱或驱离闯入港站/牧区的野生异兽，当场结联元。","deadlineDays":4},{"channel":"派单","titleTpl":"{city}工坊急收本土稀奇素材","hookTpl":"{city}本地老牌装具工坊发帖求购当地野外自然脱落的异兽鳞甲/晶羽素材，可折现联元或抵扣定制护具工费。","deadlineDays":5},{"channel":"热帖","titleTpl":"{city}街头公开切磋约战榜","hookTpl":"几名刚打完地区选拔赛的年轻驯兽师在{city}公共训练坪摆出彩头交流台，赢下三局即可带走赞助商提供的补给箱。","deadlineDays":3},{"channel":"暗网","titleTpl":"{city}旧港区无芯异兽交易风向","hookTpl":"暗巷匿名频道传出消息：有人打算趁明晚货运换班在{city}边缘交接一批未登记异兽与冷门技能资料，真假难辨。","deadlineDays":3},{"channel":"私信","titleTpl":"{city}当地培育师求助：失契幼兽安抚","hookTpl":"当地一家小型异兽保育站发来求助：刚救助的一只怕生幼兽拒绝进食且戒备心极重，想请有耐心与共鸣天赋的驯兽师来试试。","deadlineDays":4}]};
+;
 window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, -apple-system, sans-serif;\n  --font-serif: \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Songti SC\", STSong, Georgia, serif;\n  --font-num: \"DIN Alternate\", \"Bahnschrift\", \"Segoe UI\", system-ui, sans-serif;\n  --font-mono: ui-monospace, \"Cascadia Code\", \"SF Mono\", Consolas, monospace;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);\n  font-family: var(--font-sans);\n}\n.p12-story, .p12-story *, .p12-story *::before, .p12-story *::after { box-sizing: border-box; }\n.p12-story [hidden] { display: none !important; }\n.p12-story .tabular { font-family: var(--font-num); font-variant-numeric: tabular-nums; }\n.p12-story .ico { flex: none; display: inline-block; vertical-align: middle; }\n.p12-story :where(button) { font: inherit; color: inherit; }\n.p12-story :where(button:disabled) { opacity: 0.45; cursor: not-allowed; }\n.p12-story :where(figure, p, h3) { margin: 0; }\n/* ==========================================================================\n   P12 正则美化样式（v0.4 升级版）：\n   1. 晴空冰蓝边晕 + 明净冰瓷白纸心（亮度舒适通透，支持无衬线/明朝切换）\n   2. 020 高定 15° 斜切实景微视窗场景顶栏 + 在场人物圆头像胶囊 + 2026 年份与天气\n   3. 030 三大正文符号（“对白”/「」 + *心理* + --- 分隔线）\n   4. 029 五阶进化图鉴原地 3D 翻卡 + 悬赏真撕票偏落动效\n   ========================================================================== */\n\n.p12-story {\n  --story-bg: linear-gradient(180deg, #F1F8FF 0%, #FAFDFF 14%, #FCFEFF 82%, #F3F9FF 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(125, 211, 252, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(148, 197, 248, 0.08), transparent 70%);\n  --story-card: #FFFFFF;\n  --story-card-2: #EEF5FC;\n  --story-navy: #16223C;\n  --story-navy-ink: #F2F7FD;\n  --story-ink: #1C2942;\n  --story-ink-2: #465B7D;\n  --story-ink-3: #687C9E;\n  --story-line: rgba(27, 49, 88, 0.14);\n  --story-line-strong: rgba(27, 49, 88, 0.25);\n  --story-accent: #0F9D8A;\n  --story-accent-ink: #07695B;\n  --story-accent-soft: rgba(15, 157, 138, 0.12);\n  --story-gold: #B9730B;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #128761;\n  --story-warn: #C2740B;\n  --story-danger: #C93545;\n  --story-odd: #6D46C9;\n  --story-bite: #FAFDFF;\n  --prose-font: var(--font-sans);\n\n  position: relative;\n  isolation: isolate;\n  container-type: inline-size;\n  container-name: story;\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  overflow-x: clip;\n  padding: clamp(16px, 3cqi, 30px);\n  border-radius: 16px;\n  background: var(--story-glow), var(--story-bg);\n  border: 1px solid rgba(56, 145, 218, 0.22);\n  box-shadow: 0 10px 28px -14px rgba(22, 48, 92, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.96);\n  color: var(--story-ink);\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(14px, 2.4cqi, 22px);\n}\n.p12-story > * { min-width: 0; max-width: 100%; }\n\n.p12-story[data-theme=\"night\"] {\n  --story-bg: linear-gradient(180deg, #131E36 0%, #0E172A 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(45, 212, 191, 0.08), transparent 70%);\n  --story-card: #182542;\n  --story-card-2: #203054;\n  --story-navy: #0B1221;\n  --story-navy-ink: #EEF4FC;\n  --story-ink: #EEF4FC;\n  --story-ink-2: #A6B8D6;\n  --story-ink-3: #7D93B8;\n  --story-line: rgba(148, 179, 224, 0.18);\n  --story-line-strong: rgba(148, 179, 224, 0.34);\n  --story-accent: #2DD4BF;\n  --story-accent-ink: #5EEAD4;\n  --story-accent-soft: rgba(45, 212, 191, 0.15);\n  --story-gold: #F4BE4A;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #34D399;\n  --story-warn: #FBBF24;\n  --story-danger: #F87171;\n  --story-odd: #A78BFA;\n  --story-bite: #111B31;\n  border-color: var(--story-line);\n  box-shadow: 0 16px 36px -14px rgba(3, 6, 14, 0.6), inset 0 1px 0 rgba(148, 179, 224, 0.12);\n}\n\n.p12-story[data-prose-font=\"serif\"] { --prose-font: var(--font-serif); }\n.p12-story[data-prose-font=\"kaiti\"] { --prose-font: \"Kaiti SC\", \"STKaiti\", \"KaiTi\", \"DFKai-SB\", serif; }\n.p12-story[data-prose-font=\"platform\"] { --prose-font: system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; }\n\n.p12-story[data-region=\"jp-tk\"] { --story-accent: #D63A49; --story-accent-ink: #A82230; --story-accent-soft: rgba(214, 58, 73, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"jp-tk\"] { --story-accent: #FB7185; --story-accent-ink: #FDA4AF; --story-accent-soft: rgba(251, 113, 133, 0.16); }\n.p12-story[data-region=\"ch-gv\"] { --story-accent: #1E7BD2; --story-accent-ink: #145B9E; --story-accent-soft: rgba(30, 123, 210, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"ch-gv\"] { --story-accent: #38BDF8; --story-accent-ink: #7DD3FC; --story-accent-soft: rgba(56, 189, 248, 0.16); }\n\n.p12-raw-block {\n  margin: 0;\n  padding: 12px 14px;\n  border-radius: 10px;\n  background: var(--story-navy);\n  color: #D9E5F7;\n  border: 1px dashed rgba(148, 179, 224, 0.35);\n  font: 400 12.5px/1.65 var(--font-mono);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n.p12-raw-tag {\n  display: inline-block;\n  margin-bottom: 6px;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: rgba(244, 190, 74, 0.18);\n  color: #F4BE4A;\n  font: 700 11px/1.2 var(--font-sans);\n}\n\n.p12-attr {\n  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px;\n  border-radius: 99px; font-size: 12px; font-weight: 700;\n  color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent);\n  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);\n}\n[data-theme=\"night\"] .p12-attr {\n  color: color-mix(in srgb, var(--tone) 68%, #fff);\n  background: color-mix(in srgb, var(--tone) 22%, transparent);\n}\n\n\n/* =========================================================================\n   020 · 高定赛事转播顶栏（15°斜切实景微视窗 + 完整年份天气 + 在场圆头像胶囊）\n   ========================================================================= */\n.wt-scene-broadcast {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(190px, 31cqi, 260px);\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-bottom: 2.5px solid var(--story-accent);\n  box-shadow: 0 8px 20px -10px rgba(22, 42, 82, 0.16);\n  overflow: hidden;\n  min-height: 78px;\n}\n\n.wt-sb-left {\n  padding: 11px 15px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 5px;\n  min-width: 0;\n}\n.wt-sb-badges {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-country-chip {\n  padding: 2px 10px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);\n}\n.wt-chip-soft {\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n\n.wt-sb-title,\n.markdown-body .p12-story.wt-story .wt-sb-title {\n  font-size: clamp(16px, 2.3cqi, 19.5px) !important;\n  font-weight: 800;\n  color: var(--story-ink);\n  line-height: 1.25;\n}\n\n.wt-sb-bottom {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 12px;\n}\n.wt-sb-crumb {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--story-ink-2);\n}\n.wt-sb-present {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-who-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px 2px 3px;\n  border-radius: 99px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink);\n}\n.wt-who-pill img {\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n}\n.wt-who-av-txt, .p12-dlg-avatar-txt {\n  display: inline-grid;\n  place-items: center;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #0EA5E9, #1D4ED8);\n  color: #FFFFFF;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.wt-who-av-txt { width: 19px; height: 19px; font-size: 11px; }\n.p12-dlg-avatar-txt { width: 34px; height: 34px; font-size: 14px; }\n.wt-sb-more { position: relative; }\n.wt-sb-more summary {\n  list-style: none;\n  cursor: pointer;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n}\n.wt-sb-more summary::-webkit-details-marker { display: none; }\n.wt-sb-more-pop {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 6px;\n}\n.wt-sb-citywin.is-ambient-win {\n  background: linear-gradient(145deg, #1E3A68 0%, #10203F 100%);\n}\n\n/* 右侧 15° 斜切城市实景微视窗（同高不占屏） */\n.wt-sb-citywin {\n  position: relative;\n  background-size: cover;\n  background-position: center;\n  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);\n  padding: 10px 13px 10px 28px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: flex-end;\n  text-align: right;\n  color: #FFFFFF;\n}\n.wt-sb-citywin::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 24px;\n  background: var(--story-accent);\n  clip-path: polygon(21px 0, 24px 0, 3px 100%, 0 100%);\n  z-index: 2;\n}\n.wt-sb-citywin-scrim {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(155deg, rgba(16, 26, 48, 0.34) 0%, rgba(12, 20, 40, 0.86) 100%);\n  z-index: 0;\n}\n.wt-sb-win-meta {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  justify-items: end;\n  gap: 4px;\n}\n.wt-win-tag {\n  font: 800 11px/1 var(--font-num);\n  letter-spacing: 0.08em;\n  color: rgba(255, 255, 255, 0.82);\n}\n.wt-win-date {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #FFFFFF;\n  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);\n}\n.wt-win-weather {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: rgba(15, 23, 42, 0.72);\n  border: 1px solid rgba(125, 211, 252, 0.45);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: #BAE6FD;\n}\n\n\n/* =========================================================================\n   030 · 正文纸面与完整 7 类正文符号（对白 / 淡雾心理 / 传音 / 重音 / 铭牌 / 书名 / 分隔线）\n   ========================================================================= */\n.p12-prose-wrap {\n  width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.p12-prose-wrap.has-cutin {\n  grid-template-columns: minmax(0, 1fr) clamp(148px, 23cqi, 200px);\n  gap: clamp(14px, 2.5cqi, 24px);\n  align-items: end;\n}\n\n.p12-prose-col {\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  margin-inline: 0;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(11px, 1.8cqi, 16px);\n  font-family: var(--prose-font);\n  overflow-wrap: anywhere;\n}\n.p12-prose-wrap.has-cutin .p12-prose-col { margin-inline: 0; }\n\n.p12-story > p, .p12-p,\n.markdown-body .p12-story.wt-story > p,\n.markdown-body .p12-story.wt-story .p12-p {\n  margin: 0;\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  font-weight: 400;\n  letter-spacing: 0.02em;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.p12-story > :is(ul, ol, blockquote),\n.markdown-body .p12-story.wt-story > :is(ul, ol, blockquote) {\n  width: 100%;\n  font-family: var(--prose-font);\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n}\n\n/* 符号 1：“...” / 「...」 对白轻润高亮 */\n.wt-quote {\n  color: var(--prose-quote-color, #0B4D7A);\n  background: rgba(14, 165, 233, 0.065);\n  font-weight: 600;\n  padding: 1px 3px;\n  border-radius: 4px;\n}\n[data-theme=\"night\"] .wt-quote {\n  color: var(--prose-quote-color, #8AD8FD);\n  background: rgba(56, 189, 248, 0.11);\n}\n\n/* 符号 2：*...* 二游淡雾思绪风心理独白（整行无框无引号 + 行内微雾） */\n.wt-thought,\n.markdown-body .p12-story.wt-story .wt-thought {\n  display: block;\n  position: relative;\n  margin: 4px 0;\n  padding: 9px clamp(14px, 2.4cqi, 22px);\n  border: 0;\n  border-radius: 0;\n  background: linear-gradient(90deg, transparent 0%, rgba(186, 224, 252, 0.22) 16%, rgba(186, 224, 252, 0.24) 84%, transparent 100%);\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  font-size: calc(clamp(15px, 1.9cqi, 17px) * var(--prose-scale, 1)) !important;\n  line-height: 1.84;\n  letter-spacing: 0.03em;\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n[data-theme=\"night\"] .wt-thought {\n  background: linear-gradient(90deg, transparent 0%, rgba(148, 184, 232, 0.11) 16%, rgba(148, 184, 232, 0.13) 84%, transparent 100%);\n  color: var(--prose-thought-color, #9FB5D6);\n}\n.wt-thought::before {\n  content: '∘◦';\n  display: inline-block;\n  margin-right: 8px;\n  font-style: normal;\n  font-weight: 600;\n  letter-spacing: 1px;\n  color: color-mix(in srgb, var(--story-accent) 64%, var(--story-ink-3));\n  opacity: 0.8;\n}\n.wt-thought-inline {\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: linear-gradient(90deg, transparent, rgba(186, 224, 252, 0.24) 16%, rgba(186, 224, 252, 0.24) 84%, transparent);\n}\n[data-theme=\"night\"] .wt-thought-inline {\n  color: var(--prose-thought-color, #9FB5D6);\n  background: linear-gradient(90deg, transparent, rgba(148, 184, 232, 0.14) 16%, rgba(148, 184, 232, 0.14) 84%, transparent);\n}\n\n/* 符号 3：『...』 传音 / 广播 / 嵌套转述 */\n.wt-echo {\n  color: #0E6E78;\n  font-weight: 500;\n  padding: 0 2px;\n  border-bottom: 1px dotted color-mix(in srgb, var(--story-accent) 55%, transparent);\n}\n[data-theme=\"night\"] .wt-echo {\n  color: #5EEAD4;\n  border-bottom-color: rgba(94, 234, 212, 0.45);\n}\n\n/* 符号 4：**...** 重要动作 / 招式 / 物件重音 */\n.wt-strong {\n  font-weight: 800;\n  color: #12264A;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.34) 72%);\n  padding: 0 2px;\n  border-radius: 2px;\n}\n[data-theme=\"night\"] .wt-strong {\n  font-weight: 800;\n  color: #F8FAFC;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.28) 72%);\n}\n\n/* 符号 5：【...】 牌匾 / 告示 / 铭牌微标 */\n.wt-plaque {\n  display: inline;\n  padding: 1px 5px;\n  margin: 0 1px;\n  border-radius: 4px;\n  background: rgba(22, 34, 60, 0.055);\n  border: 1px solid rgba(27, 49, 88, 0.14);\n  color: var(--prose-term-color, #243A61);\n  font-size: 0.92em;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n[data-theme=\"night\"] .wt-plaque {\n  background: rgba(148, 179, 224, 0.12);\n  border-color: rgba(148, 179, 224, 0.24);\n  color: var(--prose-term-color, #DCE9FC);\n}\n\n/* 符号 6：《...》 书名 / 报道 / 官方文件 */\n.wt-title {\n  color: var(--prose-term-color, #1D5587);\n  font-weight: 600;\n  letter-spacing: 0.015em;\n  text-decoration: underline dotted rgba(29, 85, 135, 0.36);\n  text-underline-offset: 4px;\n}\n[data-theme=\"night\"] .wt-title {\n  color: #93C5FD;\n  text-decoration-color: rgba(147, 197, 253, 0.42);\n}\n\n/* 符号 7：--- 段落分隔线 */\n.wt-break {\n  position: relative;\n  border: 0;\n  height: 14px;\n  margin: 4px 0;\n  background: linear-gradient(90deg, transparent 5%, var(--story-line-strong) 50%, transparent 95%) center / 100% 1px no-repeat;\n}\n.wt-break::after {\n  content: '◆';\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  padding: 0 8px;\n  font-size: 11px;\n  color: var(--story-accent);\n  background: #FBFEFF;\n}\n[data-theme=\"night\"] .wt-break::after {\n  background: #101A2F;\n}\n\n.p12-dlg,\n.p12-story .p12-dlg {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 4px 13px;\n  align-items: start;\n  padding: 2px 0;\n  width: 100%;\n  height: auto;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  box-shadow: none;\n  vertical-align: baseline;\n  margin-right: 0;\n}\n.p12-dlg > div { min-width: 0; }\n.p12-dlg-avatar {\n  width: clamp(36px, 4.8cqi, 42px);\n  height: clamp(36px, 4.8cqi, 42px);\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  border: 2px solid #FFFFFF;\n  box-shadow: 0 2px 10px color-mix(in srgb, var(--story-accent) 28%, transparent);\n  margin-top: 2px;\n}\n.p12-dlg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }\n.p12-dlg-head strong,\n.markdown-body .p12-story.wt-story .p12-dlg-head strong { font-size: calc(clamp(14px, 1.6cqi, 15px) * var(--prose-scale, 1)) !important; font-weight: 800; color: var(--story-accent-ink); }\n.p12-dlg-head span,\n.markdown-body .p12-story.wt-story .p12-dlg-head span { font-size: calc(clamp(12px, 1.35cqi, 13px) * var(--prose-scale, 1)) !important; color: var(--story-ink-3); }\n.p12-dlg-text,\n.markdown-body .p12-story.wt-story .p12-dlg-text { margin: 0; font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important; line-height: 1.88; color: var(--prose-text-color, var(--story-ink)); overflow-wrap: anywhere; word-break: break-word; }\n\n.p12-cutin { display: flex; flex-direction: column; align-items: center; pointer-events: none; margin-bottom: -6px; }\n.p12-cutin img {\n  width: 100%; height: clamp(220px, 32cqi, 290px); object-fit: contain; object-position: bottom center;\n  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.24));\n  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n}\n.p12-cutin-tag {\n  margin-top: -10px; padding: 3px 10px; border-radius: 99px;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 11.5px; font-weight: 700;\n}\n\n\n/* =========================================================================\n   029-A · 异兽图鉴收藏卡（五阶进化体分色特效 + 真原地 3D 翻卡）\n   ========================================================================= */\n.p12-dex-wrap { display: grid; justify-items: center; gap: 14px; padding-top: 34px; }\n.p12-dex-scene { width: 100%; max-width: min(440px, 100%); perspective: 1200px; }\n.p12-dex-card { position: relative; transform-style: preserve-3d; transition: transform 580ms var(--ease-snap); cursor: pointer; }\n.p12-dex-card.is-flipped { transform: rotateY(180deg); }\n\n.p12-dex-face {\n  position: relative;\n  backface-visibility: hidden;\n  -webkit-backface-visibility: hidden;\n  border-radius: 18px;\n  padding: 14px clamp(18px, 4cqi, 24px) clamp(16px, 3.5cqi, 22px);\n  background: var(--story-card);\n  border: 2px solid var(--evo-border, var(--story-line-strong));\n  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22);\n}\n.p12-dex-back {\n  position: absolute; inset: 0; transform: rotateY(180deg);\n  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 4cqi, 26px);\n}\n\n.p12-dex-card[data-stage=\"stage1\"] { --evo-border: #38BDF8; --evo-tint: rgba(56, 189, 248, 0.14); --evo-tag-bg: #0284C7; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage2\"] { --evo-border: #10B981; --evo-tint: rgba(16, 185, 129, 0.15); --evo-tag-bg: #0D9488; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] { --evo-border: #2563EB; --evo-tint: rgba(37, 99, 235, 0.16); --evo-tag-bg: #1D4ED8; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-face { box-shadow: 0 18px 38px -12px rgba(37, 99, 235, 0.30); }\n.p12-dex-card[data-stage=\"stage4\"] { --evo-border: #7C3AED; --evo-tint: rgba(124, 58, 237, 0.18); --evo-tag-bg: #6D28D9; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-face {\n  background: linear-gradient(150deg, var(--story-card) 0%, color-mix(in srgb, #7C3AED 12%, var(--story-card)) 100%);\n  box-shadow: 0 20px 42px -12px rgba(109, 40, 217, 0.34);\n}\n.p12-dex-card[data-stage=\"stage5\"] { --evo-border: #D98A15; --evo-tint: rgba(244, 190, 74, 0.22); --evo-tag-bg: #F4BE4A; --evo-tag-ink: #1C1303; }\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-face {\n  background: linear-gradient(148deg, var(--story-card) 0%, color-mix(in srgb, #F4BE4A 18%, var(--story-card)) 100%);\n  box-shadow: 0 22px 48px -10px rgba(217, 138, 21, 0.38);\n}\n\n.p12-dex-foil {\n  position: absolute; inset: 0; border-radius: 16px; pointer-events: none; opacity: 0;\n  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), color-mix(in srgb, var(--evo-border, #38BDF8) 26%, transparent) 44%, transparent 72%);\n  transition: opacity 220ms var(--ease-out);\n}\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-foil { opacity: 0.45; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-foil,\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-foil { opacity: 0.85; }\n\n.p12-dex-window {\n  position: relative; height: clamp(160px, 32cqi, 206px); margin-bottom: 14px; border-radius: 13px;\n  background: radial-gradient(circle at 50% 60%, var(--evo-tint, rgba(56, 189, 248, 0.16)) 0%, var(--story-card-2) 80%);\n  border: 1px solid var(--story-line); display: flex; align-items: flex-end; justify-content: center; overflow: visible;\n}\n.p12-dex-rings {\n  position: absolute; inset: 0; border-radius: 12px;\n  background-image: radial-gradient(circle at 50% 54%, transparent 38%, var(--story-line) 38.5%, transparent 39.2%), radial-gradient(circle at 50% 54%, transparent 62%, var(--story-line) 62.5%, transparent 63.2%);\n  opacity: 0.6; pointer-events: none;\n}\n.p12-dex-sprite {\n  position: relative; z-index: 2; height: clamp(172px, 34cqi, 224px); width: auto; max-width: 86%;\n  object-fit: contain; margin-top: -36px; margin-bottom: 6px;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); transition: transform 260ms var(--ease-out);\n}\n.p12-dex-placeholder {\n  position: relative; z-index: 2; align-self: center; display: grid; justify-items: center; gap: 6px;\n  padding: 14px 20px; border-radius: 14px; border: 1.5px dashed var(--evo-border, #38BDF8);\n  background: color-mix(in srgb, var(--evo-tint, rgba(56,189,248,.14)) 55%, transparent);\n  color: var(--story-ink);\n}\n.p12-dex-placeholder strong { font-size: 26px; letter-spacing: .08em; }\n.p12-dex-placeholder span { font-size: 11.5px; color: var(--story-ink-2); }\n.p12-dex-card:hover .p12-dex-sprite { transform: translateY(-4px) scale(1.03); }\n\n.p12-dex-stage-badge {\n  position: absolute; left: 10px; top: 10px; z-index: 3; padding: 3px 11px; border-radius: 6px;\n  font-size: 12px; font-weight: 800; background: var(--evo-tag-bg); color: var(--evo-tag-ink);\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n}\n.p12-dex-no { position: absolute; right: 12px; top: 12px; z-index: 3; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--story-ink-2); }\n.p12-dex-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }\n.p12-dex-name { margin: 0; font-size: clamp(21px, 4cqi, 26px); font-weight: 800; color: var(--story-ink); }\n.p12-dex-stars { font-size: 12.5px; font-weight: 800; color: var(--evo-border); }\n.p12-dex-attrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.p12-dex-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--story-ink-2); }\n.p12-dex-foot {\n  margin-top: 13px; padding-top: 9px; border-top: 1px dashed var(--story-line-strong);\n  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--story-ink-3);\n}\n.dex-back-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--story-line); }\n.dex-back-grid { display: grid; gap: 12px; margin: 14px 0; max-height: 220px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }\n.p12-dex-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-cards-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-dex-multi .p12-dex-wrap, .p12-cards-multi > * { min-width: 0; max-width: 100%; }\n.wt-fold-more summary {\n  list-style: none;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  border-radius: 99px;\n  font-size: 12px;\n  font-weight: 700;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line-strong);\n  color: var(--story-ink);\n}\n.wt-fold-more summary::-webkit-details-marker { display: none; }\n.wt-fold-more.is-dark summary {\n  background: rgba(167, 139, 250, 0.16);\n  border-color: rgba(167, 139, 250, 0.45);\n  color: #E9D5FF;\n}\n.wt-digest-chat-btn {\n  padding: 3px 10px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n  font-size: 11.5px;\n  font-weight: 700;\n  cursor: pointer;\n}\n.dex-spec span { display: block; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.dex-spec strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--story-ink); }\n.p12-flip-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 99px;\n  border: 1px solid var(--story-line-strong); background: var(--story-card); color: var(--story-ink);\n  font-size: 12.5px; font-weight: 700; cursor: pointer;\n}\n.p12-flip-btn:hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n\n\n/* =========================================================================\n   029-B · 协会悬赏票据（冷蓝陶瓷主券 × 藏青鎏金副券 · 真实撕票偏落动效）\n   ========================================================================= */\n.p12-ticket {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 208px;\n  border-radius: 14px;\n  overflow: visible;\n}\n.ticket-main {\n  position: relative;\n  padding: clamp(16px, 3cqi, 24px);\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-right: 0;\n  border-radius: 14px 0 0 14px;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.22);\n  display: grid;\n  gap: 9px;\n  align-content: start;\n}\n.ticket-code-row { display: flex; flex-wrap: wrap; gap: 6px 10px; padding-right: 76px; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.ticket-title { margin: 0; padding-right: 64px; font-size: clamp(17px, 2.6cqi, 21px); font-weight: 800; line-height: 1.32; color: var(--story-ink); }\n.ticket-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-right: 114px; margin-top: 2px; font-size: 12.5px; color: var(--story-ink-2); }\n.ticket-fact { display: inline-flex; align-items: center; gap: 5px; }\n\n.risk-rubber {\n  position: absolute; right: 16px; top: 15px; padding: 3px 9px; border: 2px solid var(--tone); border-radius: 5px;\n  font-size: 12px; font-weight: 800; color: var(--tone); transform: rotate(-7deg);\n  background: color-mix(in srgb, var(--tone) 9%, transparent);\n}\n\n.ticket-stub {\n  position: relative;\n  padding: clamp(16px, 2.8cqi, 22px);\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  border: 1px solid var(--story-line-strong);\n  border-left: 1.5px dashed rgba(148, 179, 224, 0.45);\n  border-radius: 0 14px 14px 0;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.26);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 14px;\n  text-align: right;\n  transition: transform 380ms var(--ease-snap), opacity 320ms var(--ease-out), filter 320ms var(--ease-out);\n  transform-origin: top left;\n}\n/* 撕票动画：点击接取后右侧副券沿着虚线咔嚓撕开偏落，同时预留安全底距防遮挡 */\n.p12-ticket.is-torn { margin-bottom: 24px; }\n.p12-ticket.is-torn .ticket-stub {\n  transform: translate(18px, 12px) rotate(6deg);\n  opacity: 0.42;\n  filter: grayscale(0.45);\n}\n.ticket-stub::before, .ticket-stub::after {\n  content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%;\n  background: var(--story-bite); border: 1px solid var(--story-line-strong);\n}\n.ticket-stub::before { top: -9px; }\n.ticket-stub::after { bottom: -9px; }\n\n.stub-label { font-size: 11.5px; font-weight: 600; color: #9FB2D2; }\n.stub-bounty { font-size: clamp(26px, 4cqi, 33px); font-weight: 800; line-height: 1.05; color: #F4BE4A; }\n.stub-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 8px; border: 0;\n  background: var(--story-accent); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer;\n}\n[data-theme=\"night\"] .stub-btn { color: #071320; }\n\n.ticket-seal-overlay {\n  position: absolute; right: 16px; bottom: 13px; padding: 3px 11px; border: 2px solid var(--story-ok);\n  border-radius: 5px; color: var(--story-ok); font-size: 12.5px; font-weight: 800; transform: rotate(-8deg);\n  background: color-mix(in srgb, var(--story-card) 92%, transparent); pointer-events: none;\n  animation: stamp-drop 220ms var(--ease-out);\n}\n@keyframes stamp-drop { from { transform: rotate(-8deg) scale(1.24); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }\n\n.p12-reset-wrap {\n  text-align: right;\n  margin-top: 8px;\n  position: relative;\n  z-index: 2;\n}\n.p12-reset-tear {\n  padding: 4px 10px;\n  border-radius: 6px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card);\n  color: var(--story-ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n\n/* =========================================================================\n   028 · 行动选项（冰蓝×深藏青撞色 · 纯彩色序号 · 纯净行动文字多点换行）\n   ========================================================================= */\n.p12-opt-box { display: grid; gap: 9px; }\n.opt-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }\n.opt-hd strong { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--story-ink); }\n.opt-hd span { font-size: 11.5px; color: var(--story-ink-2); }\n\n.p12-opt {\n  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 12px 15px 12px 16px; border-radius: 10px; background: var(--story-card); border: 1px solid var(--story-line-strong);\n  box-shadow: inset 3.5px 0 0 var(--tone);\n  text-align: left; cursor: pointer;\n  transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;\n}\n.p12-opt:active { transform: scale(0.992); }\n@media (hover: hover) and (pointer: fine) {\n  .p12-opt:hover { background: var(--story-navy); border-color: var(--story-navy); color: var(--story-navy-ink); transform: translateX(4px); }\n  .p12-opt:hover .opt-text { color: var(--story-navy-ink); }\n}\n.opt-num {\n  width: 34px; height: 26px; display: inline-grid; place-items: center; flex-shrink: 0;\n  border-radius: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;\n  color: #FFFFFF; background: var(--tone);\n  box-shadow: 0 2px 6px color-mix(in srgb, var(--tone) 32%, transparent);\n}\n.opt-text { font-size: clamp(13.5px, 1.7cqi, 14.5px); font-weight: 600; line-height: 1.5; color: var(--story-ink); }\n\n\n/* =========================================================================\n   029-C · 进化共鸣 / 星轨缔约仪式\n   ========================================================================= */\n.p12-ceremony { display: grid; justify-items: center; }\n.evo-card, .bond-card {\n  position: relative;\n  width: 100%; max-width: min(440px, 100%); border-radius: 18px; padding: clamp(20px, 4cqi, 28px);\n  background: var(--story-card); border: 1.5px solid var(--story-line-strong);\n  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.24);\n  display: grid; justify-items: center; text-align: center; gap: 14px; overflow: hidden;\n}\n.evo-card {\n  max-width: min(580px, 100%);\n  border-color: color-mix(in srgb, var(--story-gold) 70%, transparent);\n  background: linear-gradient(155deg, var(--story-card) 0%, color-mix(in srgb, var(--story-gold) 14%, var(--story-card)) 100%);\n}\n.box-tag { position: relative; z-index: 4; padding: 4px 12px; border-radius: 99px; background: var(--story-navy); color: var(--story-navy-ink); font-size: 12px; font-weight: 800; }\n\n.p12-starburst { position: absolute; width: clamp(164px, 32cqi, 204px); height: clamp(164px, 32cqi, 204px); color: var(--story-accent); animation: slow-spin 18s linear infinite; }\n.evo-card .p12-starburst { color: var(--story-gold); }\n@keyframes slow-spin { to { transform: rotate(360deg); } }\n\n.ceremony-sprite {\n  position: relative; z-index: 2; max-height: clamp(148px, 30cqi, 194px); width: auto; max-width: 82%; object-fit: contain;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); animation: pop-in 300ms var(--ease-out);\n}\n@keyframes pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }\n\n.ceremony-btn {\n  position: relative; z-index: 4;\n  display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 99px; border: 0;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 13px; font-weight: 700; cursor: pointer;\n  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);\n}\n.ceremony-btn:disabled { opacity: 0.72; cursor: wait; }\n@media (hover: hover) and (pointer: fine) {\n  .ceremony-btn:not(:disabled):hover { background: var(--story-accent); color: #fff; transform: translateY(-1px); }\n}\n.ceremony-chip {\n  display: inline-flex; align-items: center; gap: 5px;\n  padding: 4px 12px; border-radius: 99px; background: var(--story-card-2); border: 1px solid var(--story-line);\n  font-size: 12px; font-weight: 700; color: var(--story-ink-2);\n}\n\n.evo-duel { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }\n.evo-node { display: grid; justify-items: center; gap: 6px; }\n.evo-from { height: 84px; width: auto; object-fit: contain; opacity: 0.7; filter: grayscale(0.35); }\n.evo-to-wrap { position: relative; display: grid; place-items: center; }\n.evo-to { position: relative; z-index: 2; height: clamp(130px, 26cqi, 178px); width: auto; object-fit: contain; }\n.evo-arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--story-navy); color: #F4BE4A; }\n\n/* 契约成立 · 星轨缔约公证卡 */\n.bond-card {\n  gap: 12px;\n  border-color: color-mix(in srgb, var(--story-accent) 44%, var(--story-gold) 28%);\n  background:\n    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--story-accent) 13%, transparent), transparent 46%),\n    radial-gradient(circle at 84% 88%, color-mix(in srgb, var(--story-gold) 15%, transparent), transparent 48%),\n    var(--story-card);\n}\n.bond-corner {\n  position: absolute; width: 14px; height: 14px; pointer-events: none;\n  border-color: color-mix(in srgb, var(--story-gold) 68%, var(--story-accent)); border-style: solid; border-width: 0;\n}\n.bc-tl { top: 10px; left: 10px; border-top-width: 1.5px; border-left-width: 1.5px; border-radius: 4px 0 0 0; }\n.bc-tr { top: 10px; right: 10px; border-top-width: 1.5px; border-right-width: 1.5px; border-radius: 0 4px 0 0; }\n.bc-bl { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-radius: 0 0 0 4px; }\n.bc-br { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-radius: 0 0 4px 0; }\n\n.bond-eyebrow {\n  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;\n  padding-bottom: 8px; border-bottom: 1px dashed var(--story-line);\n  font: 800 11px/1.2 var(--font-num); letter-spacing: 0.1em; color: var(--story-ink-3);\n}\n.bond-stamp {\n  display: inline-flex; align-items: center; gap: 6px; padding: 5px 15px;\n  border: 1.5px solid var(--story-accent); border-radius: 99px;\n  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--story-accent) 14%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--story-accent) 45%, transparent);\n  background: color-mix(in srgb, var(--story-accent-soft) 72%, var(--story-card));\n  font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--story-accent-ink);\n  animation: bond-stamp-in 420ms var(--ease-out) both;\n}\n@keyframes bond-stamp-in {\n  0% { transform: scale(1.22); opacity: 0; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n.p12-bond-visual { position: relative; width: 100%; height: 192px; display: grid; place-items: center; }\n.bond-aura {\n  position: absolute; width: 152px; height: 152px; border-radius: 50%; pointer-events: none;\n  background: radial-gradient(circle, color-mix(in srgb, var(--story-accent) 28%, transparent) 0%, color-mix(in srgb, var(--story-gold) 18%, transparent) 48%, transparent 72%);\n}\n.p12-bond-svg { position: absolute; width: 184px; height: 184px; color: var(--story-accent); pointer-events: none; }\n.bond-orbit-outer { transform-origin: 92px 92px; animation: slow-spin 28s linear infinite; }\n.bond-orbit-inner { transform-origin: 92px 92px; animation: slow-spin 20s linear infinite reverse; }\n.bond-sprite { animation: bond-float 4.2s ease-in-out infinite; }\n@keyframes bond-float {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-4px); }\n}\n\n.bond-sparks { position: absolute; inset: 0; pointer-events: none; }\n.bond-sparks i {\n  position: absolute; width: 8px; height: 8px; background: var(--story-gold-bright);\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  animation: bond-twinkle 2.4s ease-in-out var(--d, 0s) infinite;\n}\n.bond-sparks i:nth-child(1) { top: 18px; left: 22%; --d: 0s; }\n.bond-sparks i:nth-child(2) { top: 26px; right: 20%; --d: 0.6s; background: var(--story-accent); }\n.bond-sparks i:nth-child(3) { bottom: 24px; left: 20%; --d: 1.1s; background: var(--story-accent); }\n.bond-sparks i:nth-child(4) { bottom: 20px; right: 24%; --d: 1.7s; }\n@keyframes bond-twinkle {\n  0%, 100% { opacity: 0.25; transform: scale(0.75); }\n  50% { opacity: 0.95; transform: scale(1.18); }\n}\n\n.bond-name-block { width: 100%; display: grid; gap: 3px; }\n.bond-name-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }\n.bond-name-row strong { font-size: 23px; font-weight: 800; color: var(--story-ink); letter-spacing: 0.04em; }\n.bond-line { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--story-gold) 65%, var(--story-accent)), transparent); }\n.bond-stage-sub { font-size: 12px; font-weight: 600; color: var(--story-ink-2); }\n\n.bond-meter-wrap {\n  width: min(300px, 100%); display: grid; gap: 6px; padding: 9px 13px; border-radius: 10px;\n  background: var(--story-card-2); border: 1px solid var(--story-line);\n}\n.bond-meter-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--story-ink-2); }\n.bond-meter-hd strong { font-size: 14px; font-weight: 800; color: var(--story-accent-ink); }\n.bond-meter { height: 7px; border-radius: 99px; background: rgba(148, 179, 224, 0.22); overflow: hidden; }\n.bond-meter-fill {\n  height: 100%; width: var(--pct, 82%); border-radius: 99px; transform-origin: left center;\n  background: linear-gradient(90deg, var(--story-accent), var(--story-gold-bright));\n  animation: meter-fill 680ms var(--ease-out) both;\n}\n@keyframes meter-fill { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }\n.bond-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-starburst, .bond-orbit-outer, .bond-orbit-inner, .bond-sprite, .bond-sparks i { animation: none !important; }\n  .bond-stamp, .bond-meter-fill {\n    animation-name: pop-in !important;\n    animation-duration: 200ms !important;\n  }\n}\n\n\n/* =========================================================================\n   022 · 国际快讯早报（现实新闻客户端早报样式 · 4 分类 · 可折叠配图）\n   ========================================================================= */\n.wt-news-brief {\n  border-radius: 10px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 28px -14px rgba(16, 33, 61, 0.18), 0 2px 6px rgba(16, 33, 61, 0.05);\n  overflow: hidden;\n  font-variant-numeric: tabular-nums;\n}\n.news-hd {\n  position: relative;\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  padding: 15px 18px 12px;\n  background: var(--story-card);\n  border-bottom: 2px solid color-mix(in srgb, var(--story-navy) 82%, var(--story-ink));\n}\n.news-hd::after {\n  content: \"\";\n  position: absolute;\n  left: 18px;\n  right: 18px;\n  bottom: 3px;\n  height: 1px;\n  background: var(--story-gold, #b0832a);\n  opacity: 0.72;\n}\n[data-theme=\"night\"] .news-hd {\n  border-bottom-color: rgba(156, 197, 242, 0.65);\n}\n.news-hd::-webkit-details-marker { display: none; }\n.news-brand {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 9px;\n  color: var(--story-ink);\n}\n.news-brand-title,\n.news-brand > span:first-child {\n  font-family: \"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", \"STSong\", Georgia, serif;\n  font-size: clamp(18px, 3cqi, 23px);\n  font-weight: 800;\n  letter-spacing: 0.06em;\n  line-height: 1.15;\n  color: var(--story-ink);\n}\n.news-brand em {\n  font-style: normal;\n  padding: 1.5px 7px;\n  border-radius: 3px;\n  background: transparent;\n  border: 1px solid var(--story-gold, #b0832a);\n  color: var(--story-gold, #b0832a);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n}\n[data-theme=\"night\"] .news-brand em {\n  color: #e0b965;\n  border-color: rgba(224, 185, 101, 0.68);\n}\n.news-hd-right {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n.news-fold-ind { display: inline-grid; place-items: center; transition: transform 180ms var(--ease-out); color: var(--story-ink-3); }\n.wt-news-brief:not([open]) .news-hd { border-bottom-color: transparent; }\n.wt-news-brief:not([open]) .news-hd::after { display: none; }\n.wt-news-brief:not([open]) .news-fold-ind { transform: rotate(-90deg); }\n\n.news-body,\n.news-body.is-text-only {\n  padding: 0;\n  display: block;\n}\n.news-sheet {\n  display: grid;\n  gap: 0;\n  min-width: 0;\n}\n.news-dateline {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 4px 12px;\n  padding: 7px 18px;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n  background: color-mix(in srgb, var(--story-card-2) 65%, var(--story-card));\n  border-bottom: 1px solid var(--story-line);\n}\n.news-dateline strong { color: var(--story-ink-2); font-weight: 700; }\n.news-lead {\n  margin: 14px 18px 0;\n  padding: 14px 16px;\n  border-radius: 8px;\n  border: 1px solid var(--story-line-strong);\n  background: linear-gradient(180deg, color-mix(in srgb, var(--story-card-2) 86%, var(--story-card)), var(--story-card));\n  display: grid;\n  gap: 7px;\n}\n.news-lead-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n}\n.news-lead-headline {\n  margin: 0;\n  font-family: \"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", \"STSong\", Georgia, serif;\n  font-size: clamp(16px, 2.35cqi, 19.5px);\n  font-weight: 800;\n  line-height: 1.4;\n  color: var(--story-ink);\n  text-wrap: balance;\n}\n.news-lead-copy {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.72;\n  color: var(--story-ink-2);\n}\n.news-grid {\n  margin: 14px 18px 0;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0 22px;\n  border-top: 1px solid var(--story-line);\n}\n.news-item {\n  padding: 11px 0;\n  border-bottom: 1px solid var(--story-line);\n  display: grid;\n  gap: 5px;\n  align-content: start;\n  min-width: 0;\n}\n.news-item-head {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n}\n.news-item-title {\n  margin: 0;\n  font-size: 13.5px;\n  font-weight: 800;\n  line-height: 1.42;\n  color: var(--story-ink);\n}\n.news-cat {\n  display: inline-flex;\n  align-items: center;\n  padding: 1.5px 7px;\n  border-radius: 4px;\n  font-size: 11px;\n  font-weight: 800;\n  line-height: 1.35;\n  white-space: nowrap;\n  letter-spacing: 0.03em;\n}\n.news-cat.tone-lead  { background: rgba(176, 131, 42, 0.14); color: #9c6f16; }\n.news-cat.tone-match,\n.news-cat.tone-sky   { background: rgba(24, 78, 141, 0.11);  color: #184e8d; }\n.news-cat.tone-city,\n.news-cat.tone-ok    { background: rgba(30, 96, 73, 0.11);   color: #1e6049; }\n.news-cat.tone-eco,\n.news-cat.tone-gold  { background: rgba(168, 114, 24, 0.13); color: #8c5910; }\n.news-cat.tone-rumor,\n.news-cat.tone-odd   { background: rgba(107, 53, 124, 0.11); color: #6b357c; }\n.news-cat.tone-alert { background: rgba(156, 43, 43, 0.11);  color: #9c2b2b; }\n[data-theme=\"night\"] .news-cat.tone-lead  { background: rgba(224, 185, 101, 0.18); color: #f0cc7c; }\n[data-theme=\"night\"] .news-cat.tone-match,\n[data-theme=\"night\"] .news-cat.tone-sky   { background: rgba(102, 182, 255, 0.16); color: #8fd0ff; }\n[data-theme=\"night\"] .news-cat.tone-city,\n[data-theme=\"night\"] .news-cat.tone-ok    { background: rgba(88, 204, 158, 0.16);  color: #7ce2b8; }\n[data-theme=\"night\"] .news-cat.tone-eco,\n[data-theme=\"night\"] .news-cat.tone-gold  { background: rgba(224, 185, 101, 0.16); color: #f1cc7e; }\n[data-theme=\"night\"] .news-cat.tone-rumor,\n[data-theme=\"night\"] .news-cat.tone-odd   { background: rgba(196, 134, 238, 0.16); color: #d6a6f5; }\n[data-theme=\"night\"] .news-cat.tone-alert { background: rgba(244, 106, 106, 0.18); color: #ff9c9c; }\n\n.news-txt {\n  margin: 0;\n  font-size: 13px;\n  line-height: 1.64;\n  color: var(--story-ink-2);\n}\n.news-more { margin: 10px 18px 0; }\n.news-more .news-grid { margin: 8px 0 0; }\n.news-foot {\n  padding: 11px 18px 13px;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n}\n.news-thumb { display: none !important; }\n@container (max-width: 560px) {\n  .news-hd { padding: 12px 14px 10px; }\n  .news-hd::after { left: 14px; right: 14px; }\n  .news-dateline { padding: 6px 14px; }\n  .news-lead { margin: 12px 14px 0; padding: 12px 13px; }\n  .news-grid { margin: 12px 14px 0; grid-template-columns: 1fr; gap: 0; }\n  .news-more { margin: 8px 14px 0; }\n  .news-foot { padding: 10px 14px 12px; }\n}\n@media (max-width: 600px) {\n  .news-grid { grid-template-columns: 1fr; gap: 0; }\n}\n.news-thumb figcaption {\n  padding: 5px 8px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  text-align: center;\n}\n\n\n/* =========================================================================\n   023 · 手机推送通知横幅（私信直接回复 / 来电回拨）\n   ========================================================================= */\n.wt-notif-stack {\n  width: 100%;\n  max-width: min(580px, 100%);\n  min-width: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 10px;\n}\n.wt-phone > .wt-raw, .wt-status, .wt-progress, .wt-roster, .wt-notif-banner {\n  min-width: 0;\n  max-width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 15px;\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--story-card) 94%, #E8F2FF);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 24px -16px rgba(15, 30, 62, 0.24);\n}\n[data-theme=\"night\"] .wt-notif-banner {\n  background: color-mix(in srgb, var(--story-card) 92%, #182747);\n}\n.wt-notif-banner.is-call {\n  border-left: 3px solid var(--story-ok);\n}\n.wt-notif-banner.is-pm {\n  border-left: 3px solid var(--story-accent);\n}\n.notif-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  min-width: 0;\n}\n.notif-app {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--story-ink-2);\n}\n.notif-app strong { font-weight: 800; color: var(--story-ink); }\n.notif-app-ico {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n}\n.notif-app-ico.is-call {\n  background: color-mix(in srgb, var(--story-ok) 16%, transparent);\n  color: var(--story-ok);\n}\n.notif-time {\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  white-space: nowrap;\n}\n.notif-body {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  min-width: 0;\n}\n.notif-av {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  flex-shrink: 0;\n  border: 1.5px solid var(--story-line-strong);\n}\n.notif-av-txt {\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 13px;\n  font-weight: 800;\n}\n.notif-content { flex: 1; min-width: 0; }\n.notif-sender {\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n  margin-bottom: 2px;\n}\n.notif-text {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.62;\n  color: var(--story-ink-2);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-reply-thread {\n  display: grid;\n  gap: 6px;\n  padding-left: 48px;\n  justify-items: end;\n}\n.notif-sent-reply {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 6px;\n  max-width: 100%;\n  padding: 6px 11px;\n  border-radius: 12px 4px 12px 12px;\n  background: color-mix(in srgb, var(--story-accent) 16%, var(--story-card-2));\n  border: 1px solid color-mix(in srgb, var(--story-accent) 34%, transparent);\n  font-size: 13px;\n  line-height: 1.5;\n  color: var(--story-ink);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-sent-tag {\n  padding: 1px 5px;\n  border-radius: 4px;\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 11px;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.notif-reply-form {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-reply-input {\n  flex: 1;\n  min-width: 0;\n  padding: 7px 12px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font: inherit;\n  font-size: 13px;\n  line-height: 1.4;\n}\n.notif-reply-input::placeholder { color: var(--story-ink-3); }\n.notif-reply-input:focus-visible {\n  outline: 2px solid var(--story-accent);\n  outline-offset: 1px;\n  border-color: var(--story-accent);\n}\n.notif-send-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 7px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 12px;\n  font-weight: 800;\n  white-space: nowrap;\n  cursor: pointer;\n  flex-shrink: 0;\n  transition: filter 160ms ease, transform 160ms var(--ease-out);\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-send-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n}\n.notif-call-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-call-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 6px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n.notif-call-btn.is-ok {\n  background: var(--story-ok);\n  border-color: var(--story-ok);\n  color: #FFFFFF;\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-call-btn:not(.is-ok):hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n}\n\n\n/* =========================================================================\n   029-D · 结单到账横幅 / 渡鸦暗夜黑市\n   ========================================================================= */\n.wt-receipt-bar {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 15px;\n  border-radius: 11px;\n  background: color-mix(in srgb, var(--story-ok) 10%, var(--story-card));\n  border: 1px solid color-mix(in srgb, var(--story-ok) 34%, transparent);\n}\n.rec-ico {\n  width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;\n  background: var(--story-ok); color: #FFFFFF; flex-shrink: 0;\n}\n.rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 13.5px; color: var(--story-ink); }\n.rec-title span { padding: 1px 6px; border-radius: 4px; background: var(--story-ok); color: #FFFFFF; font-size: 11px; font-weight: 800; }\n.rec-note { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--story-ink-2); }\n.rec-amt { font-size: 18px; font-weight: 800; color: var(--story-ok); white-space: nowrap; }\n\n/* 渡鸦暗夜黑市：故意保持暗墨×紫霓虹氛围，区别于白昼协会卡片 */\n.wt-market-card {\n  display: grid; gap: 10px; padding: 15px 17px; border-radius: 13px;\n  background: linear-gradient(160deg, #111626 0%, #17142B 100%);\n  border: 1.5px solid rgba(167, 139, 250, 0.42);\n  color: #E2E8F0;\n}\n.mkt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.mkt-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #C4B5FD; }\n.mkt-risk { padding: 2px 8px; border-radius: 5px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #FCD34D; font-size: 11px; font-weight: 700; }\n.mkt-list { display: grid; gap: 8px; }\n.mkt-item {\n  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(167, 139, 250, 0.22);\n}\n.mkt-item-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }\n.mkt-item-hd strong { font-size: 13.5px; color: #F8FAFC; }\n.mkt-price { font-size: 14px; font-weight: 800; color: #FBBF24; }\n.mkt-pitch { margin: 3px 0 0; font-size: 12px; color: #94A3B8; line-height: 1.5; }\n.mkt-ask-btn {\n  padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(167, 139, 250, 0.55);\n  background: rgba(124, 58, 237, 0.22); color: #E9D5FF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;\n  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;\n}\n@media (hover: hover) and (pointer: fine) {\n  .mkt-ask-btn:hover { background: rgba(139, 92, 246, 0.42); border-color: #C4B5FD; color: #FFFFFF; }\n}\n\n\n/* =========================================================================\n   《晓之夜歌》式窄容器自适应重排（<= 560px，手机端零遮挡零溢出）\n   ========================================================================= */\n@container story (max-width: 560px) {\n  .wt-scene-broadcast { grid-template-columns: minmax(0, 1fr); }\n  .wt-sb-citywin {\n    clip-path: none;\n    padding: 9px 14px;\n    border-top: 2px solid var(--story-accent);\n    align-items: flex-start;\n    text-align: left;\n  }\n  .wt-sb-citywin::before { display: none; }\n  .wt-sb-win-meta {\n    width: 100%;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 6px;\n  }\n  .wt-win-tag { display: none; }\n\n  .news-body { grid-template-columns: minmax(0, 1fr); }\n  .wt-notif-banner { padding: 11px 12px; }\n  .notif-reply-thread,\n  .notif-reply-form,\n  .notif-call-actions { padding-left: 0; }\n  .notif-reply-form { gap: 6px; }\n  .notif-reply-input { padding: 6px 10px; font-size: 12.5px; }\n  .notif-send-btn { padding: 6px 10px; font-size: 12px; }\n\n  .p12-prose-wrap.has-cutin { grid-template-columns: minmax(0, 1fr); }\n  .p12-cutin { display: none; }\n\n  .evo-card, .bond-card { padding: 16px 13px; }\n  .p12-opt { padding: 10px 11px; gap: 9px; }\n\n  .p12-ticket { grid-template-columns: minmax(0, 1fr); }\n  .ticket-main { border-right: 1px solid var(--story-line-strong); border-bottom: 0; border-radius: 14px 14px 0 0; }\n  .ticket-facts { padding-right: 0; }\n  .ticket-stub {\n    border-left: 1px solid var(--story-line-strong);\n    border-top: 1.5px dashed rgba(148, 179, 224, 0.45);\n    border-radius: 0 0 14px 14px;\n    flex-direction: row;\n    align-items: center;\n    text-align: left;\n  }\n  .p12-ticket.is-torn { margin-bottom: 30px; }\n  .p12-ticket.is-torn .ticket-stub { transform: translateY(10px) rotate(-1.6deg) scale(0.96); }\n  .ticket-stub::before { left: -9px; top: -9px; }\n  .ticket-stub::after { left: auto; right: -9px; top: -9px; bottom: auto; }\n  .ticket-seal-overlay { position: static; justify-self: end; margin-top: 2px; transform: rotate(-4deg); }\n\n  .wt-receipt-bar { grid-template-columns: auto minmax(0, 1fr); }\n  .rec-amt { grid-column: 2; justify-self: start; }\n  .wt-market-card { padding: 12px; }\n  .mkt-item { grid-template-columns: minmax(0, 1fr); }\n  .mkt-ask-btn { justify-self: start; }\n\n  .evo-duel { grid-template-columns: minmax(0, 1fr); }\n  .evo-arrow { transform: rotate(90deg); }\n}\n\n\n.p12-dex-card { display:grid; grid-template-columns:minmax(0,1fr); }\n.p12-dex-face { position:relative; grid-area:1/1; overflow-wrap:anywhere; }\n.p12-dex-name,.notif-content,.ticket-main,.ticket-stub,.dex-spec { min-width:0; overflow-wrap:anywhere; }\n.p12-ticket-wrap { width:100%; min-width:0; }\n@container story (max-width:560px) {\n  .dex-back-grid { gap:clamp(6px,2cqi,10px); margin-block:2cqi; }\n  .p12-dex-foot,.p12-dex-title-row,.dex-back-head { flex-wrap:wrap; }\n  .p12-dex-multi, .p12-cards-multi { grid-template-columns: minmax(0, 1fr); }\n}\n\n/* ---------------- 世界书 1000188 补充仪式/事件卡（新招 / 升级 / 遭遇） ---------------- */\n.wt-newmove-card {\n  width: 100%;\n  border-radius: 16px;\n  padding: 14px 16px;\n  border: 1px solid rgba(56, 189, 248, 0.36);\n  background: linear-gradient(145deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.88));\n  display: grid;\n  gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card {\n  background: linear-gradient(145deg, rgba(16, 36, 62, 0.92), rgba(11, 26, 46, 0.92));\n  color: #E2EEFF;\n}\n.wt-newmove-card .nm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-newmove-card .nm-beast { font-size: 12.5px; font-weight: 700; color: var(--story-ink-2); }\n.wt-newmove-card .nm-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }\n.wt-newmove-card .nm-title { font-size: 17px; font-weight: 900; }\n.wt-newmove-card .nm-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n.wt-newmove-card .nm-pills span {\n  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;\n  background: rgba(14, 165, 233, 0.14); color: #0369A1; border: 1px solid rgba(14, 165, 233, 0.28);\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card .nm-pills span { color: #7DD3FC; }\n.wt-newmove-card .nm-pills span.is-pwr { background: rgba(245, 158, 11, 0.16); color: #B45309; border-color: rgba(245, 158, 11, 0.35); }\n.wt-newmove-card .nm-desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--story-ink-2); }\n\n.wt-lvup-bar {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;\n  padding: 9px 14px; border-radius: 12px;\n  border: 1px solid rgba(251, 191, 36, 0.45);\n  background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(240, 249, 255, 0.86));\n  font-size: 13px;\n}\n.p12-story[data-theme=\"night\"] .wt-lvup-bar {\n  background: linear-gradient(90deg, rgba(120, 53, 15, 0.35), rgba(16, 36, 62, 0.85));\n  color: #E2EEFF;\n}\n.wt-lvup-bar .lvup-badge {\n  font-size: 11px; font-weight: 900; letter-spacing: 0.08em;\n  padding: 2px 7px; border-radius: 999px; background: #D97706; color: #FFF;\n}\n.wt-lvup-bar .lvup-span b { color: #0284C7; }\n.wt-lvup-bar small { font-size: 12px; color: var(--story-ink-2); margin-left: auto; }\n\n.wt-encounter-card {\n  width: 100%; border-radius: 16px; padding: 13px 15px;\n  border: 1px solid rgba(244, 63, 94, 0.32);\n  background: linear-gradient(155deg, rgba(255, 241, 242, 0.88), rgba(248, 250, 252, 0.94));\n  display: grid; gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card {\n  background: linear-gradient(155deg, rgba(63, 19, 34, 0.75), rgba(15, 23, 42, 0.92));\n  color: #F1F5F9;\n}\n.wt-encounter-card .enc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-encounter-card .enc-tag { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(225, 29, 72, 0.14); color: #BE123C; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-tag { color: #FDA4AF; }\n.wt-encounter-card .enc-loc { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--story-ink-2); font-weight: 600; }\n.wt-encounter-card .enc-list { display: grid; gap: 6px; }\n.wt-encounter-card .enc-row {\n  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;\n  padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(148, 163, 184, 0.25);\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-row { background: rgba(15, 23, 42, 0.55); }\n.wt-encounter-card .enc-meta { font-size: 11.5px; font-weight: 700; color: #0369A1; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-meta { color: #7DD3FC; }\n.wt-encounter-card .enc-row small, .wt-encounter-card .enc-note { margin: 0; font-size: 12px; color: var(--story-ink-2); line-height: 1.5; }\n\n.p12-page-seed { display: none !important; }\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell {\n  width: min(96%, 1040px) !important;\n  max-width: 1040px !important;\n  margin-inline: auto;\n}\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell > .flex-col,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .group,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .msg-bubble-glass,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .message-content-wrapper {\n  width: 100% !important;\n  max-width: 100% !important;\n  min-width: 0 !important;\n}\n@media (min-width: 1100px) {\n  [data-role=\"assistant\"] > .centered-message-shell:has(.p12-page-seed) {\n    width: min(96%, 1080px) !important;\n    max-width: 1080px !important;\n  }\n}\n.markdown-body:has(.p12-page-seed) { width: 100%; min-width: 0; container-type: inline-size; }\n.markdown-body .p12-story { margin-inline: auto; }\n.p12-story > :is(p, .p12-dlg) { width: 100%; max-width: 100%; margin-inline: 0; font-family: var(--prose-font); }\n.p12-story .wt-raw { white-space: pre-wrap; overflow-wrap: anywhere; }\n.p12-story :is(.wt-status, .wt-progress, .wt-roster) { display: block; font-size: clamp(12px, 1.8cqi, 14px); }\n.p12-story details > summary,\n.wt-panel > summary,\n.wt-battle-fold > summary {\n  cursor: pointer;\n  list-style: none !important;\n  list-style-type: none !important;\n}\n.p12-story details > summary::-webkit-details-marker,\n.wt-panel > summary::-webkit-details-marker,\n.wt-battle-fold > summary::-webkit-details-marker {\n  display: none !important;\n}\n.p12-story details > summary::marker,\n.wt-panel > summary::marker,\n.wt-battle-fold > summary::marker {\n  content: \"\" !important;\n  display: none !important;\n}\n.p12-story .wt-status > summary {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.p12-story .wt-status > summary .v7-st-more { margin-left: auto; opacity: 0.72; }\n/* 方案 1：当钩子与底部 S4-B 手环正常工作时，默认隐藏正文里的状态摘要/进度簿/登记簿白框；关闭手环或无钩子时自动露脸兜底 */\nhtml[data-p12-clean-ui=\"1\"] .p12-story :is(.wt-status, .wt-progress, .wt-roster),\nhtml[data-p12-clean-ui=\"1\"] .wt-panel:is(.wt-status, .wt-progress, .wt-roster) {\n  display: none !important;\n}\n/* 已成功挂载交互面板（野外沙盘 / 双轨安抚仪 / 对战台）的原始 JSON 折叠条直接隐藏，彻底清噪 */\n.wt-battle-fold[data-p12-wild-mounted],\n.wt-battle-fold[data-p12-tame-mounted],\n.wt-battle-fold[data-p12-bat-mounted] {\n  display: none !important;\n}\n.p12-story .wt-win-weather:empty { display: none !important; }\n.p12-opt-list { display: grid; gap: 9px; counter-reset: p12opt; }\n.p12-opt { counter-increment: p12opt; --tone: var(--story-odd); }\n.p12-opt:nth-of-type(1) { --tone: var(--story-ok); }\n.p12-opt:nth-of-type(2) { --tone: var(--story-danger); }\n.p12-opt:nth-of-type(3) { --tone: var(--story-warn); }\n.opt-num:empty::before { content: counter(p12opt, decimal-leading-zero); }\n.p12-story .p12-bounty-host { min-width: 0; }\n.p12-story .p12-dex-placeholder.is-initial {\n  position: relative; z-index: 2; width: clamp(64px, 22cqi, 110px); aspect-ratio: 1; border-radius: 999px;\n}\n";
 ;
 // <status> 解析器：把 AI 写的状态栏读成结构化数据，给手环 / UI 模板用。
@@ -4072,6 +4074,729 @@ window.__p12S4BProseLocked=true;
 })(typeof window !== 'undefined' ? window : this);
 
 ;
+// hook/pulse-engine.js — 全球通用「同城动向流（刷到→标星→在办→足迹）」与信号节拍器
+// 职责：
+// 1. 零常驻 Token 消费本地精写支线索引（中国及未来 18 国/拓展 DLC）；
+// 2. 面对冰岛/摩洛哥/秘鲁等未细化国家，支持点击「刷新同城」直连独立 UI 副模型后台生成地道本地动向（无副模型则自动回退跨文化模板）；
+// 3. 精准计算标星倒计时、满期过期、3 天划走冷却、已结案永不重刷黑名单、连续平淡轮数，并按需为「在办」支线做精确世界书原文补注；
+// 4. 全部按存档 scope 隔离存 localStorage（p12_pulse:<pipeScope>），自动随 v2 完整存档跨卡搬家。
+(function (root) {
+  'use strict';
+
+  var STORAGE_PREFIX = 'p12_pulse:';
+  var MAX_STARRED = 5;
+  var MAX_ACTIVE = 6;
+  var MAX_FEED = 6;
+  var MAX_DONE = 120;
+  var MAX_BLOCKED = 200;
+  var DISMISS_COOLDOWN_DAYS = 3;
+  var INTIMATE_RE = /独处|亲吻|拥抱|上床|表白|告白|沐浴|洗澡|换睡裙|睡衣|靠进怀里|贴紧|轻吻|枕着/;
+  var ACTION_BLOCK_RE = /\[(?:对战建立|野外探索|安抚建立)\]|<(?:委托接取|委托完成)>/;
+
+  function str(v) { return String(v == null ? '' : v).trim(); }
+  function clone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (_) { return v; } }
+  function getIndex() { return root.P12_PULSE_INDEX || { items: [], globalTemplates: [] }; }
+
+  function parseYmd(s) {
+    var m = str(s).match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (!y || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return Date.UTC(y, mo - 1, d);
+  }
+  function fmtYmd(s) {
+    var m = str(s).match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
+    if (!m) return '';
+    return m[1] + '-' + String(Number(m[2])).padStart(2, '0') + '-' + String(Number(m[3])).padStart(2, '0');
+  }
+  function diffDays(fromDate, toDate) {
+    var a = parseYmd(fromDate), b = parseYmd(toDate);
+    if (a == null || b == null) return 0;
+    return Math.floor((b - a) / 86400000);
+  }
+
+  var CN_PROVINCES = new Set([
+    '黑龙江','吉林','辽宁','河北','山西','陕西','山东','河南','江苏','浙江','安徽','江西','福建',
+    '湖北','湖南','广东','广西','海南','四川','贵州','云南','青海','甘肃','台湾','新疆','西藏','内蒙古','宁夏'
+  ]);
+  function normCity(placeStr) {
+    var segs = str(placeStr).split(/[·›>｜|/]+/).map(str).filter(Boolean);
+    var country = segs[0] || '';
+    var city = '';
+    if (segs.length >= 3 && (/(?:省|自治区|州|县|道|府|邦)$/.test(segs[1]) || CN_PROVINCES.has(segs[1]))) city = segs[2];
+    else if (segs.length >= 2) city = segs[1];
+    else city = country;
+    city = city.replace(/市$/, '');
+    return { country: country, city: city, segs: segs.map(function (x) { return x.replace(/市$/, ''); }), full: segs.join('·') };
+  }
+
+  function extractLatestScene(history) {
+    for (var i = (history || []).length - 1; i >= 0; i--) {
+      var m = history[i];
+      if (!m || m.role !== 'assistant') continue;
+      var text = str(m.content);
+      var hit = text.match(/\[场景[|｜]([^\]\n]+)\]/);
+      if (!hit) continue;
+      var parts = hit[1].split(/[|｜]/).map(str);
+      var loc = normCity(parts[2] || '');
+      return {
+        date: fmtYmd(parts[0] || ''),
+        slot: parts[1] || '',
+        country: loc.country,
+        city: loc.city,
+        segs: loc.segs,
+        place: loc.full,
+        type: parts[3] || '',
+        weather: parts[4] || '',
+      };
+    }
+    return { date: '', slot: '', country: '', city: '', place: '', type: '', weather: '' };
+  }
+
+  function parseProgressLines(text) {
+    var out = [];
+    var blocks = String(text || '').matchAll(/<progress>([\s\S]*?)<\/progress>/gi);
+    for (var b of blocks) {
+      var lines = String(b[1] || '').split(/\r?\n/);
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].trim().replace(/^[-*•·\d.、\s]+/, '');
+        var m = line.match(/^([^｜|]{2,36})[｜|]\s*(标星|听闻|在办|进行中|办完|完结)\s*[｜|]\s*(.+)$/);
+        if (!m) continue;
+        var st = m[2];
+        var kind = (st === '标星' || st === '听闻') ? 'starred'
+          : (st === '在办' || st === '进行中') ? 'active' : 'done';
+        out.push({ title: m[1].trim(), kind: kind, note: m[3].trim() });
+      }
+    }
+    return out;
+  }
+
+  function emptyState() {
+    return {
+      v: 1,
+      feed: [],
+      starred: [],
+      active: [],
+      done: [],
+      dismissed: {},
+      blocked: [],
+      lastCityKey: '',
+      lastSceneDate: '',
+      flatTurns: 0,
+      lastFloorSig: '',
+      updatedAt: 0,
+    };
+  }
+
+  function sanitizeItem(it) {
+    if (!it || typeof it !== 'object') return null;
+    var title = str(it.title).slice(0, 48);
+    var hook = str(it.hook).slice(0, 140);
+    if (!title) return null;
+    var ch = ['热帖', '派单', '暗网', '私信'].includes(it.channel) ? it.channel : '热帖';
+    return {
+      id: str(it.id) || ('p_' + title),
+      order: Number.isFinite(Number(it.order)) && Number(it.order) > 0 ? Number(it.order) : 0,
+      title: title,
+      channel: ch,
+      hook: hook || ('本地刚传出关于「' + title + '」的新动态。'),
+      recallKey: str(it.recallKey) || title,
+      progressTag: str(it.progressTag) || (title + '｜'),
+      country: str(it.country),
+      city: str(it.city),
+      source: str(it.source) || 'index',
+      createdDate: fmtYmd(it.createdDate) || '',
+      starredDate: fmtYmd(it.starredDate) || '',
+      startedDate: fmtYmd(it.startedDate) || '',
+      deadlineDays: Math.max(1, Math.min(14, Number(it.deadlineDays) || 5)),
+      progressNote: str(it.progressNote).slice(0, 120),
+    };
+  }
+
+  function sanitizeState(raw) {
+    var base = emptyState();
+    if (!raw || typeof raw !== 'object') return base;
+    base.feed = (Array.isArray(raw.feed) ? raw.feed : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_FEED);
+    base.starred = (Array.isArray(raw.starred) ? raw.starred : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_STARRED);
+    base.active = (Array.isArray(raw.active) ? raw.active : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_ACTIVE);
+    base.done = (Array.isArray(raw.done) ? raw.done : []).filter(function (x) { return x && str(x.title); }).slice(0, MAX_DONE).map(function (x) {
+      return {
+        id: str(x.id) || ('p_' + str(x.title)),
+        title: str(x.title).slice(0, 48),
+        date: fmtYmd(x.date) || str(x.date).slice(0, 16),
+        country: str(x.country),
+        city: str(x.city),
+        outcome: str(x.outcome).slice(0, 120),
+      };
+    });
+    if (raw.dismissed && typeof raw.dismissed === 'object' && !Array.isArray(raw.dismissed)) {
+      Object.keys(raw.dismissed).slice(0, 120).forEach(function (k) {
+        var v = fmtYmd(raw.dismissed[k]) || str(raw.dismissed[k]).slice(0, 16);
+        if (k && v) base.dismissed[k] = v;
+      });
+    }
+    base.blocked = Array.from(new Set((Array.isArray(raw.blocked) ? raw.blocked : []).map(str).filter(Boolean))).slice(0, MAX_BLOCKED);
+    base.lastCityKey = str(raw.lastCityKey);
+    base.lastSceneDate = fmtYmd(raw.lastSceneDate) || '';
+    base.flatTurns = Math.max(0, Math.min(99, Number(raw.flatTurns) || 0));
+    base.lastFloorSig = str(raw.lastFloorSig);
+    base.updatedAt = Number(raw.updatedAt) || 0;
+    return base;
+  }
+
+  function resolveHost(win) { return win || root; }
+
+  function resolveScope(win) {
+    var w = resolveHost(win);
+    try {
+      var h = w.__p12hook;
+      if (h && typeof h.scope === 'string' && h.scope) return h.scope.replace(':', '|');
+      var st = w.document && w.document.getElementById('app')?.__vue_app__?._container?._vnode?.component?.setupState;
+      var uuid = st?.currentCharacter?.uuid || '';
+      var br = st?.currentStoryBranchId || 'main';
+      if (uuid) return uuid + '|' + br;
+    } catch (_) {}
+    return 'default|main';
+  }
+
+  function readState(scope, win) {
+    var w = resolveHost(win);
+    var sc = scope || resolveScope(w);
+    try {
+      var raw = w.localStorage?.getItem(STORAGE_PREFIX + sc);
+      return sanitizeState(raw ? JSON.parse(raw) : null);
+    } catch (_) {
+      return emptyState();
+    }
+  }
+
+  function writeState(scope, state, win) {
+    var w = resolveHost(win);
+    var sc = scope || resolveScope(w);
+    var clean = sanitizeState(state);
+    clean.updatedAt = Date.now();
+    try {
+      w.localStorage?.setItem(STORAGE_PREFIX + sc, JSON.stringify(clean));
+      try { w.dispatchEvent?.(new CustomEvent('p12-ui-state')); } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isCooling(state, item, curDate) {
+    var d1 = state.dismissed[item.id] || state.dismissed[item.title];
+    if (!d1) return false;
+    if (!curDate) return true;
+    return diffDays(d1, curDate) < DISMISS_COOLDOWN_DAYS;
+  }
+
+  function isTakenOrBlocked(state, item) {
+    var t = item.title, id = item.id;
+    if (state.blocked.includes(t) || state.blocked.includes(id)) return true;
+    if (state.done.some(function (x) { return x.title === t || x.id === id; })) return true;
+    if (state.active.some(function (x) { return x.title === t || x.id === id; })) return true;
+    if (state.starred.some(function (x) { return x.title === t || x.id === id; })) return true;
+    return false;
+  }
+
+  function findIndexMatch(title) {
+    var t = str(title);
+    if (!t) return null;
+    var items = getIndex().items || [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.title === t || it.recallKey === t || (it.progressTag && it.progressTag.replace(/｜$/, '') === t)) {
+        return it;
+      }
+    }
+    return null;
+  }
+
+  function pickLocalIndexItems(state, scene, count, excludeIds) {
+    var idx = getIndex();
+    var all = idx.items || [];
+    var country = scene.country || '';
+    var city = scene.city || '';
+    if (!country || !(idx.countries || []).includes(country)) return [];
+
+    var excl = new Set(excludeIds || []);
+    var segSet = new Set([city].concat(Array.isArray(scene.segs) ? scene.segs : []).filter(Boolean));
+    var exact = [], general = [];
+    for (var i = 0; i < all.length; i++) {
+      var it = all[i];
+      if (it.country !== country) continue;
+      if (excl.has(it.id) || isTakenOrBlocked(state, it) || isCooling(state, it, scene.date)) continue;
+      if (Array.isArray(it.cities) && it.cities.some(function (c) { return segSet.has(c); })) exact.push(it);
+      else if (Array.isArray(it.cities) && it.cities.includes('全国')) general.push(it);
+    }
+
+    var pool = exact.length ? exact : general;
+    // Rotate deterministically + lightly randomize so refreshes surface fresh local stories
+    var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
+    return shuffled.slice(0, count || 4).map(function (it) {
+      return sanitizeItem(Object.assign({}, it, {
+        city: city || (it.cities && it.cities[0]) || '',
+        source: 'index',
+        createdDate: scene.date || '',
+      }));
+    }).filter(Boolean);
+  }
+
+  function buildOfflineTemplates(state, scene, count, excludeTitles) {
+    var tpls = getIndex().globalTemplates || [];
+    var city = scene.city || scene.country || '当地';
+    var excl = new Set(excludeTitles || []);
+    var list = [];
+    for (var i = 0; i < tpls.length; i++) {
+      var tp = tpls[i];
+      var title = String(tp.titleTpl || '').replace(/\{city\}/g, city);
+      var hook = String(tp.hookTpl || '').replace(/\{city\}/g, city);
+      var cand = sanitizeItem({
+        id: 'gt_' + city + '_' + i,
+        title: title,
+        channel: tp.channel,
+        hook: hook,
+        recallKey: title,
+        progressTag: title + '｜',
+        country: scene.country,
+        city: city,
+        source: 'template',
+        createdDate: scene.date || '',
+        deadlineDays: tp.deadlineDays || 5,
+      });
+      if (!cand || excl.has(cand.title) || isTakenOrBlocked(state, cand) || isCooling(state, cand, scene.date)) continue;
+      list.push(cand);
+    }
+    return list.sort(function () { return Math.random() - 0.5; }).slice(0, count || 3);
+  }
+
+  function hasLocalDlcPool(country) {
+    var idx = getIndex();
+    return !!country && Array.isArray(idx.countries) && idx.countries.includes(country);
+  }
+
+  function syncFromHistory(opts) {
+    var o = opts || {};
+    var win = resolveHost(o.win);
+    var scope = o.scope || resolveScope(win);
+    var history = Array.isArray(o.history) ? o.history : [];
+    var state = readState(scope, win);
+    var scene = o.scene && o.scene.city ? o.scene : extractLatestScene(history);
+    var changed = false;
+
+    // 1. Parse latest assistant floor once per floor signature
+    var lastAsst = null;
+    for (var i = history.length - 1; i >= 0; i--) {
+      if (history[i] && history[i].role === 'assistant') { lastAsst = history[i]; break; }
+    }
+    var floorSig = lastAsst ? (String(lastAsst.id || history.length) + ':' + String(lastAsst.content || '').length) : '';
+    if (lastAsst && floorSig !== state.lastFloorSig) {
+      var text = String(lastAsst.content || '');
+      var parsed = parseProgressLines(text);
+      var hadAction = ACTION_BLOCK_RE.test(text) || parsed.some(function (p) { return p.kind === 'active' || p.kind === 'done'; });
+
+      parsed.forEach(function (ev) {
+        var meta = findIndexMatch(ev.title);
+        if (ev.kind === 'done') {
+          state.active = state.active.filter(function (x) { return x.title !== ev.title; });
+          state.starred = state.starred.filter(function (x) { return x.title !== ev.title; });
+          state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
+          if (!state.done.some(function (x) { return x.title === ev.title; })) {
+            state.done.unshift({
+              id: meta ? meta.id : ('p_' + ev.title),
+              title: ev.title,
+              date: scene.date || state.lastSceneDate || '',
+              country: scene.country || '',
+              city: scene.city || '',
+              outcome: ev.note,
+            });
+            state.done = state.done.slice(0, MAX_DONE);
+          }
+          if (!state.blocked.includes(ev.title)) state.blocked.unshift(ev.title);
+          if (meta && !state.blocked.includes(meta.id)) state.blocked.unshift(meta.id);
+          state.blocked = state.blocked.slice(0, MAX_BLOCKED);
+        } else if (ev.kind === 'active') {
+          state.starred = state.starred.filter(function (x) { return x.title !== ev.title; });
+          state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
+          var cur = state.active.find(function (x) { return x.title === ev.title; });
+          if (cur) {
+            cur.progressNote = ev.note;
+          } else {
+            state.active.unshift(sanitizeItem(Object.assign({}, meta || {}, {
+              id: meta ? meta.id : ('p_' + ev.title),
+              title: ev.title,
+              hook: (meta && meta.hook) || ev.note,
+              country: scene.country || (meta && meta.country) || '',
+              city: scene.city || '',
+              startedDate: scene.date || '',
+              progressNote: ev.note,
+              source: meta ? 'index' : 'story',
+            })));
+            state.active = state.active.slice(0, MAX_ACTIVE);
+          }
+        } else if (ev.kind === 'starred') {
+          var exists = state.active.some(function (x) { return x.title === ev.title; })
+            || state.done.some(function (x) { return x.title === ev.title; })
+            || state.blocked.includes(ev.title);
+          if (!exists) {
+            var old = state.starred.find(function (x) { return x.title === ev.title; });
+            if (old) {
+              if (ev.note) old.progressNote = ev.note;
+            } else {
+              state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
+              state.starred.unshift(sanitizeItem(Object.assign({}, meta || {}, {
+                id: meta ? meta.id : ('p_' + ev.title),
+                title: ev.title,
+                hook: (meta && meta.hook) || ev.note,
+                country: scene.country || (meta && meta.country) || '',
+                city: scene.city || '',
+                starredDate: scene.date || '',
+                progressNote: ev.note,
+                source: meta ? 'index' : 'story',
+              })));
+              state.starred = state.starred.slice(0, MAX_STARRED);
+            }
+          }
+        }
+      });
+
+      state.flatTurns = hadAction ? 0 : Math.min(20, (state.flatTurns || 0) + 1);
+      state.lastFloorSig = floorSig;
+      if (scene.date) state.lastSceneDate = scene.date;
+      changed = true;
+    }
+
+    // 2. Populate or rotate city feed when entering a new city or feed is empty
+    var cityKey = (scene.country || '') + '|' + (scene.city || '');
+    if (cityKey !== '|' && (cityKey !== state.lastCityKey || !state.feed.length)) {
+      var localPicks = pickLocalIndexItems(state, scene, 4, []);
+      if (localPicks.length) {
+        state.feed = localPicks;
+      } else if (cityKey !== state.lastCityKey || !state.feed.length) {
+        state.feed = buildOfflineTemplates(state, scene, 3, []);
+      }
+      state.lastCityKey = cityKey;
+      changed = true;
+    }
+
+    if (changed) writeState(scope, state, win);
+    return state;
+  }
+
+  function mutate(scope, win, fn) {
+    var st = readState(scope, win);
+    var res = fn(st);
+    if (res !== false) writeState(scope, st, win);
+    return { ok: res !== false, state: st, extra: res };
+  }
+
+  function star(idOrTitle, opts) {
+    var o = opts || {};
+    return mutate(o.scope, o.win, function (st) {
+      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+      if (!item) return false;
+      if (st.starred.length >= MAX_STARRED) return false;
+      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
+      item.starredDate = fmtYmd(o.date) || st.lastSceneDate || '';
+      st.starred.unshift(item);
+      return item;
+    });
+  }
+
+  function unstar(idOrTitle, opts) {
+    var o = opts || {};
+    return mutate(o.scope, o.win, function (st) {
+      var item = st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+      if (!item) return false;
+      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
+      if (st.feed.length < MAX_FEED) st.feed.unshift(item);
+      return item;
+    });
+  }
+
+  function dismiss(idOrTitle, opts) {
+    var o = opts || {};
+    return mutate(o.scope, o.win, function (st) {
+      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
+        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+      if (!item) return false;
+      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
+      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
+      var d = fmtYmd(o.date) || st.lastSceneDate || '2026-01-01';
+      st.dismissed[item.id] = d;
+      st.dismissed[item.title] = d;
+      return item;
+    });
+  }
+
+  function take(idOrTitle, opts) {
+    var o = opts || {};
+    return mutate(o.scope, o.win, function (st) {
+      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
+        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
+        || st.active.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+      if (!item) return false;
+      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
+      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
+      if (!st.active.some(function (x) { return x.id === item.id || x.title === item.title; })) {
+        item.startedDate = fmtYmd(o.date) || st.lastSceneDate || '';
+        st.active.unshift(item);
+        st.active = st.active.slice(0, MAX_ACTIVE);
+      }
+      st.flatTurns = 0;
+      return item;
+    });
+  }
+
+  function complete(idOrTitle, outcome, opts) {
+    var o = opts || {};
+    return mutate(o.scope, o.win, function (st) {
+      var item = st.active.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
+        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+      if (!item) return false;
+      st.active = st.active.filter(function (x) { return x.id !== item.id; });
+      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
+      if (!st.done.some(function (x) { return x.title === item.title; })) {
+        st.done.unshift({
+          id: item.id,
+          title: item.title,
+          date: fmtYmd(o.date) || st.lastSceneDate || '',
+          country: item.country || '',
+          city: item.city || '',
+          outcome: str(outcome) || '已在剧情中了结并收录足迹。',
+        });
+        st.done = st.done.slice(0, MAX_DONE);
+      }
+      if (!st.blocked.includes(item.title)) st.blocked.unshift(item.title);
+      if (!st.blocked.includes(item.id)) st.blocked.unshift(item.id);
+      st.blocked = st.blocked.slice(0, MAX_BLOCKED);
+      return item;
+    });
+  }
+
+  function readAuxApiConfig(win) {
+    var w = resolveHost(win);
+    try {
+      var st = w.document && w.document.getElementById('app')?.__vue_app__?._container?._vnode?.component?.setupState;
+      var s = st?.settings || {};
+      var url = str(s.uiTemplateApiUrl);
+      var key = str(s.uiTemplateApiKey);
+      var model = str(s.uiTemplateModel);
+      if (url && key && model) return { url: url, key: key, model: model, kind: 'aux' };
+      // Fallback: if user uses main API on same endpoint without separate aux URL
+      var mUrl = str(s.apiUrl), mKey = str(s.apiKey), mModel = str(s.uiTemplateModel || s.model);
+      if (mUrl && mKey && mModel) return { url: mUrl, key: mKey, model: mModel, kind: 'main-fallback' };
+    } catch (_) {}
+    return null;
+  }
+
+  function extractJsonArray(rawText) {
+    var s = String(rawText || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    var fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence) s = fence[1].trim();
+    var a = s.indexOf('['), b = s.lastIndexOf(']');
+    if (a < 0 || b <= a) return null;
+    try {
+      var arr = JSON.parse(s.slice(a, b + 1));
+      return Array.isArray(arr) ? arr : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function refreshCity(opts) {
+    var o = opts || {};
+    var win = resolveHost(o.win);
+    var scope = o.scope || resolveScope(win);
+    var state = readState(scope, win);
+    var scene = o.scene || { country: '', city: '', date: state.lastSceneDate, weather: '' };
+    if (!scene.city && state.lastCityKey) {
+      var sp = state.lastCityKey.split('|');
+      scene = Object.assign({ country: sp[0] || '', city: sp[1] || '', date: state.lastSceneDate, weather: '' }, scene);
+    }
+
+    // 1. If in a DLC/core country with remaining indexed local quests, rotate from local index (0 API cost!)
+    var curIds = state.feed.map(function (x) { return x.id; });
+    if (!o.forceAi && hasLocalDlcPool(scene.country)) {
+      var freshLocal = pickLocalIndexItems(state, scene, 4, curIds);
+      if (!freshLocal.length) freshLocal = pickLocalIndexItems(state, scene, 4, []);
+      if (freshLocal.length) {
+        state.feed = freshLocal;
+        writeState(scope, state, win);
+        return { ok: true, mode: 'index', items: freshLocal };
+      }
+    }
+
+    // 2. For non-DLC / niche countries (e.g., Morocco, Peru, Iceland) or exhausted pools, call lightweight UI aux model
+    var api = o.apiConfig || readAuxApiConfig(win);
+    var fetchFn = o.fetchFn || (typeof win.fetch === 'function' ? win.fetch.bind(win) : null);
+    if (api && fetchFn && (scene.city || scene.country)) {
+      try {
+        var endpoint = api.url.replace(/\/+$/, '');
+        if (!/\/chat\/completions$/i.test(endpoint)) {
+          endpoint = /\/v1$/i.test(endpoint) ? (endpoint + '/chat/completions') : (endpoint + '/v1/chat/completions');
+        }
+        var avoid = state.blocked.concat(state.feed.map(function (x) { return x.title; })).slice(0, 20).join('、') || '无';
+        var sysPrompt = '[P12_PULSE_GEN] 你是现代异兽世界（2026年，全球通用货币联元¥）的同城动态生成器。只输出严格 JSON 数组（不要任何解释文字或 Markdown 之外的内容），恰好 3 条与当前国家/城市真实气候、地理、产业、建筑、饮食民俗与本土异兽生态高度契合的现代同城动向（分别覆盖 热帖 / 派单 / 暗网或私信）。严禁照搬中国地名或茶馆包子铺等异国词，严禁与避重名单重复，严禁含系统术语。每项格式：{"title":"8-16字吸睛标题","channel":"热帖|派单|暗网|私信","hook":"32-64字现代口吻不剧透引子，写具体地点与悬念或联元报酬","deadlineDays":3}';
+        var userPrompt = '当前地点：' + [scene.country, scene.city, scene.place].filter(Boolean).join(' · ')
+          + '\n日期天气：' + [scene.date || '2026-03-01', scene.weather || '当地当季常态'].join(' · ')
+          + '\n主角近况：' + str(o.trainerHint || '初到当地的自由驯兽师')
+          + '\n避重名单：' + avoid;
+
+        var res = await fetchFn(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + api.key,
+            'X-P12-Pulse-Aux': '1',
+          },
+          body: JSON.stringify({
+            model: api.model,
+            temperature: 0.85,
+            max_tokens: 1400,
+            messages: [
+              { role: 'system', content: sysPrompt },
+              { role: 'user', content: userPrompt },
+            ],
+          }),
+        });
+        if (res && res.ok) {
+          var data = await res.json();
+          var content = data?.choices?.[0]?.message?.content || '';
+          var arr = extractJsonArray(content);
+          if (arr && arr.length) {
+            var nowTs = Date.now().toString(36);
+            var generated = arr.slice(0, 4).map(function (raw, idx) {
+              return sanitizeItem({
+                id: 'ai_' + nowTs + '_' + idx,
+                title: raw.title,
+                channel: raw.channel,
+                hook: raw.hook,
+                recallKey: raw.title,
+                progressTag: str(raw.title) + '｜',
+                country: scene.country,
+                city: scene.city || scene.country,
+                source: 'aux-ai',
+                createdDate: scene.date || '',
+                deadlineDays: raw.deadlineDays || 4,
+              });
+            }).filter(function (x) { return x && !isTakenOrBlocked(state, x); });
+            if (generated.length) {
+              state.feed = generated;
+              state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
+              writeState(scope, state, win);
+              return { ok: true, mode: 'aux-ai', model: api.model, items: generated };
+            }
+          }
+        }
+      } catch (_) {
+        // Fall through gracefully to offline cross-cultural templates
+      }
+    }
+
+    // 3. Offline cross-cultural template fallback
+    var tpls = buildOfflineTemplates(state, scene, 3, state.feed.map(function (x) { return x.title; }));
+    if (!tpls.length) tpls = buildOfflineTemplates(state, scene, 3, []);
+    state.feed = tpls;
+    state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
+    writeState(scope, state, win);
+    return { ok: true, mode: 'template', items: tpls };
+  }
+
+  function getDeadlineInfo(item, curDate) {
+    var baseDate = item.starredDate || item.createdDate || '';
+    var total = item.deadlineDays || 5;
+    if (!baseDate || !curDate) return { elapsed: 0, left: total, expired: false };
+    var elapsed = Math.max(0, diffDays(baseDate, curDate));
+    var left = total - elapsed;
+    return { elapsed: elapsed, left: left, expired: left <= 0 };
+  }
+
+  function buildPromptNote(opts) {
+    var o = opts || {};
+    var win = resolveHost(o.win);
+    var scope = o.scope || resolveScope(win);
+    var state = o.state || readState(scope, win);
+    var curDate = fmtYmd(o.date) || state.lastSceneDate || '';
+    var lastUserText = str(o.lastUserText);
+    var intimate = INTIMATE_RE.test(lastUserText);
+
+    var lines = [];
+    if (state.active.length) {
+      var actTxt = state.active.slice(0, 3).map(function (x) {
+        return x.title + (x.progressNote ? '（' + x.progressNote.slice(0, 24) + '）' : '');
+      }).join('；');
+      lines.push('在办：' + actTxt);
+    }
+
+    var urgent = [], expired = [];
+    state.starred.forEach(function (x) {
+      var dl = getDeadlineInfo(x, curDate);
+      if (dl.expired) expired.push(x.title);
+      else if (dl.left <= 1) urgent.push(x.title + '(剩' + dl.left + '天)');
+    });
+    if (expired.length) lines.push('已超期标星（可自然收尾为他人接手/错过）：' + expired.join('、'));
+    if (urgent.length) lines.push('临期标星：' + urgent.join('、'));
+
+    if (!intimate && state.flatTurns >= 3 && !state.active.length) {
+      var suggest = state.feed[0];
+      lines.push(suggest
+        ? ('节奏提示：近几轮偏平淡，可顺势借同城热帖/路人带出「' + suggest.title + '」（不强迫）')
+        : '节奏提示：近几轮偏平淡，可顺势借同城动态或熟人私信抛 1 个轻钩子（不强迫）');
+    }
+
+    if (state.blocked.length) {
+      var titlesOnly = state.blocked.filter(function (x) { return !/^q\d+$/.test(x) && !/^ai_/.test(x) && !/^gt_/.test(x); }).slice(0, 6);
+      if (titlesOnly.length) lines.push('已结案不重刷：' + titlesOnly.join('、'));
+    }
+
+    if (!lines.length) return '';
+    var out = '[同城动向便条]\n' + lines.join('\n');
+    return out.length > 260 ? out.slice(0, 258) + '…' : out;
+  }
+
+  function getActiveWorldbookOrders(opts) {
+    var o = opts || {};
+    var state = o.state || readState(o.scope, o.win);
+    var orders = [];
+    state.active.concat(state.starred.slice(0, 2)).forEach(function (x) {
+      if (x.order && !orders.includes(x.order)) orders.push(x.order);
+    });
+    return orders.slice(0, 3);
+  }
+
+  function buildTakeActionText(item) {
+    if (!item) return '';
+    var ch = item.channel === '派单' ? '协会派单' : item.channel === '暗网' ? '暗巷消息' : item.channel === '私信' ? '刚收到的私信' : '同城热帖';
+    return '顺着手机' + ch + '里提到的「' + item.title + '」，我过去现场打听看看情况';
+  }
+
+  var api = {
+    STORAGE_PREFIX: STORAGE_PREFIX,
+    normCity: normCity,
+    diffDays: diffDays,
+    hasLocalDlcPool: hasLocalDlcPool,
+    readState: readState,
+    writeState: writeState,
+    syncFromHistory: syncFromHistory,
+    star: star,
+    unstar: unstar,
+    dismiss: dismiss,
+    take: take,
+    complete: complete,
+    refreshCity: refreshCity,
+    getDeadlineInfo: getDeadlineInfo,
+    buildPromptNote: buildPromptNote,
+    getActiveWorldbookOrders: getActiveWorldbookOrders,
+    buildTakeActionText: buildTakeActionText,
+  };
+
+  root.P12PulseEngine = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 (function (root) {
   'use strict';
 
@@ -4246,7 +4971,7 @@ window.__p12S4BProseLocked=true;
   // Only scoped card keys may cross the file boundary. Wild runs also have a suffix.
   function portableKey(key, ctx) {
     if (typeof key !== 'string') return null;
-    const prefix = /^(?:p12hook:[^:]+:|p12_(?:hero_cfg|pm|custom_art|read|ui_prefs):)/.exec(key)?.[0];
+    const prefix = /^(?:p12hook:[^:]+:|p12_(?:hero_cfg|pm|custom_art|pulse|read|ui_prefs):)/.exec(key)?.[0];
     if (!prefix) return null;
     const rest = key.slice(prefix.length);
     for (const [scope, marker] of [[ctx.colonScope, COLON], [ctx.pipeScope, PIPE]]) {
@@ -6817,8 +7542,9 @@ window.__p12HookBoot = function () {
       if (m.role === 'system') sysText += '\n' + t;
       else if (!userFirst) userFirst = inputText(m, messages).trim();
     }
-    // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}
+    // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}；以及本卡同城动向轻刷新请求
     if (/^\{\s*"recentMessages"\s*:/.test(userFirst)) return true;
+    if (/\[P12_PULSE_GEN\]/.test(sysText)) return true;
     // 2. 不含本卡主对话世界书标记，且命中副模型变量分析 / 记忆总结系统指令
     if (/(?:高密度记忆|逐轮总结|第三人称.*记忆|提炼人物档案|故事纪事|二次压缩|对话总结|摘要生成|记忆总结|总结.{0,12}(?:对话|聊天记录)|(?:记忆|对话)摘要)/.test(sysText)) return true;
     var hasMainCard = /运行·输出总契约|运行·状态栏契约|契约之城|World Tamer/.test(sysText);
@@ -6928,6 +7654,44 @@ window.__p12HookBoot = function () {
     rec.memoryAnchorChars = anchor.length;
     return true;
   };
+  var doPulse = function (body, rec) {
+    var PE = window.P12PulseEngine;
+    if (!PE || typeof PE.syncFromHistory !== 'function') return false;
+    var scope = (typeof uiWant === 'function' && uiWant()[0]) || '';
+    var history = Array.isArray(st.chatHistory) ? st.chatHistory : [];
+    var pState = PE.syncFromHistory({ win: window, scope: scope, history: history });
+    var lastUser = '';
+    for (var i = body.messages.length - 1; i >= 0; i--) {
+      if (body.messages[i] && body.messages[i].role === 'user') { lastUser = inputText(body.messages[i], body.messages); break; }
+    }
+    var changed = false;
+    var note = PE.buildPromptNote({ win: window, scope: scope, state: pState, lastUserText: lastUser });
+    if (note && !body.messages.some(function (m) { return msgText(m.content).includes('[同城动向便条]'); })) {
+      appendSystem(body.messages, note);
+      rec.pulseNoteChars = note.length;
+      changed = true;
+    }
+    // 双保险召回：凡在办/重点标星的本地精写支线，若原生请求尚未注入，直接按精确 order 补入全文
+    var orders = PE.getActiveWorldbookOrders({ state: pState });
+    if (orders.length) {
+      var joined = body.messages.map(function (m) { return msgText(m.content); }).join('\n');
+      var pool = [].concat(st.worldInfo || [], (st.currentCharacter && st.currentCharacter.worldInfo) || []);
+      var recalled = [];
+      orders.forEach(function (ord) {
+        var entry = pool.find(function (e) { return e && Number(e.order) === Number(ord) && e.enabled !== false && e.content; });
+        if (!entry) return;
+        var headTag = String(entry.content).match(/^<[^>]+>/)?.[0] || String(entry.comment || entry.name || '');
+        if (headTag && joined.includes(headTag)) return;
+        recalled.push(String(entry.content).trim());
+      });
+      if (recalled.length) {
+        appendSystem(body.messages, '[同城活跃支线召回]\n' + recalled.join('\n\n'));
+        rec.pulseRecalled = recalled.length;
+        changed = true;
+      }
+    }
+    return changed;
+  };
   var wrapped = function (url, opt) {
     var reqUrl = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : String(url || '');
     if (H.alive && cfg.on && opt && typeof opt.body === 'string' && /chat\/completions/.test(reqUrl)) {
@@ -6961,7 +7725,8 @@ window.__p12HookBoot = function () {
             var blocks = [doDex(body, rec), doCal(rec), doTime(rec), doPull(body, rec, meetMap), meetRes].concat(doDice(body, rec));
             applyInj(body, rec, blocks);
             if (doMemoryAnchor(body, rec)) touched = true;
-            if (rec.dexInjected || rec.calInjected || rec.timeInjected || rec.pullInjected || rec.meetInjected || rec.fateInjected) touched = true;
+            if (doPulse(body, rec)) touched = true;
+            if (rec.dexInjected || rec.calInjected || rec.timeInjected || rec.pullInjected || rec.meetInjected || rec.fateInjected || rec.pulseNoteChars || rec.pulseRecalled) touched = true;
             if (touched) opt = Object.assign({}, opt, { body: JSON.stringify(body) });
           }
         }
