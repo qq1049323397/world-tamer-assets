@@ -4644,50 +4644,58 @@ window.__p12S4BProseLocked=true;
           + '\n主角近况：' + str(o.trainerHint || '初到当地的自由驯兽师')
           + '\n避重名单：' + avoid;
 
-        var res = await fetchFn(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + api.key,
-            'X-P12-Pulse-Aux': '1',
-          },
-          body: JSON.stringify({
-            model: api.model,
-            temperature: 0.85,
-            max_tokens: 1400,
-            messages: [
-              { role: 'system', content: sysPrompt },
-              { role: 'user', content: userPrompt },
-            ],
-          }),
-        });
-        if (res && res.ok) {
-          var data = await res.json();
-          var content = data?.choices?.[0]?.message?.content || '';
-          var arr = extractJsonArray(content);
-          if (arr && arr.length) {
-            var nowTs = Date.now().toString(36);
-            var generated = arr.slice(0, 4).map(function (raw, idx) {
-              return sanitizeItem({
-                id: 'ai_' + nowTs + '_' + idx,
-                title: raw.title,
-                channel: raw.channel,
-                hook: raw.hook,
-                recallKey: raw.title,
-                progressTag: str(raw.title) + '｜',
-                country: scene.country,
-                city: scene.city || scene.country,
-                source: 'aux-ai',
-                createdDate: scene.date || '',
-                deadlineDays: raw.deadlineDays || 4,
-              });
-            }).filter(function (x) { return x && !isTakenOrBlocked(state, x); });
-            if (generated.length) {
-              state.feed = generated;
-              state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
-              writeState(scope, state, win);
-              return { ok: true, mode: 'aux-ai', model: api.model, items: generated };
-            }
+        var tryModels = [api.model];
+        if (/helium/i.test(api.model) && !tryModels.includes('[次][抗截断]gemini-4-hydrogen-high')) {
+          tryModels.push('[次][抗截断]gemini-4-hydrogen-high');
+        }
+        var usedModel = api.model, arr = null;
+        for (var mi = 0; mi < tryModels.length; mi++) {
+          var curModel = tryModels[mi];
+          var res = await fetchFn(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + api.key,
+            },
+            body: JSON.stringify({
+              model: curModel,
+              temperature: 0.85,
+              max_tokens: 4096,
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: userPrompt },
+              ],
+            }),
+          });
+          if (res && res.ok) {
+            var data = await res.json();
+            var content = data?.choices?.[0]?.message?.content || '';
+            var parsedArr = extractJsonArray(content);
+            if (parsedArr && parsedArr.length) { arr = parsedArr; usedModel = curModel; break; }
+          }
+        }
+        if (arr && arr.length) {
+          var nowTs = Date.now().toString(36);
+          var generated = arr.slice(0, 4).map(function (raw, idx) {
+            return sanitizeItem({
+              id: 'ai_' + nowTs + '_' + idx,
+              title: raw.title,
+              channel: raw.channel,
+              hook: raw.hook,
+              recallKey: raw.title,
+              progressTag: str(raw.title) + '｜',
+              country: scene.country,
+              city: scene.city || scene.country,
+              source: 'aux-ai',
+              createdDate: scene.date || '',
+              deadlineDays: raw.deadlineDays || 4,
+            });
+          }).filter(function (x) { return x && !isTakenOrBlocked(state, x); });
+          if (generated.length) {
+            state.feed = generated;
+            state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
+            writeState(scope, state, win);
+            return { ok: true, mode: 'aux-ai', model: usedModel, items: generated };
           }
         }
       } catch (_) {
@@ -4774,6 +4782,7 @@ window.__p12S4BProseLocked=true;
 
   var api = {
     STORAGE_PREFIX: STORAGE_PREFIX,
+    resolveScope: resolveScope,
     normCity: normCity,
     diffDays: diffDays,
     hasLocalDlcPool: hasLocalDlcPool,
