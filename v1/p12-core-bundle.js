@@ -12,6 +12,8 @@ window.P12_UI_ICONS={"association-badge":"https://42ddc630.wanxiangdengta.pages.
 ;
 window.P12_ART_ASSETS={"battle-forest":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277069312_battle-forest-v1.webp","battle-pujiang-deck":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277067568_battle-pujiang-deck-v1.webp","battle-qianhai":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277068770_battle-qianhai-v1.webp","battle-rain-site":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277068025_battle-rain-site-v1.webp","battle-shichahai-earth":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277065046_battle-shichahai-earth-v1.webp","battle-underground":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277065000_battle-underground-v1.webp","city-beijing":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277071500_city-beijing-v1.webp","city-chengdu":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277066295_city-chengdu-v1.webp","city-hangzhou":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277069299_city-hangzhou-v1.webp","city-shanghai":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277065223_city-shanghai-v1.webp","city-shenzhen":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277074892_city-shenzhen-v1.webp","map-beijing-xishan":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277060937_map-beijing-xishan-v1.webp","map-chengdu-qingcheng":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277069077_map-chengdu-qingcheng-v1.webp","map-generic-forest":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277062505_map-generic-forest-v1.webp","map-generic-sea":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277062769_map-generic-sea-v1.webp","map-generic-suburb":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277490562_map-generic-suburb-v2.webp","map-hangzhou-westlake":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277063094_map-hangzhou-westlake-v1.webp","map-shanghai-chongming":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277063928_map-shanghai-chongming-v1.webp","map-shenzhen-coast":"https://42ddc630.wanxiangdengta.pages.dev/file/1794277068260_map-shenzhen-coast-v1.webp"};
 ;
+window.P12_AUDIO_ASSETS={"battleNormal":"https://42ddc630.wanxiangdengta.pages.dev/file/1797931573427_battle-bgm-normal-v1_af7a922c.mp3","battleBoss":"https://42ddc630.wanxiangdengta.pages.dev/file/1797931582061_battle-bgm-boss-v1_1b5f0aed.mp3"};
+;
 window.P12_SPRITE_DIRS={"360":"N","DeepSeek":"N","Kimi":"N","千问":"N","豆包":"N","文心":"N","MiMo":"N","RWKV":"N","阶跃":"N","智谱":"N","海螺":"N","元宝":"N","雪玉蚕":"L","冻土狼":"L","白泽":"N","冰绡茧":"L","机械光环蝶":"R","雪原鬃熊":"L","铁甲刃鳄":"L","云渊苍龙":"R","墨竹熊仔":"L","沙绳仔":"L","霓裳蛾":"N","覆浪巨鲸":"L","灰缫蛾":"L","趴蝮岩石兽":"L","镜钢武姬":"N","青细噬虫蛇":"R","霜角白鹿":"L","苍翎鸮":"R","迅捷电光鼠":"L","黄纹甜针蜂":"L","果浆雀":"R","翻土穿山甲":"L","金背锦鲤兽":"L","潮汐巨鳍兽":"L","翠羽岩鹰":"L","幽林香蕈怪":"L","金刚甲虫":"L","霜壳龟":"R","黑羽酱香鸭":"R","琉璃雀":"L","白猿":"R","海潮犬":"L","守卫獒":"L","甲鳞穿山兽":"L","绒毛松鼠":"R","红爪湿地水獭":"L","疾风狼":"L","刻冰狐":"L","柴火精":"L","霜鬃雪狼":"L","银羽雀":"R","点金画灵雀":"L","踏浪海豹":"R","铁角盘羊":"L","岩鳞巨蜥":"L","抚林灵象":"L","丝织蝶":"L","云锦雀":"L","素绢蛾":"R","辨角黑羊":"L","白翎海雕":"L","碧叶蝉":"L","古刹听经石龟":"R","巡夜纸灵妖":"L","金纹巨角鹿":"L","墨鳞锦鲤":"R","杭白菊清露雀":"L","磁针偶":"L","嗅灵獾":"R","导向发条蜂":"L","白绒灵蚕":"L","竹节猿":"R","金瞳狸":"L","嗅金獾":"R","冻霜灵狼":"L","裂岩地甲龙":"L","白石灵音雀":"R","紫砂红泥龟":"L","青霜草织蚕":"L","赤羽穿云隼":"R","高原狂风藏獒":"L","荧光岩壁蝾":"R","七彩拂面蝶":"L","青甲巨骨鲵":"L","冰晶彩溪鳟":"L","青角泥水牯":"L","镇水铁背鳌":"R","绒毛踏雪雪鸡":"L","金冠斑纹啸天犬":"R","白顶岩壁雕":"L","钢拳石猿":"L","重装智核机神":"L","绿鳞巨藤巨蜥":"L","高原雪原绒尾犬":"L","灵犀七彩蛙":"L","银鳞鳡鱼":"R","暗影斗犬":"L","改装齿轮犬":"L","回音鸣蝉":"L","火膛穿甲獾":"L","九节接骨木妖":"R","伊犁烈鬃金马":"L","白鹳苍鹤":"R","霜爪猞猁":"L","暗影贼猫":"R","斑腹巨鲵":"R","柴火暖胃犬":"L","赤焰松鼠":"L","苍藤游水蛇":"L","赤焰灶头雀":"R","沧浪灵龟":"L","赤铜打壶雀":"L","靛蓝蜡染蝶":"L","砥柱巨龟":"L","古墨残卷魂":"R","焊铁螳螂":"L","晶刺水母":"L","九死还魂草灵":"L","定流银甲鱼":"L","冷泉雪兔":"L","卤水黑晶兽":"L","缝纫布偶熊":"R","暖炕土泥猪":"L","踏浪青背蟾":"L","扫帚毛刺猬":"L","霜角雪牦牛":"L","绒毛沙狐":"L","威烈黑背獒":"L","微火烤肉獾":"R","转碟巧猴":"L","陶甲重卫":"L","风语隐纹燕":"L","彩羽灵锦雀":"L","白羽划水鹅":"L","律心明镜独角兽":"L","碧潮海音螺":"R","碧羽青竹雀":"R","糖霜暖绒蜂":"L","磁流涡轮飞蝠":"R","疾影灵狐":"L","茯苓药香貂":"L","裂空逆鳞蜥":"L","太湖叠石甲龟":"L","影织雀":"R","碧纹翡翠蜥":"R","电脉红冠雀":"L","高空金眼隼":"L","光影幻镜蝶":"L","红顶灶火雀":"R","金翎天山雕":"R","巡风砂雕":"L","铁背巨雪猿":"R","铁甲碎骨鳄":"L","狂暴钢牙鬃犬":"L","铜嘴通语八哥":"R","嵩岳罗汉猿":"L","裂风雪隼":"L","铁线伏虎犬":"R","熔岩泥傀儡":"L","灵角金斑羚":"R","青斑金丝雀":"L","铁臂金刚猿":"L","灵啄铁木雀":"L","雷速滑行犬":"L","熔火焊斑蜥":"L","紫绒幻音短毛猫":"R","影爪潜行猞猁":"L","七彩绒光蚕":"L","镇宅狮":"R","王可可":"L","肌肉金轮":"L","妲己":"L","真香饭仔":"L","芝士雪豹":"R","法外狂徒张三":"R","肥宅快乐兽":"R","铁铲灵":"R","留影冰镜":"L","苍蓝猿王":"L","幽冥灵猫":"L","邪眸白虎":"L","香肠兽":"L","白月兰灵":"L","鲨齿":"L","裁纸剪灵":"L","暖香壶灵":"L","御剪灵":"L","风缎剑灵":"L","纸梅灯灵":"L","潘达":"R","黄浦巨鲇":"R","橙光重炮":"L","汉墓陶甲兽":"L","冰晶凤雏":"L","青花瓷麟":"L","穿堂风雀":"L","震地巨猿":"L","萨姆":"L","焊锡蛛":"L","碧脉藤蔓精":"L","雪极熊":"L","磁力齿轮球":"R","白娘子":"L","治愈水波水母":"L","卷角褐岩羊":"L","巨鳌蟹":"R","磁灵机":"R","金刚岩石壁虎":"R","油锅狸":"L","素纹水游蛇":"L","糯米灵":"L","火吻蜥":"R","金毛醒狮":"L","皮影影木灵":"L","破浪青甲龟":"L","白霜驼":"L","金桔蜜蜂":"R","彩墨灵蝶":"L","甘草白眉猫":"R","青黛布灵妖":"L","黑鳍巡游鲨":"R","暗夜猎手":"L","脑波蝶":"L","猎风犬":"L","影光蝶":"L","灵羽雀":"R","金光斗猿":"L","碧翠螳螂":"R","苇莺水雉":"L","幻影蝶":"L","苍山雪青崖鹰":"R","白顶长颈鹭":"R","轮回朱雀":"L","定影蝠":"R","竹叶青尾鸠":"R","雪域霜角羚":"R","厚皮长角水牛":"L","泥铠赤腹螯":"L","负重铁角驴":"R","岩脊角羊":"L","浮萍绿背蛙":"L","珠峰踏冰铁角牦牛":"R","踏雪岩羊":"L","重岩穿山甲":"L","草鱼跳跳灵":"R","赤臂石猿":"L","碧木巨猿":"R","锻压钢骨熊":"R","黑斑松岩豹":"R","穿云岩燕":"L","红柳掘土穿山兽":"L","彩翎翠孔雀":"R","气泡水母":"L","锦鳞獭":"R","五香灵嗅狸":"R","紫青蜈蚣":"R","七彩灵香麝":"R","巨钳搬山蟹":"L","尖吻白鲟":"L","斑纹竹叶青":"L","刺蓬沙跳鼠":"L","夯土青背穿山兽":"L","冷凝白霜狐":"L","节拍低音蛙":"R","破浪白鳍豚":"L","青瓷凝乳蛙":"L","发条铜齿雀":"L","烈风黑柴犬":"L","青金石晶蝶":"L","铜壶沸泉雀":"R","铁壁青铜兽":"R","铜线织网蛛":"L","铁爪夜蝠":"R","铁脊穿山甲":"R","闸门沉水蟹":"L","中岳金刚凿":"L","细尾沙狐":"R","铁甲裂地蜥":"R","裂地穿山巨甲兽":"L","踏浪白鳍豚":"R","黑鳍刺豚":"R","烘炉暖气幼兽":"L","五彩经纬蚕":"L","裂波青甲巨鳍鲨":"R","霜甲残耳雪豹":"L","蜂巢微巡雀":"R","镇魂青铜偶":"R","磁锁潜水齿鳄":"L","幽魂啼夜蝠":"L","跃水跳跳蛙":"L","巡林雪獒":"R","凝露白鹤":"L","澜沧浪爪獭":"L","嗅金穿岩犬":"L","晶核凝露蝶":"R","五雷符灵":"L","骚猪皮皮虾":"L","奇门阵灵":"L","绿影潜水巨蜥":"R","胶囊机灵":"L","焚天金炎":"L","像素机灵":"L","翠鳞药蛇":"R","银鬃枪灵":"L","桃木剑灵":"R","玉衡雷印":"R","千机伞灵":"L","鱼丸":"L","沉江巨鳗":"L","凌渊巨鲟":"R","云纹小龙":"R","梅花镖灵":"R","炽尾熔岩犬":"L","警觉长耳狸":"L","裂岩沙蜥":"L","铁羽岩鹰":"L","千两茶叶精":"R","干风沙蜥":"R","青石佛光兽":"L","踏沙双峰驼":"L","润木长吻獭":"L","密林古藤蟒":"L","天子拔地笋":"L","雪绒小尾松鼠":"R","温水水蛭":"L","巨铠海龟":"L","雪斑斑头雁":"R","闸口铁臂蟹":"L","银线飞梭雀":"L","铜轴鸣笛雀":"R","金背正骨灵猿":"L","长喙黑脸琵鹭":"R","裂谷金丝猿":"R","松烟石精":"L","紫藤松鼠":"L","潜影暗鼬":"L","潮汐巨蜥":"R","激流箭燕":"R","酱泥厚甲蟹":"L","窥天灵隼":"L","青囊药灵草":"R","铁砂掌狒狒":"R","锚链海象":"L","墨甲看门獒":"L","墨甲铁掌熊":"R","清弦鸣水鹤":"L","青丝锦织蚕":"R","声波银蝶":"L","磁极合金球":"R","五彩描金雀":"L","冰晶海葵幼妖":"L","铁线影蛛":"L","幽蓝幻网蛛":"L","铁甲撞岩犀":"L","翠甲藤蔓蜥":"L","太极阴阳獬":"R","翠脉灵雀":"L","浮水青颈鸭":"R","钢角巨竹牛":"L","褐顶盘角羚":"L","花岗岩绝壁雕":"L","金瞳影刃豹":"R","锦翎翻江猿":"L","刻冰白狐":"L","衔香青背竹叶蛇":"R","镇宅傩面猿":"L","太湖潜波藻怪":"L","巡波海燕":"R","破浪海雕":"R","紫砂穿山鼠":"L","竹梢青羽鹰":"L","重踏披甲熊":"L","珊瑚愈伤水母":"L","熔金火甲蜥":"L","青甲水影鹭":"L","玄武青砖精":"L","盘根锦鳞蟒":"L","潜泥沙蟒":"L","林梢雀":"R","重装铁角搬运兽":"R","铁掌竹熊":"L","纸鸢雀":"L","藏狙柜":"L","锤背犰狳":"L","鎏金领航隼":"L","帝血战猴":"R","潮汐海灵":"L","百万贴吧网友":"L","金光炁灵":"L","桃溪花仙":"L","紫电刀灵":"L","钢刃剑灵":"L","青莲火灵":"L","风吟鹤":"L","蓝银皇":"L","九宝琉璃塔":"L","渊虹":"R","式神":"L","霜铃刀灵":"L","溯音迅刀":"L","金角龙灵":"L","炽棋火灵":"R","灵药藤":"L","豆宝宝":"N","晚秋喵":"N","零一":"N","星河晶灵":"L","言灵蝶":"L","星尘棒灵":"R","绽红花刃":"L","梅香生灵":"L","万象偶灵":"L","月华镜灵":"L","木鸢":"R","槐芽守护灵":"L","妖刀剑灵":"R","术杖灵":"R","钢甲螳螂":"L","铜芯啮鼠":"L","金鬃烈马":"L","青翼雨燕":"L","__sil:normal":"R","__sil:fire":"L","__sil:water":"R","__sil:grass":"L","__sil:electric":"L","__sil:ice":"L","__sil:fighting":"N","__sil:poison":"N","__sil:ground":"L","__sil:flying":"R","__sil:psychic":"R","__sil:bug":"L","__sil:rock":"R","__sil:ghost":"N","__sil:dragon":"L","__sil:dark":"L","__sil:steel":"R","__sil:fairy":"N","__sil:machine":"L","__sil:erosion":"L","__sil:bloodlust":"N"};
 ;
 window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, -apple-system, sans-serif;\n  --font-serif: \"Noto Serif CJK SC\", \"Source Han Serif SC\", \"Songti SC\", STSong, Georgia, serif;\n  --font-num: \"DIN Alternate\", \"Bahnschrift\", \"Segoe UI\", system-ui, sans-serif;\n  --font-mono: ui-monospace, \"Cascadia Code\", \"SF Mono\", Consolas, monospace;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);\n  font-family: var(--font-sans);\n}\n.p12-story, .p12-story *, .p12-story *::before, .p12-story *::after { box-sizing: border-box; }\n.p12-story [hidden] { display: none !important; }\n.p12-story .tabular { font-family: var(--font-num); font-variant-numeric: tabular-nums; }\n.p12-story .ico { flex: none; display: inline-block; vertical-align: middle; }\n.p12-story :where(button) { font: inherit; color: inherit; }\n.p12-story :where(button:disabled) { opacity: 0.45; cursor: not-allowed; }\n.p12-story :where(figure, p, h3) { margin: 0; }\n/* ==========================================================================\n   P12 正则美化样式（v0.4 升级版）：\n   1. 晴空冰蓝边晕 + 明净冰瓷白纸心（亮度舒适通透，支持无衬线/明朝切换）\n   2. 020 高定 15° 斜切实景微视窗场景顶栏 + 在场人物圆头像胶囊 + 2026 年份与天气\n   3. 030 三大正文符号（“对白”/「」 + *心理* + --- 分隔线）\n   4. 029 五阶进化图鉴原地 3D 翻卡 + 悬赏真撕票偏落动效\n   ========================================================================== */\n\n.p12-story {\n  --story-bg: linear-gradient(180deg, #F1F8FF 0%, #FAFDFF 14%, #FCFEFF 82%, #F3F9FF 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(125, 211, 252, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(148, 197, 248, 0.08), transparent 70%);\n  --story-card: #FFFFFF;\n  --story-card-2: #EEF5FC;\n  --story-navy: #16223C;\n  --story-navy-ink: #F2F7FD;\n  --story-ink: #1C2942;\n  --story-ink-2: #465B7D;\n  --story-ink-3: #687C9E;\n  --story-line: rgba(27, 49, 88, 0.14);\n  --story-line-strong: rgba(27, 49, 88, 0.25);\n  --story-accent: #0F9D8A;\n  --story-accent-ink: #07695B;\n  --story-accent-soft: rgba(15, 157, 138, 0.12);\n  --story-gold: #B9730B;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #128761;\n  --story-warn: #C2740B;\n  --story-danger: #C93545;\n  --story-odd: #6D46C9;\n  --story-bite: #FAFDFF;\n  --prose-font: var(--font-sans);\n\n  position: relative;\n  isolation: isolate;\n  container-type: inline-size;\n  container-name: story;\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  overflow-x: clip;\n  padding: clamp(16px, 3cqi, 30px);\n  border-radius: 16px;\n  background: var(--story-glow), var(--story-bg);\n  border: 1px solid rgba(56, 145, 218, 0.22);\n  box-shadow: 0 10px 28px -14px rgba(22, 48, 92, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.96);\n  color: var(--story-ink);\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(14px, 2.4cqi, 22px);\n}\n.p12-story > * { min-width: 0; max-width: 100%; }\n\n.p12-story[data-theme=\"night\"] {\n  --story-bg: linear-gradient(180deg, #131E36 0%, #0E172A 100%);\n  --story-glow: radial-gradient(ellipse 90% 24% at 50% 0%, rgba(56, 189, 248, 0.11), transparent 72%),\n                radial-gradient(ellipse 80% 18% at 50% 100%, rgba(45, 212, 191, 0.08), transparent 70%);\n  --story-card: #182542;\n  --story-card-2: #203054;\n  --story-navy: #0B1221;\n  --story-navy-ink: #EEF4FC;\n  --story-ink: #EEF4FC;\n  --story-ink-2: #A6B8D6;\n  --story-ink-3: #7D93B8;\n  --story-line: rgba(148, 179, 224, 0.18);\n  --story-line-strong: rgba(148, 179, 224, 0.34);\n  --story-accent: #2DD4BF;\n  --story-accent-ink: #5EEAD4;\n  --story-accent-soft: rgba(45, 212, 191, 0.15);\n  --story-gold: #F4BE4A;\n  --story-gold-bright: #F4BE4A;\n  --story-ok: #34D399;\n  --story-warn: #FBBF24;\n  --story-danger: #F87171;\n  --story-odd: #A78BFA;\n  --story-bite: #111B31;\n  border-color: var(--story-line);\n  box-shadow: 0 16px 36px -14px rgba(3, 6, 14, 0.6), inset 0 1px 0 rgba(148, 179, 224, 0.12);\n}\n\n.p12-story[data-prose-font=\"serif\"] { --prose-font: var(--font-serif); }\n.p12-story[data-prose-font=\"kaiti\"] { --prose-font: \"Kaiti SC\", \"STKaiti\", \"KaiTi\", \"DFKai-SB\", serif; }\n.p12-story[data-prose-font=\"platform\"] { --prose-font: system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; }\n\n.p12-story[data-region=\"jp-tk\"] { --story-accent: #D63A49; --story-accent-ink: #A82230; --story-accent-soft: rgba(214, 58, 73, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"jp-tk\"] { --story-accent: #FB7185; --story-accent-ink: #FDA4AF; --story-accent-soft: rgba(251, 113, 133, 0.16); }\n.p12-story[data-region=\"ch-gv\"] { --story-accent: #1E7BD2; --story-accent-ink: #145B9E; --story-accent-soft: rgba(30, 123, 210, 0.12); }\n.p12-story[data-theme=\"night\"][data-region=\"ch-gv\"] { --story-accent: #38BDF8; --story-accent-ink: #7DD3FC; --story-accent-soft: rgba(56, 189, 248, 0.16); }\n\n.p12-raw-block {\n  margin: 0;\n  padding: 12px 14px;\n  border-radius: 10px;\n  background: var(--story-navy);\n  color: #D9E5F7;\n  border: 1px dashed rgba(148, 179, 224, 0.35);\n  font: 400 12.5px/1.65 var(--font-mono);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n.p12-raw-tag {\n  display: inline-block;\n  margin-bottom: 6px;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: rgba(244, 190, 74, 0.18);\n  color: #F4BE4A;\n  font: 700 11px/1.2 var(--font-sans);\n}\n\n.p12-attr {\n  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px;\n  border-radius: 99px; font-size: 12px; font-weight: 700;\n  color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent);\n  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);\n}\n[data-theme=\"night\"] .p12-attr {\n  color: color-mix(in srgb, var(--tone) 68%, #fff);\n  background: color-mix(in srgb, var(--tone) 22%, transparent);\n}\n\n\n/* =========================================================================\n   020 · 高定赛事转播顶栏（15°斜切实景微视窗 + 完整年份天气 + 在场圆头像胶囊）\n   ========================================================================= */\n.wt-scene-broadcast {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(190px, 31cqi, 260px);\n  border-radius: 12px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-bottom: 2.5px solid var(--story-accent);\n  box-shadow: 0 8px 20px -10px rgba(22, 42, 82, 0.16);\n  overflow: hidden;\n  min-height: 78px;\n}\n\n.wt-sb-left {\n  padding: 11px 15px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 5px;\n  min-width: 0;\n}\n.wt-sb-badges {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-country-chip {\n  padding: 2px 10px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n  letter-spacing: 0.04em;\n  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);\n}\n.wt-chip-soft {\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n\n.wt-sb-title,\n.markdown-body .p12-story.wt-story .wt-sb-title {\n  font-size: clamp(16px, 2.3cqi, 19.5px) !important;\n  font-weight: 800;\n  color: var(--story-ink);\n  line-height: 1.25;\n}\n\n.wt-sb-bottom {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 12px;\n}\n.wt-sb-crumb {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--story-ink-2);\n}\n.wt-sb-present {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.wt-who-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px 2px 3px;\n  border-radius: 99px;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: var(--story-ink);\n}\n.wt-who-pill img {\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n}\n.wt-who-av-txt, .p12-dlg-avatar-txt {\n  display: inline-grid;\n  place-items: center;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #0EA5E9, #1D4ED8);\n  color: #FFFFFF;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.wt-who-av-txt { width: 19px; height: 19px; font-size: 11px; }\n.p12-dlg-avatar-txt { width: 34px; height: 34px; font-size: 14px; }\n.wt-sb-more { position: relative; }\n.wt-sb-more summary {\n  list-style: none;\n  cursor: pointer;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 11.5px;\n  font-weight: 800;\n}\n.wt-sb-more summary::-webkit-details-marker { display: none; }\n.wt-sb-more-pop {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 6px;\n}\n.wt-sb-citywin.is-ambient-win {\n  background: linear-gradient(145deg, #1E3A68 0%, #10203F 100%);\n}\n\n/* 右侧 15° 斜切城市实景微视窗（同高不占屏） */\n.wt-sb-citywin {\n  position: relative;\n  background-size: cover;\n  background-position: center;\n  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);\n  padding: 10px 13px 10px 28px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: flex-end;\n  text-align: right;\n  color: #FFFFFF;\n}\n.wt-sb-citywin::before {\n  content: '';\n  position: absolute;\n  left: 0;\n  top: 0;\n  bottom: 0;\n  width: 24px;\n  background: var(--story-accent);\n  clip-path: polygon(21px 0, 24px 0, 3px 100%, 0 100%);\n  z-index: 2;\n}\n.wt-sb-citywin-scrim {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(155deg, rgba(16, 26, 48, 0.34) 0%, rgba(12, 20, 40, 0.86) 100%);\n  z-index: 0;\n}\n.wt-sb-win-meta {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  justify-items: end;\n  gap: 4px;\n}\n.wt-win-tag {\n  font: 800 11px/1 var(--font-num);\n  letter-spacing: 0.08em;\n  color: rgba(255, 255, 255, 0.82);\n}\n.wt-win-date {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #FFFFFF;\n  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);\n}\n.wt-win-weather {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 2px 9px;\n  border-radius: 99px;\n  background: rgba(15, 23, 42, 0.72);\n  border: 1px solid rgba(125, 211, 252, 0.45);\n  font-size: 11.5px;\n  font-weight: 700;\n  color: #BAE6FD;\n}\n\n\n/* =========================================================================\n   030 · 正文纸面与完整 7 类正文符号（对白 / 淡雾心理 / 传音 / 重音 / 铭牌 / 书名 / 分隔线）\n   ========================================================================= */\n.p12-prose-wrap {\n  width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n}\n.p12-prose-wrap.has-cutin {\n  grid-template-columns: minmax(0, 1fr) clamp(148px, 23cqi, 200px);\n  gap: clamp(14px, 2.5cqi, 24px);\n  align-items: end;\n}\n\n.p12-prose-col {\n  width: 100%;\n  min-width: 0;\n  max-width: 100%;\n  margin-inline: 0;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: clamp(11px, 1.8cqi, 16px);\n  font-family: var(--prose-font);\n  overflow-wrap: anywhere;\n}\n.p12-prose-wrap.has-cutin .p12-prose-col { margin-inline: 0; }\n\n.p12-story > p, .p12-p,\n.markdown-body .p12-story.wt-story > p,\n.markdown-body .p12-story.wt-story .p12-p {\n  margin: 0;\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  font-weight: 400;\n  letter-spacing: 0.02em;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.p12-story > :is(ul, ol, blockquote),\n.markdown-body .p12-story.wt-story > :is(ul, ol, blockquote) {\n  width: 100%;\n  font-family: var(--prose-font);\n  font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important;\n  line-height: 1.9;\n  color: var(--prose-text-color, var(--story-ink));\n}\n\n/* 符号 1：“...” / 「...」 对白轻润高亮 */\n.wt-quote {\n  color: var(--prose-quote-color, #0B4D7A);\n  background: rgba(14, 165, 233, 0.065);\n  font-weight: 600;\n  padding: 1px 3px;\n  border-radius: 4px;\n}\n[data-theme=\"night\"] .wt-quote {\n  color: var(--prose-quote-color, #8AD8FD);\n  background: rgba(56, 189, 248, 0.11);\n}\n\n/* 符号 2：*...* 二游淡雾思绪风心理独白（整行无框无引号 + 行内微雾） */\n.wt-thought,\n.markdown-body .p12-story.wt-story .wt-thought {\n  display: block;\n  position: relative;\n  margin: 4px 0;\n  padding: 9px clamp(14px, 2.4cqi, 22px);\n  border: 0;\n  border-radius: 0;\n  background: linear-gradient(90deg, transparent 0%, rgba(186, 224, 252, 0.22) 16%, rgba(186, 224, 252, 0.24) 84%, transparent 100%);\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  font-size: calc(clamp(15px, 1.9cqi, 17px) * var(--prose-scale, 1)) !important;\n  line-height: 1.84;\n  letter-spacing: 0.03em;\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n[data-theme=\"night\"] .wt-thought {\n  background: linear-gradient(90deg, transparent 0%, rgba(148, 184, 232, 0.11) 16%, rgba(148, 184, 232, 0.13) 84%, transparent 100%);\n  color: var(--prose-thought-color, #9FB5D6);\n}\n.wt-thought::before {\n  content: '∘◦';\n  display: inline-block;\n  margin-right: 8px;\n  font-style: normal;\n  font-weight: 600;\n  letter-spacing: 1px;\n  color: color-mix(in srgb, var(--story-accent) 64%, var(--story-ink-3));\n  opacity: 0.8;\n}\n.wt-thought-inline {\n  color: var(--prose-thought-color, #4A6588);\n  font-style: italic;\n  padding: 0 4px;\n  border-radius: 4px;\n  background: linear-gradient(90deg, transparent, rgba(186, 224, 252, 0.24) 16%, rgba(186, 224, 252, 0.24) 84%, transparent);\n}\n[data-theme=\"night\"] .wt-thought-inline {\n  color: var(--prose-thought-color, #9FB5D6);\n  background: linear-gradient(90deg, transparent, rgba(148, 184, 232, 0.14) 16%, rgba(148, 184, 232, 0.14) 84%, transparent);\n}\n\n/* 符号 3：『...』 传音 / 广播 / 嵌套转述 */\n.wt-echo {\n  color: #0E6E78;\n  font-weight: 500;\n  padding: 0 2px;\n  border-bottom: 1px dotted color-mix(in srgb, var(--story-accent) 55%, transparent);\n}\n[data-theme=\"night\"] .wt-echo {\n  color: #5EEAD4;\n  border-bottom-color: rgba(94, 234, 212, 0.45);\n}\n\n/* 符号 4：**...** 重要动作 / 招式 / 物件重音 */\n.wt-strong {\n  font-weight: 800;\n  color: #12264A;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.34) 72%);\n  padding: 0 2px;\n  border-radius: 2px;\n}\n[data-theme=\"night\"] .wt-strong {\n  font-weight: 800;\n  color: #F8FAFC;\n  background: linear-gradient(transparent 72%, rgba(244, 190, 74, 0.28) 72%);\n}\n\n/* 符号 5：【...】 牌匾 / 告示 / 铭牌微标 */\n.wt-plaque {\n  display: inline;\n  padding: 1px 5px;\n  margin: 0 1px;\n  border-radius: 4px;\n  background: rgba(22, 34, 60, 0.055);\n  border: 1px solid rgba(27, 49, 88, 0.14);\n  color: var(--prose-term-color, #243A61);\n  font-size: 0.92em;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n[data-theme=\"night\"] .wt-plaque {\n  background: rgba(148, 179, 224, 0.12);\n  border-color: rgba(148, 179, 224, 0.24);\n  color: var(--prose-term-color, #DCE9FC);\n}\n\n/* 符号 6：《...》 书名 / 报道 / 官方文件 */\n.wt-title {\n  color: var(--prose-term-color, #1D5587);\n  font-weight: 600;\n  letter-spacing: 0.015em;\n  text-decoration: underline dotted rgba(29, 85, 135, 0.36);\n  text-underline-offset: 4px;\n}\n[data-theme=\"night\"] .wt-title {\n  color: #93C5FD;\n  text-decoration-color: rgba(147, 197, 253, 0.42);\n}\n\n/* 符号 7：--- 段落分隔线 */\n.wt-break {\n  position: relative;\n  border: 0;\n  height: 14px;\n  margin: 4px 0;\n  background: linear-gradient(90deg, transparent 5%, var(--story-line-strong) 50%, transparent 95%) center / 100% 1px no-repeat;\n}\n.wt-break::after {\n  content: '◆';\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  padding: 0 8px;\n  font-size: 11px;\n  color: var(--story-accent);\n  background: #FBFEFF;\n}\n[data-theme=\"night\"] .wt-break::after {\n  background: #101A2F;\n}\n\n.p12-dlg,\n.p12-story .p12-dlg {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  gap: 4px 13px;\n  align-items: start;\n  padding: 2px 0;\n  width: 100%;\n  height: auto;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  box-shadow: none;\n  vertical-align: baseline;\n  margin-right: 0;\n}\n.p12-dlg > div { min-width: 0; }\n.p12-dlg-avatar {\n  width: clamp(36px, 4.8cqi, 42px);\n  height: clamp(36px, 4.8cqi, 42px);\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  border: 2px solid #FFFFFF;\n  box-shadow: 0 2px 10px color-mix(in srgb, var(--story-accent) 28%, transparent);\n  margin-top: 2px;\n}\n.p12-dlg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }\n.p12-dlg-head strong,\n.markdown-body .p12-story.wt-story .p12-dlg-head strong { font-size: calc(clamp(14px, 1.6cqi, 15px) * var(--prose-scale, 1)) !important; font-weight: 800; color: var(--story-accent-ink); }\n.p12-dlg-head span,\n.markdown-body .p12-story.wt-story .p12-dlg-head span { font-size: calc(clamp(12px, 1.35cqi, 13px) * var(--prose-scale, 1)) !important; color: var(--story-ink-3); }\n.p12-dlg-text,\n.markdown-body .p12-story.wt-story .p12-dlg-text { margin: 0; font-size: calc(clamp(16px, 2.05cqi, 18.5px) * var(--prose-scale, 1)) !important; line-height: 1.88; color: var(--prose-text-color, var(--story-ink)); overflow-wrap: anywhere; word-break: break-word; }\n\n.p12-cutin { display: flex; flex-direction: column; align-items: center; pointer-events: none; margin-bottom: -6px; }\n.p12-cutin img {\n  width: 100%; height: clamp(220px, 32cqi, 290px); object-fit: contain; object-position: bottom center;\n  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.24));\n  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);\n}\n.p12-cutin-tag {\n  margin-top: -10px; padding: 3px 10px; border-radius: 99px;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 11.5px; font-weight: 700;\n}\n\n\n/* =========================================================================\n   029-A · 异兽图鉴收藏卡（五阶进化体分色特效 + 真原地 3D 翻卡）\n   ========================================================================= */\n.p12-dex-wrap { display: grid; justify-items: center; gap: 14px; padding-top: 34px; }\n.p12-dex-scene { width: 100%; max-width: min(440px, 100%); perspective: 1200px; }\n.p12-dex-card { position: relative; transform-style: preserve-3d; transition: transform 580ms var(--ease-snap); cursor: pointer; }\n.p12-dex-card.is-flipped { transform: rotateY(180deg); }\n\n.p12-dex-face {\n  position: relative;\n  backface-visibility: hidden;\n  -webkit-backface-visibility: hidden;\n  border-radius: 18px;\n  padding: 14px clamp(18px, 4cqi, 24px) clamp(16px, 3.5cqi, 22px);\n  background: var(--story-card);\n  border: 2px solid var(--evo-border, var(--story-line-strong));\n  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22);\n}\n.p12-dex-back {\n  position: absolute; inset: 0; transform: rotateY(180deg);\n  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 4cqi, 26px);\n}\n\n.p12-dex-card[data-stage=\"stage1\"] { --evo-border: #38BDF8; --evo-tint: rgba(56, 189, 248, 0.14); --evo-tag-bg: #0284C7; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage2\"] { --evo-border: #10B981; --evo-tint: rgba(16, 185, 129, 0.15); --evo-tag-bg: #0D9488; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] { --evo-border: #2563EB; --evo-tint: rgba(37, 99, 235, 0.16); --evo-tag-bg: #1D4ED8; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-face { box-shadow: 0 18px 38px -12px rgba(37, 99, 235, 0.30); }\n.p12-dex-card[data-stage=\"stage4\"] { --evo-border: #7C3AED; --evo-tint: rgba(124, 58, 237, 0.18); --evo-tag-bg: #6D28D9; --evo-tag-ink: #FFFFFF; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-face {\n  background: linear-gradient(150deg, var(--story-card) 0%, color-mix(in srgb, #7C3AED 12%, var(--story-card)) 100%);\n  box-shadow: 0 20px 42px -12px rgba(109, 40, 217, 0.34);\n}\n.p12-dex-card[data-stage=\"stage5\"] { --evo-border: #D98A15; --evo-tint: rgba(244, 190, 74, 0.22); --evo-tag-bg: #F4BE4A; --evo-tag-ink: #1C1303; }\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-face {\n  background: linear-gradient(148deg, var(--story-card) 0%, color-mix(in srgb, #F4BE4A 18%, var(--story-card)) 100%);\n  box-shadow: 0 22px 48px -10px rgba(217, 138, 21, 0.38);\n}\n\n.p12-dex-foil {\n  position: absolute; inset: 0; border-radius: 16px; pointer-events: none; opacity: 0;\n  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), color-mix(in srgb, var(--evo-border, #38BDF8) 26%, transparent) 44%, transparent 72%);\n  transition: opacity 220ms var(--ease-out);\n}\n.p12-dex-card[data-stage=\"stage3\"] .p12-dex-foil { opacity: 0.45; }\n.p12-dex-card[data-stage=\"stage4\"] .p12-dex-foil,\n.p12-dex-card[data-stage=\"stage5\"] .p12-dex-foil { opacity: 0.85; }\n\n.p12-dex-window {\n  position: relative; height: clamp(160px, 32cqi, 206px); margin-bottom: 14px; border-radius: 13px;\n  background: radial-gradient(circle at 50% 60%, var(--evo-tint, rgba(56, 189, 248, 0.16)) 0%, var(--story-card-2) 80%);\n  border: 1px solid var(--story-line); display: flex; align-items: flex-end; justify-content: center; overflow: visible;\n}\n.p12-dex-rings {\n  position: absolute; inset: 0; border-radius: 12px;\n  background-image: radial-gradient(circle at 50% 54%, transparent 38%, var(--story-line) 38.5%, transparent 39.2%), radial-gradient(circle at 50% 54%, transparent 62%, var(--story-line) 62.5%, transparent 63.2%);\n  opacity: 0.6; pointer-events: none;\n}\n.p12-dex-sprite {\n  position: relative; z-index: 2; height: clamp(172px, 34cqi, 224px); width: auto; max-width: 86%;\n  object-fit: contain; margin-top: -36px; margin-bottom: 6px;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); transition: transform 260ms var(--ease-out);\n}\n.p12-dex-placeholder {\n  position: relative; z-index: 2; align-self: center; display: grid; justify-items: center; gap: 6px;\n  padding: 14px 20px; border-radius: 14px; border: 1.5px dashed var(--evo-border, #38BDF8);\n  background: color-mix(in srgb, var(--evo-tint, rgba(56,189,248,.14)) 55%, transparent);\n  color: var(--story-ink);\n}\n.p12-dex-placeholder strong { font-size: 26px; letter-spacing: .08em; }\n.p12-dex-placeholder span { font-size: 11.5px; color: var(--story-ink-2); }\n.p12-dex-card:hover .p12-dex-sprite { transform: translateY(-4px) scale(1.03); }\n\n.p12-dex-stage-badge {\n  position: absolute; left: 10px; top: 10px; z-index: 3; padding: 3px 11px; border-radius: 6px;\n  font-size: 12px; font-weight: 800; background: var(--evo-tag-bg); color: var(--evo-tag-ink);\n  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);\n}\n.p12-dex-no { position: absolute; right: 12px; top: 12px; z-index: 3; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--story-ink-2); }\n.p12-dex-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }\n.p12-dex-name { margin: 0; font-size: clamp(21px, 4cqi, 26px); font-weight: 800; color: var(--story-ink); }\n.p12-dex-stars { font-size: 12.5px; font-weight: 800; color: var(--evo-border); }\n.p12-dex-attrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }\n.p12-dex-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--story-ink-2); }\n.p12-dex-foot {\n  margin-top: 13px; padding-top: 9px; border-top: 1px dashed var(--story-line-strong);\n  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--story-ink-3);\n}\n.dex-back-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--story-line); }\n.dex-back-grid { display: grid; gap: 12px; margin: 14px 0; max-height: 220px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }\n.p12-dex-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-cards-multi {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));\n  gap: clamp(12px, 2.2cqi, 18px);\n  align-items: start;\n}\n.p12-dex-multi .p12-dex-wrap, .p12-cards-multi > * { min-width: 0; max-width: 100%; }\n.wt-fold-more summary {\n  list-style: none;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 12px;\n  border-radius: 99px;\n  font-size: 12px;\n  font-weight: 700;\n  background: var(--story-card-2);\n  border: 1px solid var(--story-line-strong);\n  color: var(--story-ink);\n}\n.wt-fold-more summary::-webkit-details-marker { display: none; }\n.wt-fold-more.is-dark summary {\n  background: rgba(167, 139, 250, 0.16);\n  border-color: rgba(167, 139, 250, 0.45);\n  color: #E9D5FF;\n}\n.wt-digest-chat-btn {\n  padding: 3px 10px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n  font-size: 11.5px;\n  font-weight: 700;\n  cursor: pointer;\n}\n.dex-spec span { display: block; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.dex-spec strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--story-ink); }\n.p12-flip-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 99px;\n  border: 1px solid var(--story-line-strong); background: var(--story-card); color: var(--story-ink);\n  font-size: 12.5px; font-weight: 700; cursor: pointer;\n}\n.p12-flip-btn:hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n\n\n/* =========================================================================\n   029-B · 协会悬赏票据（冷蓝陶瓷主券 × 藏青鎏金副券 · 真实撕票偏落动效）\n   ========================================================================= */\n.p12-ticket {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 208px;\n  border-radius: 14px;\n  overflow: visible;\n}\n.ticket-main {\n  position: relative;\n  padding: clamp(16px, 3cqi, 24px);\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  border-right: 0;\n  border-radius: 14px 0 0 14px;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.22);\n  display: grid;\n  gap: 9px;\n  align-content: start;\n}\n.ticket-code-row { display: flex; flex-wrap: wrap; gap: 6px 10px; padding-right: 76px; font-size: 11.5px; font-weight: 700; color: var(--story-ink-3); }\n.ticket-title { margin: 0; padding-right: 64px; font-size: clamp(17px, 2.6cqi, 21px); font-weight: 800; line-height: 1.32; color: var(--story-ink); }\n.ticket-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-right: 114px; margin-top: 2px; font-size: 12.5px; color: var(--story-ink-2); }\n.ticket-fact { display: inline-flex; align-items: center; gap: 5px; }\n\n.risk-rubber {\n  position: absolute; right: 16px; top: 15px; padding: 3px 9px; border: 2px solid var(--tone); border-radius: 5px;\n  font-size: 12px; font-weight: 800; color: var(--tone); transform: rotate(-7deg);\n  background: color-mix(in srgb, var(--tone) 9%, transparent);\n}\n\n.ticket-stub {\n  position: relative;\n  padding: clamp(16px, 2.8cqi, 22px);\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  border: 1px solid var(--story-line-strong);\n  border-left: 1.5px dashed rgba(148, 179, 224, 0.45);\n  border-radius: 0 14px 14px 0;\n  box-shadow: 0 10px 24px -12px rgba(15, 25, 50, 0.26);\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 14px;\n  text-align: right;\n  transition: transform 380ms var(--ease-snap), opacity 320ms var(--ease-out), filter 320ms var(--ease-out);\n  transform-origin: top left;\n}\n/* 撕票动画：点击接取后右侧副券沿着虚线咔嚓撕开偏落，同时预留安全底距防遮挡 */\n.p12-ticket.is-torn { margin-bottom: 24px; }\n.p12-ticket.is-torn .ticket-stub {\n  transform: translate(18px, 12px) rotate(6deg);\n  opacity: 0.42;\n  filter: grayscale(0.45);\n}\n.ticket-stub::before, .ticket-stub::after {\n  content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%;\n  background: var(--story-bite); border: 1px solid var(--story-line-strong);\n}\n.ticket-stub::before { top: -9px; }\n.ticket-stub::after { bottom: -9px; }\n\n.stub-label { font-size: 11.5px; font-weight: 600; color: #9FB2D2; }\n.stub-bounty { font-size: clamp(26px, 4cqi, 33px); font-weight: 800; line-height: 1.05; color: #F4BE4A; }\n.stub-btn {\n  display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 8px; border: 0;\n  background: var(--story-accent); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer;\n}\n[data-theme=\"night\"] .stub-btn { color: #071320; }\n\n.ticket-seal-overlay {\n  position: absolute; right: 16px; bottom: 13px; padding: 3px 11px; border: 2px solid var(--story-ok);\n  border-radius: 5px; color: var(--story-ok); font-size: 12.5px; font-weight: 800; transform: rotate(-8deg);\n  background: color-mix(in srgb, var(--story-card) 92%, transparent); pointer-events: none;\n  animation: stamp-drop 220ms var(--ease-out);\n}\n@keyframes stamp-drop { from { transform: rotate(-8deg) scale(1.24); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }\n\n.p12-reset-wrap {\n  text-align: right;\n  margin-top: 8px;\n  position: relative;\n  z-index: 2;\n}\n.p12-reset-tear {\n  padding: 4px 10px;\n  border-radius: 6px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card);\n  color: var(--story-ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n\n/* =========================================================================\n   028 · 行动选项（冰蓝×深藏青撞色 · 纯彩色序号 · 纯净行动文字多点换行）\n   ========================================================================= */\n.p12-opt-box { display: grid; gap: 9px; }\n.opt-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }\n.opt-hd strong { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--story-ink); }\n.opt-hd span { font-size: 11.5px; color: var(--story-ink-2); }\n\n.p12-opt {\n  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 12px 15px 12px 16px; border-radius: 10px; background: var(--story-card); border: 1px solid var(--story-line-strong);\n  box-shadow: inset 3.5px 0 0 var(--tone);\n  text-align: left; cursor: pointer;\n  transition: transform 180ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;\n}\n.p12-opt:active { transform: scale(0.992); }\n@media (hover: hover) and (pointer: fine) {\n  .p12-opt:hover { background: var(--story-navy); border-color: var(--story-navy); color: var(--story-navy-ink); transform: translateX(4px); }\n  .p12-opt:hover .opt-text { color: var(--story-navy-ink); }\n}\n.opt-num {\n  width: 34px; height: 26px; display: inline-grid; place-items: center; flex-shrink: 0;\n  border-radius: 7px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;\n  color: #FFFFFF; background: var(--tone);\n  box-shadow: 0 2px 6px color-mix(in srgb, var(--tone) 32%, transparent);\n}\n.opt-text { font-size: clamp(13.5px, 1.7cqi, 14.5px); font-weight: 600; line-height: 1.5; color: var(--story-ink); }\n\n\n/* =========================================================================\n   029-C · 进化共鸣 / 星轨缔约仪式\n   ========================================================================= */\n.p12-ceremony { display: grid; justify-items: center; }\n.evo-card, .bond-card {\n  position: relative;\n  width: 100%; max-width: min(440px, 100%); border-radius: 18px; padding: clamp(20px, 4cqi, 28px);\n  background: var(--story-card); border: 1.5px solid var(--story-line-strong);\n  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.24);\n  display: grid; justify-items: center; text-align: center; gap: 14px; overflow: hidden;\n}\n.evo-card {\n  max-width: min(580px, 100%);\n  border-color: color-mix(in srgb, var(--story-gold) 70%, transparent);\n  background: linear-gradient(155deg, var(--story-card) 0%, color-mix(in srgb, var(--story-gold) 14%, var(--story-card)) 100%);\n}\n.box-tag { position: relative; z-index: 4; padding: 4px 12px; border-radius: 99px; background: var(--story-navy); color: var(--story-navy-ink); font-size: 12px; font-weight: 800; }\n\n.p12-starburst { position: absolute; width: clamp(164px, 32cqi, 204px); height: clamp(164px, 32cqi, 204px); color: var(--story-accent); animation: slow-spin 18s linear infinite; }\n.evo-card .p12-starburst { color: var(--story-gold); }\n@keyframes slow-spin { to { transform: rotate(360deg); } }\n\n.ceremony-sprite {\n  position: relative; z-index: 2; max-height: clamp(148px, 30cqi, 194px); width: auto; max-width: 82%; object-fit: contain;\n  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25)); animation: pop-in 300ms var(--ease-out);\n}\n@keyframes pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }\n\n.ceremony-btn {\n  position: relative; z-index: 4;\n  display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border-radius: 99px; border: 0;\n  background: var(--story-navy); color: var(--story-navy-ink); font-size: 13px; font-weight: 700; cursor: pointer;\n  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);\n}\n.ceremony-btn:disabled { opacity: 0.72; cursor: wait; }\n@media (hover: hover) and (pointer: fine) {\n  .ceremony-btn:not(:disabled):hover { background: var(--story-accent); color: #fff; transform: translateY(-1px); }\n}\n.ceremony-chip {\n  display: inline-flex; align-items: center; gap: 5px;\n  padding: 4px 12px; border-radius: 99px; background: var(--story-card-2); border: 1px solid var(--story-line);\n  font-size: 12px; font-weight: 700; color: var(--story-ink-2);\n}\n\n.evo-duel { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }\n.evo-node { display: grid; justify-items: center; gap: 6px; }\n.evo-from { height: 84px; width: auto; object-fit: contain; opacity: 0.7; filter: grayscale(0.35); }\n.evo-to-wrap { position: relative; display: grid; place-items: center; }\n.evo-to { position: relative; z-index: 2; height: clamp(130px, 26cqi, 178px); width: auto; object-fit: contain; }\n.evo-arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--story-navy); color: #F4BE4A; }\n\n/* 契约成立 · 星轨缔约公证卡 */\n.bond-card {\n  gap: 12px;\n  border-color: color-mix(in srgb, var(--story-accent) 44%, var(--story-gold) 28%);\n  background:\n    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--story-accent) 13%, transparent), transparent 46%),\n    radial-gradient(circle at 84% 88%, color-mix(in srgb, var(--story-gold) 15%, transparent), transparent 48%),\n    var(--story-card);\n}\n.bond-corner {\n  position: absolute; width: 14px; height: 14px; pointer-events: none;\n  border-color: color-mix(in srgb, var(--story-gold) 68%, var(--story-accent)); border-style: solid; border-width: 0;\n}\n.bc-tl { top: 10px; left: 10px; border-top-width: 1.5px; border-left-width: 1.5px; border-radius: 4px 0 0 0; }\n.bc-tr { top: 10px; right: 10px; border-top-width: 1.5px; border-right-width: 1.5px; border-radius: 0 4px 0 0; }\n.bc-bl { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-radius: 0 0 0 4px; }\n.bc-br { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-radius: 0 0 4px 0; }\n\n.bond-eyebrow {\n  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;\n  padding-bottom: 8px; border-bottom: 1px dashed var(--story-line);\n  font: 800 11px/1.2 var(--font-num); letter-spacing: 0.1em; color: var(--story-ink-3);\n}\n.bond-stamp {\n  display: inline-flex; align-items: center; gap: 6px; padding: 5px 15px;\n  border: 1.5px solid var(--story-accent); border-radius: 99px;\n  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--story-accent) 14%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--story-accent) 45%, transparent);\n  background: color-mix(in srgb, var(--story-accent-soft) 72%, var(--story-card));\n  font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--story-accent-ink);\n  animation: bond-stamp-in 420ms var(--ease-out) both;\n}\n@keyframes bond-stamp-in {\n  0% { transform: scale(1.22); opacity: 0; }\n  100% { transform: scale(1); opacity: 1; }\n}\n\n.p12-bond-visual { position: relative; width: 100%; height: 192px; display: grid; place-items: center; }\n.bond-aura {\n  position: absolute; width: 152px; height: 152px; border-radius: 50%; pointer-events: none;\n  background: radial-gradient(circle, color-mix(in srgb, var(--story-accent) 28%, transparent) 0%, color-mix(in srgb, var(--story-gold) 18%, transparent) 48%, transparent 72%);\n}\n.p12-bond-svg { position: absolute; width: 184px; height: 184px; color: var(--story-accent); pointer-events: none; }\n.bond-orbit-outer { transform-origin: 92px 92px; animation: slow-spin 28s linear infinite; }\n.bond-orbit-inner { transform-origin: 92px 92px; animation: slow-spin 20s linear infinite reverse; }\n.bond-sprite { animation: bond-float 4.2s ease-in-out infinite; }\n@keyframes bond-float {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-4px); }\n}\n\n.bond-sparks { position: absolute; inset: 0; pointer-events: none; }\n.bond-sparks i {\n  position: absolute; width: 8px; height: 8px; background: var(--story-gold-bright);\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  animation: bond-twinkle 2.4s ease-in-out var(--d, 0s) infinite;\n}\n.bond-sparks i:nth-child(1) { top: 18px; left: 22%; --d: 0s; }\n.bond-sparks i:nth-child(2) { top: 26px; right: 20%; --d: 0.6s; background: var(--story-accent); }\n.bond-sparks i:nth-child(3) { bottom: 24px; left: 20%; --d: 1.1s; background: var(--story-accent); }\n.bond-sparks i:nth-child(4) { bottom: 20px; right: 24%; --d: 1.7s; }\n@keyframes bond-twinkle {\n  0%, 100% { opacity: 0.25; transform: scale(0.75); }\n  50% { opacity: 0.95; transform: scale(1.18); }\n}\n\n.bond-name-block { width: 100%; display: grid; gap: 3px; }\n.bond-name-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }\n.bond-name-row strong { font-size: 23px; font-weight: 800; color: var(--story-ink); letter-spacing: 0.04em; }\n.bond-line { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--story-gold) 65%, var(--story-accent)), transparent); }\n.bond-stage-sub { font-size: 12px; font-weight: 600; color: var(--story-ink-2); }\n\n.bond-meter-wrap {\n  width: min(300px, 100%); display: grid; gap: 6px; padding: 9px 13px; border-radius: 10px;\n  background: var(--story-card-2); border: 1px solid var(--story-line);\n}\n.bond-meter-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--story-ink-2); }\n.bond-meter-hd strong { font-size: 14px; font-weight: 800; color: var(--story-accent-ink); }\n.bond-meter { height: 7px; border-radius: 99px; background: rgba(148, 179, 224, 0.22); overflow: hidden; }\n.bond-meter-fill {\n  height: 100%; width: var(--pct, 82%); border-radius: 99px; transform-origin: left center;\n  background: linear-gradient(90deg, var(--story-accent), var(--story-gold-bright));\n  animation: meter-fill 680ms var(--ease-out) both;\n}\n@keyframes meter-fill { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }\n.bond-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-starburst, .bond-orbit-outer, .bond-orbit-inner, .bond-sprite, .bond-sparks i { animation: none !important; }\n  .bond-stamp, .bond-meter-fill {\n    animation-name: pop-in !important;\n    animation-duration: 200ms !important;\n  }\n}\n\n\n/* =========================================================================\n   022 · 国际快讯早报（现实新闻客户端早报样式 · 4 分类 · 可折叠配图）\n   ========================================================================= */\n.wt-news-brief {\n  border-radius: 10px;\n  background: var(--story-card);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 28px -14px rgba(16, 33, 61, 0.18), 0 2px 6px rgba(16, 33, 61, 0.05);\n  overflow: hidden;\n  font-variant-numeric: tabular-nums;\n}\n.news-hd {\n  position: relative;\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  padding: 15px 18px 12px;\n  background: var(--story-card);\n  border-bottom: 2px solid color-mix(in srgb, var(--story-navy) 82%, var(--story-ink));\n}\n.news-hd::after {\n  content: \"\";\n  position: absolute;\n  left: 18px;\n  right: 18px;\n  bottom: 3px;\n  height: 1px;\n  background: var(--story-gold, #b0832a);\n  opacity: 0.72;\n}\n[data-theme=\"night\"] .news-hd {\n  border-bottom-color: rgba(156, 197, 242, 0.65);\n}\n.news-hd::-webkit-details-marker { display: none; }\n.news-brand {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 9px;\n  color: var(--story-ink);\n}\n.news-brand-title,\n.news-brand > span:first-child {\n  font-family: \"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", \"STSong\", Georgia, serif;\n  font-size: clamp(18px, 3cqi, 23px);\n  font-weight: 800;\n  letter-spacing: 0.06em;\n  line-height: 1.15;\n  color: var(--story-ink);\n}\n.news-brand em {\n  font-style: normal;\n  padding: 1.5px 7px;\n  border-radius: 3px;\n  background: transparent;\n  border: 1px solid var(--story-gold, #b0832a);\n  color: var(--story-gold, #b0832a);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n}\n[data-theme=\"night\"] .news-brand em {\n  color: #e0b965;\n  border-color: rgba(224, 185, 101, 0.68);\n}\n.news-hd-right {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--story-ink-2);\n}\n.news-fold-ind { display: inline-grid; place-items: center; transition: transform 180ms var(--ease-out); color: var(--story-ink-3); }\n.wt-news-brief:not([open]) .news-hd { border-bottom-color: transparent; }\n.wt-news-brief:not([open]) .news-hd::after { display: none; }\n.wt-news-brief:not([open]) .news-fold-ind { transform: rotate(-90deg); }\n\n.news-body,\n.news-body.is-text-only {\n  padding: 0;\n  display: block;\n}\n.news-sheet {\n  display: grid;\n  gap: 0;\n  min-width: 0;\n}\n.news-dateline {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 4px 12px;\n  padding: 7px 18px;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n  background: color-mix(in srgb, var(--story-card-2) 65%, var(--story-card));\n  border-bottom: 1px solid var(--story-line);\n}\n.news-dateline strong { color: var(--story-ink-2); font-weight: 700; }\n.news-lead {\n  margin: 14px 18px 0;\n  padding: 14px 16px;\n  border-radius: 8px;\n  border: 1px solid var(--story-line-strong);\n  background: linear-gradient(180deg, color-mix(in srgb, var(--story-card-2) 86%, var(--story-card)), var(--story-card));\n  display: grid;\n  gap: 7px;\n}\n.news-lead-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n}\n.news-lead-headline {\n  margin: 0;\n  font-family: \"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", \"STSong\", Georgia, serif;\n  font-size: clamp(16px, 2.35cqi, 19.5px);\n  font-weight: 800;\n  line-height: 1.4;\n  color: var(--story-ink);\n  text-wrap: balance;\n}\n.news-lead-copy {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.72;\n  color: var(--story-ink-2);\n}\n.news-grid {\n  margin: 14px 18px 0;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0 22px;\n  border-top: 1px solid var(--story-line);\n}\n.news-item {\n  padding: 11px 0;\n  border-bottom: 1px solid var(--story-line);\n  display: grid;\n  gap: 5px;\n  align-content: start;\n  min-width: 0;\n}\n.news-item-head {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n}\n.news-item-title {\n  margin: 0;\n  font-size: 13.5px;\n  font-weight: 800;\n  line-height: 1.42;\n  color: var(--story-ink);\n}\n.news-cat {\n  display: inline-flex;\n  align-items: center;\n  padding: 1.5px 7px;\n  border-radius: 4px;\n  font-size: 11px;\n  font-weight: 800;\n  line-height: 1.35;\n  white-space: nowrap;\n  letter-spacing: 0.03em;\n}\n.news-cat.tone-lead  { background: rgba(176, 131, 42, 0.14); color: #9c6f16; }\n.news-cat.tone-match,\n.news-cat.tone-sky   { background: rgba(24, 78, 141, 0.11);  color: #184e8d; }\n.news-cat.tone-city,\n.news-cat.tone-ok    { background: rgba(30, 96, 73, 0.11);   color: #1e6049; }\n.news-cat.tone-eco,\n.news-cat.tone-gold  { background: rgba(168, 114, 24, 0.13); color: #8c5910; }\n.news-cat.tone-rumor,\n.news-cat.tone-odd   { background: rgba(107, 53, 124, 0.11); color: #6b357c; }\n.news-cat.tone-alert { background: rgba(156, 43, 43, 0.11);  color: #9c2b2b; }\n[data-theme=\"night\"] .news-cat.tone-lead  { background: rgba(224, 185, 101, 0.18); color: #f0cc7c; }\n[data-theme=\"night\"] .news-cat.tone-match,\n[data-theme=\"night\"] .news-cat.tone-sky   { background: rgba(102, 182, 255, 0.16); color: #8fd0ff; }\n[data-theme=\"night\"] .news-cat.tone-city,\n[data-theme=\"night\"] .news-cat.tone-ok    { background: rgba(88, 204, 158, 0.16);  color: #7ce2b8; }\n[data-theme=\"night\"] .news-cat.tone-eco,\n[data-theme=\"night\"] .news-cat.tone-gold  { background: rgba(224, 185, 101, 0.16); color: #f1cc7e; }\n[data-theme=\"night\"] .news-cat.tone-rumor,\n[data-theme=\"night\"] .news-cat.tone-odd   { background: rgba(196, 134, 238, 0.16); color: #d6a6f5; }\n[data-theme=\"night\"] .news-cat.tone-alert { background: rgba(244, 106, 106, 0.18); color: #ff9c9c; }\n\n.news-txt {\n  margin: 0;\n  font-size: 13px;\n  line-height: 1.64;\n  color: var(--story-ink-2);\n}\n.news-more { margin: 10px 18px 0; }\n.news-more .news-grid { margin: 8px 0 0; }\n.news-foot {\n  padding: 11px 18px 13px;\n  font-size: 11.5px;\n  color: var(--story-ink-3);\n}\n.news-thumb { display: none !important; }\n@container (max-width: 560px) {\n  .news-hd { padding: 12px 14px 10px; }\n  .news-hd::after { left: 14px; right: 14px; }\n  .news-dateline { padding: 6px 14px; }\n  .news-lead { margin: 12px 14px 0; padding: 12px 13px; }\n  .news-grid { margin: 12px 14px 0; grid-template-columns: 1fr; gap: 0; }\n  .news-more { margin: 8px 14px 0; }\n  .news-foot { padding: 10px 14px 12px; }\n}\n@media (max-width: 600px) {\n  .news-grid { grid-template-columns: 1fr; gap: 0; }\n}\n.news-thumb figcaption {\n  padding: 5px 8px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  text-align: center;\n}\n\n\n/* =========================================================================\n   023 · 手机推送通知横幅（私信直接回复 / 来电回拨）\n   ========================================================================= */\n.wt-notif-stack {\n  width: 100%;\n  max-width: min(580px, 100%);\n  min-width: 0;\n  margin-inline: auto;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 10px;\n}\n.wt-phone > .wt-raw, .wt-status, .wt-progress, .wt-roster, .wt-notif-banner {\n  min-width: 0;\n  max-width: 100%;\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 15px;\n  border-radius: 14px;\n  background: color-mix(in srgb, var(--story-card) 94%, #E8F2FF);\n  border: 1px solid var(--story-line-strong);\n  box-shadow: 0 10px 24px -16px rgba(15, 30, 62, 0.24);\n}\n[data-theme=\"night\"] .wt-notif-banner {\n  background: color-mix(in srgb, var(--story-card) 92%, #182747);\n}\n.wt-notif-banner.is-call {\n  border-left: 3px solid var(--story-ok);\n}\n.wt-notif-banner.is-pm {\n  border-left: 3px solid var(--story-accent);\n}\n.notif-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  min-width: 0;\n}\n.notif-app {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n  color: var(--story-ink-2);\n}\n.notif-app strong { font-weight: 800; color: var(--story-ink); }\n.notif-app-ico {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-accent-soft);\n  color: var(--story-accent-ink);\n}\n.notif-app-ico.is-call {\n  background: color-mix(in srgb, var(--story-ok) 16%, transparent);\n  color: var(--story-ok);\n}\n.notif-time {\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--story-ink-3);\n  white-space: nowrap;\n}\n.notif-body {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  min-width: 0;\n}\n.notif-av {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center 14%;\n  flex-shrink: 0;\n  border: 1.5px solid var(--story-line-strong);\n}\n.notif-av-txt {\n  display: inline-grid;\n  place-items: center;\n  background: var(--story-navy);\n  color: var(--story-navy-ink);\n  font-size: 13px;\n  font-weight: 800;\n}\n.notif-content { flex: 1; min-width: 0; }\n.notif-sender {\n  font-size: 13.5px;\n  font-weight: 800;\n  color: var(--story-ink);\n  margin-bottom: 2px;\n}\n.notif-text {\n  margin: 0;\n  font-size: 13.5px;\n  line-height: 1.62;\n  color: var(--story-ink-2);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-reply-thread {\n  display: grid;\n  gap: 6px;\n  padding-left: 48px;\n  justify-items: end;\n}\n.notif-sent-reply {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 6px;\n  max-width: 100%;\n  padding: 6px 11px;\n  border-radius: 12px 4px 12px 12px;\n  background: color-mix(in srgb, var(--story-accent) 16%, var(--story-card-2));\n  border: 1px solid color-mix(in srgb, var(--story-accent) 34%, transparent);\n  font-size: 13px;\n  line-height: 1.5;\n  color: var(--story-ink);\n  overflow-wrap: anywhere;\n  word-break: break-word;\n}\n.notif-sent-tag {\n  padding: 1px 5px;\n  border-radius: 4px;\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 11px;\n  font-weight: 800;\n  flex-shrink: 0;\n}\n.notif-reply-form {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-reply-input {\n  flex: 1;\n  min-width: 0;\n  padding: 7px 12px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font: inherit;\n  font-size: 13px;\n  line-height: 1.4;\n}\n.notif-reply-input::placeholder { color: var(--story-ink-3); }\n.notif-reply-input:focus-visible {\n  outline: 2px solid var(--story-accent);\n  outline-offset: 1px;\n  border-color: var(--story-accent);\n}\n.notif-send-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 7px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-accent);\n  background: var(--story-accent);\n  color: #FFFFFF;\n  font-size: 12px;\n  font-weight: 800;\n  white-space: nowrap;\n  cursor: pointer;\n  flex-shrink: 0;\n  transition: filter 160ms ease, transform 160ms var(--ease-out);\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-send-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }\n}\n.notif-call-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding-left: 48px;\n}\n.notif-call-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 6px 13px;\n  border-radius: 99px;\n  border: 1px solid var(--story-line-strong);\n  background: var(--story-card-2);\n  color: var(--story-ink);\n  font-size: 12px;\n  font-weight: 700;\n  cursor: pointer;\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n.notif-call-btn.is-ok {\n  background: var(--story-ok);\n  border-color: var(--story-ok);\n  color: #FFFFFF;\n}\n@media (hover: hover) and (pointer: fine) {\n  .notif-call-btn:not(.is-ok):hover { border-color: var(--story-accent); color: var(--story-accent-ink); }\n}\n\n\n/* =========================================================================\n   029-D · 结单到账横幅 / 渡鸦暗夜黑市\n   ========================================================================= */\n.wt-receipt-bar {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 15px;\n  border-radius: 11px;\n  background: color-mix(in srgb, var(--story-ok) 10%, var(--story-card));\n  border: 1px solid color-mix(in srgb, var(--story-ok) 34%, transparent);\n}\n.rec-ico {\n  width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;\n  background: var(--story-ok); color: #FFFFFF; flex-shrink: 0;\n}\n.rec-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 13.5px; color: var(--story-ink); }\n.rec-title span { padding: 1px 6px; border-radius: 4px; background: var(--story-ok); color: #FFFFFF; font-size: 11px; font-weight: 800; }\n.rec-note { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--story-ink-2); }\n.rec-amt { font-size: 18px; font-weight: 800; color: var(--story-ok); white-space: nowrap; }\n\n/* 渡鸦暗夜黑市：故意保持暗墨×紫霓虹氛围，区别于白昼协会卡片 */\n.wt-market-card {\n  display: grid; gap: 10px; padding: 15px 17px; border-radius: 13px;\n  background: linear-gradient(160deg, #111626 0%, #17142B 100%);\n  border: 1.5px solid rgba(167, 139, 250, 0.42);\n  color: #E2E8F0;\n}\n.mkt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }\n.mkt-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #C4B5FD; }\n.mkt-risk { padding: 2px 8px; border-radius: 5px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #FCD34D; font-size: 11px; font-weight: 700; }\n.mkt-list { display: grid; gap: 8px; }\n.mkt-item {\n  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;\n  padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(167, 139, 250, 0.22);\n}\n.mkt-item-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }\n.mkt-item-hd strong { font-size: 13.5px; color: #F8FAFC; }\n.mkt-price { font-size: 14px; font-weight: 800; color: #FBBF24; }\n.mkt-pitch { margin: 3px 0 0; font-size: 12px; color: #94A3B8; line-height: 1.5; }\n.mkt-ask-btn {\n  padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(167, 139, 250, 0.55);\n  background: rgba(124, 58, 237, 0.22); color: #E9D5FF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;\n  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;\n}\n@media (hover: hover) and (pointer: fine) {\n  .mkt-ask-btn:hover { background: rgba(139, 92, 246, 0.42); border-color: #C4B5FD; color: #FFFFFF; }\n}\n\n\n/* =========================================================================\n   《晓之夜歌》式窄容器自适应重排（<= 560px，手机端零遮挡零溢出）\n   ========================================================================= */\n@container story (max-width: 560px) {\n  .wt-scene-broadcast { grid-template-columns: minmax(0, 1fr); }\n  .wt-sb-citywin {\n    clip-path: none;\n    padding: 9px 14px;\n    border-top: 2px solid var(--story-accent);\n    align-items: flex-start;\n    text-align: left;\n  }\n  .wt-sb-citywin::before { display: none; }\n  .wt-sb-win-meta {\n    width: 100%;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 6px;\n  }\n  .wt-win-tag { display: none; }\n\n  .news-body { grid-template-columns: minmax(0, 1fr); }\n  .wt-notif-banner { padding: 11px 12px; }\n  .notif-reply-thread,\n  .notif-reply-form,\n  .notif-call-actions { padding-left: 0; }\n  .notif-reply-form { gap: 6px; }\n  .notif-reply-input { padding: 6px 10px; font-size: 12.5px; }\n  .notif-send-btn { padding: 6px 10px; font-size: 12px; }\n\n  .p12-prose-wrap.has-cutin { grid-template-columns: minmax(0, 1fr); }\n  .p12-cutin { display: none; }\n\n  .evo-card, .bond-card { padding: 16px 13px; }\n  .p12-opt { padding: 10px 11px; gap: 9px; }\n\n  .p12-ticket { grid-template-columns: minmax(0, 1fr); }\n  .ticket-main { border-right: 1px solid var(--story-line-strong); border-bottom: 0; border-radius: 14px 14px 0 0; }\n  .ticket-facts { padding-right: 0; }\n  .ticket-stub {\n    border-left: 1px solid var(--story-line-strong);\n    border-top: 1.5px dashed rgba(148, 179, 224, 0.45);\n    border-radius: 0 0 14px 14px;\n    flex-direction: row;\n    align-items: center;\n    text-align: left;\n  }\n  .p12-ticket.is-torn { margin-bottom: 30px; }\n  .p12-ticket.is-torn .ticket-stub { transform: translateY(10px) rotate(-1.6deg) scale(0.96); }\n  .ticket-stub::before { left: -9px; top: -9px; }\n  .ticket-stub::after { left: auto; right: -9px; top: -9px; bottom: auto; }\n  .ticket-seal-overlay { position: static; justify-self: end; margin-top: 2px; transform: rotate(-4deg); }\n\n  .wt-receipt-bar { grid-template-columns: auto minmax(0, 1fr); }\n  .rec-amt { grid-column: 2; justify-self: start; }\n  .wt-market-card { padding: 12px; }\n  .mkt-item { grid-template-columns: minmax(0, 1fr); }\n  .mkt-ask-btn { justify-self: start; }\n\n  .evo-duel { grid-template-columns: minmax(0, 1fr); }\n  .evo-arrow { transform: rotate(90deg); }\n}\n\n\n.p12-dex-card { display:grid; grid-template-columns:minmax(0,1fr); }\n.p12-dex-face { position:relative; grid-area:1/1; overflow-wrap:anywhere; }\n.p12-dex-name,.notif-content,.ticket-main,.ticket-stub,.dex-spec { min-width:0; overflow-wrap:anywhere; }\n.p12-ticket-wrap { width:100%; min-width:0; }\n@container story (max-width:560px) {\n  .dex-back-grid { gap:clamp(6px,2cqi,10px); margin-block:2cqi; }\n  .p12-dex-foot,.p12-dex-title-row,.dex-back-head { flex-wrap:wrap; }\n  .p12-dex-multi, .p12-cards-multi { grid-template-columns: minmax(0, 1fr); }\n}\n\n/* ---------------- 世界书 1000188 补充仪式/事件卡（新招 / 升级 / 遭遇） ---------------- */\n.wt-newmove-card {\n  width: 100%;\n  border-radius: 16px;\n  padding: 14px 16px;\n  border: 1px solid rgba(56, 189, 248, 0.36);\n  background: linear-gradient(145deg, rgba(240, 249, 255, 0.94), rgba(224, 242, 254, 0.88));\n  display: grid;\n  gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card {\n  background: linear-gradient(145deg, rgba(16, 36, 62, 0.92), rgba(11, 26, 46, 0.92));\n  color: #E2EEFF;\n}\n.wt-newmove-card .nm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-newmove-card .nm-beast { font-size: 12.5px; font-weight: 700; color: var(--story-ink-2); }\n.wt-newmove-card .nm-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }\n.wt-newmove-card .nm-title { font-size: 17px; font-weight: 900; }\n.wt-newmove-card .nm-pills { display: flex; flex-wrap: wrap; gap: 5px; }\n.wt-newmove-card .nm-pills span {\n  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;\n  background: rgba(14, 165, 233, 0.14); color: #0369A1; border: 1px solid rgba(14, 165, 233, 0.28);\n}\n.p12-story[data-theme=\"night\"] .wt-newmove-card .nm-pills span { color: #7DD3FC; }\n.wt-newmove-card .nm-pills span.is-pwr { background: rgba(245, 158, 11, 0.16); color: #B45309; border-color: rgba(245, 158, 11, 0.35); }\n.wt-newmove-card .nm-desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--story-ink-2); }\n\n.wt-lvup-bar {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;\n  padding: 9px 14px; border-radius: 12px;\n  border: 1px solid rgba(251, 191, 36, 0.45);\n  background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(240, 249, 255, 0.86));\n  font-size: 13px;\n}\n.p12-story[data-theme=\"night\"] .wt-lvup-bar {\n  background: linear-gradient(90deg, rgba(120, 53, 15, 0.35), rgba(16, 36, 62, 0.85));\n  color: #E2EEFF;\n}\n.wt-lvup-bar .lvup-badge {\n  font-size: 11px; font-weight: 900; letter-spacing: 0.08em;\n  padding: 2px 7px; border-radius: 999px; background: #D97706; color: #FFF;\n}\n.wt-lvup-bar .lvup-span b { color: #0284C7; }\n.wt-lvup-bar small { font-size: 12px; color: var(--story-ink-2); margin-left: auto; }\n\n.wt-encounter-card {\n  width: 100%; border-radius: 16px; padding: 13px 15px;\n  border: 1px solid rgba(244, 63, 94, 0.32);\n  background: linear-gradient(155deg, rgba(255, 241, 242, 0.88), rgba(248, 250, 252, 0.94));\n  display: grid; gap: 8px;\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card {\n  background: linear-gradient(155deg, rgba(63, 19, 34, 0.75), rgba(15, 23, 42, 0.92));\n  color: #F1F5F9;\n}\n.wt-encounter-card .enc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.wt-encounter-card .enc-tag { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(225, 29, 72, 0.14); color: #BE123C; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-tag { color: #FDA4AF; }\n.wt-encounter-card .enc-loc { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--story-ink-2); font-weight: 600; }\n.wt-encounter-card .enc-list { display: grid; gap: 6px; }\n.wt-encounter-card .enc-row {\n  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;\n  padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(148, 163, 184, 0.25);\n}\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-row { background: rgba(15, 23, 42, 0.55); }\n.wt-encounter-card .enc-meta { font-size: 11.5px; font-weight: 700; color: #0369A1; }\n.p12-story[data-theme=\"night\"] .wt-encounter-card .enc-meta { color: #7DD3FC; }\n.wt-encounter-card .enc-row small, .wt-encounter-card .enc-note { margin: 0; font-size: 12px; color: var(--story-ink-2); line-height: 1.5; }\n\n.p12-page-seed { display: none !important; }\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell {\n  width: min(96%, 1040px) !important;\n  max-width: 1040px !important;\n  margin-inline: auto;\n}\n[data-role=\"assistant\"]:has(.p12-page-seed) > .centered-message-shell > .flex-col,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .group,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .msg-bubble-glass,\n[data-role=\"assistant\"]:has(.p12-page-seed) .centered-message-shell .message-content-wrapper {\n  width: 100% !important;\n  max-width: 100% !important;\n  min-width: 0 !important;\n}\n@media (min-width: 1100px) {\n  [data-role=\"assistant\"] > .centered-message-shell:has(.p12-page-seed) {\n    width: min(96%, 1080px) !important;\n    max-width: 1080px !important;\n  }\n}\n.markdown-body:has(.p12-page-seed) { width: 100%; min-width: 0; container-type: inline-size; }\n.markdown-body .p12-story { margin-inline: auto; }\n.p12-story > :is(p, .p12-dlg) { width: 100%; max-width: 100%; margin-inline: 0; font-family: var(--prose-font); }\n.p12-story .wt-raw { white-space: pre-wrap; overflow-wrap: anywhere; }\n.p12-story :is(.wt-status, .wt-progress, .wt-roster) { display: block; font-size: clamp(12px, 1.8cqi, 14px); }\n.p12-story details > summary,\n.wt-panel > summary,\n.wt-battle-fold > summary {\n  cursor: pointer;\n  list-style: none !important;\n  list-style-type: none !important;\n}\n.p12-story details > summary::-webkit-details-marker,\n.wt-panel > summary::-webkit-details-marker,\n.wt-battle-fold > summary::-webkit-details-marker {\n  display: none !important;\n}\n.p12-story details > summary::marker,\n.wt-panel > summary::marker,\n.wt-battle-fold > summary::marker {\n  content: \"\" !important;\n  display: none !important;\n}\n.p12-story .wt-status > summary {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.p12-story .wt-status > summary .v7-st-more { margin-left: auto; opacity: 0.72; }\n/* 方案 1：当钩子与底部 S4-B 手环正常工作时，默认隐藏正文里的状态摘要/进度簿/登记簿白框；关闭手环或无钩子时自动露脸兜底 */\nhtml[data-p12-clean-ui=\"1\"] .p12-story :is(.wt-status, .wt-progress, .wt-roster),\nhtml[data-p12-clean-ui=\"1\"] .wt-panel:is(.wt-status, .wt-progress, .wt-roster) {\n  display: none !important;\n}\n/* 已成功挂载交互面板（野外沙盘 / 双轨安抚仪 / 对战台）的原始 JSON 折叠条直接隐藏，彻底清噪 */\n.wt-battle-fold[data-p12-wild-mounted],\n.wt-battle-fold[data-p12-tame-mounted],\n.wt-battle-fold[data-p12-bat-mounted] {\n  display: none !important;\n}\n.p12-story .wt-win-weather:empty { display: none !important; }\n.p12-opt-list { display: grid; gap: 9px; counter-reset: p12opt; }\n.p12-opt { counter-increment: p12opt; --tone: var(--story-odd); }\n.p12-opt:nth-of-type(1) { --tone: var(--story-ok); }\n.p12-opt:nth-of-type(2) { --tone: var(--story-danger); }\n.p12-opt:nth-of-type(3) { --tone: var(--story-warn); }\n.opt-num:empty::before { content: counter(p12opt, decimal-leading-zero); }\n.p12-story .p12-bounty-host { min-width: 0; }\n.p12-story .p12-dex-placeholder.is-initial {\n  position: relative; z-index: 2; width: clamp(64px, 22cqi, 110px); aspect-ratio: 1; border-radius: 999px;\n}\n";
@@ -915,17 +917,33 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
     return list;
   };
   // 每次绑定只向前移动；旧异步回调不能污染重绑后的节点。
-  var failedUrls = Object.create(null); // 同一宿主会话不因每800ms重画而重试坏链；刷新页面可重试。
+  var failedUrls = new Map();
+  function failed(url) {
+    if (!failedUrls.has(url)) return false;
+    if (Date.now() - failedUrls.get(url) < 60000) return true;
+    failedUrls.delete(url);
+    return false;
+  }
+  function resolve(name) {
+    try {
+      var sprites = root.__p12hook && root.__p12hook.sprites;
+      var hit = name && sprites && sprites.get(name);
+      var url = typeof hit === 'string' ? hit : hit && hit.url;
+      return url && !failed(url) ? { url: url } : null;
+    } catch (e) { return null; }
+  }
   var bind = function (el, list, options) {
     options = options || {};
     var key = JSON.stringify(list), old = el.__p12CreatureArt;
-    if (old && old.key === key && el.getAttribute('data-p12-art')) return;
+    // Reconsider a higher-priority URL after its TTL even when the fallback loaded.
+    if (old && old.key === key && old.accepted && el.getAttribute('data-p12-art') &&
+        list.slice(0, old.index - 1).every(function (a) { return failed(a.url); })) return;
     var job = { key: key, index: 0 }; el.__p12CreatureArt = job;
     var imageNode = el.tagName === 'IMG', fallback = el.textContent;
     var live = function () { return el.isConnected && el.__p12CreatureArt === job; };
     var next = function () {
       if (!live()) return;
-      while (job.index < list.length && failedUrls[list[job.index].url]) job.index++;
+      while (job.index < list.length && failed(list[job.index].url)) job.index++;
       if (job.index >= list.length) {
         if (imageNode) {
           var par = el.parentElement;
@@ -945,6 +963,8 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
       var a = list[job.index++];
       var accept = function () {
         if (!live()) return;
+        job.accepted = true;
+        failedUrls.delete(a.url);
         el.style.display = '';
         el.setAttribute('data-p12-art', a.url);
         el.setAttribute('data-p12-art-kind', a.kind || 'sprite');
@@ -961,7 +981,7 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
           if (options.contain) { el.style.backgroundSize = 'contain'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundPosition = 'center'; }
         }
       };
-      var reject = function () { if (!live()) return; failedUrls[a.url] = true; next(); };
+      var reject = function () { if (!live()) return; job.accepted = false; failedUrls.set(a.url, Date.now()); next(); };
       if (imageNode) {
         if (el.src === a.url && el.complete && el.naturalWidth > 0) { accept(); return; }
         el.onload = accept; el.onerror = reject; el.src = a.url;
@@ -971,7 +991,7 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
     };
     next();
   };
-  var api = { typeIds: TYPE_IDS, typeId: typeId, candidates: candidates, bind: bind };
+  var api = { typeIds: TYPE_IDS, typeId: typeId, candidates: candidates, bind: bind, resolve: resolve };
   root.P12CreatureArt = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window === 'object' ? window : globalThis);
@@ -3723,7 +3743,7 @@ window.__p12S4BProseLocked=true;
     })) return;
     var types = b['属性'] || b.types, moves = b['招式'] || b.moves;
     var member = {
-      nick: b['异兽'] || b['昵称'] || b.nick || species, species: species,
+      nick: b['昵称'] || b['异兽'] || b.nick || species, species: species,
       stage: b['阶段'] || b.stage || null, types: Array.isArray(types) ? types : [],
       where: hasBall ? '球内' : '在外', hasBall: hasBall,
       level: +b.Lv || +b.level || 1, hp: b['体力'] == null ? 100 : clamp(b['体力'], 0, 100),
@@ -3745,23 +3765,27 @@ window.__p12S4BProseLocked=true;
     var mine = Array.isArray(rep['我方']) ? rep['我方'] : [];
     if (team.length && mine.length) {
       mine.forEach(function (acc, i) {
-        if (!acc || acc['出场'] === false) return;
+        if (!acc) return;
         var idx = acc['队伍位置'] != null ? Number(acc['队伍位置']) : i;
         var dst = team[idx];
         if (acc['昵称'] && (!dst || dst.nick !== acc['昵称'])) {
           dst = team.find(function (b) { return b.nick === acc['昵称']; }) || dst;
         }
         if (!dst) return;
-        var hpM = String(acc['体力'] || '').match(/→\s*(\d+)/);
-        if (hpM) dst.hp = clamp(hpM[1], 0, 100);
-        if (acc['伤势']) dst.injury = String(acc['伤势']);
-        if (acc['疲劳终值'] != null) dst.fatigue = clamp(acc['疲劳终值'], 0, 100);
+        if (acc['出场'] === false) {
+          if (!(+acc['经验增量'] > 0 || (acc['成长终值'] != null && Number(acc['成长终值']) !== dst.growth))) return;
+        } else {
+          var hpM = String(acc['体力'] || '').match(/→\s*(\d+)/);
+          if (hpM) dst.hp = clamp(hpM[1], 0, 100);
+          if (acc['伤势']) dst.injury = String(acc['伤势']);
+          if (acc['疲劳终值'] != null) dst.fatigue = clamp(acc['疲劳终值'], 0, 100);
+          if (acc['羁绊终值'] != null) dst.bond = clamp(acc['羁绊终值'], 0, 100);
+        }
         if (acc['经验当前'] != null) dst.exp = Number(acc['经验当前']);
         if (acc['升级所需'] != null) dst.expNeed = Number(acc['升级所需']);
         if (acc['Lv'] != null) dst.level = Number(acc['Lv']);
         if (acc['瓶颈'] !== undefined) dst.bottleneck = acc['瓶颈'] ? '是' : null;
         if (acc['成长终值'] != null) dst.growth = clamp(acc['成长终值'], 0, 100);
-        if (acc['羁绊终值'] != null) dst.bond = clamp(acc['羁绊终值'], 0, 100);
       });
       patch.team = team;
     }
@@ -3829,15 +3853,27 @@ window.__p12S4BProseLocked=true;
       var hasBall = !!(raw && raw['来源'] === '契约球');
       addPartner(cur, patch, team, raw, hasBall);
     });
+    if (payload['驯兽师挂彩'] && payload['驯兽师挂彩'] !== '无') patch.injury = payload['驯兽师挂彩'];
     var loot = payload['背包变动'];
     if (loot && typeof loot === 'object') {
       var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
       Object.keys(loot).forEach(function (name) {
         var delta = Number(loot[name] || 0);
         if (!delta) return;
-        var hit = bag.find(function (x) { return x && x.name === name; });
-        if (hit) hit.qty = Math.max(0, (hit.qty == null ? 1 : Number(hit.qty)) + delta);
-        else if (delta > 0) bag.push({ name: name, qty: delta });
+        if (delta < 0) {
+          bag.some(function (x) {
+            if (!x || x.name !== name) return false;
+            var count = x.qty == null ? 1 : Number(x.qty);
+            var used = Math.min(count,-delta);
+            x.qty = count - used;
+            delta += used;
+            return delta === 0;
+          });
+        } else {
+          var hit = bag.find(function (x) { return x && x.name === name; });
+          if (hit) hit.qty = (hit.qty == null ? 1 : Number(hit.qty)) + delta;
+          else bag.push({ name:name, qty:delta });
+        }
       });
       patch.bag = bag.filter(function (x) { return x && (x.qty == null || x.qty > 0); });
     }
@@ -4610,6 +4646,22 @@ window.__p12HookBoot = function () {
     }
     return null;
   };
+  var activeViews = { batBrief: null, wilds: [], tames: [] };
+  var notifyArtRefresh = function () {
+    try {
+      if (window.P12BattleView && typeof window.P12BattleView.refreshArtwork === 'function') window.P12BattleView.refreshArtwork();
+    } catch (e) {}
+    try {
+      if (activeViews.batBrief && typeof activeViews.batBrief.refreshArtwork === 'function') activeViews.batBrief.refreshArtwork();
+    } catch (e) {}
+    ['wilds', 'tames'].forEach(function (k) {
+      activeViews[k] = (activeViews[k] || []).filter(function (inst) {
+        if (!inst || (inst.host && !inst.host.isConnected)) return false;
+        try { if (typeof inst.refreshArtwork === 'function') inst.refreshArtwork(); } catch (e) {}
+        return true;
+      });
+    });
+  };
   var sprSet = function (o) {
     if (!o || typeof o !== 'object' || !o.items || typeof o.items !== 'object') return false;
     var m = {}, n = 0;
@@ -4620,6 +4672,7 @@ window.__p12HookBoot = function () {
     });
     SPR.map = m; SPR.at = Date.now(); SPR.cachedUrl = sprUrl(); SPR.err = '';
     try { save(SPR.key, { url: SPR.cachedUrl, at: SPR.at, items: m }); } catch (e) {}
+    if (n > 0) notifyArtRefresh();
     return n > 0;
   };
   // 属性位／对战／图鉴取异兽：普通字符串直接返回；普通人类返回 null（防 [object Object]）；人形异兽（如 AI 娘带 creature 字段）返回其异兽立绘，并支持别名查找。
@@ -8287,6 +8340,10 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   // including in serialized saves so older readers still understand new records.
   var batRecord = function (record) {
     if (record.state && !record.state.report && record.report) record.state.report = record.report;
+    if (!record.phase) {
+      if (record.state && record.state.over) record.phase = record.opened === false ? 'submitted' : 'settled';
+      else record.phase = record.opened ? 'active' : 'suspended';
+    }
     Object.defineProperty(record, 'report', {
       enumerable: true, configurable: true,
       get: function () { return record.state && record.state.report || null; }
@@ -8307,10 +8364,17 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   }
   var BAT = batRecord({ key: null, state: null, opened: false, before: null });
   var batScope = scope();
+  var batDestroyBrief = function () {
+    if (activeViews.batBrief) {
+      try { if (typeof activeViews.batBrief.destroy === 'function') activeViews.batBrief.destroy(); } catch (e) {}
+      activeViews.batBrief = null;
+    }
+  };
   var batSyncScope = function () {
     if (batScope === scope()) return;
     batScope = scope();
-    BAT = batRecord({ key: null, state: null, opened: false, before: null });
+    BAT = batRecord({ key: null, state: null, opened: false, phase: 'idle', before: null });
+    batDestroyBrief();
     if (batView && batView.close) batView.close();
     var entry = document.getElementById && document.getElementById('p12-battle-entry');
     if (entry) entry.remove();
@@ -8406,6 +8470,21 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       var av = avatarOf(nm, '', 'head');
       head = av && av.url ? av.url : null;
     }
+    if (side !== 'me' && !full && nm && nm !== '野生' && nm !== '对手') {
+      var avFull = typeof avatarOf === 'function' && avatarOf(nm, '', 'full');
+      if (avFull && avFull.key && avFull.key !== 'unknown') {
+        full = genericGet(avFull.key, 'full') || avFull.url;
+      }
+      if (!full) {
+        var keys = ['m-young', 'f-young', 'm-mid', 'f-mid'];
+        var hash = 0;
+        if (typeof sprHash === 'function') hash = sprHash(nm);
+        else for (var i = 0; i < nm.length; i++) hash += nm.charCodeAt(i);
+        var fallbackKey = keys[hash % keys.length];
+        full = genericGet(fallbackKey, 'full');
+        if (!head || (av && av.key === 'unknown')) head = genericGet(fallbackKey, 'head');
+      }
+    }
     if (side === 'me' && !head && full) head = full;
     return { fullUrl: full || null, headUrl: head || null };
   };
@@ -8435,17 +8514,154 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     return null;
   };
+  var batFindFold = function () {
+    try {
+      var folds = document.querySelectorAll('.wt-battle-fold[data-p12-fold="build"]');
+      return folds.length ? folds[folds.length - 1] : null;
+    } catch (e) { return null; }
+  };
+  var batMountHost = function () {
+    var fold = batFindFold();
+    if (!fold || !fold.parentNode) return null;
+    fold.setAttribute('data-p12-bat-mounted', '1');
+    var next = fold.nextElementSibling;
+    if (next && next.classList && next.classList.contains('p12-battle-host')) return next;
+    var box = document.createElement('div');
+    box.className = 'p12-battle-host';
+    fold.insertAdjacentElement('afterend', box);
+    return box;
+  };
+  var batFillUserAction = function (text) {
+    if (!text) return;
+    if (typeof fillInput === 'function') { fillInput(text); return; }
+    var prev = String((st && st.userInput) || '');
+    var merged = prev.trim() ? (prev.replace(/[\r\n]+$/, '') + '\n' + text) : text;
+    try { st.userInput = merged; } catch (e) {}
+    try {
+      var box = document.querySelector('textarea[placeholder="输入消息..."]') || document.querySelector('textarea');
+      if (box) { box.value = merged; box.dispatchEvent(new Event('input', { bubbles: true })); }
+    } catch (e) {}
+  };
+  var batRenderBriefing = function (specHint) {
+    if (scope() !== batScope || !batReady() || !BAT.state) return;
+    if (typeof batEngine.normalizeState === 'function') batEngine.normalizeState(BAT.state);
+    var hostBox = batMountHost();
+    if (!hostBox) return;
+    if (batView && batView.isOpen && batView.isOpen() && (!batView.ownerId || batView.ownerId() === 'main:' + String(BAT.key || ''))) return;
+    if (hostBox.querySelector('.p12-brief-card.is-battle') && hostBox.getAttribute('data-p12-brief-key') === String(BAT.key || '')) return;
+    batDestroyBrief();
+    hostBox.innerHTML = '';
+    hostBox.setAttribute('data-p12-brief-key', String(BAT.key || ''));
+    if (typeof batView.mountBriefing !== 'function') {
+      batOpen();
+      return;
+    }
+    var vs = typeof viewState === 'function' ? viewState() : null;
+    var pName = (vs && vs.name) || (st && st.user && st.user.name) || '驯兽师';
+    activeViews.batBrief = batView.mountBriefing(hostBox, specHint || BAT.spec || null, BAT.state, {
+      playerName: pName,
+      artOf: battleArt,
+      tamerArtOf: batTamerArt,
+      onOrder: function (from, to, nextOrder) {
+        if (scope() !== batScope || !BAT.state || !batEngine.reorderTeam) return false;
+        if (!batEngine.reorderTeam(BAT.state, nextOrder)) return false;
+        batSave();
+        return true;
+      },
+      onStart: function (startOpts) {
+        BAT.phase = 'active';
+        BAT.opened = true;
+        batSave();
+        batOpen({ fullscreen: !!(startOpts && startOpts.fullscreen) });
+      },
+      onTalk: function () {
+        BAT.phase = 'dismissed';
+        BAT.dismissKind = 'talk';
+        BAT.opened = false;
+        batSave();
+        batDestroyBrief();
+        hostBox.innerHTML = '';
+        var foeNm = (BAT.state && BAT.state.foe && (BAT.state.foe.trainer && BAT.state.foe.trainer !== '野生' ? BAT.state.foe.trainer : (BAT.state.foe.species || BAT.state.foe.nick))) || '对方';
+        batFillUserAction('我抬手示意暂缓动手，先向' + foeNm + '开口交涉沟通，试探来意并寻找和平化解的余地。');
+        v3Toast('💬 已填入交涉行动，可随时点「仍要开战」重开战台', false);
+        batDot();
+      },
+      onAvoid: function () {
+        BAT.phase = 'dismissed';
+        BAT.dismissKind = 'avoid';
+        BAT.opened = false;
+        batSave();
+        batDestroyBrief();
+        hostBox.innerHTML = '';
+        var foeNm2 = (BAT.state && BAT.state.foe && (BAT.state.foe.species || BAT.state.foe.nick)) || '前方对手';
+        batFillUserAction('我迅速评估了局势后决定避开正面交锋，招呼伙伴稳步拉开距离撤离' + foeNm2 + '所在区域。');
+        v3Toast('🏃 已填入避战撤离行动，可随时点「仍要开战」重开战台', false);
+        batDot();
+      }
+    });
+    batDot();
+  };
+  var batRenderInlineReopen = function () {
+    var hostBox = batMountHost();
+    try {
+      document.querySelectorAll('.p12-battle-reopen').forEach(function (n) {
+        if (!hostBox || n.parentNode !== hostBox) n.remove();
+      });
+    } catch (e) {}
+    if (!hostBox) return;
+    var oldBtn = hostBox.querySelector('.p12-battle-reopen');
+    var isOpenNow = !!(batView && batView.isOpen && batView.isOpen() && (!batView.ownerId || batView.ownerId() === 'main:' + String(BAT.key || '')));
+    if (isOpenNow || !BAT.key || !BAT.state || BAT.phase === 'briefing') {
+      if (oldBtn) oldBtn.remove();
+      return;
+    }
+    if (!oldBtn) {
+      oldBtn = document.createElement('div');
+      oldBtn.className = 'p12-battle-reopen';
+      oldBtn.innerHTML = '<span></span><button type="button">展开战斗台</button>';
+      oldBtn.querySelector('button').onclick = function () {
+        BAT.phase = BAT.state && BAT.state.over ? 'settled' : 'active';
+        BAT.opened = true;
+        batSave();
+        batOpen();
+      };
+      hostBox.appendChild(oldBtn);
+    }
+    var sp = oldBtn.querySelector('span');
+    var bt = oldBtn.querySelector('button');
+    if (BAT.phase === 'dismissed') {
+      if (sp) sp.textContent = BAT.dismissKind === 'avoid' ? '🏃 已选择避战撤离（可在输入框发送或修改行动）' : '💬 已选择交流交涉（可在输入框发送或修改行动）';
+      if (bt) bt.textContent = '仍要进入战斗';
+    } else if (BAT.phase === 'submitted') {
+      if (sp) sp.textContent = '✓ 本场战报已写入输入框（可再次核对战报）';
+      if (bt) bt.textContent = '查看战报';
+    } else {
+      if (sp) sp.textContent = BAT.state.over ? '🏁 本场战斗已结束（可查看战报并写入剧情）' : ('⚔️ ' + (BAT.state.name || '战斗进行中') + ' · 第 ' + (BAT.state.round || 1) + ' 回合');
+      if (bt) bt.textContent = BAT.state.over ? '查看战报' : '继续战斗';
+    }
+  };
   var batDot = function () {
     try {
       var b = document.getElementById('p12-battle-entry');
-      if (!BAT.key || !BAT.state || (BAT.state.over && BAT.opened === false)) { if (b) b.remove(); return; }
+      var openNow = !!(batView && batView.isOpen && batView.isOpen());
+      batRenderInlineReopen();
+      var latestBat = BAT.msgIndex == null || H.isLatestFloor(BAT.msgIndex);
+      if (!BAT.key || !BAT.state || !latestBat || BAT.phase === 'briefing' || BAT.phase === 'dismissed' || BAT.phase === 'submitted' || (BAT.state.over && BAT.opened === false) || openNow) {
+        if (b) b.remove();
+        return;
+      }
       if (!b) {
         b = document.createElement('button');
         b.id = 'p12-battle-entry';
         b.setAttribute('data-p12-battle-entry', '1');
         b.type = 'button';
-        b.style.cssText = 'position:fixed;right:22px;bottom:118px;z-index:99989;border:1.5px solid #F2D594;border-radius:999px;padding:9px 18px;font:900 13px/1 system-ui,sans-serif;color:#fff;background:linear-gradient(100deg,#1769C2 0%,#0EA5E9 52%,#D9B36C 100%);box-shadow:0 8px 24px rgba(7,19,41,0.45),0 0 18px rgba(56,189,248,0.4);cursor:pointer';
-        b.onclick = function () { batOpen(); };
+        b.style.cssText = 'position:fixed;right:20px;bottom:118px;z-index:99989;border:1.5px solid #D9B36C;border-radius:999px;padding:9px 18px;font:900 13px/1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#0F1E36;background:linear-gradient(100deg,#EAF6FF 0%,#BAE6FD 52%,#FDE68A 100%);box-shadow:0 8px 22px rgba(23,105,194,0.24),inset 0 1px 0 rgba(255,255,255,0.92);cursor:pointer';
+        b.onclick = function () {
+          BAT.phase = BAT.state && BAT.state.over ? 'settled' : 'active';
+          BAT.opened = true;
+          batSave();
+          batOpen();
+        };
         document.body.appendChild(b);
       }
       b.textContent = BAT.state && BAT.state.over ? '看战报' : '对战 · 第 ' + (BAT.state ? BAT.state.round : 1) + ' 回合';
@@ -8458,20 +8674,27 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (BAT.state.over) BAT.state.report = batEngine.report(BAT.state, BAT.before);
     batSave(); batView.rerender(BAT.state); batDot();
   };
-  var batOnOrder = function (from, to) {
-    if (scope() !== batScope || !BAT.state || !batEngine.reorderTeam) return;
-    var order = (BAT.state.meTeam || []).map(function (_, i) { return i; });
-    if (from == null || to == null || from === to) return;
-    if (!(from >= 0 && from < order.length) || !(to >= 0 && to < order.length)) return;
-    var moved = order.splice(from, 1)[0];
-    order.splice(to, 0, moved);
-    if (batEngine.reorderTeam(BAT.state, order)) {
-      batSave(); batView.rerender(BAT.state); batDot();
+  var batOnOrder = function (from, to, nextOrder) {
+    if (scope() !== batScope || !BAT.state || !batEngine.reorderTeam) return false;
+    var team = BAT.state.meTeam || [];
+    var order = nextOrder;
+    if (!Array.isArray(order) || order.length !== team.length) {
+      if (from == null || to == null || from === to) return false;
+      if (!(from >= 0 && from < team.length) || !(to >= 0 && to < team.length)) return false;
+      order = team.map(function (_, i) { return i; });
+      var moved = order.splice(from, 1)[0];
+      order.splice(to, 0, moved);
     }
+    if (!batEngine.reorderTeam(BAT.state, order)) return false;
+    batSave(); batView.rerender(BAT.state); batDot();
+    return true;
   };
   var batOnClose = function () {
     if (scope() !== batScope || !BAT.state) return;
     BAT.opened = false;
+    if (BAT.phase !== 'submitted' && BAT.phase !== 'dismissed') {
+      BAT.phase = BAT.state.over ? 'settled' : 'suspended';
+    }
     batSave(); batDot();
   };
   var batOnSend = function (rep) {
@@ -8486,32 +8709,44 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       } catch (e) {}
     }
     var text = window.P12BattleParse.toReport(rep);
-    if (typeof fillInput === 'function') fillInput(text);
-    else {
-      var prev = String((st && st.userInput) || '');
-      var merged = prev.trim() ? (prev.replace(/[\r\n]+$/, '') + '\n' + text) : text;
-      try { st.userInput = merged; } catch (e) {}
-      try {
-        var box = document.querySelector('textarea[placeholder="输入消息..."]') || document.querySelector('textarea');
-        if (box) { box.value = merged; box.dispatchEvent(new Event('input', { bubbles: true })); }
-      } catch (e) {}
-    }
+    batFillUserAction(text);
+    BAT.phase = 'submitted';
+    BAT.opened = false;
+    batSave();
     try { batView.close(); } catch (e) {}
-    batOnClose();
+    batDot();
   };
   var battleArt = function (name, side, beast) {
     if (typeof creatureChain !== 'function') return null;
     var list = creatureChain(name, beast && beast.types, (side === 'me' || side === 'mvp') ? beast : null);
     return list.length ? { url: list[0].url, mode: list[0].mode, candidates: list } : null;
   };
-  var batOpen = function () {
+  var batOpen = function (openOpts) {
     if (scope() !== batScope || !batReady() || !BAT.state) return;
-    if (!BAT.opened) { BAT.opened = true; batSave(); }
+    if (typeof batEngine.normalizeState === 'function') batEngine.normalizeState(BAT.state);
+    batDestroyBrief();
+    if (!BAT.opened || BAT.phase === 'briefing' || BAT.phase === 'suspended') {
+      BAT.opened = true;
+      BAT.phase = BAT.state.over ? 'settled' : 'active';
+      batSave();
+    }
     var vs = typeof viewState === 'function' ? viewState() : null;
     var pName = (vs && vs.name) || (st && st.user && st.user.name) || '驯兽师';
+    var inlineHost = batMountHost();
+    if (inlineHost) {
+      inlineHost.removeAttribute('data-p12-brief-key');
+      var oldBrief = inlineHost.querySelector('.p12-brief-card');
+      if (oldBrief) oldBrief.remove();
+      var oldReopen = inlineHost.querySelector('.p12-battle-reopen');
+      if (oldReopen) oldReopen.remove();
+    }
+    var ownerId = 'main:' + String(BAT.key || '');
     batView.open(document, BAT.state, {
+      ownerId: ownerId,
       enableGritQte: true,
       playerName: pName,
+      mountEl: inlineHost,
+      fullscreen: !!(openOpts && openOpts.fullscreen),
       team: batTeamList(), bg: bgForField(BAT.state.field),
       // 完整队员身份取图；NPC按物种清单，不从队员同物种覆盖猜配。
       artOf: battleArt,
@@ -8521,14 +8756,54 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       onAct: batOnAct, onSend: batOnSend, onOrder: batOnOrder,
     });
     batView.bind(document, { onAct: batOnAct, onSend: batOnSend, onClose: batOnClose, onOrder: batOnOrder });
+    batDot();
     if (typeof psSaveId === 'function' && typeof psRefresh === 'function') {
       var openedState = BAT.state, openedScope = psSaveId();
       psRefresh(false).then(function () {
-        if (typeof H !== 'undefined' && H.alive && BAT.state === openedState && psSaveId() === openedScope && batView.isOpen()) batView.rerender(openedState);
+        if (typeof H !== 'undefined' && H.alive && BAT.state === openedState && psSaveId() === openedScope &&
+            batView && batView.isOpen() && (!batView.ownerId || batView.ownerId() === ownerId) &&
+            (!batView.state || batView.state() === openedState)) {
+          if (typeof batView.refreshArtwork === 'function') batView.refreshArtwork();
+          else batView.rerender(openedState);
+        }
       });
     }
   };
-  // 同一条回复里的块只建一次局；换回复就换新局（旧局进度按 scope 存着，刷新能接着打）
+  var batContextOpts = function (msgContent) {
+    var vs = typeof viewState === 'function' ? viewState() : null;
+    var diff = '';
+    try {
+      if (vs && vs.difficulty) diff = String(vs.difficulty);
+      if (!diff && window.P12UiState && window.P12UiState.fields && window.P12UiState.fields.difficulty) {
+        diff = String(window.P12UiState.fields.difficulty);
+      }
+      if (!diff && window.P12InstantVars && typeof window.P12InstantVars.findTemplate === 'function') {
+        var tpl = window.P12InstantVars.findTemplate(st);
+        if (tpl && tpl.variableState && tpl.variableState.difficulty) diff = String(tpl.variableState.difficulty);
+      }
+    } catch (e) {}
+    var sceneParts = [];
+    if (vs && vs.scene) {
+      if (typeof vs.scene === 'string') sceneParts.push(vs.scene);
+      else if (typeof vs.scene === 'object') {
+        ['weather', 'place', 'slot', 'seg', 'type', 'raw', 'text'].forEach(function (k) {
+          if (vs.scene[k]) sceneParts.push(String(vs.scene[k]));
+        });
+      }
+    }
+    if (msgContent) {
+      var sm = String(msgContent).match(/\[场景[|｜]([^\]\n]+)\]/);
+      if (sm) sceneParts.push(sm[1]);
+    }
+    var sceneStr = sceneParts.join(' ');
+    var weather = '';
+    if (/暴雨|大雨|小雨|雷雨|阵雨|雨天|降雨|梅雨/.test(sceneStr)) weather = '雨天';
+    else if (/烈日|酷暑|暴晒|炙热|大晴/.test(sceneStr)) weather = '烈日';
+    else if (/暴雪|大雪|风雪|飘雪|降雪|冰雹/.test(sceneStr)) weather = '风雪';
+    else if (/沙暴|风沙|沙尘/.test(sceneStr)) weather = '沙暴';
+    return { difficulty: diff || '标准', weather: weather || '' };
+  };
+  // 同一条回复里的块只建一次局；默认先展示战前情报确认卡，由玩家决定开战、全屏、交涉或避战！
   var batSync = function () {
     batSyncScope();
     if (!batReady()) return;
@@ -8543,24 +8818,40 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       var bFolds = document.querySelectorAll('.wt-battle-fold[data-p12-fold="build"]');
       if (bFolds.length) bFolds[bFolds.length - 1].setAttribute('data-p12-bat-mounted', '1');
     } catch (e) {}
-    if (BAT.key === key) return;
+    if (BAT.key === key) {
+      if (BAT.phase === 'briefing' && BAT.state && !BAT.state.over) {
+        batRenderBriefing(parsed.spec);
+      } else if (BAT.phase === 'active' && BAT.opened && BAT.state && (!batView.isOpen || !batView.isOpen())) {
+        batOpen();
+      } else {
+        batDot();
+      }
+      return;
+    }
     var team = batTeamList();
     if (!team.length) return;
     var bag = (viewState() && viewState().bag) || [];
-    var state = batEngine.init(parsed.spec, team, { bag: bag, enableGritQte: true });
-    BAT = batRecord({ key: key, msgIndex: st.chatHistory.indexOf(m), state: state, opened: true, before: { meHp: state.me.hp, foeHp: state.foe.hp, fatigue: state.me.fatigue } });
-    batSave(); batDot(); batOpen();
+    var ctx = batContextOpts(m.content);
+    var state = batEngine.init(parsed.spec, team, { bag: bag, enableGritQte: true, difficulty: ctx.difficulty, weather: ctx.weather });
+    BAT = batRecord({
+      key: key, msgIndex: st.chatHistory.indexOf(m), spec: parsed.spec, state: state,
+      opened: false, phase: 'briefing', dismissKind: '',
+      before: { meHp: state.me.hp, foeHp: state.foe.hp, fatigue: state.me.fatigue }
+    });
+    batSave();
+    batRenderBriefing(parsed.spec);
   };
 
-  var wildBattle = function (spec, doneCb, team, runBag) {
+  var wildBattle = function (spec, doneCb, team, runBag, wildCtx) {
     var E = window.P12BattleEngine, view = window.P12BattleView;
     var origin = scope(), finished = false;
     if (!E || !view) {
       if (typeof window.__p12CloudLoad === 'function') {
         v3Toast('正在加载对战模块…', false, false);
         window.__p12CloudLoad('p12-battle-bundle.js', function () {
+          if (finished || origin !== scope()) return;
           try { batReady(); } catch (e) {}
-          wildBattle(spec, doneCb, team, runBag);
+          wildBattle(spec, doneCb, team, runBag, wildCtx);
         }, function () {
           v3Toast('对战模块加载失败，请稍后重试', false, true);
         });
@@ -8569,7 +8860,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     // 强制设置最新属性克制表，确保电→地面=0、电→机械=2 等倍率生效
     try { batReady(); } catch (e) {}
-    // 合并野外临时 runBag 与玩家真实背包（保留契约球等全部道具，避免野外战丢球无法捕捉）
+    // 优先使用野外引擎账本中真实的剩余背包（同一枚契约球不跨多场野战重复刷满！）
     var bagMap = {};
     var addItem = function (name, qty) {
       if (!name) return;
@@ -8577,22 +8868,65 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       if (!Number.isFinite(q) || q <= 0) return;
       bagMap[name] = (bagMap[name] || 0) + q;
     };
-    var vsBag = (viewState() || {}).bag;
-    if (Array.isArray(vsBag)) vsBag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
-    if (Array.isArray(runBag)) runBag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
-    else if (runBag && typeof runBag === 'object') {
-      Object.keys(runBag).forEach(function (k) {
-        if (!bagMap[k]) addItem(k, runBag[k]);
-      });
+    if (spec && Array.isArray(spec.bag) && spec.bag.length) {
+      spec.bag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
+    } else {
+      var srcReal = (wildCtx && Array.isArray(wildCtx.realBag)) ? wildCtx.realBag : ((viewState() || {}).bag || []);
+      if (Array.isArray(srcReal)) srcReal.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
+      if (Array.isArray(runBag)) runBag.forEach(function (it) { if (it && it.name && !bagMap[it.name]) addItem(it.name, it.qty); });
+      else if (runBag && typeof runBag === 'object') {
+        Object.keys(runBag).forEach(function (k) {
+          if (!bagMap[k]) addItem(k, runBag[k]);
+        });
+      }
     }
     var bagArr = Object.keys(bagMap).map(function (k) { return { name: k, qty: bagMap[k] }; });
-    var state = E.init(Object.assign({ '野生': true }, spec), team, { bag: bagArr, enableGritQte: true });
+    var ctx = batContextOpts('');
+    var state = null;
+    if (wildCtx && wildCtx.savedState && Array.isArray(wildCtx.savedState.meTeam) && Array.isArray(wildCtx.savedState.foeTeam)) {
+      try {
+        state = JSON.parse(JSON.stringify(wildCtx.savedState));
+        state.me = state.meTeam[state.meIndex || 0];
+        state.foe = state.foeTeam[state.foeIndex || 0];
+        if (typeof E.normalizeState === 'function') E.normalizeState(state);
+      } catch (e) { state = null; }
+    }
+    if (!state) {
+      state = E.init(Object.assign({ '野生': true }, spec), team, { bag: bagArr, enableGritQte: true, difficulty: ctx.difficulty, weather: (spec && spec['天气']) || ctx.weather });
+    }
+    var wildHostEl = wildCtx && wildCtx.hostEl && wildCtx.hostEl.isConnected ? wildCtx.hostEl : null;
+    var wildRootEl = wildHostEl ? wildHostEl.querySelector('.p12-wild-root') : null;
+    var wildWasFs = !!(wildCtx && typeof wildCtx.isFullscreen === 'function' && wildCtx.isFullscreen());
+    var inlineMount = null;
+    if (wildHostEl) {
+      inlineMount = document.createElement('div');
+      inlineMount.className = 'p12-battle-host p12-wild-battle-host';
+      wildHostEl.appendChild(inlineMount);
+      if (wildRootEl && !wildWasFs) wildRootEl.style.display = 'none';
+    }
+    var cleanupDom = function () {
+      try { view.close(); } catch (e) {}
+      if (inlineMount) { try { inlineMount.remove(); } catch (e) {} }
+      if (wildRootEl) wildRootEl.style.display = '';
+    };
+    var pauseOrFinish = function () {
+      if (finished || origin !== scope()) return;
+      if (!state.over) {
+        finished = true;
+        cleanupDom();
+        var snapCopy = null;
+        try { snapCopy = JSON.parse(JSON.stringify(state)); } catch (e) {}
+        doneCb({ paused: true, battleState: snapCopy });
+        return;
+      }
+      finish();
+    };
     var finish = function () {
       if (finished || origin !== scope()) return;
       finished = true;
       if (!state.over) E.act(state, { kind: 'surrender' });
       var rep = state.report || (typeof E.report === 'function' ? E.report(state) : null);
-      view.close();
+      cleanupDom();
       var hpList = (team || []).map(function (m) { return m.hp; });
       var fatList = (team || []).map(function (m) { return m.fatigue || 0; });
       var teamProgress = [];
@@ -8634,9 +8968,12 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
           if (rs['瓶颈']) tp.bottleneck = true;
         });
       }
+      teamProgress.sort(function (a, b) { return a.sourceIndex - b.sourceIndex; });
+      var tamerHurt = (rep && (rep['驯兽师挂彩'] || rep['驯兽师伤势'])) || state.tamerHurt || '无';
       doneCb({
         result: state.result,
         won: /^胜/.test(state.result),
+        tamerHurt: tamerHurt,
         teamHp: hpList,
         teamFatigue: fatList,
         teamProgress: teamProgress,
@@ -8649,12 +8986,34 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         if (finished || state.over || origin !== scope()) return;
         E.act(state, action);
         if (state.over) state.report = E.report(state);
+        if (wildCtx && typeof wildCtx.onStateTick === 'function' && !state.over) {
+          try { wildCtx.onStateTick(JSON.parse(JSON.stringify(state))); } catch (e) {}
+        }
         view.rerender(state);
       },
-      onSend: finish, onClose: finish
+      onOrder: function (from, to, nextOrder) {
+        if (finished || state.over || origin !== scope() || !E.reorderTeam) return false;
+        var order = nextOrder;
+        if (!Array.isArray(order) || order.length !== state.meTeam.length) {
+          if (!Number.isInteger(from) || !Number.isInteger(to) || from === to ||
+              !state.meTeam[from] || !state.meTeam[to]) return false;
+          order = state.meTeam.map(function (_, i) { return i; });
+          order[from] = to;
+          order[to] = from;
+        }
+        if (!E.reorderTeam(state, order)) return false;
+        if (wildCtx && typeof wildCtx.onStateTick === 'function') {
+          try { wildCtx.onStateTick(JSON.parse(JSON.stringify(state))); } catch (e) {}
+        }
+        view.rerender(state);
+        return true;
+      },
+      onSend: finish, onClose: pauseOrFinish
     };
     view.open(document, state, Object.assign({
+      ownerId: 'wild:' + Date.now().toString(36),
       team: team, enableGritQte: true, bg: bgForField(state.field),
+      mountEl: inlineMount, fullscreen: wildWasFs,
       playerName: (viewState() || {}).name, tamerArtOf: batTamerArt, flipOf: batFlipOf,
       onFlipToggle: batFlipToggle, artOf: battleArt
     }, callbacks));
@@ -8752,6 +9111,20 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
           team: team,
           bag: (vs && vs.bag) || [],
           saveKey: LS + key,
+          onEscalationBattle: function (bSpec) {
+            if (origin !== scope() || !H.allowFloor(d)) return;
+            wildBattle(bSpec, function (res) {
+              if (!res || res.paused) return;
+              var E = window.P12BattleEngine;
+              var sumTxt = '[安抚转战结果]' + JSON.stringify({
+                '对象': String(tg['物种'] || tg.species || tg.name || '野生异兽'),
+                '结果': res.result || (res.won ? '胜' : '退'),
+                '捕获': res.captured || null
+              }) + '[/安抚转战结果]';
+              batFillUserAction(sumTxt);
+              v3Toast('⚔️ 安抚转战结果已填入输入框', false);
+            }, team, (vs && vs.bag) || [], { hostEl: host });
+          },
           onFinish: function (capsule, payload) {
             if (origin !== scope() || !H.allowFloor(d)) return false;
             if (window.P12InstantVars && typeof window.P12InstantVars.syncTameResult === 'function' && payload) {
@@ -8764,8 +9137,10 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
             return true;
           }
         });
-        if (retT) d.setAttribute('data-p12-tame-mounted', origin);
-        else { host.remove(); d.removeAttribute('data-p12-tame-mounted'); }
+        if (retT) {
+          d.setAttribute('data-p12-tame-mounted', origin);
+          activeViews.tames.push(Object.assign({ host: host }, retT));
+        } else { host.remove(); d.removeAttribute('data-p12-tame-mounted'); }
       } catch (e) {
         H.tameErr = String(e && e.message || e);
         host.remove();
@@ -8800,14 +9175,33 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       host.className = 'p12-wild-host';
       d.insertAdjacentElement('afterend', host);
       var key = 'wild:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(spec['区域'] || spec.area || '');
+      var saveKey = LS + key;
+      var phaseKey = saveKey + ':phase';
+      var wildPhase = 'briefing';
       try {
-        var retW = window.P12WildView.mountWild(host, spec, {
+        var savedPhase = localStorage.getItem(phaseKey);
+        if (savedPhase === 'active' || savedPhase === 'dismissed' || savedPhase === 'briefing') wildPhase = savedPhase;
+        else {
+          var savedRunRaw = localStorage.getItem(saveKey);
+          if (savedRunRaw) {
+            var sr = JSON.parse(savedRunRaw);
+            if (sr && ((Array.isArray(sr.visited) && sr.visited.length > 1) || sr.over || sr.pendingEncounter)) wildPhase = 'active';
+          }
+        }
+      } catch (e) {}
+      var realBag = (vs && Array.isArray(vs.bag)) ? vs.bag : [];
+      var mountFullWild = function (enterOpts) {
+        try { localStorage.setItem(phaseKey, 'active'); } catch (e) {}
+        host.innerHTML = '';
+        var instW = window.P12WildView.mountWild(host, spec, {
           team: team, season: season, slot: scene.slot || scene.seg,
-          onBattle: function (battleSpec, doneCb, runTeam, runBag) {
+          realBag: realBag,
+          fullscreen: !!(enterOpts && enterOpts.fullscreen),
+          onBattle: function (battleSpec, doneCb, runTeam, runBag, wildCtx) {
             if (origin !== scope() || !H.allowFloor(d)) return;
-            wildBattle(battleSpec, doneCb, runTeam || team, runBag);
+            wildBattle(battleSpec, doneCb, runTeam || team, runBag, wildCtx || { hostEl: host });
           },
-          saveKey: LS + key,
+          saveKey: saveKey,
           onFinish: function (capsule, payload) {
             if (origin !== scope() || !H.allowFloor(d)) return false;
             if (window.P12InstantVars && payload) {
@@ -8820,6 +9214,39 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
             return true;
           }
         });
+        if (instW) activeViews.wilds.push(Object.assign({ host: host }, instW));
+        return instW;
+      };
+      var mountDismissBar = function (zoneName) {
+        try { localStorage.setItem(phaseKey, 'dismissed'); } catch (e) {}
+        host.innerHTML = '<div class="p12-battle-reopen"><span>⏸ 已暂缓深入「' + esc(zoneName || spec['区域'] || '野外区域') + '」（折返行动已填入输入框）</span><button type="button">重新进入探索</button></div>';
+        var btn = host.querySelector('button');
+        if (btn) btn.onclick = function () { mountFullWild({ fullscreen: false }); };
+      };
+      try {
+        var retW = null;
+        if (wildPhase === 'dismissed') {
+          mountDismissBar(spec['区域'] || spec.area || '野外区域');
+          retW = true;
+        } else if (wildPhase === 'briefing' && typeof window.P12WildView.mountWildBriefing === 'function') {
+          var instB = window.P12WildView.mountWildBriefing(host, spec, {
+            team: team, season: season, slot: scene.slot || scene.seg,
+            realBag: realBag, saveKey: saveKey,
+            onEnter: function (run, enterOpts) {
+              mountFullWild(enterOpts);
+            },
+            onDismiss: function (run) {
+              var zn = (run && run.zone) || spec['区域'] || spec.area || '前方野外';
+              batFillUserAction('我权衡片刻后暂不深入「' + zn + '」，在边缘留意了一阵风向与动静便带着伙伴折返。');
+              v3Toast('⏸ 已填入折返行动，可随时点「重新进入探索」展开沙盘', false);
+              mountDismissBar(zn);
+            }
+          });
+          if (instB) activeViews.wilds.push(Object.assign({ host: host }, instB));
+          retW = instB;
+        } else {
+          retW = mountFullWild({ fullscreen: false });
+        }
         if (retW) d.setAttribute('data-p12-wild-mounted', origin);
         else { host.remove(); d.removeAttribute('data-p12-wild-mounted'); }
       } catch (e) {
@@ -8907,7 +9334,6 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (st.isGenerating) { syncTemplateScope(); batSyncScope(); return; }
     var before = H.state, rec = null;
     try { rec = ingest(); } catch (e) { H.ingestErr = String(e && e.message || e); }
-    try { batSync(); } catch (e) { H.battleErr = String(e && e.message || e); }
     uiPull(); // 没收到事件也能从 window.P12UiState 拉到最新一份
     if (window.P12ProseV7 && typeof window.P12ProseV7.paint === 'function') {
       try { prosePaint(); } catch (e) { H.proseErr = String(e && e.message || e); }
@@ -8918,6 +9344,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     try { psRefresh(); } catch (e) { PSS.err = String(e && e.message || e); }
     try { H.battleFold.paint(); } catch (e) { BATFOLD.err = String(e && e.message || e); }
+    try { batSync(); } catch (e) { H.battleErr = String(e && e.message || e); }
     try { wildPaint(); } catch (e) { H.wildErr = String(e && e.message || e); }
     try { tamePaint(); } catch (e) { H.tameErr = String(e && e.message || e); }
     if (window.P12ProseTier && typeof window.P12ProseTier.applyProseTier === 'function') {
@@ -8942,8 +9369,17 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     try { window.removeEventListener('p12-ui-state', uiEvent); window.removeEventListener('message', uiEvent); } catch (e) {}
     clearTimeout(flashTimer);
     clearTimeout(v3ToastTimer);
+    try { batDestroyBrief(); } catch (e) {}
+    try { if (window.P12BattleView && typeof window.P12BattleView.close === 'function') window.P12BattleView.close(); } catch (e) {}
+    ['wilds', 'tames'].forEach(function (k) {
+      (activeViews[k] || []).forEach(function (inst) {
+        try { if (inst && typeof inst.destroy === 'function') inst.destroy(); } catch (e) {}
+      });
+      activeViews[k] = [];
+    });
     try { var bv = document.getElementById('p12battle'); if (bv) bv.remove(); } catch (e) {}
     try { var be = document.getElementById('p12-battle-entry'); if (be) be.remove(); } catch (e) {}
+    try { document.querySelectorAll('.p12-wild-fs-wrap,.p12-battle-host,.p12-wild-host,.p12-tame-host').forEach(function (n) { n.remove(); }); } catch (e) {}
     try { var pv7 = document.getElementById('p12-prose-v7-css'); if (pv7) pv7.remove(); } catch (e) {}
     try { var lb = document.getElementById('p12-ui-lock-banner'); if (lb) lb.remove(); } catch (e) {}
     try { var ts = document.getElementById('p12-toast'); if (ts) ts.remove(); } catch (e) {}
