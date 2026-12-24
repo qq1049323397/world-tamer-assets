@@ -2,6 +2,8 @@
 ;
 (function(){
 ;
+var tag=document.currentScript;if(tag&&tag.dataset.p12Release&&tag.dataset.p12Release!==window.__p12CloudRelease)return;
+;
 if(window.__p12WildLoaded)return;
 ;
 window.P12_WILD_CSS="/* ==========================================================================\n   hook/wild/wild.css — S4-B 晴空冰瓷白星轨测绘野外沙盘 & 双轨安抚观测仪\n   与 S4-B 手环及战斗台统一视觉母版（晴空冰瓷白玻璃 × 天青 #2FB5EC × 深海蓝字 #0F1E36 × 香槟金 #D9B36C）\n   零斜线假雨丝、零黑底大块、全容器流体自适应\n   ========================================================================== */\n.p12-wild-root {\n  --surface: rgba(248, 252, 255, 0.92);\n  --surface-solid: #ffffff;\n  --surface-soft: rgba(235, 245, 255, 0.92);\n  --ink: #0f1e36;\n  --ink-2: #475d7a;\n  --border: rgba(47, 181, 236, 0.36);\n  --border-strong: rgba(23, 105, 194, 0.50);\n  --sky: #1769c2;\n  --cyan: #2fb5ec;\n  --cyan-ice: #bae6fd;\n  --mint: #10b981;\n  --gold: #d9b36c;\n  --gold-bright: #f2d594;\n  --coral: #e11d48;\n  --hot: #e11d48;\n  --cta-grad: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\n  --shadow: 0 8px 22px rgba(23, 105, 194, 0.16), inset 0 1px 0 #ffffff;\n  --mono: \"DIN Alternate\", \"Bahnschrift\", \"JetBrains Mono\", Consolas, monospace;\n  --sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, sans-serif;\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\n\n  position: relative;\n  width: 100%;\n  max-width: 1180px;\n  aspect-ratio: 16 / 9;\n  min-height: 500px;\n  max-height: 700px;\n  margin: 12px auto;\n  border-radius: 16px;\n  overflow: hidden;\n  overflow: clip;\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\n  background: #eaf4ff;\n  color: var(--ink);\n  font-family: var(--sans);\n  box-shadow: 0 18px 42px rgba(23, 105, 194, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);\n  container-type: size;\n  isolation: isolate;\n  user-select: none;\n  box-sizing: border-box;\n}\n/* 野外沙盘一键全屏承载层（挂于 body，免疫聊天框祖先 transform/clip 裁切） */\n.p12-wild-fs-wrap {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483640;\n  padding: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(14, 34, 68, 0.42);\n  backdrop-filter: blur(8px);\n  -webkit-backdrop-filter: blur(8px);\n  box-sizing: border-box;\n}\n.p12-wild-root.is-fullscreen {\n  width: 100%;\n  height: 100%;\n  max-width: min(1600px, 100%);\n  max-height: min(940px, 100%);\n  aspect-ratio: auto;\n  min-height: 0;\n  margin: 0;\n}\n.p12-wild-fs-placeholder {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 16px;\n  margin: 10px 0;\n  border-radius: 14px;\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\n  background: linear-gradient(100deg, rgba(240, 249, 255, 0.96), rgba(254, 249, 231, 0.94));\n  color: #0f1e36;\n  font: 800 13px/1.3 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif;\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.12);\n}\n.p12-wild-fs-placeholder button {\n  padding: 6px 14px;\n  border-radius: 999px;\n  border: 1px solid #d9b36c;\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\n  color: #0f1e36;\n  font: 900 12px/1.2 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif;\n  cursor: pointer;\n  white-space: nowrap;\n}\n@media (max-width: 640px) {\n  .p12-wild-fs-wrap { padding: 6px; }\n  .p12-wild-root.is-fullscreen {\n    height: 100% !important;\n    max-height: 100% !important;\n    border-radius: 12px;\n  }\n}\n.p12-wild-root *, .p12-wild-root *::before, .p12-wild-root *::after {\n  box-sizing: border-box;\n}\n\n/* 1. 实景测绘底图 + 细等高测绘网格（彻底移除斜线假雨丝） */\n.p12-wild-bg {\n  position: absolute;\n  inset: -6px;\n  width: calc(100% + 12px);\n  height: calc(100% + 12px);\n  object-fit: cover;\n  z-index: 0;\n  pointer-events: none;\n  transition: transform 0.42s var(--ease-out), filter 0.45s ease;\n}\n.p12-wild-root.drawer-open .p12-wild-bg {\n  transform: translateX(-14px) scale(1.02);\n}\n.p12-wild-root.rainy .p12-wild-bg {\n  filter: brightness(0.94) saturate(1.08) hue-rotate(4deg);\n}\n.p12-wild-grid {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  pointer-events: none;\n  opacity: 0.10;\n  background-image:\n    linear-gradient(to right, #1769c2 1px, transparent 1px),\n    linear-gradient(to bottom, #1769c2 1px, transparent 1px);\n  background-size: 56px 56px;\n}\n.p12-wild-rain {\n  display: none;\n}\n\n/* 2. 顶部 S4-B 晴空冰瓷白玻璃导航条 */\n.p12-wild-top {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  z-index: 25;\n  padding: 10px 16px 0;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  pointer-events: none;\n}\n.p12-wild-top > * {\n  pointer-events: auto;\n}\n.p12-w-grp {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n.p12-w-btn {\n  min-height: 36px;\n  padding: 0 13px;\n  background: var(--surface);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid var(--border-strong);\n  border-radius: 10px;\n  color: var(--ink);\n  cursor: pointer;\n  font: 800 12px/1 var(--sans);\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  white-space: nowrap;\n  box-shadow: var(--shadow);\n  transition: border-color 0.16s, background-color 0.16s, transform 0.14s;\n}\n.p12-w-btn:hover {\n  border-color: var(--cyan);\n  background: #ffffff;\n  transform: translateY(-1px);\n}\n.p12-w-btn.sun {\n  background: var(--cta-grad);\n  border-color: var(--gold);\n  color: var(--ink);\n}\n\n.p12-w-zone {\n  padding: 5px 18px 6px;\n  background: var(--surface);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid var(--gold);\n  border-bottom: 2.5px solid var(--cyan);\n  border-radius: 999px;\n  text-align: center;\n  flex: 0 1 auto;\n  min-width: 0;\n  max-width: clamp(160px, 28cqw, 260px);\n  box-shadow: var(--shadow);\n}\n.p12-w-zone b {\n  display: block;\n  font-size: clamp(13.5px, 1.55cqw, 17px);\n  font-weight: 900;\n  color: var(--ink);\n  letter-spacing: 0.04em;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-w-zone small {\n  display: block;\n  font: 700 10.5px/1.1 var(--mono);\n  color: var(--sky);\n  margin-top: 2px;\n  letter-spacing: 0.04em;\n}\n\n.p12-w-mut {\n  min-height: 36px;\n  padding: 3px 12px;\n  border-radius: 999px;\n  background: rgba(254, 249, 231, 0.95);\n  border: 1.5px solid var(--gold);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  cursor: pointer;\n  max-width: clamp(112px, 17cqw, 190px);\n  box-shadow: var(--shadow);\n  transition: transform 0.14s, border-color 0.16s;\n}\n.p12-w-mut:hover {\n  transform: translateY(-1px);\n}\n.p12-w-mut b {\n  font-size: 11px;\n  color: #854d0e;\n  font-weight: 900;\n  line-height: 1.15;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-w-mut span {\n  font-size: 10px;\n  color: #92400e;\n  font-weight: 700;\n  line-height: 1.15;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-wild-root.rainy .p12-w-mut {\n  background: rgba(224, 242, 254, 0.96);\n  border-color: var(--cyan);\n}\n.p12-wild-root.rainy .p12-w-mut b,\n.p12-wild-root.rainy .p12-w-mut span {\n  color: #075985;\n}\n\n/* 3. 顶栏清爽行动力胶囊（彻底不悬在地图上挡节点、绝不爆框） */\n.p12-w-ap-pill {\n  min-height: 36px;\n  padding: 0 12px;\n  border-radius: 999px;\n  background: rgba(250, 253, 255, 0.96);\n  border: 1.5px solid var(--cyan);\n  box-shadow: var(--shadow);\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  white-space: nowrap;\n}\n.p12-w-ap-pill .ap-l {\n  font-size: 11px;\n  font-weight: 800;\n  color: var(--sky);\n}\n.p12-w-ap-pill .ap-n {\n  font: 900 17px/1 var(--mono);\n  color: var(--ink);\n}\n.p12-w-ap-pill .ap-n.low {\n  color: var(--hot);\n}\n\n/* 顶部状态提示胶囊（清晰留白，绝不压地图节点） */\n.p12-w-toast {\n  position: absolute;\n  top: 56px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 22;\n  background: rgba(248, 252, 255, 0.92);\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  color: var(--ink-2);\n  border: 1px solid var(--border);\n  border-radius: 999px;\n  padding: 4px 14px;\n  font-size: 11px;\n  font-weight: 800;\n  max-width: 72%;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  pointer-events: none;\n  box-shadow: 0 4px 12px rgba(23, 105, 194, 0.12);\n}\n\n/* 4. 中央星轨测绘路网 + 充裕留白安全区（top: 90px 绝不撞顶栏/提示条，支持 Pan & Zoom 零漂移） */\n.p12-w-viewport {\n  position: absolute;\n  top: 90px;\n  bottom: 62px;\n  left: 22px;\n  right: 22px;\n  z-index: 12;\n  overflow: hidden;\n  cursor: grab;\n  touch-action: pan-y;\n  transition: right 0.34s var(--ease-out), left 0.34s var(--ease-out);\n}\n.p12-w-viewport.is-dragging {\n  cursor: grabbing;\n  touch-action: none;\n}\n.p12-wild-root.is-fullscreen .p12-w-viewport {\n  touch-action: none;\n}\n.p12-wild-root.drawer-open .p12-w-viewport {\n  right: calc(min(344px, 33cqw) + 26px);\n}\n.p12-w-board {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  transform-origin: 0 0;\n  will-change: transform;\n}\n.p12-w-svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  overflow: visible;\n}\n.p12-w-svg path.w-route-flow {\n  animation: p12RouteDash 1.8s linear infinite;\n}\n@keyframes p12RouteDash {\n  to { stroke-dashoffset: -36; }\n}\n\n.p12-w-dot {\n  position: absolute;\n  transform: translate(-50%, -50%);\n  width: clamp(18px, 2.1cqw, 23px);\n  height: clamp(18px, 2.1cqw, 23px);\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.96);\n  border: 2px solid var(--sky);\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  z-index: 14;\n  box-shadow: 0 4px 10px rgba(23, 105, 194, 0.24);\n  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;\n}\n.p12-w-dot::after {\n  content: \"\";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--sky);\n}\n.p12-w-dot.reachable {\n  border-color: var(--gold);\n  background: #ffffff;\n  box-shadow: 0 0 0 4px rgba(47, 181, 236, 0.34), 0 0 14px rgba(242, 213, 148, 0.78);\n  transform: translate(-50%, -50%) scale(1.18);\n}\n.p12-w-dot.visited {\n  border-color: var(--cyan);\n  background: #e0f2fe;\n}\n\n.p12-w-node {\n  position: absolute;\n  transform: translate(-50%, -50%);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 4px;\n  cursor: pointer;\n  z-index: 15;\n  transition: left 0.4s ease, top 0.4s ease, transform 0.18s var(--ease-out);\n}\n.p12-w-node:hover {\n  transform: translate(-50%, -54%) scale(1.07);\n}\n.p12-w-node.locked {\n  opacity: 0.88;\n  filter: saturate(0.75);\n}\n.p12-w-node.done .p12-w-orb {\n  filter: saturate(0.58) brightness(0.95);\n}\n\n.p12-w-orb {\n  position: relative;\n  width: clamp(44px, 5.2cqw, 60px);\n  height: clamp(44px, 5.2cqw, 60px);\n  border-radius: 50%;\n  padding: 3px;\n  background: rgba(255, 255, 255, 0.96);\n  border: 2px solid rgba(47, 181, 236, 0.72);\n  display: grid;\n  place-items: center;\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.24);\n  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;\n}\n.p12-w-node.type-boss .p12-w-orb {\n  width: clamp(52px, 6.2cqw, 70px);\n  height: clamp(52px, 6.2cqw, 70px);\n  border-color: var(--gold);\n  border-width: 2.5px;\n}\n.p12-w-orb img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  border-radius: 50%;\n  display: block;\n}\n.p12-w-node.reachable .p12-w-orb,\n.p12-w-node.current .p12-w-orb {\n  border-color: var(--gold);\n  background: #ffffff;\n  animation: p12NodePulse 1.8s ease-in-out infinite;\n}\n@keyframes p12NodePulse {\n  0%, 100% {\n    box-shadow: 0 0 0 3px rgba(47, 181, 236, 0.45), 0 0 18px rgba(242, 213, 148, 0.75), 0 8px 20px rgba(23, 105, 194, 0.26);\n  }\n  50% {\n    box-shadow: 0 0 0 8px rgba(47, 181, 236, 0.18), 0 0 28px rgba(242, 213, 148, 0.95), 0 8px 20px rgba(23, 105, 194, 0.26);\n  }\n}\n.p12-w-node.selected .p12-w-orb {\n  border-color: var(--sky);\n  box-shadow: 0 0 0 4px rgba(47, 181, 236, 0.44), 0 10px 24px rgba(23, 105, 194, 0.30);\n  transform: scale(1.08);\n}\n\n.p12-w-chk {\n  position: absolute;\n  bottom: -2px;\n  right: -2px;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: var(--mint);\n  color: #ffffff;\n  font-size: 11px;\n  font-weight: 900;\n  display: grid;\n  place-items: center;\n  border: 2px solid #ffffff;\n}\n.p12-w-clue {\n  position: absolute;\n  top: -4px;\n  right: -4px;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: var(--gold-bright);\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 900;\n  display: grid;\n  place-items: center;\n  border: 1.5px solid #ffffff;\n}\n.p12-w-cap {\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: rgba(250, 253, 255, 0.95);\n  border: 1px solid var(--border-strong);\n  color: var(--ink);\n  font-size: clamp(10px, 1.1cqw, 11.5px);\n  font-weight: 800;\n  white-space: nowrap;\n  box-shadow: 0 4px 10px rgba(23, 105, 194, 0.18);\n}\n.p12-w-node.selected .p12-w-cap,\n.p12-w-node.current .p12-w-cap {\n  background: var(--cta-grad);\n  border-color: var(--gold);\n  color: var(--ink);\n}\n\n.p12-w-pin {\n  position: absolute;\n  transform: translate(16px, -50%);\n  z-index: 22;\n  pointer-events: none;\n  transition: left 0.36s var(--ease-out), top 0.36s var(--ease-out);\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  animation: p12PinBob 1.8s ease-in-out infinite;\n}\n.p12-w-pin:not(.is-dot) {\n  transform: translate(34px, -50%);\n}\n.p12-w-pin.flip-left {\n  transform: translate(calc(-100% - 16px), -50%);\n}\n.p12-w-pin.flip-left:not(.is-dot) {\n  transform: translate(calc(-100% - 34px), -50%);\n}\n@keyframes p12PinBob {\n  0%, 100% { margin-top: 0; }\n  50% { margin-top: -3px; }\n}\n.p12-w-pin span {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: var(--cta-grad);\n  border: 1.5px solid #ffffff;\n  color: var(--ink);\n  font: 900 10px/1.2 var(--mono);\n  letter-spacing: 0.06em;\n  white-space: nowrap;\n  box-shadow: 0 4px 12px rgba(23, 105, 194, 0.32);\n}\n.p12-w-pin svg {\n  order: -1;\n  width: 12px;\n  height: 12px;\n  transform: rotate(90deg);\n  filter: drop-shadow(0 2px 4px rgba(23, 105, 194, 0.36));\n}\n.p12-w-pin.flip-left svg {\n  order: 1;\n  transform: rotate(-90deg);\n}\n\n/* 5. 底部 S4-B 晴空冰瓷白玻璃收获与先导小队栏 */\n.p12-wild-bot {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  min-height: 54px;\n  z-index: 26;\n  background: rgba(248, 252, 255, 0.94);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border-top: 1.5px solid var(--border);\n  padding: 7px 16px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  color: var(--ink);\n  box-shadow: 0 -4px 16px rgba(23, 105, 194, 0.10);\n}\n.p12-w-bsec {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.p12-w-meta {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 4px;\n  padding-right: 10px;\n  border-right: 1px solid rgba(23, 105, 194, 0.20);\n  flex-shrink: 0;\n  white-space: nowrap;\n}\n.p12-w-meta span {\n  font-size: 12px;\n  color: var(--ink-2);\n  font-weight: 800;\n}\n.p12-w-meta b {\n  font: 900 15px/1 var(--mono);\n  color: var(--sky);\n}\n\n.p12-w-loot {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  overflow-x: auto;\n  max-width: 46cqw;\n  scrollbar-width: none;\n}\n.p12-w-loot::-webkit-scrollbar { display: none; }\n.p12-w-slot {\n  min-height: 32px;\n  padding: 0 11px;\n  border-radius: 999px;\n  background: var(--surface-soft);\n  border: 1px solid var(--border);\n  color: var(--ink);\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11.5px;\n  font-weight: 800;\n  cursor: pointer;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background-color 0.15s;\n}\n.p12-w-slot:hover {\n  border-color: var(--cyan);\n  background: #ffffff;\n}\n.p12-w-slot.relic {\n  background: #fef3c7;\n  border-color: var(--gold);\n  color: #854d0e;\n}\n.p12-w-slot.craft {\n  background: var(--cta-grad);\n  color: var(--ink);\n  border-color: var(--gold);\n  font-weight: 900;\n}\n\n.p12-w-squad {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  overflow-x: auto;\n  scrollbar-width: none;\n}\n.p12-w-squad::-webkit-scrollbar { display: none; }\n.p12-w-sq {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 4px 10px 4px 7px;\n  background: #ffffff;\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  color: var(--ink);\n  cursor: pointer;\n  min-width: 84px;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;\n}\n.p12-w-sq.lead {\n  border-color: var(--cyan);\n  background: #eaf6ff;\n  box-shadow: 0 0 0 2px rgba(242, 213, 148, 0.72);\n}\n.p12-w-sq img.sq-ico {\n  width: 30px;\n  height: 30px;\n  border-radius: 6px;\n  object-fit: contain;\n  background: #f0f8ff;\n  flex: none;\n}\n.p12-w-sq .sq-info {\n  min-width: 58px;\n  flex: 1;\n}\n.p12-w-sq .st {\n  display: flex;\n  justify-content: space-between;\n  align-items: baseline;\n  font-size: 11px;\n  font-weight: 800;\n  gap: 5px;\n  white-space: nowrap;\n  color: var(--ink);\n}\n.p12-w-sq .st em {\n  font: 700 10px/1 var(--mono);\n  font-style: normal;\n  color: var(--sky);\n}\n.p12-w-sq.lead .st em {\n  color: #854d0e;\n}\n.p12-w-sq .sh {\n  height: 4px;\n  background: rgba(15, 30, 54, 0.12);\n  border-radius: 99px;\n  overflow: hidden;\n  margin-top: 3px;\n}\n.p12-w-sq .sh i {\n  display: block;\n  height: 100%;\n  background: var(--mint);\n  border-radius: 99px;\n  transition: width 0.25s;\n}\n.p12-w-sq .sh i.low {\n  background: var(--hot);\n}\n\n/* 6. 右侧悬浮圆角 S4-B 晴空冰瓷白详情抽屉 */\n.p12-w-drawer {\n  position: absolute;\n  top: 64px;\n  right: 16px;\n  bottom: 66px;\n  width: min(344px, 33cqw);\n  min-width: 278px;\n  z-index: 30;\n  pointer-events: none;\n  padding: 16px 18px;\n  border-radius: 16px;\n  background: linear-gradient(155deg, rgba(251, 254, 255, 0.96), rgba(235, 246, 255, 0.94));\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border: 1.5px solid var(--gold);\n  box-shadow: 0 18px 40px rgba(23, 105, 194, 0.22), inset 0 1px 0 #ffffff;\n  color: var(--ink);\n  transform: translateX(14px);\n  opacity: 0;\n  visibility: hidden;\n  transition: transform 0.28s var(--ease-out), opacity 0.22s ease, visibility 0.22s ease;\n  display: flex;\n  flex-direction: column;\n}\n.p12-w-drawer.open {\n  transform: translateX(0);\n  opacity: 1;\n  visibility: visible;\n  pointer-events: auto;\n}\n.p12-w-drhd {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n}\n.p12-w-drico {\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n  border: 2px solid var(--gold);\n  background: #eaf4ff;\n  object-fit: cover;\n  flex-shrink: 0;\n}\n.p12-w-drtitles {\n  min-width: 0;\n  flex: 1;\n}\n.p12-w-drk {\n  font: 800 10.5px/1 var(--mono);\n  letter-spacing: 0.08em;\n  color: var(--sky);\n  margin-bottom: 4px;\n}\n.p12-w-drt {\n  margin: 0;\n  font-size: 16.5px;\n  font-weight: 900;\n  line-height: 1.25;\n  color: var(--ink);\n}\n.p12-w-drx {\n  margin-left: auto;\n  width: 30px;\n  height: 30px;\n  border-radius: 8px;\n  background: #ffffff;\n  border: 1px solid var(--border-strong);\n  color: var(--ink);\n  cursor: pointer;\n  font-weight: 900;\n  flex-shrink: 0;\n  transition: border-color 0.15s, background-color 0.15s;\n}\n.p12-w-drx:hover {\n  border-color: var(--coral);\n  background: #ffe4e6;\n  color: #9f1239;\n}\n.p12-w-drln {\n  height: 1px;\n  margin: 11px 0;\n  background: linear-gradient(90deg, rgba(217, 179, 108, 0.72), rgba(47, 181, 236, 0.36) 55%, transparent);\n}\n.p12-w-drbd {\n  flex: 1;\n  overflow-y: auto;\n  padding-right: 2px;\n}\n.p12-w-drdesc {\n  font-size: 12.5px;\n  line-height: 1.62;\n  color: var(--ink-2);\n  font-weight: 600;\n  margin: 0 0 11px;\n}\n.p12-w-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin: 0 0 12px;\n}\n.p12-w-pill {\n  padding: 3px 10px;\n  border-radius: 999px;\n  background: #e0f2fe;\n  border: 1px solid var(--border);\n  font-size: 11px;\n  font-weight: 800;\n  color: #075985;\n}\n\n.p12-w-btns {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.p12-w-act {\n  width: 100%;\n  min-height: 43px;\n  text-align: left;\n  padding: 8px 12px;\n  border-radius: 10px;\n  cursor: pointer;\n  background: #ffffff;\n  border: 1px solid var(--border-strong);\n  color: var(--ink);\n  font-family: var(--sans);\n  box-shadow: 0 2px 8px rgba(23, 105, 194, 0.08);\n  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;\n}\n.p12-w-act:hover:not(:disabled) {\n  background: #f0f9ff;\n  border-color: var(--cyan);\n  transform: translateY(-1px);\n}\n.p12-w-act.pri {\n  background: var(--cta-grad);\n  border: 1.5px solid var(--gold);\n  color: var(--ink);\n  text-align: center;\n  font-weight: 900;\n  font-size: 13px;\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.20);\n}\n.p12-w-act:disabled {\n  opacity: 0.48;\n  cursor: not-allowed;\n  transform: none;\n}\n.p12-w-act strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 900;\n  color: var(--ink);\n}\n.p12-w-act span {\n  display: block;\n  font-size: 11px;\n  color: var(--ink-2);\n  font-weight: 600;\n  margin-top: 2px;\n}\n\n.p12-w-meters {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  margin-bottom: 10px;\n}\n.p12-w-meter {\n  background: #ffffff;\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  padding: 7px 9px;\n}\n.p12-w-mhd {\n  display: flex;\n  justify-content: space-between;\n  font-size: 11px;\n  font-weight: 800;\n  color: var(--ink);\n  margin-bottom: 5px;\n}\n.p12-w-mtr {\n  height: 6px;\n  border-radius: 99px;\n  background: rgba(15, 30, 54, 0.10);\n  overflow: hidden;\n}\n.p12-w-mtr i {\n  display: block;\n  height: 100%;\n  border-radius: 99px;\n  transition: width 0.25s;\n}\n.p12-w-quote {\n  padding: 8px 11px;\n  border-radius: 9px;\n  background: #eef6ff;\n  border: 1px solid var(--border);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  font-weight: 700;\n  line-height: 1.55;\n  color: var(--ink);\n  margin-bottom: 10px;\n}\n.p12-w-json {\n  background: #f4f9ff;\n  border: 1px solid var(--border);\n  border-radius: 10px;\n  color: #075985;\n  padding: 10px;\n  font: 600 10.5px/1.45 var(--mono);\n  overflow: auto;\n  max-height: 150px;\n  user-select: text;\n}\n\n/* 7. 手机竖屏 / 窄容器（≤700px）紧凑适配，0 横向溢出 */\n@container (max-width: 700px) {\n  .p12-wild-top {\n    flex-wrap: wrap;\n    padding: 7px 8px 0;\n    justify-content: space-between;\n    gap: 5px;\n  }\n  .p12-w-zone {\n    order: -1;\n    width: 100%;\n    max-width: none;\n    padding: 5px 14px 6px;\n  }\n  .p12-w-mut {\n    max-width: 155px;\n    min-height: 32px;\n    padding: 2px 10px;\n  }\n  .p12-w-btn {\n    min-height: 32px;\n    padding: 0 9px;\n    font-size: 11px;\n  }\n  .p12-w-toast {\n    top: 86px;\n    left: 10px;\n    right: 10px;\n    transform: none;\n    max-width: none;\n    font-size: 10.5px;\n    padding: 4px 10px;\n    text-align: center;\n  }\n  .p12-w-ap-pill {\n    min-height: 32px;\n    padding: 0 9px;\n    gap: 4px;\n  }\n  .p12-w-ap-pill .ap-l { font-size: 10.5px; }\n  .p12-w-ap-pill .ap-n { font-size: 15px; }\n  .p12-wild-root.drawer-open .p12-w-viewport { right: 6px; }\n  .p12-w-viewport {\n    top: 118px;\n    bottom: 54px;\n    left: 6px;\n    right: 6px;\n  }\n  .p12-w-orb { width: 42px; height: 42px; }\n  .p12-w-node.type-boss .p12-w-orb { width: 48px; height: 48px; }\n  .p12-w-cap { font-size: 9.5px; padding: 1px 6px; }\n  .p12-wild-bot { min-height: 50px; padding: 6px 8px; gap: 6px; }\n  .p12-w-meta { display: none; }\n  .p12-w-loot { max-width: 48cqw; }\n  .p12-w-sq { min-width: 70px; padding: 3px 8px 3px 6px; }\n  .p12-w-sq img.sq-ico { width: 22px; height: 22px; }\n  .p12-w-drawer {\n    top: auto;\n    left: 8px;\n    right: 8px;\n    bottom: 56px;\n    width: auto;\n    min-width: 0;\n    max-height: 66%;\n    transform: translateY(calc(100% + 20px));\n    padding: 14px;\n  }\n  .p12-w-drawer.open { transform: translateY(0); }\n}\n\n/* 超窄手机气泡（≤460px，如 390px 手机内 270~350px 聊天气泡）：紧凑双排顶栏 + 精巧节点，0 溢出 0 撞字 0 截字 */\n@container (max-width: 460px) {\n  .p12-wild-top {\n    padding: 6px 6px 0;\n    gap: 4px;\n    justify-content: center;\n  }\n  .p12-w-zone {\n    padding: 4px 10px 5px;\n  }\n  .p12-wild-root .p12-w-zone b { font-size: 12.5px !important; line-height: 1.2 !important; }\n  .p12-wild-root .p12-w-zone small { font-size: 9px !important; }\n  .p12-w-grp {\n    display: contents;\n  }\n  .p12-wild-root .p12-w-btn {\n    min-height: 26px;\n    padding: 0 7px;\n    font-size: 10.5px !important;\n    border-radius: 8px;\n  }\n  .p12-wild-root .p12-w-mut {\n    min-height: 26px;\n    padding: 2px 7px;\n    max-width: 112px;\n  }\n  .p12-wild-root .p12-w-mut b { font-size: 10px !important; line-height: 1.1 !important; }\n  .p12-wild-root .p12-w-mut span { font-size: 9px !important; line-height: 1.1 !important; }\n  .p12-wild-root .p12-w-ap-pill {\n    min-height: 26px;\n    padding: 0 8px;\n    gap: 3px;\n  }\n  .p12-wild-root .p12-w-ap-pill .ap-l { font-size: 10px !important; }\n  .p12-wild-root .p12-w-ap-pill .ap-n { font-size: 13px !important; }\n  .p12-w-toast {\n    display: none;\n  }\n  .p12-w-viewport {\n    top: 106px;\n    bottom: 50px;\n    left: 4px;\n    right: 4px;\n  }\n  .p12-w-board {\n    width: 96%;\n    height: 90%;\n  }\n  .p12-w-dot { width: 14px; height: 14px; }\n  .p12-w-dot::after { width: 5px; height: 5px; }\n  .p12-w-orb {\n    width: 30px;\n    height: 30px;\n    padding: 2px;\n    border-width: 1.5px;\n  }\n  .p12-w-node.type-boss .p12-w-orb {\n    width: 36px;\n    height: 36px;\n  }\n  .p12-wild-root .p12-w-clue, .p12-wild-root .p12-w-chk {\n    width: 14px;\n    height: 14px;\n    font-size: 9px !important;\n  }\n  .p12-wild-root .p12-w-node .p12-w-cap {\n    font-size: 9px !important;\n    line-height: 1.15 !important;\n    padding: 1px 4px;\n    max-width: none;\n  }\n  .p12-w-pin {\n    transform: translate(11px, -50%);\n  }\n  .p12-w-pin:not(.is-dot) {\n    transform: translate(21px, -50%);\n  }\n  .p12-w-pin.flip-left {\n    transform: translate(calc(-100% - 11px), -50%);\n  }\n  .p12-w-pin.flip-left:not(.is-dot) {\n    transform: translate(calc(-100% - 21px), -50%);\n  }\n  .p12-wild-root .p12-w-pin span {\n    font-size: 8.5px !important;\n    padding: 1px 5px;\n  }\n  .p12-w-pin svg {\n    width: 9px;\n    height: 9px;\n  }\n  .p12-wild-root .p12-w-slot, .p12-wild-root .p12-w-sq .st { font-size: 10px !important; }\n  .p12-wild-root .p12-w-sq .st em { font-size: 9px !important; }\n}\n\n@media (max-width: 640px) {\n  .p12-wild-root {\n    aspect-ratio: auto;\n    height: clamp(530px, 78vh, 660px);\n    max-height: none;\n  }\n}\n\n@media (max-height: 460px) {\n  .p12-wild-root {\n    aspect-ratio: auto;\n    min-height: 300px;\n    height: calc(100vh - 20px);\n    max-height: 420px;\n  }\n  .p12-w-toast {\n    top: 48px;\n  }\n  .p12-w-viewport {\n    top: 76px;\n    bottom: 48px;\n  }\n  .p12-wild-bot {\n    min-height: 44px;\n    padding: 4px 10px;\n  }\n}\n\n/* ==========================================================================\n   8. 独立 [安抚建立] S4-B 晴空冰瓷白双轨安抚观测仪（左晴空棱镜舱 × 右冰瓷仪表台）\n   ========================================================================== */\n.p12-tame-host {\n  container-type: inline-size;\n  margin: 12px 0;\n}\n.p12-tame-shell {\n  max-width: 960px;\n  margin: 0 auto;\n  display: grid;\n  grid-template-columns: 0.92fr 1.08fr;\n  border-radius: 18px;\n  overflow: hidden;\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\n  box-shadow: 0 18px 40px rgba(23, 105, 194, 0.16), inset 0 1px 0 #ffffff;\n  background: rgba(248, 252, 255, 0.96);\n  color: #0f1e36;\n  font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, sans-serif;\n}\n.p12-tame-holo {\n  position: relative;\n  min-height: 360px;\n  background: radial-gradient(ellipse 80% 70% at 50% 42%, #ffffff 0%, #dff2ff 58%, #c4e6fd 100%);\n  border-right: 1px solid rgba(47, 181, 236, 0.28);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 24px 18px;\n  color: #0f1e36;\n  overflow: hidden;\n}\n.p12-tame-spr {\n  position: relative;\n  z-index: 3;\n  max-height: 205px;\n  max-width: 82%;\n  object-fit: contain;\n  filter: drop-shadow(0 10px 18px rgba(23, 105, 194, 0.26));\n  animation: p12TameFloat 2.8s ease-in-out infinite;\n}\n@keyframes p12TameFloat {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-8px); }\n}\n.p12-tame-orbit {\n  position: relative;\n  z-index: 2;\n  width: min(210px, 78%);\n  height: 32px;\n  margin-top: -10px;\n  border-radius: 50%;\n  border: 1.5px solid rgba(47, 181, 236, 0.68);\n  box-shadow: 0 0 22px rgba(47, 181, 236, 0.34), inset 0 0 14px rgba(242, 213, 148, 0.45);\n}\n.p12-tame-sp {\n  margin-top: 16px;\n  font-size: 19px;\n  font-weight: 900;\n  letter-spacing: 0.04em;\n  color: #0f1e36;\n}\n.p12-tame-sub {\n  margin-top: 5px;\n  font-size: 12px;\n  color: #1769c2;\n  font-weight: 700;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.p12-tame-sub img.tame-type-ico {\n  width: 17px;\n  height: 17px;\n  object-fit: contain;\n}\n\n.p12-tame-panel {\n  padding: 20px 22px;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  background: linear-gradient(155deg, rgba(251, 254, 255, 0.98), rgba(237, 247, 255, 0.96));\n}\n.p12-tame-hd {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.p12-tame-kicker {\n  display: block;\n  font-size: 10.5px;\n  font-weight: 800;\n  letter-spacing: 0.08em;\n  color: #0284c7;\n}\n.p12-tame-title {\n  margin: 2px 0 0;\n  font-size: clamp(16px, 2.6cqi, 19px);\n  font-weight: 900;\n  color: #0f1e36;\n}\n.p12-tame-round {\n  padding: 3px 10px;\n  border-radius: 999px;\n  font-size: 11.5px;\n  font-weight: 800;\n  background: #e0f2fe;\n  color: #1769c2;\n  border: 1px solid rgba(47, 181, 236, 0.36);\n  white-space: nowrap;\n}\n.p12-tame-toast {\n  padding: 7px 11px;\n  border-radius: 9px;\n  background: #e0f2fe;\n  border: 1px solid rgba(47, 181, 236, 0.42);\n  color: #075985;\n  font-size: 12px;\n  font-weight: 800;\n}\n.p12-tame-meter {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n.p12-tame-mhd {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12.5px;\n  font-weight: 800;\n}\n.p12-tame-mhd .tm-trust { color: #059669; }\n.p12-tame-mhd .tm-alert { color: #d97706; }\n.p12-tame-mhd .tm-num {\n  font-family: \"DIN Alternate\", \"Bahnschrift\", Consolas, monospace;\n  color: #0f1e36;\n}\n.p12-tame-track {\n  height: 10px;\n  border-radius: 99px;\n  background: #e6f0fb;\n  border: 1px solid rgba(23, 105, 194, 0.18);\n  overflow: hidden;\n}\n.p12-tame-track i {\n  display: block;\n  height: 100%;\n  border-radius: 99px;\n  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.p12-tame-quote {\n  padding: 10px 13px;\n  border-radius: 10px;\n  background: #ffffff;\n  border: 1px solid rgba(47, 181, 236, 0.32);\n  font-size: 12.5px;\n  color: #1e3a5f;\n  line-height: 1.6;\n  font-weight: 600;\n}\n.p12-tame-logs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px 11px;\n  font-size: 11.5px;\n  color: #475d7a;\n}\n.p12-tame-btns {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n}\n.p12-tame-act {\n  min-height: 44px;\n  padding: 7px 11px;\n  border-radius: 10px;\n  border: 1px solid rgba(23, 105, 194, 0.28);\n  background: #ffffff;\n  color: #0f1e36;\n  text-align: left;\n  cursor: pointer;\n  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;\n}\n.p12-tame-act:hover:not(:disabled) {\n  border-color: #2fb5ec;\n  background: #f0f9ff;\n  transform: translateY(-1px);\n}\n.p12-tame-act:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.p12-tame-act strong {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 800;\n}\n.p12-tame-act small {\n  display: block;\n  font-size: 10.5px;\n  color: #526884;\n  margin-top: 1px;\n}\n.p12-tame-act.span2 {\n  grid-column: 1 / -1;\n  text-align: center;\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\n  border: 1.5px solid #d9b36c;\n  color: #0f1e36;\n  font-size: 13px;\n  font-weight: 900;\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.18);\n}\n.p12-tame-over {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n@container (max-width: 640px) {\n  .p12-tame-shell { grid-template-columns: 1fr; }\n  .p12-tame-holo { min-height: 230px; padding: 18px 14px; border-right: 0; border-bottom: 1px solid rgba(47, 181, 236, 0.28); }\n  .p12-tame-spr { max-height: 145px; }\n  .p12-tame-panel { padding: 16px; }\n  .p12-tame-btns { grid-template-columns: 1fr; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .p12-wild-root *, .p12-tame-shell * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n\n/* ==========================================================================\n   9. 地图缩放控制条、暂挂遭遇恢复条、野外安抚立绘舱、队员整备与行前勘察卡\n   ========================================================================== */\n.p12-w-zoombar {\n  position: absolute;\n  right: 16px;\n  bottom: 66px;\n  z-index: 24;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px;\n  border-radius: 999px;\n  background: rgba(248, 252, 255, 0.94);\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  border: 1px solid var(--border-strong);\n  box-shadow: var(--shadow);\n  transition: right 0.34s var(--ease-out);\n}\n.p12-wild-root.drawer-open .p12-w-zoombar {\n  right: calc(min(344px, 33cqw) + 28px);\n}\n.p12-w-zbtn {\n  min-width: 28px;\n  height: 28px;\n  padding: 0 8px;\n  border-radius: 999px;\n  border: 1px solid rgba(47, 181, 236, 0.34);\n  background: #ffffff;\n  color: var(--ink);\n  font: 800 11.5px/1 var(--mono);\n  cursor: pointer;\n  transition: background-color 0.14s, border-color 0.14s;\n}\n.p12-w-zbtn:hover { background: #e0f2fe; border-color: var(--cyan); }\n.p12-w-zbtn.is-pct { min-width: 46px; color: var(--sky); }\n\n.p12-wild-root .p12-w-resume-bar {\n  position: absolute;\n  left: 14px;\n  bottom: 66px;\n  top: auto;\n  transform: none;\n  z-index: 24;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  max-width: calc(100% - 210px);\n  padding: 5px 10px 5px 12px;\n  border-radius: 999px;\n  background: linear-gradient(100deg, rgba(254, 249, 231, 0.98), rgba(224, 242, 254, 0.98));\n  border: 1.5px solid var(--gold);\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.22);\n  font-size: 11.5px !important;\n  font-weight: 800;\n  color: var(--ink);\n}\n.p12-wild-root .p12-w-resume-bar > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.p12-wild-root .p12-w-resume-bar button {\n  padding: 3px 10px;\n  border-radius: 999px;\n  border: 1px solid var(--gold);\n  background: var(--cta-grad);\n  color: var(--ink);\n  font: 900 11px/1.2 var(--sans) !important;\n  cursor: pointer;\n  white-space: nowrap;\n  flex: none;\n}\n\n.p12-w-slot.is-usable {\n  background: #ecfdf5;\n  border-color: rgba(16, 185, 129, 0.45);\n  color: #065f46;\n}\n.p12-w-pill-btn {\n  padding: 3px 9px;\n  border-radius: 999px;\n  border: 1px solid var(--border);\n  background: #ffffff;\n  color: var(--ink);\n  font: 800 11px/1.2 var(--sans);\n  cursor: pointer;\n}\n.p12-w-pill-btn.on {\n  background: var(--cta-grad);\n  border-color: var(--gold);\n}\n.p12-w-tame-preview {\n  display: flex;\n  align-items: center;\n  gap: 11px;\n  padding: 9px 11px;\n  margin-bottom: 10px;\n  border-radius: 12px;\n  background: radial-gradient(ellipse 90% 90% at 24% 50%, #ffffff 0%, #e0f2fe 65%, #cdeafe 100%);\n  border: 1px solid rgba(47, 181, 236, 0.42);\n}\n.p12-w-tame-spr {\n  width: 66px;\n  height: 66px;\n  object-fit: contain;\n  flex-shrink: 0;\n  filter: drop-shadow(0 6px 10px rgba(23, 105, 194, 0.24));\n}\n.p12-w-tame-meta {\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n}\n.p12-w-tame-meta b { font-size: 13.5px; color: var(--ink); font-weight: 900; }\n.p12-w-tame-meta small { font-size: 11px; color: var(--ink-2); font-weight: 700; line-height: 1.35; }\n.p12-w-legend-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--ink);\n}\n.p12-w-legend-list > div {\n  padding: 7px 10px;\n  border-radius: 9px;\n  background: #f4f9ff;\n  border: 1px solid var(--border);\n}\n\n/* 独立安抚搭话伙伴切换条 */\n.p12-tame-partners {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.p12-tp-chip {\n  padding: 4px 10px;\n  border-radius: 999px;\n  border: 1px solid rgba(47, 181, 236, 0.36);\n  background: #ffffff;\n  color: #0f1e36;\n  font-size: 11.5px;\n  font-weight: 800;\n  cursor: pointer;\n}\n.p12-tp-chip.is-same { border-color: #10b981; color: #065f46; background: #ecfdf5; }\n.p12-tp-chip.on {\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\n  border-color: #d9b36c;\n  color: #0f1e36;\n}\n\n/* 🧭 S4-B 通用行前勘察 / 战前情报确认卡（野外与战斗统一视觉母版，严防宿主字号穿透） */\n.p12-brief-card {\n  position: relative;\n  width: 100%;\n  max-width: 1020px;\n  margin: 12px auto;\n  padding: 16px 18px;\n  border-radius: 16px;\n  border: 1.5px solid rgba(47, 181, 236, 0.48);\n  background: linear-gradient(155deg, rgba(252, 254, 255, 0.98) 0%, rgba(238, 247, 255, 0.96) 100%);\n  box-shadow: 0 14px 34px rgba(23, 105, 194, 0.14), inset 0 1px 0 #ffffff;\n  color: #0f1e36;\n  font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", system-ui, sans-serif;\n  box-sizing: border-box;\n  container-type: inline-size;\n}\n.p12-brief-card *, .p12-brief-card *::before, .p12-brief-card *::after { box-sizing: border-box; }\n.p12-brief-hd {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding-bottom: 10px;\n  border-bottom: 1px solid rgba(47, 181, 236, 0.24);\n}\n.p12-brief-kicker {\n  display: block;\n  font-size: 10.5px !important;\n  font-weight: 900;\n  letter-spacing: 0.08em;\n  color: #0284c7;\n}\n.p12-brief-title {\n  margin: 2px 0 0 !important;\n  font-size: 17px !important;\n  font-weight: 900;\n  color: #0f1e36;\n  line-height: 1.25 !important;\n}\n.p12-brief-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.p12-brief-pill {\n  padding: 4px 10px;\n  border-radius: 999px;\n  background: #e0f2fe;\n  border: 1px solid rgba(47, 181, 236, 0.36);\n  color: #075985;\n  font-size: 11.5px !important;\n  font-weight: 800;\n}\n.p12-brief-pill.is-ap {\n  background: #fef9c3;\n  border-color: #d9b36c;\n  color: #854d0e;\n}\n.p12-wb-mutbar {\n  margin-top: 10px;\n  padding: 8px 12px;\n  border-radius: 10px;\n  background: rgba(254, 249, 231, 0.92);\n  border: 1px solid rgba(217, 179, 108, 0.65);\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 12px;\n}\n.p12-wb-mutbar b { font-size: 12.5px !important; color: #854d0e; font-weight: 900; }\n.p12-wb-mutbar span { font-size: 11.5px !important; color: #92400e; font-weight: 700; }\n.p12-brief-cols {\n  margin-top: 12px;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n.p12-brief-sec {\n  padding: 11px 12px;\n  border-radius: 12px;\n  background: rgba(255, 255, 255, 0.88);\n  border: 1px solid rgba(47, 181, 236, 0.28);\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.p12-brief-label {\n  font-size: 11.5px !important;\n  font-weight: 900;\n  color: #1769c2;\n}\n.p12-wb-mons, .p12-wb-squad {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));\n  gap: 7px;\n}\n.p12-wb-mon, .p12-wb-sq {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 6px 8px;\n  border-radius: 10px;\n  background: #f6fbff;\n  border: 1px solid rgba(47, 181, 236, 0.28);\n  text-align: left;\n}\n.p12-wb-sq { cursor: pointer; transition: border-color 0.14s, transform 0.12s; }\n.p12-wb-sq:hover { border-color: #2fb5ec; transform: translateY(-1px); }\n.p12-wb-sq.is-lead {\n  background: linear-gradient(120deg, #e0f4ff 0%, #fff8e6 100%);\n  border-color: #d9b36c;\n  box-shadow: 0 0 0 1.5px rgba(217, 179, 108, 0.45);\n}\n.p12-wb-mimg, .p12-wb-sq img, .p12-wb-sq .sq-dot {\n  width: 34px;\n  height: 34px;\n  border-radius: 8px;\n  object-fit: contain;\n  background: #ffffff;\n  border: 1px solid rgba(47, 181, 236, 0.24);\n  display: grid;\n  place-items: center;\n  flex-shrink: 0;\n}\n.p12-wb-mimg img { width: 100%; height: 100%; object-fit: contain; }\n.p12-wb-minfo, .p12-wb-sq .sq-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }\n.p12-wb-minfo b, .p12-wb-sq .sq-t b {\n  font-size: 12px !important;\n  font-weight: 900;\n  color: #0f1e36;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-wb-minfo small, .p12-wb-sq .sq-t small {\n  font-size: 10.5px !important;\n  color: #475d7a;\n  font-weight: 700;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.p12-wb-chips { display: flex; flex-wrap: wrap; gap: 5px; }\n.p12-wb-chip {\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: #ecfdf5;\n  border: 1px solid rgba(16, 185, 129, 0.35);\n  color: #065f46;\n  font-size: 11px !important;\n  font-weight: 800;\n}\n.p12-wb-empty { font-size: 12px !important; color: #526884; }\n.p12-brief-actions {\n  margin-top: 12px;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.p12-brief-btn {\n  min-height: 38px;\n  padding: 0 16px;\n  border-radius: 10px;\n  border: 1px solid rgba(23, 105, 194, 0.36);\n  background: #ffffff;\n  color: #0f1e36;\n  font-size: 12.5px !important;\n  font-weight: 900;\n  cursor: pointer;\n  transition: transform 0.12s, border-color 0.14s, background-color 0.14s;\n}\n.p12-brief-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #2fb5ec; background: #f0f9ff; }\n.p12-brief-btn:disabled { opacity: 0.45; cursor: not-allowed; }\n.p12-brief-btn.is-primary {\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\n  border: 1.5px solid #d9b36c;\n  color: #0f1e36;\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.22);\n}\n.p12-brief-btn.is-ghost {\n  margin-left: auto;\n  color: #475d7a;\n  background: rgba(241, 245, 249, 0.85);\n}\n@container (max-width: 600px) {\n  .p12-brief-cols { grid-template-columns: 1fr; }\n  .p12-brief-card { padding: 12px 12px; }\n  .p12-brief-btn.is-ghost { margin-left: 0; }\n}\n@container (max-width: 460px) {\n  .p12-w-zoombar { right: 8px; bottom: 56px; padding: 3px; gap: 3px; }\n  .p12-wild-root.drawer-open .p12-w-zoombar { right: 8px; }\n  .p12-wild-root .p12-w-zbtn { min-width: 24px; height: 24px; padding: 0 6px; font-size: 10px !important; }\n  .p12-wild-root .p12-w-zbtn.is-pct { min-width: 38px; }\n  .p12-wild-root .p12-w-resume-bar {\n    left: 8px;\n    right: 8px;\n    bottom: 92px;\n    max-width: none;\n    justify-content: space-between;\n    padding: 4px 8px 4px 10px;\n    gap: 6px;\n    font-size: 10px !important;\n  }\n  .p12-wild-root .p12-w-resume-bar button {\n    padding: 3px 8px;\n    font-size: 10px !important;\n  }\n}\n";
@@ -47,11 +49,11 @@ window.P12_WILD_CSS="/* ========================================================
   var DEFAULT_LOOT = ['甜水菱角', '荧光芦苇穗', '潮汐石屑'];
 
   var TRAIT_MODS = {
-    '警惕胆小': { calm: [14, -26], partner: [14, -6], food: [22, -12], bait: [45, -25], care: [18, -14], runaway: true },
-    '馋嘴亲人': { calm: [10, -18], partner: [20, -8], food: [32, -14], bait: [52, -25], care: [16, -10], runaway: true },
-    '傲娇好胜': { calm: [6, -12],  partner: [30, -12], food: [18, -8],  bait: [38, -16], care: [14, -8],  runaway: false },
-    '暴躁护领地': { calm: [12, -24], partner: [16, -4], food: [20, -10], bait: [42, -22], care: [14, -10], runaway: false },
-    '受伤戒备': { calm: [12, -20], partner: [16, -8], food: [24, -12], bait: [44, -20], care: [36, -24], runaway: true },
+    '警惕胆小': { calm: [14, -26], partner: [2, 24], food: [22, -12], bait: [45, -25], care: [5, 12], runaway: true },
+    '馋嘴亲人': { calm: [3, 16], partner: [20, -8], food: [32, -14], bait: [52, -25], care: [4, 15], runaway: true },
+    '傲娇好胜': { calm: [2, 24],  partner: [30, -12], food: [18, -8],  bait: [38, -16], care: [3, 22],  runaway: false },
+    '暴躁护领地': { calm: [12, -24], partner: [1, 28], food: [20, -10], bait: [42, -22], care: [2, 25], runaway: false },
+    '受伤戒备': { calm: [12, -20], partner: [2, 20], food: [24, -12], bait: [44, -20], care: [36, -24], runaway: true },
     '打服敬畏': { calm: [16, -22], partner: [22, -10], food: [26, -12], bait: [48, -24], care: [24, -16], runaway: false }
   };
 
@@ -536,8 +538,8 @@ window.P12_WILD_CSS="/* ========================================================
       bossTracked: false,
       team: nTeam,
       leadId: nTeam.length ? nTeam[0].id : null,
-      bag: { '随身干粮': 2, '回复喷雾': 1 },
-      freeBag: { '随身干粮': 2, '回复喷雾': 1 },
+      bag: { '回复喷雾': 1 },
+      freeBag: { '回复喷雾': 1 },
       realBag: [], realDelta: {}, tamerHurt: '无',
       expGains: [],
       captured: [],
@@ -818,7 +820,7 @@ window.P12_WILD_CSS="/* ========================================================
   var STAGE_LV_RANGE = {
     '幼年期': [2, 8],
     '幼年期Ⅰ': [2, 4], '幼年期Ⅱ': [5, 8], '成长期': [10, 16],
-    '成熟期': [22, 30], '完全体': [38, 46], '究极体': [55, 65]
+    '成熟期': [22, 30], '完全体': [40, 52], '究极体': [65, 78]
   };
   var TYPE_MOVES = {
     '水': [['水枪', '水', '轻'], ['潮汐冲击', '水', '中'], ['浪涌拍击', '水', '重'], ['凝露回稳', '水', '状态']],
@@ -882,8 +884,7 @@ window.P12_WILD_CSS="/* ========================================================
       '场合': '野外',
       '野生': true,
       BOSS: isBoss, isBoss: isBoss, '天气': rain ? '雨天' : '晴朗', '难度': run.difficulty,
-      bag: Object.keys(run.bag).map(function (name) { return { name:name, qty:run.bag[name] }; }),
-      realBag: (run.realBag || []).filter(function (it) { return it.qty > 0; }).map(function (it) { return Object.assign({}, it); }),
+
       wildModifiers: { rainFoeBoost: rain ? 1.25 : 1, greedAlertBoost: greed ? 1.15 : 1,
         leadGuardMult: run.team.some(function (b) { return b.id === run.leadId && b.passiveCode === 'guard'; }) ? 0.75 : 1 },
       '性质': '野外',
@@ -929,11 +930,33 @@ window.P12_WILD_CSS="/* ========================================================
   }
 
 
+  // Snapshot items are cumulative. Only charge the unseen suffix, even across reloads.
+  function recordBattleItems(run, nodeId, items) {
+    if (run.over || !byId(run, nodeId) || !Array.isArray(items)) return false;
+    var ledger = run.battleSpent || (run.battleSpent = {});
+    var paid = ledger[nodeId] || [];
+    if (paid.some(function (name, i) { return items[i] !== name; })) return false;
+    var due = items.slice(paid.length), counts = new Map();
+    for (var name of due) {
+      var n = (counts.get(name) || 0) + 1;
+      if (!(run.bag[name] >= n)) return false;
+      counts.set(name, n);
+    }
+    counts.forEach(function (count, item) { addLoot(run, item, -count); });
+    ledger[nodeId] = items.slice();
+    return true;
+  }
+
   function applyBattleResult(run, nodeId, result) {
     var n = byId(run, nodeId);
     if (!n || run.over) return { ok: false, reason: '本次探险已结束' };
     if (isCleared(run, nodeId)) return { ok: false, duplicate: true, reason: '此节点战果已结算' };
     if (!result) return { ok: false };
+    var items = result.usedItems || (run.battleSpent && run.battleSpent[nodeId]) || [];
+    if (result.captured && !items.some(function (name) {
+      return result.captured.球 ? name === result.captured.球 : /契约球/.test(name);
+    })) return { ok: false, reason: '背包对应道具或契约球库存不足' };
+    if (!recordBattleItems(run, nodeId, items)) return { ok: false, reason: '背包对应道具或契约球库存不足' };
     markCleared(run, nodeId);
     bondedRecords(run);
     if (result.tamerHurt && result.tamerHurt !== '无') run.tamerHurt = result.tamerHurt;
@@ -947,12 +970,7 @@ window.P12_WILD_CSS="/* ========================================================
         if (run.team[i] && Number.isFinite(Number(f))) run.team[i].fatigue = clamp(Number(f), 0, 100);
       });
     }
-    if (result && Array.isArray(result.usedItems)) {
-      result.usedItems.forEach(function (itemName) {
-        if (!itemName || !run.bag) return;
-        addLoot(run, itemName, -1);
-      });
-    }
+
     // 汇总真实对战产出的经验/成长/羁绊/捕获
     if (result && Array.isArray(result.teamProgress) && result.teamProgress.length) {
       run.expGains = Array.isArray(run.expGains) ? run.expGains : [];
@@ -1004,7 +1022,7 @@ window.P12_WILD_CSS="/* ========================================================
       stage: m.stage,
       types: m.types,
       trait: trait,
-      fromBattle: fromBattle,
+      fromBattle: fromBattle, isBoss: !!(spec && spec.isBoss), recentActs: [],
       status: m.status,
       trust: trust,
       alert: alert,
@@ -1048,10 +1066,16 @@ window.P12_WILD_CSS="/* ========================================================
       if (act === 'food' && run.mutator && run.mutator.id === 'rain' && run.rainy) trust += 6;
       if (!item) {
         var healthy = act === 'care' && !/受伤|轻伤|重伤|濒死|负伤/.test(tame.status);
-        var factor = count >= 3 ? 0.25 : count === 2 ? 0.55 : 1;
+        var recent = tame.recentActs || [];
+        var repeats = recent.filter(function (x) { return x === act; }).length;
+        var factor = repeats >= 2 ? 0.15 : repeats ? 0.5 : 1;
         out.decayed = factor < 1;
+        if (alert > 0) trust = Math.min(trust, 3);
         trust = Math.round(trust * factor * (healthy ? 0.6 : 1));
-        alert = (count >= 3 ? 10 : healthy ? 0 : Math.round(alert * factor)) + (healthy ? 4 : 0);
+        alert = alert > 0 ? alert + repeats * 5 : repeats >= 2 ? 12 : healthy ? 4 : Math.round(alert * factor);
+        if (tame.isBoss && !tame.fromBattle && !tame.usedItems.length) {
+          trust = Math.min(trust, Math.max(0, 69 - tame.trust));
+        }
       }
     }
     out.allowed = true;
@@ -1112,6 +1136,7 @@ window.P12_WILD_CSS="/* ========================================================
       tame.log.push('轻声照料安抚');
     } else return { ok: false };
 
+    tame.recentActs = (tame.recentActs || []).concat(act).slice(-4);
     tame.lastAct = act;
     tame.repeatCount = plan.repeats;
     tame.round++;
@@ -1191,6 +1216,7 @@ window.P12_WILD_CSS="/* ========================================================
     neighbors: neighbors,
     buildBattleSetup: buildBattleSetup,
     previewTameAction: previewTameAction,
+    recordBattleItems: recordBattleItems,
     applyBattleResult: applyBattleResult,
     createTame: createTame,
     stepTame: stepTame,
@@ -1353,7 +1379,9 @@ window.P12_WILD_CSS="/* ========================================================
       ? (spec['候选'] || spec.pool).map(function (x) { return typeof E.normSpecies === 'function' ? E.normSpecies(x) : x; })
       : [];
 
+    var disposed = false;
     function renderBrief() {
+      if (disposed) return;
       var monsHtml = rawPool.slice(0, 6).map(function (m) {
         var sp = m.species || m['物种'] || '未知异兽';
         var u = lookupSpriteUrl(sp);
@@ -1428,10 +1456,10 @@ window.P12_WILD_CSS="/* ========================================================
       var act = actBtn.getAttribute('data-wb-act');
       playSfx(act === 'dismiss' ? 'tameBad' : 'reveal');
       if (act === 'enter' || act === 'enter-fs') {
-        hostEl.removeEventListener('click', onClick);
+        disposed = true; hostEl.removeEventListener('click', onClick);
         if (typeof opts.onEnter === 'function') opts.onEnter(run, { fullscreen: act === 'enter-fs' });
       } else if (act === 'dismiss') {
-        hostEl.removeEventListener('click', onClick);
+        disposed = true; hostEl.removeEventListener('click', onClick);
         if (typeof opts.onDismiss === 'function') opts.onDismiss(run);
       }
     };
@@ -1441,7 +1469,7 @@ window.P12_WILD_CSS="/* ========================================================
     return {
       getRun: function () { return run; },
       refreshArtwork: renderBrief,
-      destroy: function () { hostEl.removeEventListener('click', onClick); }
+      destroy: function () { disposed = true; hostEl.removeEventListener('click', onClick); }
     };
   }
 
@@ -1691,7 +1719,10 @@ window.P12_WILD_CSS="/* ========================================================
         vpEl.classList.remove('is-dragging');
       }
       pointers.delete(ev.pointerId);
-      if (pointers.size < 2) pinchState = null;
+      if (pointers.size < 2 && pinchState) {
+        pinchState = null;
+        suppressNextClick = false;
+      }
     };
 
     var onVpWheel = function (ev) {
@@ -1819,7 +1850,7 @@ window.P12_WILD_CSS="/* ========================================================
       var bar = q('[data-w-resume-bar]');
       if (!bar) return;
       var pe = run.pendingEncounter;
-      if (!pe || !pe.nodeId || run.over || run.cleared.indexOf(pe.nodeId) >= 0) {
+      if (!pe || !pe.nodeId || run.over || (pe.kind !== 'tame' && run.cleared.indexOf(pe.nodeId) >= 0)) {
         bar.style.display = 'none';
         bar.innerHTML = '';
         return;
@@ -1945,12 +1976,12 @@ window.P12_WILD_CSS="/* ========================================================
 
     function checkAutoEnd() {
       if (destroyed || run.over || run.ap > 0) return;
-      if (run.pendingEncounter && run.pendingEncounter.nodeId && run.cleared.indexOf(run.pendingEncounter.nodeId) < 0) return;
+      if (run.pendingEncounter && run.pendingEncounter.nodeId) return;
       setToast('行动力耗尽，正在汇总本次探险收获…');
       clearTimeout(autoEndTimer);
       autoEndTimer = setTimeout(function () {
         if (destroyed || run.over || run.ap > 0) return;
-        if (run.pendingEncounter && run.pendingEncounter.nodeId && run.cleared.indexOf(run.pendingEncounter.nodeId) < 0) return;
+        if (run.pendingEncounter && run.pendingEncounter.nodeId) return;
         openSummary();
       }, 380);
     }
@@ -2118,7 +2149,18 @@ window.P12_WILD_CSS="/* ========================================================
         '</div>');
     }
 
+    function saveCombat(n, snap) {
+      if (!snap || !E.recordBattleItems(run, n.id, snap.items || [])) return false;
+      run.pendingEncounter = { nodeId: n.id, kind: 'battle', battleState: snap };
+      persist();
+      return true;
+    }
+
     function launchWildCombat(n, savedBattleState) {
+      var pending = run.pendingEncounter;
+      if (pending && pending.nodeId !== n.id) return;
+      if (pending && pending.kind === 'battle') savedBattleState = pending.battleState;
+      if (savedBattleState && !saveCombat(n, savedBattleState)) return setToast('背包对应道具或契约球库存不足，操作未生效');
       var launch = opts.onBattle || opts.launchBattle;
       if (typeof launch === 'function') {
         var bSpec = E.buildBattleSetup(run, n);
@@ -2129,15 +2171,16 @@ window.P12_WILD_CSS="/* ========================================================
         launch(bSpec, function (res) {
           // 若是玩家中途点「收起」暂停，保留战斗进度，绝不判负也不清节点！
           if (res && res.paused) {
-            run.pendingEncounter = { nodeId: n.id, kind: 'battle', battleState: res.battleState || null };
-            persist();
+            if (!saveCombat(n, res.battleState)) return setToast('背包对应道具或契约球库存不足，操作未生效');
             closeDrawer();
             renderHud();
             setToast('⏸ 遭遇战已暂停，可随时点击下方恢复继续交锋');
             return;
           }
-          run.pendingEncounter = null;
           var ar = E.applyBattleResult(run, n.id, res);
+          if (!ar.ok) { setToast(ar.reason || '探索结算同步失败，请稍后重试'); return false; }
+          run.pendingEncounter = null;
+          persist();
           renderHud();
           renderMap();
           if (ar.captured) {
@@ -2172,8 +2215,7 @@ window.P12_WILD_CSS="/* ========================================================
           realBag: run.realBag || null,
           onStateTick: function (stSnap) {
             if (run.pendingEncounter && run.pendingEncounter.nodeId === n.id) {
-              run.pendingEncounter.battleState = stSnap;
-              persist();
+              return saveCombat(n, stSnap);
             }
           }
         });
@@ -2185,6 +2227,12 @@ window.P12_WILD_CSS="/* ========================================================
     }
 
     function triggerNode(n) {
+      var pending = run.pendingEncounter;
+      if (pending) {
+        if (pending.nodeId !== n.id) return renderResumeBar();
+        if (pending.kind === 'battle') return launchWildCombat(n, pending.battleState);
+        if (pending.tame) { activeTame = pending.tame; return drawTameDrawer(n.id); }
+      }
       if (n.type === 'gather') {
         openDrawer('gather', 'GATHER // 采集', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
@@ -2243,7 +2291,7 @@ window.P12_WILD_CSS="/* ========================================================
             '<button type="button" class="p12-w-act" data-w-boss-fight="' + esc(n.id) + '"><strong>⚔️ 正面迎战深处霸主</strong><span>拉起 S4-B 全息对战台</span></button>' +
           '</div>');
       } else if (n.type === 'battle' || n.type === 'boss') {
-        launchWildCombat(n, null);
+        launchWildCombat(n);
       }
     }
 
@@ -2292,6 +2340,7 @@ window.P12_WILD_CSS="/* ========================================================
         return;
       }
       if (el.hasAttribute('data-w-reroll')) {
+        if (run.over || run.pendingEncounter || Object.values(run.realDelta || {}).some(function (n) { return n < 0; })) return;
         run = E.createRun(spec, opts.team || [], { season: opts.season, slot: opts.slot, avoidMutator: run.mutator.id, realBag: opts.realBag });
         closeDrawer(); resetCamera(); renderHud(); renderMap();
         setToast('🎲 已重新生成随机路网与玩法：【' + run.mutator.name + '】');
@@ -2401,13 +2450,13 @@ window.P12_WILD_CSS="/* ========================================================
       }
       if (el.hasAttribute('data-w-boss-fight')) {
         var bnF = E.byId(run, el.getAttribute('data-w-boss-fight'));
-        if (bnF) launchWildCombat(bnF, null);
+        if (bnF) launchWildCombat(bnF);
         return;
       }
       if (el.hasAttribute('data-w-tame-fight')) {
         var tnF = E.byId(run, el.getAttribute('data-w-tame-fight'));
         activeTame = null;
-        if (tnF) launchWildCombat(tnF, null);
+        if (tnF) launchWildCombat(tnF);
         return;
       }
       if (el.hasAttribute('data-w-gather')) {
@@ -2539,9 +2588,10 @@ window.P12_WILD_CSS="/* ========================================================
       ? spec['目标']
       : ((spec.target && typeof spec.target === 'object') ? spec.target : spec);
     var normSpec = {
-      species: target['物种'] || target.species || target.name || '野生异兽',
+      species: target['物种'] || target.species || target.name || (typeof spec.目标 === 'string' && spec.目标) || '野生异兽',
+      isBoss: !!(target.isBoss || target.BOSS),
       stage: target['阶段'] || target.stage || '幼年期Ⅱ',
-      lv: target.Lv ?? target.lv ?? target.level,
+      lv: target.Lv ?? target.lv ?? target.level ?? target.等级,
       types: Array.isArray(target['属性'] || target.types)
         ? (target['属性'] || target.types)
         : String(target['属性'] || target.type || '一般').split(/[\/、,，\s]+/).filter(Boolean),
@@ -2559,7 +2609,7 @@ window.P12_WILD_CSS="/* ========================================================
         });
     var fakeBag = {};
     if (Array.isArray(opts.bag)) {
-      opts.bag.forEach(function (it) { if (it && it.name && (it.qty == null || Number(it.qty) > 0)) fakeBag[it.name] = it.qty == null ? 1 : Number(it.qty); });
+      opts.bag.forEach(function (it) { if (it && it.name && (it.qty == null || Number(it.qty) > 0)) fakeBag[it.name] = (fakeBag[it.name] || 0) + (it.qty == null ? 1 : Number(it.qty)); });
     } else if (opts.bag && typeof opts.bag === 'object') {
       Object.keys(opts.bag).forEach(function (k) { if (Number(opts.bag[k] || 0) > 0) fakeBag[k] = Number(opts.bag[k]); });
     }
@@ -2631,7 +2681,7 @@ window.P12_WILD_CSS="/* ========================================================
         var same = (m.types || []).some(function (tp) { return (tame.types || []).indexOf(tp) >= 0; });
         return '<button type="button" class="p12-tp-chip' + (m.id === lead.id ? ' on' : '') + (same ? ' is-same' : '') + '" data-tame-lead="' + esc(m.id) + '">' + esc(m.nick) + (same ? ' · 同系+10' : '') + '</button>';
       }).join('') + '</div>' : '';
-      var canEscalate = tame.over && tame.outcome === '激怒转战' && typeof opts.onEscalationBattle === 'function';
+      var canEscalate = !tame.submitted && tame.over && tame.outcome === '激怒转战' && typeof opts.onEscalationBattle === 'function';
 
       hostEl.innerHTML =
         '<div class="p12-tame-shell p12-tame-card">' +
@@ -2666,7 +2716,7 @@ window.P12_WILD_CSS="/* ========================================================
               ? '<div class="p12-tame-over">' +
                   '<strong>结果：' + esc(tame.outcome) + '</strong>' +
                   (canEscalate ? '<button type="button" class="p12-tame-act span2" data-tame-escalate>⚔️ 它已激怒扑来！立刻进入战斗台</button>' : '') +
-                  '<button type="button" class="p12-tame-act span2" data-tame-send ' + (tame.submitted ? 'disabled' : '') + '>' + (tame.submitted ? '✓ 结算已填入待发区域' : '✦ 写入安抚结算胶囊') + '</button>' +
+                  '<button type="button" class="p12-tame-act span2" data-tame-send ' + (tame.submitted || tame.battleState ? 'disabled' : '') + '>' + (tame.submitted ? '✓ 结算已填入待发区域' : '✦ 写入安抚结算胶囊') + '</button>' +
                 '</div>'
               : '<div class="p12-tame-btns p12-tame-acts">' +
                   '<button type="button" class="p12-tame-act" data-tame-act="calm"><strong>蹲低收声</strong><small>' + esc(tameHint('calm') || '放缓动作降温降警') + '</small></button>' +
@@ -2711,10 +2761,20 @@ window.P12_WILD_CSS="/* ========================================================
         return;
       }
       if (ev.target.closest('[data-tame-escalate]') && typeof opts.onEscalationBattle === 'function') {
-        opts.onEscalationBattle(normSpec, tame);
+        if (tame.submitted || tame.outcome !== '激怒转战') return;
+        var field = spec.场地 || spec.field || {};
+        var foe = {
+          物种: tame.species, 昵称: target.昵称 || target.nick || tame.species,
+          阶段: tame.stage, 属性: tame.types, Lv: tame.lv, 体力: target.体力 ?? target.hp ?? 100,
+          招式: target.招式 || target.moves || tame.moves, BOSS: !!tame.isBoss, 驯兽师: '野生'
+        };
+        opts.onEscalationBattle({
+          对方: [foe], 场地: typeof field === 'string' ? { 名: field } : field, 性质: '野生', 野生: true
+        }, tame, function () { persist(); if (tame.submitted) render(); });
         return;
       }
       if (ev.target.closest('[data-tame-send]')) {
+        if (tame.battleState) return;
         if (tame.submitted) { showToast('安抚结算已填入，无需重复发送'); return; }
         var preview = Object.assign({}, tame, { over: true, outcome: tame.outcome || '主动结束安抚' });
         var s = E.buildTameSummary(preview);

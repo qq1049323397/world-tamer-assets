@@ -2,6 +2,8 @@
 ;
 (function(){
 ;
+var tag=document.currentScript;if(tag&&tag.dataset.p12Release&&tag.dataset.p12Release!==window.__p12CloudRelease)return;
+;
 if(window.__p12CoreLoaded){if(typeof window.__p12HookBoot==="function"&&(!window.__p12hook||!window.__p12hook.alive))window.__p12HookBoot();return;}
 ;
 window.P12_TERRAIN_ASSETS={"arena":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667046283_terrain-arena-v1.webp","street":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667049251_terrain-street-v1.webp","grass":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667039085_terrain-grass-v1.webp","forest":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667041817_terrain-forest-v1.webp","lake":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667043300_terrain-lake-v1.webp","beach":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667042226_terrain-beach-v1.webp","snow":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667050020_terrain-snow-v1.webp","rock":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667047127_terrain-rock-v1.webp","desert":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667042178_terrain-desert-v1.webp","volcano":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667046739_terrain-volcano-v1.webp","night":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667042165_terrain-night-v1.webp","underground":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667045156_terrain-underground-v1.webp","ruins":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667042893_terrain-ruins-v1.webp","sky":"https://42ddc630.wanxiangdengta.pages.dev/file/1794667049299_terrain-sky-v1.webp"};
@@ -412,7 +414,7 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
       al.forEach(function(alias){var a=clean(alias);if(!a||canonical.has(a))return;if(entries.has(a)&&entries.get(a).speaker!==n){ambiguous.add(a);entries.delete(a);}else if(!ambiguous.has(a))entries.set(a,{speaker:n,displayName:a,kind:'person'});});
     });
     var present=Array.isArray(opts.present)?opts.present:[];
-    present.forEach(function(p){var n=clean(typeof p==='string'?p:p&&p.name);if(n&&!entries.has(n)&&!ambiguous.has(n)&&!nonPerson.has(n)&&!(p&&typeof p==='object'&&/^(?:野生|成长期|幼年期|成熟期|完全体|究极体)/.test(p.note||'')))entries.set(n,{speaker:n,displayName:n,kind:'generic'});});
+    present.forEach(function(p){var n=clean(typeof p==='string'?p:p&&p.name);if(n&&n!=='无'&&!entries.has(n)&&!ambiguous.has(n)&&!nonPerson.has(n)&&!(p&&typeof p==='object'&&/^(?:野生|成长期|幼年期|成熟期|完全体|究极体)/.test(p.note||'')))entries.set(n,{speaker:n,displayName:n,kind:'generic'});});
     var player=clean(opts.playerName),blocked=new Set();
     if(player){blocked.add(player);var who=entries.get(player);if(who)blocked.add(who.speaker);}
     return {entries:Array.from(entries.values()).sort(function(a,b){return b.displayName.length-a.displayName.length;}),map:entries,blocked:blocked};
@@ -524,10 +526,10 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
       var m=s.match(/^(.{1,12}?)\s*[（(]([^）)]{1,40})/);
       var name=clean(m?m[1]:s),note=m?clean(m[2]):null;
       // 切分常把「阿灰在桌脚下等着投喂」这种半句切进来：带虚词的一律不当名字。
-      if(!name||Array.from(name).length>12||/[在的着把被了正已要走去来]/.test(name)||seen.has(name))return;
+      if(!name||name==='无'||Array.from(name).length>12||/[在的着把被了正已要走去来]/.test(name)||seen.has(name))return;
       seen.add(name);out.push({name:name,note:note});
     }
-    var st=t.match(/【在场】([^\n【]*)/);
+    var st=t.match(/【在场】[：: ]*([^\n【]*)/);
     if(st)st[1].split(/[、；;]/).forEach(add);
     var ck=t.match(/(?:^|\n)\s*在场[：:]\s*([^\n]*)/);
     if(ck)ck[1].split(/[、；;]/).forEach(add);
@@ -1306,9 +1308,13 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       while ((m = o.proseRe.exec(prose)) !== null) {
         var before = prose.slice(Math.max(0, m.index - 18), m.index);
         if (NEG_BEFORE_RE.test(before)) continue;
-        // 确保附近窗口（前 90 字或后 40 字）与该角色相关，避免把路人穿礼服安到塞蕾丝头上
-        var win = prose.slice(Math.max(0, m.index - 95), Math.min(prose.length, m.index + m[0].length + 45));
-        if (!(new RegExp(aliasPat + '|她', 'i')).test(win)) continue;
+        var context = prose.slice(Math.max(0, m.index - 95), m.index);
+        var aliases = Array.from(context.matchAll(new RegExp(aliasPat, 'gi')));
+        var last = aliases[aliases.length - 1];
+        if (!last) continue;
+        var after = context.slice(last.index + last[0].length).slice(-60);
+        var other = /(?:女?店主|店员|路人|老板娘|服务员|女孩|女子|姑娘|少女|女士|同伴|顾客|导购|侍者|女仆|护士|柜员|[小阿][\u4e00-\u9fff]|[A-Z][a-z]{1,20}|[王李张刘陈杨赵黄周吴徐孙胡朱马郭何高林罗郑梁谢宋唐许沈叶苏陆顾白程江秦夏楚方慕萧温洛][\u4e00-\u9fff]{1,2}(?=[，。！？、\s]|走|说|笑|看|正|也|则|又|刚|把|的|在|推|从|来|转|$))/;
+        if (other.test(after)) continue;
         var scorePos = m.index + m[0].length;
         if (scorePos > bestIdx || (scorePos === bestIdx && i < order.indexOf(bestId))) {
           bestIdx = scorePos;
@@ -1402,6 +1408,16 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     var o = opts || {};
     var kd = kind === 'full' ? 'full' : 'head';
     var cfg = o.cfg || {};
+    var bucket = cfg.wardrobe && cfg.wardrobe[charObj.id];
+    if (bucket) {
+      var legacy = charObj.id === 'celeste' ? cfg : {};
+      cfg = {
+        customCelesteUrl: bucket.customUrl ?? bucket.customCelesteUrl ?? legacy.customCelesteUrl,
+        celesteOutfitMode: bucket.mode ?? bucket.outfitMode ?? bucket.celesteOutfitMode ?? legacy.celesteOutfitMode,
+        celesteOutfitId: bucket.outfitId ?? bucket.celesteOutfitId ?? legacy.celesteOutfitId,
+        celesteManualFloor: bucket.manualFloor ?? bucket.celesteManualFloor ?? legacy.celesteManualFloor
+      };
+    } else if (charObj.id !== 'celeste') cfg = {};
     var customUrl = String(cfg.customCelesteUrl || '').trim();
     if (customUrl && (/^https?:\/\//i.test(customUrl) || /^data:image\//i.test(customUrl))) {
       return { url: customUrl, outfitId: 'custom', mode: 'custom', source: 'custom', label: '自定义图床立绘' };
@@ -1512,7 +1528,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     var arr = Array.isArray(messages) ? messages : [];
     for (var u = arr.length - 1; u >= 0; u--) {
       var mu = arr[u];
-      if (!mu || mu.role !== 'user') continue;
+      if (!mu || (mu.role !== 'user' && !(mu.role === 'tool' && mu.name === 'read_user_input'))) continue;
       var um = extractModeFromText(msgText(mu.content));
       if (um) return um;
       break;
@@ -1655,26 +1671,63 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     return next;
   }
 
-  function applyAgencyMode(messages, mode) {
+  function applyAgencyMode(messages, mode, playerNames) {
     if (!Array.isArray(messages)) return { changed: false, mode: '适度', hits: 0 };
     var m = normMode(mode) || '适度';
     var changed = false;
     var hits = 0;
-    for (var i = 0; i < messages.length; i++) {
-      var item = messages[i];
-      if (!item || typeof item.content !== 'string') continue;
-      // 只改 system 预设与预注入（以及非本卡世界书段），绝不动正常聊天历史里的 user 发言或本卡 1001010 规则原文
-      if (item.role === 'user') continue;
-      if (item.role === 'assistant' && !/\[RP-Hub READY\]|不能替其补写未给出的发言/.test(item.content)) continue;
-      var s = item.content;
-      // 如果同一条 system 消息同时拼进了外部预设和本卡世界书，只处理外部标签和特定外部句型；
-      // 跳过含 PLAYER-01 时的通用兜底正则，避免误伤 1001010
-      var next = (m === '不代言') ? patchNoAgency(s) : patchModerateOrAuto(s, m);
-      if (next !== s) {
-        item.content = next;
-        changed = true;
-        hits++;
+    var existing = messages.filter(function (item) { return item && item.role === 'system'; })
+      .map(function (item) { return msgText(item.content); }).join('\n');
+    if (existing.includes(buildAgencyDirective(m)) && (existing.match(/<p12_agency_mode>/g) || []).length === 1)
+      return { changed: false, mode: m, hits: 0 };
+    var names = new Set([].concat(playerNames || []).filter(Boolean));
+    messages.forEach(function (item) {
+      if (!item) return;
+      var text = msgText(item.content);
+      var field = text.match(/(?:\[姓名\]|【驯兽师】)\s*([^\s|｜【\n]+)/);
+      if (field) names.add(field[1]);
+      if (item.role === 'user' && item.name) names.add(item.name);
+      if (item.role === 'system') {
+        for (var match of text.matchAll(/(?:没有替|禁止替|不得替|严禁替|不替|不许替)\s*([\u4e00-\u9fffA-Za-z·]{2,12}?)\s*(?=补写言行|编造|补全|抢话|新增发言|说话|发言)/g)) names.add(match[1]);
       }
+    });
+    var anchored = false;
+    var patch = function (text) {
+      var next = text.replace(/<p12_agency_mode>[\s\S]*?<\/p12_agency_mode>/gi, '');
+      var apply = function (s) { return m === '不代言' ? patchNoAgency(s) : patchModerateOrAuto(s, m); };
+      next = apply(next);
+      names.forEach(function (name) {
+        if (typeof name !== 'string' || !name || !next.includes(name)) return;
+        next = next.replace(/[^\r\n]+/g, function (line) {
+          if (!line.includes(name) || isOwnRuleBlock(line) || /本卡「|本卡当前代言档位/.test(line)) return line;
+          var normalized = line.split(name).join('{{user}}');
+          var patched = apply(normalized);
+          return normalized === patched ? line : patched.split('{{user}}').join(name);
+        });
+      });
+      next = next.replace(/<p12_agency_mode>[\s\S]*?<\/p12_agency_mode>/gi, function (block) {
+        if (anchored) return '';
+        anchored = true;
+        return block;
+      });
+      if (text !== next) { changed = true; hits++; }
+      return next;
+    };
+    messages.forEach(function (item) {
+      if (!item || (item.role !== 'system' && !(item.role === 'assistant' && /\[RP-Hub READY\]|不能替其补写未给出的发言/.test(msgText(item.content))))) return;
+      if (typeof item.content === 'string') item.content = patch(item.content);
+      else if (Array.isArray(item.content)) item.content.forEach(function (part) {
+        if (part && typeof part.text === 'string') part.text = patch(part.text);
+      });
+    });
+    if (!anchored) {
+      var first = messages.find(function (item) { return item && item.role === 'system'; });
+      var dir = buildAgencyDirective(m);
+      if (!first) messages.unshift({ role: 'system', content: dir });
+      else if (Array.isArray(first.content)) first.content.push({ type: 'text', text: dir });
+      else first.content = (first.content || '') + '\n' + dir;
+      changed = true;
+      hits++;
     }
     return { changed: changed, mode: m, hits: hits };
   }
@@ -1985,7 +2038,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
   }
   function present(story, state) {
     const raw = story.querySelector('.wt-status .wt-raw')?.textContent;
-    const match = raw?.match(/【在场】[ \t]*([^【\r\n<]*)/);
+    const match = raw?.match(/【在场】[：: \t]*([^【\r\n<]*)/);
     const people = match ? match[1].replace(/[（(][^）)]*[）)]/g, s => s.replace(/[、，,｜|]/g,' ')).split(/[、，,｜|]/)
       : state?.present || [];
     return people.map(person).filter(p => p.name && !/^(无|未记录)$/.test(p.name));
@@ -2902,10 +2955,12 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       let aCnt = 0;
       for (let hi = 0; hi < histArr.length; hi++) {
         const hm = histArr[hi];
-        if (!hm || hm.role !== 'assistant' || typeof hm.content !== 'string') continue;
+        if (!hm || hm.role !== 'assistant') continue;
+        const text = Array.isArray(hm.content) ? hm.content.map(p => typeof p === 'string' ? p : p?.text || '').join('\n') : hm.content;
+        if (typeof text !== 'string') continue;
         const isOpeningForm = aCnt === 0 && (
-          /<<<WT_OPENING>>>|wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(hm.content)
-          || (!/<status>/i.test(hm.content) && !/\[场景[|｜]/.test(hm.content))
+          /<<<WT_OPENING>>>|wt-reg-form|驯兽师登记表|世界驯兽师协会.*报到/.test(text)
+          || (!/<status>/i.test(text) && !/\[场景[|｜]/.test(text))
         );
         if (!isOpeningForm) storyAssistIndices.push({ assistIdx: aCnt, histIdx: hi, msgId: hm.id != null ? String(hm.id) : null });
         aCnt++;
@@ -3064,6 +3119,8 @@ window.__p12S4BProseLocked=true;
     { id: 'energy_cube', name: '异兽能量方块', price: 150, desc: '体力 +15%，疲劳 -25，羁绊 +2' },
     { id: 'ball_normal', name: '普通契约球', price: 18000, desc: '野外结契或替换备球（战斗界面可用）' },
     { id: 'ball_great', name: '高级契约球', price: 45000, desc: '较高捕捉加成契约球' },
+    { id: 'food', name: '随身干粮', price: 40, desc: '旅行常备口粮，野外喂食或安抚野生异兽时可迅速降低戒心' },
+    { id: 'bait', name: '夜光甜果饵', price: 180, desc: '散发淡甜清香的特制果饵，野外投喂安抚能大幅提升亲近度' },
     { id: 'medkit', name: '便携急救包', price: 250, desc: '优先包扎驯兽师伤势，也可救治异兽' }
   ];
 
@@ -3167,20 +3224,32 @@ window.__p12S4BProseLocked=true;
   }
 
   function touchCharacterUiTemplates(st) {
-    if (!st) return;
-    try {
-      if (st.currentCharacter && Array.isArray(st.currentCharacter.uiTemplates)) {
-        st.currentCharacter.uiTemplates = st.currentCharacter.uiTemplates.slice();
-      }
-    } catch (e) {}
-    try {
-      if (typeof st.saveGlobalUiTemplateRuntimeForCharacter === 'function') {
-        st.saveGlobalUiTemplateRuntimeForCharacter(st.currentCharacter, st.currentStoryBranch && st.currentStoryBranch.id);
-      }
-    } catch (e) {}
-    try {
-      if (typeof st.saveData === 'function') st.saveData();
-    } catch (e) {}
+    if (!st) return false;
+    var c = st.currentCharacter, branch = scopeOf(st).split('|').pop();
+    if (c && Array.isArray(c.uiTemplates)) c.uiTemplates = c.uiTemplates.slice();
+    if (typeof st.saveGlobalUiTemplateRuntimeForCharacter === 'function' &&
+        st.saveGlobalUiTemplateRuntimeForCharacter(c, branch) === false) return false;
+    return typeof st.saveData !== 'function' || st.saveData() !== false;
+  }
+
+  function messageVersion(m, index) {
+    var s = typeof m.content === 'string' ? m.content : JSON.stringify(m.content || '');
+    var h = 5381, i = s.length;
+    while (i) h = ((h << 5) + h + s.charCodeAt(--i)) | 0;
+    return JSON.stringify([m.id ?? index, (h >>> 0).toString(36)]);
+  }
+
+  function stampLogs(st, tpl) {
+    var history = st.chatHistory || [], versions = new Map(), turn = 0;
+    history.forEach(function (m, i) {
+      if (!m) return;
+      if (m.role === 'user') turn++;
+      if (m.role === 'assistant' && m.content) versions.set(turn, [m, i]);
+    });
+    (tpl.changeLog || []).forEach(function (entry) {
+      var pair = versions.get(entry.turn);
+      if (pair && !entry._p12Version) entry._p12Version = messageVersion(pair[0], pair[1]);
+    });
   }
 
   // 一键强制开启宿主 UI 模板与主模型分析
@@ -3366,6 +3435,13 @@ window.__p12S4BProseLocked=true;
       if (messages.length !== tpl.variableState.messages.length) mergedPatch.messages = messages;
     }
     var turn = currentTurn(st);
+    var previous = clone({ state: tpl.variableState, log: tpl.changeLog });
+    function abort(reason) {
+      tpl.variableState = previous.state;
+      tpl.changeLog = previous.log;
+      return { ok: false, reason: reason || '状态同步失败，请稍后重试' };
+    }
+    try {
     var utils = root.RPHubUiTemplateUtils;
     var res;
     if (utils && typeof utils.applyUiTemplateUpdateListToTemplate === 'function') {
@@ -3378,7 +3454,7 @@ window.__p12S4BProseLocked=true;
         [{ id: tpl.id, variables: mergedPatch }],
         { model: '', turn: turn, source: SOURCE_TAG }
       );
-      if (res && (res.error || res.ok === false)) return { ok: false, reason: res.reason || res.error };
+      if (!res || res.error || res.ok === false) return abort(res && (res.reason || res.error));
       if (res && res.changed && ids && tpl.changeLog && tpl.changeLog[0] && tpl.changeLog[0].changes) {
         tpl.variableState._settledIds = ids;
         tpl.changeLog[0].changes._settledIds = { from: priorIds, to: clone(ids) };
@@ -3392,7 +3468,9 @@ window.__p12S4BProseLocked=true;
     if (res && res.changed && Array.isArray(tpl.changeLog) && tpl.changeLog[0] && summary) {
       tpl.changeLog[0]._label = String(summary).slice(0, 120);
     }
-    touchCharacterUiTemplates(st);
+    stampLogs(st, tpl);
+    if (!touchCharacterUiTemplates(st)) return abort();
+    } catch (error) { return abort(); }
     broadcastSnapshot(st, tpl.variableState);
 
     return {
@@ -3440,6 +3518,49 @@ window.__p12S4BProseLocked=true;
     var inclusive = !!(opts && opts.inclusive);
     var isRolled = function (c) { return inclusive ? c.turn >= targetTurn : c.turn > targetTurn; };
     var log = Array.isArray(tpl.changeLog) ? tpl.changeLog : [];
+    if (opts && opts.replacedVersion) {
+      // Replay the surviving writes over the original baseline. An unmarked write may
+      // already belong to the replacement message, so never infer ownership by turn.
+      var old = function (c) { return c.turn === targetTurn && c._p12Version === opts.replacedVersion; };
+      var current = clone(tpl.variableState || {});
+      var survivors = [];
+      log.forEach(function (entry) {
+        if (!old(entry)) { survivors.push(entry); return; }
+        if (!canRestore(entry)) return;
+        Object.keys(entry.changes).forEach(function (key) {
+          var change = entry.changes[key];
+          var next = survivors.slice().reverse().find(function (c) {
+            return c.changes && Object.keys(c.changes).some(function (k) {
+              return k === '$root' || key === '$root' || k === key || k.startsWith(key + '.') || key.startsWith(k + '.');
+            });
+          });
+          if (key === '_settledIds') {
+            var removed = (change.to || []).filter(function (id) { return !(change.from || []).includes(id); });
+            var keep = function (id) { return !removed.includes(id); };
+            if (Array.isArray(current[key])) current[key] = current[key].filter(keep);
+            survivors.forEach(function (c) {
+              var ids = c.changes && c.changes[key];
+              if (ids && Array.isArray(ids.from)) ids.from = ids.from.filter(keep);
+              if (ids && Array.isArray(ids.to)) ids.to = ids.to.filter(keep);
+            });
+          } else if (next) {
+            if (next.changes[key]) next.changes[key].from = clone(change.from);
+          } else {
+            var value = key === '$root' ? current : key.split('.').reduce(function (o, k) { return o && o[k]; }, current);
+            if (JSON.stringify(value) !== JSON.stringify(change.to)) return;
+            if (key === '$root') current = clone(change.from || {});
+            else setByDotPath(current, key, clone(change.from));
+          }
+        });
+      });
+      if (survivors.length !== log.length) {
+        tpl.variableState = current;
+        tpl.changeLog = survivors;
+        touchCharacterUiTemplates(st);
+        broadcastSnapshot(st, current);
+      }
+      return { ok: true, state: current };
+    }
     var future = log.filter(isRolled);
     var precise = future.length && future.every(function (c) { return c.source === SOURCE_TAG && canRestore(c); });
     var state = clone(tpl.variableState || {});
@@ -3490,7 +3611,10 @@ window.__p12S4BProseLocked=true;
 
   function workingState(st, baseState) {
     var tpl = findTemplate(st);
-    if (tpl && (hasUsefulState(tpl.variableState) || (tpl.variableState && tpl.variableState._settledIds))) return sanitizeBaseToSchema(tpl.variableState);
+    if (tpl && tpl.variableState) {
+      if (hasUsefulState(tpl.variableState) || tpl.variableState._settledIds) return sanitizeBaseToSchema(tpl.variableState);
+      return sanitizeBaseToSchema(Object.assign({}, baseState, tpl.variableState));
+    }
     return sanitizeBaseToSchema(baseState || {});
   }
 
@@ -3709,7 +3833,7 @@ window.__p12S4BProseLocked=true;
   function stableSettlementKey(prefix, obj) {
     if (obj['结算ID'] != null && obj['结算ID'] !== '') return prefix + ':' + obj['结算ID'];
     var fields = prefix === 'bat'
-      ? ['名称','回合','结果','我方','对方','道具','背包','新异兽','驯兽师参战']
+      ? ['名称','回合','结果','我方','对方','道具','bagDelta','新异兽','驯兽师参战']
       : (prefix === 'tame'
         ? ['物种','阶段','结果','最终信任','最终警戒','消耗物品']
         : ['区域','地形','已探格数','剩余行动力','队伍残余','背包变动','新结契']);
@@ -3754,6 +3878,45 @@ window.__p12S4BProseLocked=true;
     else patch.others = others.concat([Object.assign({ name: member.nick }, member)]);
   }
 
+  function spent(items) {
+    var delta = Object.create(null);
+    (items || []).forEach(function (name) { delta[name] = (delta[name] || 0) - 1; });
+    return delta;
+  }
+
+  function applyInventory(cur, patch, delta, captures, allowLoot) {
+    var bag = clone(cur.bag || []), balls = new Map();
+    for (var name of Object.keys(delta)) {
+      var qty = Number(delta[name]);
+      if (!Number.isSafeInteger(qty) || (qty > 0 && !allowLoot)) return false;
+      if (!qty) continue;
+      if (qty > 0) {
+        var hit = bag.find(function (b) { return b && b.name === name; });
+        if (hit) hit.qty = Number(hit.qty ?? 1) + qty;
+        else bag.push({ name: name, qty: qty });
+        continue;
+      }
+      if (/契约球/.test(name)) balls.set(name, -qty);
+      for (var b of bag) {
+        if (!b || b.name !== name) continue;
+        var have = Number(b.qty ?? 1);
+        if (!Number.isSafeInteger(have) || have < 0) return false;
+        var used = Math.min(have, -qty);
+        b.qty = have - used;
+        qty += used;
+        if (!qty) break;
+      }
+      if (qty) return false;
+    }
+    for (var raw of captures) {
+      var ball = raw && raw.球 || Array.from(balls.keys()).find(function (k) { return balls.get(k) > 0; });
+      if (!balls.get(ball)) return false;
+      balls.set(ball, balls.get(ball) - 1);
+    }
+    if (Object.keys(delta).length) patch.bag = bag.filter(function (it) { return it && it.qty !== 0; });
+    return true;
+  }
+
   function syncBattleResult(st, baseState, rep) {
     if (!rep || typeof rep !== 'object') return { ok: false, reason: '无战报对象' };
     if (getHostStatus(st).locked) return { ok: false, locked: true };
@@ -3789,21 +3952,9 @@ window.__p12S4BProseLocked=true;
       });
       patch.team = team;
     }
-    if (Array.isArray(rep['背包'])) {
-      var singles = (cur.bag || []).filter(function (x) { return x && x.name && x.qty == null; });
-      patch.bag = [];
-      rep['背包'].forEach(function (x) {
-        if (!x || !x.name) return;
-        var i = singles.findIndex(function (old) { return old.name === x.name; });
-        var original = i >= 0 && x.qty == null ? singles.splice(i, 1)[0] : {};
-        if (x.qty == null || +x.qty > 0) patch.bag.push(Object.assign(original, x, { qty: x.qty == null ? null : +x.qty }));
-      });
-      (Array.isArray(rep['道具']) ? rep['道具'] : []).forEach(function (name) {
-        var i = singles.findIndex(function (old) { return old.name === name; });
-        if (i >= 0) singles.splice(i, 1);
-      });
-      patch.bag = patch.bag.concat(singles);
-    }
+    var delta = rep.bagDelta || spent(Array.isArray(rep.道具) ? rep.道具 : []);
+    if (!applyInventory(cur, patch, delta, rep.结契 === '成功' ? [rep.新异兽] : [], false))
+      return { ok: false, reason: '背包对应道具或契约球库存不足，已阻止重复扣除' };
     if (rep['结契'] === '成功') addPartner(cur, patch, team, rep['新异兽'], true);
     if (rep['驯兽师参战'] && rep['驯兽师参战']['驯兽师挂彩'] && rep['驯兽师参战']['驯兽师挂彩'] !== '无') {
       patch.injury = String(rep['驯兽师参战']['驯兽师挂彩']);
@@ -3849,34 +4000,12 @@ window.__p12S4BProseLocked=true;
       });
       patch.team = team;
     }
-    if (Array.isArray(payload['新结契'])) payload['新结契'].forEach(function (raw) {
-      var hasBall = !!(raw && raw['来源'] === '契约球');
-      addPartner(cur, patch, team, raw, hasBall);
-    });
+    var partners = Array.isArray(payload.新结契) ? payload.新结契 : [];
+    var captures = partners.filter(function (raw) { return raw && (raw.来源 === '契约球' || raw.方式 === '投球'); });
+    if (!applyInventory(cur, patch, payload.背包变动 || {}, captures, true))
+      return { ok: false, reason: '背包对应道具或契约球库存不足，已阻止重复扣除' };
+    partners.forEach(function (raw) { addPartner(cur, patch, team, raw, captures.includes(raw)); });
     if (payload['驯兽师挂彩'] && payload['驯兽师挂彩'] !== '无') patch.injury = payload['驯兽师挂彩'];
-    var loot = payload['背包变动'];
-    if (loot && typeof loot === 'object') {
-      var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
-      Object.keys(loot).forEach(function (name) {
-        var delta = Number(loot[name] || 0);
-        if (!delta) return;
-        if (delta < 0) {
-          bag.some(function (x) {
-            if (!x || x.name !== name) return false;
-            var count = x.qty == null ? 1 : Number(x.qty);
-            var used = Math.min(count,-delta);
-            x.qty = count - used;
-            delta += used;
-            return delta === 0;
-          });
-        } else {
-          var hit = bag.find(function (x) { return x && x.name === name; });
-          if (hit) hit.qty = (hit.qty == null ? 1 : Number(hit.qty)) + delta;
-          else bag.push({ name:name, qty:delta });
-        }
-      });
-      patch.bag = bag.filter(function (x) { return x && (x.qty == null || x.qty > 0); });
-    }
     var label = '野外探险实时同步（' + (payload['区域'] || '收获已入袋') + '）';
     if (!Object.keys(patch).length) return { ok: false, reason: '无可同步字段' };
     patch._settledIds = lock.ids;
@@ -3893,25 +4022,19 @@ window.__p12S4BProseLocked=true;
     if (lock.duplicate) return lock;
     var team = Array.isArray(cur.team) ? clone(cur.team) : [];
     var used = Array.isArray(payload['消耗物品']) ? payload['消耗物品'] : [];
-    if (used.length) {
-      var bag = Array.isArray(cur.bag) ? clone(cur.bag) : [];
-      used.forEach(function (name) {
-        if (!name) return;
-        var hit = bag.find(function (x) { return x && x.name === name; });
-        if (hit) hit.qty = Math.max(0, (hit.qty == null ? 1 : Number(hit.qty)) - 1);
-      });
-      patch.bag = bag.filter(function (x) { return x && (x.qty == null || x.qty > 0); });
-    }
+    if (!applyInventory(cur, patch, spent(used), [], false))
+      return { ok: false, reason: '背包对应道具或契约球库存不足，已阻止重复扣除' };
     var outcome = String(payload['结果'] || '');
     if (/结契/.test(outcome) && payload['物种']) {
       addPartner(cur, patch, team, payload, false);
     }
-    if (!Object.keys(patch).length) return { ok: false, reason: '无可同步字段' };
+    if (!Object.keys(patch).length && !outcome) return { ok: false, reason: '无可同步字段' };
     patch._settledIds = lock.ids;
     return commit(st, patch, '安抚结契实时同步（' + (payload['物种'] || outcome || '已结束') + '）', { baseState: baseState });
   }
 
   var api = {
+    messageVersion: messageVersion, stampLogs: stampLogs,
     TEMPLATE_ID: TEMPLATE_ID,
     SOURCE_TAG: SOURCE_TAG,
     SHOP_CATALOG: SHOP_CATALOG,
@@ -4011,10 +4134,30 @@ window.__p12HookBoot = function () {
   // 只切 AI 回复。用户消息里可能整段引用格式说明（含 </cot> 示例），切了会把正文一起切掉。
   var msgText = function (c) {
     if (typeof c === 'string') return c;
-    if (Array.isArray(c)) {
-      return c.map(function (p) { return (p && typeof p === 'object' && typeof p.text === 'string') ? p.text : (typeof p === 'string' ? p : ''); }).join('\n');
+    if (Array.isArray(c)) return c.map(msgText).filter(Boolean).join('\n');
+    if (!c || typeof c !== 'object') return '';
+    return msgText(c.text ?? c.input_text ?? c.content ?? c.user_input ?? c.input ?? c.value);
+  };
+  var inputText = function (m, messages) {
+    if (!m) return '';
+    if (m.role === 'user') return msgText(m.content);
+    if (m.role !== 'tool' && m.role !== 'function') return '';
+    var name = m.name || m.tool_name;
+    if (!name && m.tool_call_id) {
+      for (var msg of messages) {
+        var call = (msg.tool_calls || []).find(function (c) { return c.id === m.tool_call_id; });
+        if (call && call.function) { name = call.function.name; break; }
+      }
     }
-    return '';
+    if (name !== 'read_user_input') return '';
+    var text = msgText(m.content);
+    try { return msgText(JSON.parse(text)) || text; } catch (e) { return text; }
+  };
+  var appendSystem = function (messages, text) {
+    var sys = messages.find(function (m) { return m && m.role === 'system'; });
+    if (!sys) messages.unshift({ role: 'system', content: text });
+    else if (Array.isArray(sys.content)) sys.content.push({ type: 'text', text: text });
+    else sys.content = msgText(sys.content) + '\n\n' + text;
   };
   var msgBody = function (m) {
     if (!m) return '';
@@ -4031,7 +4174,7 @@ window.__p12HookBoot = function () {
   var parseScene = function (messages) {
     for (var i = messages.length - 1; i >= 0; i--) {
       var m = messages[i];
-      if (m.role === 'system' || typeof m.content !== 'string') continue;
+      if (!m || m.role === 'system') continue;
       var all = Array.from(msgBody(m).matchAll(SCENE_RE));
       if (all.length) {
         var p = all[all.length - 1].slice(1).map(function (x) { return (x == null ? '' : x).trim(); });
@@ -5022,33 +5165,27 @@ window.__p12HookBoot = function () {
 
   var tplScope = '', trackedTpl = null, tplSnapshot = '';
   var cacheTemplate = function () {
-    if (!trackedTpl || !tplScope) return;
-    var data = { variableState: trackedTpl.variableState || {}, changeLog: trackedTpl.changeLog || [] };
-    var json = JSON.stringify(data);
-    if (json !== tplSnapshot) { save('tplState:' + tplScope, data); tplSnapshot = json; }
+    if (!trackedTpl || !tplScope || tplScope !== scope()) return;
+    var iv = window.P12InstantVars;
+    if (iv && iv.stampLogs && !st.isGenerating) iv.stampLogs(st, trackedTpl);
+    var json = JSON.stringify({ variableState: trackedTpl.variableState || {}, changeLog: trackedTpl.changeLog || [] });
+    if (json === tplSnapshot) return;
+    tplSnapshot = json;
+    save('tplState:' + tplScope, JSON.parse(json));
   };
   var syncTemplateScope = function () {
     var sc = scope(), iv = window.P12InstantVars;
     var tpl = iv && iv.findTemplate ? iv.findTemplate(st) : null;
     if (tplScope === sc && tpl === trackedTpl) return;
-    var switched = tplScope && sc !== tplScope;
-    var reused = tpl === trackedTpl;
-    if (switched) {
-      cacheTemplate();
-      tplScope = sc;
+    // The host may already have rebound the same object to the next branch.
+    if (tplScope && sc !== tplScope) {
+      if (tplSnapshot) save('tplState:' + tplScope, JSON.parse(tplSnapshot));
       UIS.seq = -1; UIS.scope = null; uiDrop('scope');
     }
-    var cached = load('tplState:' + sc, null);
-    if (tpl && (switched || (!tplScope && cached && !Object.keys(tpl.variableState || {}).length))) {
-      if (cached || reused) {
-        tpl.variableState = cached ? cached.variableState : {};
-        tpl.changeLog = cached ? cached.changeLog : [];
-      }
-      if (tpl.variableState && tpl.variableState.name) {
-        uiAdopt({ scope: sc, fields: tpl.variableState, seq: 0 }, 'cache');
-      }
-    }
     trackedTpl = tpl; tplScope = sc; tplSnapshot = '';
+    if (tpl && tpl.variableState && tpl.variableState.name) {
+      uiAdopt({ scope: sc, fields: tpl.variableState, seq: 0 }, 'cache');
+    }
     cacheTemplate();
   };
   var rollbackTemplate = function (turn, rec, opts) {
@@ -5065,7 +5202,11 @@ window.__p12HookBoot = function () {
   var lastHistLen = 0;
   var lastAiIdx = -1;
   var lastAiId = '';
-  var lastAiHash = '';
+  var lastAiHash = '', lastAiVersion = '';
+  var versionOf = function (m, i) {
+    var iv = window.P12InstantVars;
+    return m && iv && iv.messageVersion ? iv.messageVersion(m, i) : '';
+  };
   var ingSig = '';
   var ingScope = '';
   var ingest = function (force) {
@@ -5086,6 +5227,7 @@ window.__p12HookBoot = function () {
       for (var k0 = h.length - 1; k0 >= 0; k0--) {
         if (h[k0] && h[k0].role === 'assistant' && typeof h[k0].content === 'string' && h[k0].content) { lastAiIdx = k0; break; }
       }
+      lastAiVersion = versionOf(h[lastAiIdx], lastAiIdx);
       lastAiId = lastAiIdx >= 0 ? String(h[lastAiIdx].id || '') : '';
       lastAiHash = lastAiIdx >= 0 ? hash32(h[lastAiIdx].content) : '';
       H.dex = load(scopeK('dex'), []) || [];
@@ -5109,6 +5251,8 @@ window.__p12HookBoot = function () {
     lastSeenTurn = turn;
     lastHistLen = h.length;
     lastAiIdx = idx;
+    var previousVersion = lastAiVersion;
+    lastAiVersion = versionOf(h[idx], idx);
     lastAiId = curAiId;
     lastAiHash = curAiHash;
     if (deleted) {
@@ -5145,7 +5289,7 @@ window.__p12HookBoot = function () {
     }
     var raw = h[idx].content, txt = bodyText(raw);
     var sig = scope() + '|' + h.length + '|' + (h[idx].id || '') + '|' + raw.length + '|' + curAiHash;
-    if (!force && sig === ingSig) return H.state;
+    if (!force && sig === ingSig) { cacheTemplate(); return H.state; }
     ingSig = sig;
     if (!deleted) cacheTemplate();
 
@@ -5156,7 +5300,7 @@ window.__p12HookBoot = function () {
       save(scopeK('led'), []);
       save(scopeK('dex'), []);
       H.state = null; H.dex = [];
-      if (deleted) rollbackTemplate(effTurn, null);
+      if (deleted) rollbackTemplate(effTurn, null, replacedSameTurn ? { replacedVersion: previousVersion } : undefined);
       return null;
     }
     var list = pruneT(load(scopeK('led'), []), turn).filter(function (x) { return x.t !== thisT; });
@@ -5176,7 +5320,7 @@ window.__p12HookBoot = function () {
     list = list.slice(-LED_MAX);
     save(scopeK('led'), list);
     H.state = list[list.length - 1];
-    if (deleted) rollbackTemplate(effTurn, rec, { inclusive: !!(sameIdRegen || idChangedSameTurn) });
+    if (deleted) rollbackTemplate(effTurn, rec, replacedSameTurn ? { replacedVersion: previousVersion } : undefined);
 
     // 图鉴卡：删楼撤掉被删那几轮；同一轮重生成时整轮重记。
     var cards = parseCards(txt);
@@ -5235,7 +5379,7 @@ window.__p12HookBoot = function () {
     var text = '';
     for (var i = Math.max(0, msgs.length - 6); i < msgs.length; i++) {
       var m = msgs[i];
-      if (!m || m.role === 'system' || typeof m.content !== 'string') continue;
+      if (!m || m.role === 'system') continue;
       text += '\n' + msgBody(m).replace(/<status>[\s\S]*?<\/status>/gi, ' ').replace(/<图鉴>[\s\S]*?(<\/图鉴>|$)/gi, ' ');
     }
     var want = dex.filter(function (c) { return text.indexOf(c.name) >= 0 && !worldHas(c.name); });
@@ -5482,7 +5626,7 @@ window.__p12HookBoot = function () {
   // 不跑两千多条正文正则，也不对每个条目各扫一遍正文。
   var presentList = function (body) {
     var text = '', msgs = body.messages || [], i;
-    for (i = 0; i < msgs.length; i++) if (msgs[i] && typeof msgs[i].content === 'string') text += msgBody(msgs[i]) + '\n';
+    for (i = 0; i < msgs.length; i++) if (msgs[i]) text += msgBody(msgs[i]) + '\n';
     var labels = {}, mm, re = /^\[([^\]\n]{1,80})\]$/gm;
     while ((mm = re.exec(text))) labels[mm[1]] = 1;
     var out = [], ents = st.worldInfo || [];
@@ -5506,14 +5650,7 @@ window.__p12HookBoot = function () {
     var list = blocks.filter(function (b) { return !!b; });
     var kept = list.filter(function (b) { return b.items.length; });
     var txt = kept.map(textOf).join('\n\n');
-    var sys = null;
-    for (var i = 0; i < body.messages.length; i++) {
-      if (body.messages[i] && body.messages[i].role === 'system') { sys = body.messages[i]; break; }
-    }
-    if (txt) {
-      if (sys) sys.content = String(sys.content || '') + '\n\n' + txt;
-      else body.messages.unshift({ role: 'system', content: txt });
-    }
+    if (txt) appendSystem(body.messages, txt);
     var dexB = list.filter(function (b) { return b.kind === 'dex'; })[0];
     if (dexB && dexB.items.length) {
       rec.dexInjected = dexB.items.length; rec.dexChars = textOf(dexB).length; rec.dexBlock = textOf(dexB);
@@ -5733,7 +5870,8 @@ window.__p12HookBoot = function () {
     var msgs = body.messages || [], i, userText = '', scene = parseScene(msgs);
     for (i = msgs.length - 1; i >= 0; i--) {
       var m = msgs[i];
-      if (m && m.role === 'user' && typeof m.content === 'string') { userText = m.content; break; }
+      userText = inputText(m, msgs);
+      if (userText) break;
     }
     if (!userText && !scene) { rec.meetSkip = '没有用户这句话，也没有场景行'; return null; }
     var idx = meetIndex();
@@ -5776,7 +5914,7 @@ window.__p12HookBoot = function () {
     var out = [];
     for (var i = msgs.length - 1; i >= 0 && out.length < n; i--) {
       var m = msgs[i];
-      if (m && m.role !== 'system' && typeof m.content === 'string') out.unshift(msgBody(m));
+      if (m && m.role !== 'system') out.unshift(inputText(m, msgs) || msgBody(m));
     }
     return out;
   };
@@ -5911,31 +6049,30 @@ window.__p12HookBoot = function () {
   // 精准识别并跳过宿主辅助请求（独立副模型 UI 模板分析 / 记忆总结 / 档案提炼），避免污染副模型请求或空耗冷却
   var isAuxRequest = function (messages, reqUrl) {
     if (!Array.isArray(messages) || !messages.length) return true;
-    var sCfg = st && st.settings;
-    if (sCfg && sCfg.uiTemplateApiUrl && sCfg.apiUrl && sCfg.uiTemplateApiUrl !== sCfg.apiUrl) {
-      var uiBase = String(sCfg.uiTemplateApiUrl).trim().replace(/\/+$/, '').replace(/\/(?:chat\/completions|models|v\d+)$/i, '');
-      if (uiBase && reqUrl.indexOf(uiBase) === 0) return true;
-    }
-    var mCfg = st && st.memorySettings;
-    if (mCfg && mCfg.apiUrl && sCfg && sCfg.apiUrl && mCfg.apiUrl !== sCfg.apiUrl) {
-      var memBase = String(mCfg.apiUrl).trim().replace(/\/+$/, '').replace(/\/(?:chat\/completions|models|v\d+)$/i, '');
-      if (memBase && reqUrl.indexOf(memBase) === 0) return true;
-    }
+    var base = function (url) {
+      return String(url || '').trim().split(/[?#]/)[0].replace(/\/+$/, '').replace(/\/(?:chat\/completions|models)$/i, '');
+    };
+    var settings = st.settings || {}, main = base(settings.apiUrl), target = base(reqUrl);
+    if (main && target !== main && [settings.uiTemplateApiUrl, (st.memorySettings || {}).apiUrl].some(function (url) {
+      var aux = base(url);
+      return aux && aux !== main && (target === aux || target.startsWith(aux + '/'));
+    })) return true;
     var sysText = '', userFirst = '';
     for (var i = 0; i < messages.length; i++) {
       var m = messages[i];
       if (!m) continue;
       var t = msgText(m.content);
       if (m.role === 'system') sysText += '\n' + t;
-      else if (m.role === 'user' && !userFirst) userFirst = t.trim();
+      else if (!userFirst) userFirst = inputText(m, messages).trim();
     }
     // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}
     if (/^\{\s*"recentMessages"\s*:/.test(userFirst)) return true;
     // 2. 不含本卡主对话世界书标记，且命中副模型变量分析 / 记忆总结系统指令
+    if (/(?:高密度记忆|逐轮总结|第三人称.*记忆|提炼人物档案|故事纪事|二次压缩|对话总结|摘要生成|记忆总结|总结.{0,12}(?:对话|聊天记录)|(?:记忆|对话)摘要)/.test(sysText)) return true;
     var hasMainCard = /运行·输出总契约|运行·状态栏契约|契约之城|World Tamer/.test(sysText);
     if (!hasMainCard) {
       if (/(?:UI模板|ui_template|variableSchema|currentVariables|JSON\s*Patch|只返回\s*JSON|只输出\s*JSON)/i.test(sysText)) return true;
-      if (messages.length <= 3 && /(?:高密度记忆|逐轮总结|第三人称.*记忆|提炼人物档案|故事纪事|二次压缩|对话总结|摘要生成)/.test(sysText)) return true;
+
     }
     return false;
   };
@@ -5975,9 +6112,69 @@ window.__p12HookBoot = function () {
       }
     } catch (e) {}
     var mode = G.detectAgencyMode(messages, liveDiff);
-    var res = G.applyAgencyMode(messages, mode);
+    var res = G.applyAgencyMode(messages, mode, [userName(), vs && vs.name]);
     if (rec) rec.agency = { mode: res.mode, hits: res.hits };
     return Boolean(res && res.changed);
+  };
+  var doMemoryAnchor = function (body, rec) {
+    var history = (st.chatHistory || []).filter(function (m) { return m && m.role === 'assistant' && msgText(m.content); });
+    var roster = new Map(), progress = new Map(), favor = new Map(), present = new Set();
+    var recent = history.slice(-2).map(msgBody).join('\n');
+    var remember = function (map, key, line) {
+      if (!key || /^(?:无|暂无|姓名|名字)$/.test(key)) return;
+      map.delete(key);
+      if (line) map.set(key, line);
+    };
+    history.forEach(function (m) {
+      var text = msgBody(m);
+      for (var block of text.matchAll(/<(roster|progress|status)>([\s\S]*?)<\/\1>/gi)) {
+        var kind = block[1].toLowerCase();
+        if (kind === 'status') {
+          present.clear();
+          var section = block[2].match(/【好感】([^【]*)/);
+          if (!section) continue;
+          section[1].split(/[|｜\r\n]/).forEach(function (row) {
+            var hit = row.trim().match(/^([^\s：:]+)[\s：:]+(.+)$/);
+            if (!hit) return;
+            present.add(hit[1]);
+            var axes = Array.from(hit[2].matchAll(/([\u4e00-\u9fff]{2,5})\s*[:：]?\s*([+-]?\d+)/g));
+            if (!axes.length) return;
+            var high = axes.some(function (a) { return +a[2] >= (a[1] === '欲望' ? 20 : 30); });
+            remember(favor, hit[1], high ? hit[1] + ' ' + axes.map(function (a) { return a[0]; }).join(' ') : '');
+          });
+          continue;
+        }
+        block[2].split(/\r?\n/).forEach(function (row) {
+          var line = row.trim().replace(/^[-*]\s*/, '');
+          var key = line.split(/[|｜：:]/)[0].trim();
+          if (kind === 'roster') {
+            if (key !== line) remember(roster, key, line);
+          } else {
+            var closed = /(?:^|[｜|【\s：:])(?:已完结|完结|已完成|已结束|已关闭|已解决|已结案|结案|已终止)(?:$|[｜|】\s。])/.test(line);
+            remember(progress, key, closed ? '' : line);
+          }
+        });
+      }
+    });
+    present.forEach(function (name) { favor.delete(name); });
+    var groups = [roster, progress, favor].map(function (map) {
+      return Array.from(map.values()).filter(function (line) {
+        return !recent.includes(line) && !line.split(' ').every(function (part) { return recent.includes(part); });
+      });
+    });
+    var title = '[持久记忆锚点]\n延续既有五骰性格、活跃线索与离城老友好感，绝不编造遗忘。';
+    var anchor = title;
+    while (groups.some(function (g) { return g.length; })) {
+      groups.forEach(function (g, i) {
+        if (!g.length) return;
+        var line = '\n' + ['<roster>', '<progress>', '【好感】'][i] + g.pop() + ['</roster>', '</progress>', ''][i];
+        if (anchor.length + line.length <= 350) anchor += line;
+      });
+    }
+    if (anchor === title || body.messages.some(function (m) { return msgText(m.content).includes('[持久记忆锚点]'); })) return false;
+    appendSystem(body.messages, anchor);
+    rec.memoryAnchorChars = anchor.length;
+    return true;
   };
   var wrapped = function (url, opt) {
     var reqUrl = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : String(url || '');
@@ -6011,6 +6208,7 @@ window.__p12HookBoot = function () {
             }
             var blocks = [doDex(body, rec), doCal(rec), doTime(rec), doPull(body, rec, meetMap), meetRes].concat(doDice(body, rec));
             applyInj(body, rec, blocks);
+            if (doMemoryAnchor(body, rec)) touched = true;
             if (rec.dexInjected || rec.calInjected || rec.timeInjected || rec.pullInjected || rec.meetInjected || rec.fateInjected) touched = true;
             if (touched) opt = Object.assign({}, opt, { body: JSON.stringify(body) });
           }
@@ -6025,7 +6223,7 @@ window.__p12HookBoot = function () {
           || (rec.pools && ((rec.pools.event && rec.pools.event.scene) || (rec.pools.enc && rec.pools.enc.scene)))
           || (rec.wild && rec.wild.scene);
         if (rec.err || rec.nativeCount || sceneHit || rec.dexInjected || rec.dexSeen || rec.meetInjected || rec.meetSeen || poolHit || wildHit) {
-          H.log.unshift(rec); H.log = H.log.slice(0, 20); render(); if (touched) flash();
+          H.log.unshift(rec); H.log = H.log.slice(0, 20); render();
         }
       }
     }
@@ -6040,263 +6238,12 @@ window.__p12HookBoot = function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ORB = 86;
   // WT-v7 冰川白钛明亮机能手环样式表（随页面自适应缩放，彻底根治 641–1024px 预览窗出屏顽疾）
-  var MASTER_CSS = `/* === WT-v7 冰川白钛手环 CSS 开始 === */
-#p12hook{--ink:#1b2340;--ink2:#52607a;--line:#cfe0f5;--sky:#1da1f2;--cyan:#00c2ff;--sky2:#dbeeff;--sky3:#f2f7fe;--paper:#ffffff;--sun:#ff6b2b;--hot:#ff2e55;--gold:#ffb800;--mint:#10b981;
-  font-family:"HarmonyOS Sans SC","Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.5}
-#p12hook *{box-sizing:border-box}
-/* 平时右下角收起态：紧凑切角机能腕表胶囊（不挡右下输入框，支持自由拖拽） */
-#p12hook .p12-dial{position:fixed;right:22px;bottom:26px;width:124px;height:44px;z-index:9998;cursor:pointer;user-select:none;
-  background:var(--ink);border:2.5px solid var(--ink);border-left:5px solid var(--sun);
-  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-  display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;
-  box-shadow:5px 5px 0 rgba(27,35,64,.22);transition:transform .18s,box-shadow .18s}
-#p12hook .p12-dial:hover{transform:translateY(-3px);box-shadow:6px 7px 0 rgba(255,107,43,.45)}
-#p12hook .p12-dial.p12-off{opacity:.65;filter:grayscale(.6)}
-#p12hook .p12-dial .p12-arc{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);flex:none}
-#p12hook .p12-dial.p12-off .p12-arc{background:#94a3b8;box-shadow:none}
-#p12hook .p12-dial b{font:900 15px/1 "Bahnschrift","DIN Alternate",monospace;color:var(--gold);letter-spacing:.03em;font-variant-numeric:tabular-nums}
-#p12hook .p12-dial small{font:800 11px/1 "Bahnschrift","DIN Alternate",monospace;color:#7dd3fc}
-#p12hook .p12-dial .p12-dot{min-width:16px;height:16px;padding:0 4px;background:var(--hot);color:#fff;font:900 10px/16px monospace;text-align:center;flex:none}
-#p12hook .p12-dial .p12-dot:empty{display:none}
-#p12hook.is-open .p12-dial{opacity:0;pointer-events:none}
 
-/* 展开态抽屉：冰川白钛机能终端，流体宽度随视口平滑伸缩 */
-#p12hook .p12-band{position:fixed;right:clamp(12px,2vw,28px);top:clamp(12px,2.2vh,24px);bottom:clamp(12px,2.2vh,24px);
-  width:clamp(360px,33vw,444px);max-width:calc(100vw - 20px);z-index:9999;background:#fff;
-  border:3px solid var(--ink);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
-  box-shadow:0 24px 56px rgba(27,35,64,.26);overflow:hidden;display:flex;flex-direction:column;
-  transform:translateX(calc(100% + 48px));transition:transform .3s cubic-bezier(.22,1,.36,1)}
-#p12hook.is-open .p12-band{transform:none}
-
-/* 系统顶条 + 数字执照头卡 + 道馆徽章槽 */
-#p12hook .v7-os-bar{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--ink);color:#fff;font:900 10.5px/1 "Bahnschrift",monospace;letter-spacing:.1em;flex:none}
-#p12hook .v7-os-bar .os-rt{margin-left:auto;color:#7dd3fc;display:inline-flex;align-items:center;gap:5px}
-#p12hook .v7-os-bar .os-rt i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
-#p12hook .p12-x{width:24px;height:24px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:900 12px/1 sans-serif;cursor:pointer;display:grid;place-items:center;margin-left:6px}
-#p12hook .p12-x:hover{background:var(--hot);border-color:var(--hot)}
-#p12hook .v7-id-card{padding:12px 15px 10px;background:linear-gradient(135deg,#ffffff 0%,#edf6ff 65%,#fff5eb 100%);border-bottom:1.5px solid var(--line);flex:none}
-#p12hook .v7-id-main{display:flex;align-items:center;gap:11px}
-#p12hook .v7-id-av{width:54px;height:54px;flex:none;border:2.5px solid var(--ink);background:#e0f2fe center/cover no-repeat;
-  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);display:grid;place-items:center;font:900 20px/1 sans-serif;color:var(--ink);cursor:pointer;position:relative}
-#p12hook .v7-id-info{flex:1;min-width:0}
-#p12hook .v7-id-r1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#p12hook .v7-id-nm{font:900 19px/1.15 inherit;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-#p12hook .v7-id-lic{background:var(--sun);color:#fff;font:900 10.5px/1.1 inherit;padding:3px 7px;transform:skewX(-10deg);white-space:nowrap}
-#p12hook .v7-id-r2{margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 12px/1.2 "Bahnschrift",sans-serif;color:var(--ink2)}
-#p12hook .v7-id-funds{font-size:14.5px;font-weight:900;color:var(--ink)}
-#p12hook .v7-id-inj{padding:1px 6px;font-size:10.5px;font-weight:900;background:#dcfce7;color:#166534;border:1px solid #86efac}
-#p12hook .v7-id-inj.hurt{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
-#p12hook .v7-id-shield{width:38px;height:38px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(27,35,64,.16))}
-#p12hook .v7-crest-bar{margin-top:9px;padding:6px 10px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-#p12hook .v7-crest-lbl{font:900 10px/1.2 "Bahnschrift",sans-serif;color:var(--ink2);letter-spacing:.04em;white-space:nowrap}
-#p12hook .v7-crest-slots{display:flex;gap:4px;align-items:center}
-#p12hook .v7-hex{width:19px;height:21px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#e2ecf9;display:grid;place-items:center;font-size:9px;color:transparent}
-#p12hook .v7-hex.lit{background:linear-gradient(135deg,#ff9f1c,#ff6b2b);color:#fff;font-weight:900}
-
-/* 7 大机能分页导航栏 */
-#p12hook .p12-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:2px solid var(--ink);background:#f8fbff;padding:0 4px;flex:none}
-#p12hook .p12-tab{padding:9px 2px;font:900 12px/1.2 inherit;color:var(--ink2);position:relative;cursor:pointer;border:0;background:none;text-align:center;white-space:nowrap}
-#p12hook .p12-tab:hover{color:var(--ink)}
-#p12hook .p12-tab.on{color:var(--ink);background:#fff}
-#p12hook .p12-tab.on:after{content:"";position:absolute;left:4px;right:4px;bottom:-2px;height:3.5px;background:var(--sun)}
-#p12hook .p12-tab sup{color:var(--hot);font:900 9.5px/1 monospace;margin-left:1px}
-#p12hook .p12-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:13px 14px 18px;background:#f7faff}
-#p12hook .p12-page{display:none}
-#p12hook .p12-page.on{display:block;animation:p12up .22s both}
-
-/* ① 队伍页：6 格切角槽 + 冰蓝坐标网格全息主卡 + 双列切角四招卡 + 实景在场雷达条 */
-#p12hook .v7-pod-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:11px}
-#p12hook .v7-pod-slot{height:48px;border:2px solid var(--line);background:#fff;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
-  position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:3px;transition:transform .14s,border-color .14s}
-#p12hook .v7-pod-slot:hover{transform:translateY(-2px);border-color:var(--sky)}
-#p12hook .v7-pod-slot.sel{border-color:var(--sun);background:#fff7ed;box-shadow:2px 2px 0 var(--sun)}
-#p12hook .v7-pod-slot.empty{background:#f1f6fd;border-style:dashed;color:#94a3b8;font:900 15px/1 monospace;cursor:default}
-#p12hook .v7-pod-slot .pod-spr{width:36px;height:36px;background-size:contain;background-repeat:no-repeat;background-position:center}
-#p12hook .v7-pod-slot .pod-hp{position:absolute;left:3px;right:3px;bottom:2px;height:3px;background:#e2e8f0}
-#p12hook .v7-pod-slot .pod-hp i{display:block;height:100%;background:var(--mint)}
-#p12hook .v7-pod-slot .pod-hp.low i{background:var(--hot)}
-
-#p12hook .v7-beast-hero{position:relative;border:2.5px solid var(--ink);background:
-  linear-gradient(rgba(29,161,242,.07) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(29,161,242,.07) 1px,transparent 1px),
-  linear-gradient(135deg,#ffffff 0%,#eaf6ff 100%);
-  background-size:16px 16px,16px 16px,100% 100%;padding:12px 13px;margin-bottom:10px;overflow:hidden;
-  box-shadow:4px 4px 0 rgba(27,35,64,.12)}
-#p12hook .v7-lv-wm{position:absolute;right:10px;top:4px;font:900 36px/1 "Bahnschrift",monospace;color:rgba(27,35,64,.06);pointer-events:none;user-select:none}
-#p12hook .v7-hero-tools{position:absolute;right:8px;top:8px;z-index:3;display:flex;gap:5px}
-#p12hook .v7-tool-btn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:2px 7px;font:900 10.5px/1.3 inherit;cursor:pointer;clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
-#p12hook .v7-tool-btn:hover,#p12hook .v7-tool-btn.on{background:var(--sun);color:#fff;border-color:var(--ink)}
-#p12hook .v7-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(112px,.85fr);gap:8px;align-items:center}
-#p12hook .v7-b-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-right:48px}
-#p12hook .v7-ti{display:inline-flex;align-items:center;gap:3px}
-#p12hook .v7-ti img{width:17px;height:17px;object-fit:contain}
-#p12hook .v7-bond-pill{font:900 11px/1.1 inherit;color:var(--sun);background:#fff3e6;border:1px solid #fdba74;padding:2px 6px}
-#p12hook .v7-b-nm{margin-top:4px;font:900 22px/1.15 inherit;color:var(--ink)}
-#p12hook .v7-b-sub{font:800 12px/1.3 inherit;color:var(--sky);margin-bottom:8px}
-#p12hook .v7-seg-lbl{display:flex;justify-content:space-between;font:800 10.5px/1.2 "Bahnschrift",sans-serif;color:var(--ink2);margin:5px 0 3px}
-#p12hook .v7-seg-lbl b{color:var(--ink)}
-#p12hook .v7-seg-row{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;height:7px}
-#p12hook .v7-seg-row i{display:block;background:#dbe7f5;transform:skewX(-16deg)}
-#p12hook .v7-seg-row.hp i.on{background:var(--mint)}
-#p12hook .v7-seg-row.hp.low i.on{background:var(--hot)}
-#p12hook .v7-seg-row.exp i.on{background:var(--sun)}
-#p12hook .v7-seg-row.grw i.on{background:var(--cyan)}
-#p12hook .v7-b-meta{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px;font:800 10.5px/1.2 inherit;color:var(--ink2)}
-#p12hook .v7-b-meta span{background:rgba(255,255,255,.85);border:1px solid var(--line);padding:2px 6px}
-#p12hook .v7-b-stage{position:relative;height:138px;display:flex;align-items:center;justify-content:center}
-#p12hook .v7-b-disc{position:absolute;bottom:4px;width:104px;height:22px;border-radius:50%;background:radial-gradient(ellipse,#fff 0%,var(--cyan) 68%,transparent 75%);opacity:.75}
-#p12hook .v7-b-art{position:relative;z-index:2;width:124px;height:124px;background-size:contain;background-repeat:no-repeat;background-position:center bottom;filter:drop-shadow(0 8px 10px rgba(27,35,64,.22));transition:transform .2s}
-#p12hook .v7-b-art.is-flipped{transform:scaleX(-1)}
-
-#p12hook .v7-move-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
-#p12hook .v7-mv-card{background:#fff;border:2px solid var(--ink);border-left:5px solid var(--mc,var(--sky));
-  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);padding:7px 9px;display:flex;align-items:center;gap:7px}
-#p12hook .v7-mv-card b{display:block;font:900 13px/1.2 inherit;color:var(--ink)}
-#p12hook .v7-mv-card small{display:block;font:700 10.5px/1.2 inherit;color:var(--ink2);margin-top:2px}
-#p12hook .v7-store-line{background:#fff;border:1.5px dashed var(--line);padding:6px 10px;font:700 11.5px/1.4 inherit;color:var(--ink2);margin-bottom:10px}
-
-/* 周边在场实景雷达横幅 */
-#p12hook .v7-radar-banner{position:relative;border:2.5px solid var(--ink);min-height:76px;padding:10px 12px;color:#fff;
-  background-color:#16203a;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden}
-#p12hook .v7-radar-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,54,.86) 0%,rgba(20,28,54,.45) 65%,rgba(20,28,54,.72) 100%)}
-#p12hook .v7-radar-txt{position:relative;z-index:2;min-width:0;flex:1}
-#p12hook .v7-radar-txt small{display:block;font:900 9.5px/1 "Bahnschrift",monospace;color:#38bdf8;letter-spacing:.1em}
-#p12hook .v7-radar-txt b{display:block;margin-top:4px;font:900 14.5px/1.2 inherit;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#p12hook .v7-radar-avs{position:relative;z-index:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#p12hook .p12-pa{padding:0;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--sun);background:#fff;cursor:pointer;overflow:hidden;position:relative;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .15s}
-#p12hook .p12-pa:hover{transform:scale(1.08)}
-#p12hook .p12-pa .p12-pa-av{width:100%;height:100%;border-radius:50%;background:#fff center/cover no-repeat;display:grid;place-items:center;font:900 15px/1 sans-serif;color:var(--ink)}
-#p12hook .p12-pa .p12-pa-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-
-/* 通用机能卡片头与行（年历 / 背包 / 好感 / 讯息 / 图鉴 / 设置） */
-#p12hook .v7-sec-hd{background:var(--ink);color:#fff;padding:7px 12px;font:900 12px/1.2 inherit;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);margin-bottom:8px}
-#p12hook .v7-sec-hd em{font:900 11px/1 "Bahnschrift",monospace;color:var(--gold);font-style:normal}
-#p12hook .p12-row{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--sky);
-  padding:9px 11px;margin-bottom:7px;font-size:13px;box-shadow:2px 2px 0 rgba(27,35,64,.06)}
-#p12hook .p12-row .k{flex:none;font:900 11.5px/1.2 "Bahnschrift",sans-serif;color:var(--sun);min-width:60px}
-#p12hook .p12-row .v{flex:1;min-width:0;font-weight:700}
-#p12hook .p12-row .n{font:900 13px/1 "Bahnschrift",monospace;color:var(--ink)}
-#p12hook .p12-row.sch{border-left-color:var(--sun);background:#fffaf5}
-#p12hook .p12-empty{text-align:center;color:var(--ink2);font:700 12.5px/1.6 inherit;padding:24px 10px;background:#fff;border:1.5px dashed var(--line)}
-
-/* ③ 雷达地图 & 背包双栏物资 */
-#p12hook .v7-map-box{position:relative;height:132px;border:2.5px solid var(--ink);margin-bottom:10px;background:#16203a center/cover no-repeat;overflow:hidden}
-#p12hook .v7-map-pin{position:absolute;left:10px;top:10px;background:rgba(27,35,64,.9);border-left:4px solid var(--gold);color:#fff;padding:4px 9px;font:900 11.5px/1.2 inherit}
-#p12hook .v7-map-sub{position:absolute;right:8px;bottom:8px;background:rgba(29,161,242,.92);color:#fff;padding:2px 8px;font:900 10.5px/1.2 inherit}
-#p12hook .v7-bag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#p12hook .v7-bag-item{background:#fff;border:1.5px solid var(--ink);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
-  padding:8px 10px;display:flex;align-items:center;gap:7px;font:800 12.5px/1.25 inherit}
-#p12hook .v7-bag-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
-#p12hook .v7-bag-item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#p12hook .v7-bag-item .qt{font:900 12.5px/1 "Bahnschrift",monospace;color:var(--sun)}
-
-/* ④ 好感三轴卡片 & ⑤ 讯息气泡 */
-#p12hook .p12-c-row{cursor:pointer;transition:transform .14s}
-#p12hook .p12-c-row:hover{transform:translateX(3px);border-color:var(--ink)}
-#p12hook .p12-c-av{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#eef8ff center/cover no-repeat;display:grid;place-items:center;font:900 15px/1 sans-serif;color:var(--ink)}
-#p12hook .v7-fav-body{flex:1;min-width:0}
-#p12hook .v7-fav-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#p12hook .v7-fav-top b{font:900 14px/1.2 inherit;color:var(--ink)}
-#p12hook .v7-fav-tier{font:900 11px/1.1 inherit;color:var(--hot)}
-#p12hook .v7-axis-row{margin-top:4px;display:flex;align-items:center;gap:6px;font:800 10.5px/1.1 inherit;color:var(--ink2)}
-#p12hook .v7-axis-segs{display:grid;grid-template-columns:repeat(6,10px);gap:2px;height:6px}
-#p12hook .v7-axis-segs i{display:block;background:#e2e8f0;transform:skewX(-14deg)}
-#p12hook .v7-axis-segs i.on{background:var(--ac,var(--sky))}
-
-/* ⑥ 图鉴与履历四宫格 */
-#p12hook .v7-rec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:9px}
-#p12hook .v7-rec-cell{background:#fff;border:1.5px solid var(--line);padding:6px 4px;text-align:center}
-#p12hook .v7-rec-cell small{display:block;font:800 10px/1.1 inherit;color:var(--ink2)}
-#p12hook .v7-rec-cell b{display:block;margin-top:3px;font:900 13px/1.1 "Bahnschrift",sans-serif;color:var(--ink)}
-#p12hook .v7-dex-row{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--ink);
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);padding:8px 10px;margin-bottom:7px}
-#p12hook .v7-dex-thumb{width:46px;height:46px;flex:none;background:#eff8ff center/contain no-repeat;border:1.5px solid var(--line)}
-#p12hook .p12-t{display:inline-block;font:900 10px/1.2 inherit;color:#fff;padding:2px 6px;background:var(--tc,#64748b);transform:skewX(-10deg)}
-
-/* ⑦ 终端设置页 (SYS) */
-#p12hook .v7-sys-card{background:#fff;border:1.5px solid var(--ink);padding:10px 12px;margin-bottom:9px}
-#p12hook .v7-sys-ttl{font:900 12px/1.2 inherit;color:var(--ink);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
-#p12hook .v7-sys-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--line);font:700 11.5px/1.4 inherit}
-#p12hook .v7-sys-row:first-of-type{border-top:0}
-#p12hook .v7-pill-btn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:3px 9px;font:900 11px/1.2 inherit;cursor:pointer}
-#p12hook .v7-pill-btn.on{background:var(--mint);color:#fff;border-color:var(--ink)}
-#p12hook .v7-pill-btn.sun{background:var(--sun);color:#fff}
-#p12hook .p12-diag{margin-top:8px;font-size:11px;color:var(--ink2)}
-#p12hook .p12-diag summary{cursor:pointer;font-weight:900;color:var(--ink)}
-
-/* 全身图预览与立绘编辑弹窗：宽屏停靠抽屉左侧，中窄屏(<960px)自动居中内叠，100% 绝不出屏！ */
-#p12hook .p12-pv{position:fixed;right:calc(clamp(360px,33vw,444px) + clamp(12px,2vw,28px) + 12px);top:clamp(12px,2.2vh,24px);
-  width:min(300px,calc(100vw - clamp(360px,33vw,444px) - 52px));max-height:calc(100vh - 28px);overflow-y:auto;z-index:100000;
-  background:#fff;border:3px solid var(--ink);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
-  padding:12px;box-shadow:0 24px 56px rgba(27,35,64,.28);display:none}
-#p12hook .p12-pv[data-mode="edit"]{width:min(388px,calc(100vw - clamp(360px,33vw,444px) - 52px))}
-#p12hook .p12-pv.on{display:block;animation:p12up .2s both}
-#p12hook .p12-pv .p12-fv-hero{width:100%;aspect-ratio:2/3;max-height:56vh;margin:0 0 10px;border:1.5px solid var(--line);background:var(--sky3);position:relative;overflow:hidden}
-#p12hook .p12-pv .p12-fv-img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-#p12hook .p12-fv-hero.is-empty:after{content:"暂无专属全身立绘";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 12px/1 inherit;color:var(--ink2);white-space:nowrap}
-#p12hook .p12-pv .p12-pv-nm{display:block;font:900 17px/1.2 inherit;color:var(--ink)}
-#p12hook .p12-pv .p12-pv-sub{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.55}
-#p12hook .p12-pv .p12-pv-x{position:absolute;right:8px;top:8px;width:28px;height:28px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:900 13px/1 sans-serif;cursor:pointer;z-index:2}
-#p12hook .p12-pv .p12-pv-x:hover{background:var(--hot);color:#fff}
-
-/* 正文对白头像（挂消息 DOM 内） */
-span.p12-dlg:not(.wt-story *){display:inline-block;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:2px solid #1b2340;
-  background:#fff center/cover no-repeat;box-shadow:2px 2px 0 hsl(var(--hue,215) 75% 58%);vertical-align:-7px;margin-right:8px}
-span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:13px;font-weight:900;color:#5a6480}
-.wt-battle-fold>summary{list-style:none!important;list-style-type:none!important;cursor:pointer;font-size:13px;font-weight:700;color:#5a6480;padding:6px 0}
-.wt-battle-fold>summary::-webkit-details-marker{display:none!important}
-.wt-battle-fold>summary::marker{content:''!important;display:none!important}
-.wt-battle-fold[data-p12-wild-mounted],.wt-battle-fold[data-p12-tame-mounted],.wt-battle-fold[data-p12-bat-mounted]{display:none!important}
-.wt-battle-fold>.wt-raw{font-size:13px;color:#5a6480;opacity:.85}
-
-@keyframes p12up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* 平板与分屏 (<960px)：立绘预览/编辑窗自动内叠居中，彻底消灭左侧溢出被裁！ */
-@media (max-width:959px){
-  #p12hook .p12-pv,#p12hook .p12-pv[data-mode="edit"]{
-    right:clamp(8px,3vw,24px);left:auto;top:14px;bottom:auto;
-    width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 28px);z-index:100001}
-}
-/* 手机竖屏 (<=680px) */
-@media (max-width:680px){
-  #p12hook .p12-dial{right:12px;bottom:84px;width:108px;height:38px;gap:5px;padding:0 8px}
-  #p12hook .p12-dial b{font-size:13.5px}
-  #p12hook .p12-band{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-width:none;height:min(82vh,calc(100vh - 12px));
-    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transform:translateY(calc(100% + 20px))}
-  #p12hook.is-open .p12-band{transform:none}
-  #p12hook .v7-hero-grid{grid-template-columns:1fr 108px}
-  #p12hook .v7-b-art{width:104px;height:104px}
-  #p12hook .v7-crest-bar{padding:5px 8px;gap:4px}
-  #p12hook .v7-crest-lbl{font-size:9.5px}
-  #p12hook .v7-crest-slots{gap:2.5px}
-  #p12hook .v7-hex{width:15px;height:17px;font-size:8px}
-  #p12hook .p12-pv,#p12hook .p12-pv[data-mode="edit"]{left:8px;right:8px;top:12px;width:auto;max-height:calc(100vh - 24px)}
-  span.p12-dlg:not(.wt-story *){width:24px;height:24px;vertical-align:-5px}
-}
-@media (prefers-reduced-motion:reduce){#p12hook *{animation:none!important;transition:none!important}}
-/* === WT-v7 冰川白钛手环 CSS 结束 === */`;
-  var css = document.createElement('style');
-  css.id = 'p12hook-style';
-  // 旧手环 #p12hook 已随 S4-B 彻底下线，仅保留隐藏态与共享基础样式；不再注入 P12_WRISTBAND_V3_CSS
-  css.textContent = "#p12hook{display:none!important}";
-  document.head.appendChild(css);
-
-  // ---------- 手环：根节点、表盘、抽屉 ----------
   var q1 = function (n, sel) { try { return n && n.querySelector ? n.querySelector(sel) : null; } catch (e) { return null; } };
   var onE = function (n, ev, fn) { try { if (n && n.addEventListener) n.addEventListener(ev, fn); } catch (e) {} };
   var clsT = function (n, k, v) { try { if (n && n.classList) n.classList.toggle(k, !!v); } catch (e) {} };
-  var el = document.createElement('div');
-  el.id = 'p12hook';
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-label', '契约之城 手环');
-  el.innerHTML = '<div class="p12-dial" title="打开驯兽师手环"><span class="p12-arc"></span>' +
-    '<b class="p12-hh">--:--</b><small class="p12-dt">手环</small><span class="p12-dot"></span></div><div class="p12-band"></div><div class="p12-pv"></div>';
-  document.body.appendChild(el);
-  var dial = q1(el, '.p12-dial');
-  var box = q1(el, '.p12-band') || el;
-  // 全身图浮层（在场卡／好感详情共用）：2:3 contain，查不到图显示「没有立绘」
-  var pv = q1(el, '.p12-pv'), pvName = '';
+  var pv = document.createElement('div'), pvName = '';
+  pv.className = 'p12-pv';
   var pvOpen = function (name, sub) {
     name = sprName(name);
     if (!name || !pv) return;
@@ -6724,18 +6671,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   };
 
   // 拖动：默认停靠右下角；拖过就改成 left/top，松手停在原地不吸边，按胶囊真实宽高夹紧边界。
-  var place = function () {
-    if (!dial || !dial.style) return;
-    if (cfg.x == null || cfg.y == null) {
-      dial.style.left = ''; dial.style.top = ''; dial.style.right = ''; dial.style.bottom = '';
-      return;
-    }
-    var w = dial.offsetWidth || 124, h = dial.offsetHeight || 44;
-    var x = Math.max(4, Math.min(cfg.x, window.innerWidth - w - 4));
-    var y = Math.max(4, Math.min(cfg.y, window.innerHeight - h - 4));
-    dial.style.left = x + 'px'; dial.style.top = y + 'px';
-    dial.style.right = 'auto'; dial.style.bottom = 'auto';
-  };
+
 
   // 钩子自己的记录：字比正文小、颜色淡，放在抽屉底部折叠区（母版 .p12-diag）
   var recHtml = function (r, full) {
@@ -7302,16 +7238,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     var hh = stp ? ('0' + stp.hh).slice(-2) + ':' + stp.mi : (m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '--:--');
     return { hh: hh, dt: d ? pad2(d.m) + '.' + pad2(d.d) : '手环' };
   };
-  var paintDial = function () {
-    var t = dialNow();
-    var hh = q1(dial, '.p12-hh'), dt = q1(dial, '.p12-dt');
-    if (hh) hh.textContent = t.hh;
-    if (dt) dt.textContent = t.dt;
-    var s = viewState();
-    var n = (s && s.messages) ? s.messages.filter(function (x) { return x && x.text; }).length : 0;
-    var dot = q1(dial, '.p12-dot');
-    if (dot) dot.textContent = n ? String(n) : '';
-  };
+
   var tabNum = function (k) {
     var s = viewState();
     if (!s) return 0;
@@ -7417,26 +7344,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
       v3ToastTimer = setTimeout(function () { try { t.remove(); } catch (e) {} }, 4200);
     } catch (e) {}
   };
-  var v3Ctx = function () {
-    return {
-      doc: document, box: box, st: st, VER: VER, TABS: TABS, PAGES: PAGES,
-      hasParser: !!PARSER, viewState: viewState, dialNow: dialNow, tabNum: tabNum,
-      getTab: function () { return tab; },
-      getSelBeast: function () { return selBeast; }, setSelBeast: function (i) { selBeast = i; },
-      load: load, scope: scope, scopeK: scopeK, sprOkStr: function (u) { return typeof sprOkStr === 'function' && sprOkStr(u); },
-      parseBadgeLit: parseBadgeLit, avatarOf: avatarOf, avHtml: avHtml,
-      creatureChain: creatureChain, creatureAttrs: creatureAttrs, hudTypeIcon: hudTypeIcon,
-      parseMoveInfo: parseMoveInfo, moveLabel: moveLabel, tyC: tyC, segs12: segs12, clampPct: clampPct,
-      stageCap: stageCap, batFlipOf: batFlipOf, presentHtml: presentHtml, pickRadarArt: pickRadarArt,
-      bagDotColor: bagDotColor, calGrid: calGrid, sceneDate: sceneDate, favors: favors, empty: empty,
-      esc: esc, fillInput: function (txt) { if (typeof fillInput === 'function') fillInput(txt); },
-      render: function () { render(); }, toast: v3Toast,
-      legacySysRestHtml: function () {
-        var raw = legacyPAGES.sys();
-        return raw.replace(/^<div class="v7-sec-hd">[\s\S]*?<\/div>/, '');
-      }
-    };
-  };
+
   var PAGES = {
     team: function () { return legacyPAGES.team(); },
     sch: function () { return legacyPAGES.sch(); },
@@ -8126,19 +8034,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   var render = function () {
     if (!H.alive) return;
     psSyncScope();
-    clsT(el, 'is-open', cfg.open);
-    clsT(dial, 'p12-off', !cfg.on);
-    paintDial();
-    if (cfg.open) {
-      var body = q1(box, '.p12-body'), keep = body ? body.scrollTop : 0;
-      var diag = q1(box, '.p12-diag'), diagOpen = !!(diag && diag.open);
-      box.innerHTML = drawerHtml();
-      creaturePaint(box);
-      if (diagOpen) { var newDiag = q1(box, '.p12-diag'); if (newDiag) newDiag.open = true; }
-      var nb = q1(box, '.p12-body');
-      if (nb) nb.scrollTop = keep;
-    }
-    place();
+
   };
 
   // 调试/测试入口
@@ -8172,168 +8068,16 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
   };
   H.drawer = function () { return drawerHtml(); };
   H.setTab = function (k) { tab = k; };
-  H.paintDial = paintDial;
+
   H.dialNow = dialNow;
   H.sceneStamp = sceneStamp;
-  H.css = function () { return MASTER_CSS; };
 
-  var flashTimer = null;
-  var flash = function () {
-    // 母版没给「新内容」动效，这里只把表盘轻轻顶一下，不改配色尺寸
-    if (dial && dial.style) dial.style.transform = 'translateY(-3px)';
-    clearTimeout(flashTimer);
-    flashTimer = setTimeout(function () { if (dial && dial.style) dial.style.transform = ''; }, 900);
-  };
-  H.flash = flash;
-
-  // 拖动表盘；没拖动就是点击 → 开关抽屉
-  var drag = null;
-  onE(dial, 'pointerdown', function (ev) {
-    var r = dial.getBoundingClientRect ? dial.getBoundingClientRect() : { left: 0, top: 0 };
-    drag = { sx: ev.clientX, sy: ev.clientY, x: r.left, y: r.top, moved: false };
-    dial.setPointerCapture && dial.setPointerCapture(ev.pointerId);
-    ev.preventDefault();
-  });
-  onE(dial, 'pointermove', function (ev) {
-    if (!drag) return;
-    var dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
-    if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
-    if (drag.moved) { cfg.x = drag.x + dx; cfg.y = drag.y + dy; place(); }
-  });
-  var endDrag = function (ev) {
-    if (!drag) return;
-    if (!drag.moved) {
-      if (ev.type === 'pointerup') { cfg.open = !cfg.open; save('cfg', cfg); render(); }
-    } else {
-      var r = dial.getBoundingClientRect ? dial.getBoundingClientRect() : { left: 0, top: 0 };
-      save('cfg', cfg); place();
-    }
-    drag = null;
-  };
-  onE(dial, 'pointerup', endDrag);
-  onE(dial, 'pointercancel', endDrag);
-  onE(box, 'click', function (ev) {
-    var pick = function (attr) { return ev.target.closest ? ev.target.closest('[' + attr + ']') : null; };
-    var ivEl = pick('data-iv');
-    if (ivEl && tplScope !== scope()) return staleFloor();
-    if (ivEl && !H.allowFloor(ivEl)) return;
-    var kel = pick('data-k');
-    var k = kel ? kel.getAttribute('data-k') : (ev.target.getAttribute && ev.target.getAttribute('data-k'));
-    if (k === 'close') { cfg.open = false; save('cfg', cfg); render(); return; }
-    if (k === 'toggle') { cfg.on = !cfg.on; save('cfg', cfg); render(); return; }
-    if (k === 'pv-close') { pvClose(); return; }
-    var goSys = pick('data-goto-sys');
-    if (goSys) { tab = 'sys'; render(); return; }
-    var flipBtn = pick('data-pflip');
-    if (flipBtn) {
-      var fsp = flipBtn.getAttribute('data-pflip');
-      if (fsp && typeof batFlipToggle === 'function') {
-        batFlipToggle(fsp);
-        if (window.P12BattleView && window.P12BattleView.isOpen && window.P12BattleView.isOpen() && BAT && BAT.state) {
-          window.P12BattleView.rerender(BAT.state);
-        }
-        render();
-      }
-      return;
-    }
-    var tAct = pick('data-tamer-act');
-    if (tAct) {
-      var actName = tAct.getAttribute('data-tamer-act');
-      if (actName === 'save') {
-        var tInp = box.querySelector('[data-tamer-url]');
-        var tVal = tInp ? tInp.value.trim() : '';
-        try { save('tamerFull:' + scope(), tVal); } catch (e) {}
-      } else if (actName === 'clear') {
-        try { localStorage.removeItem(LS + 'tamerFull:' + scope()); } catch (e) {}
-      }
-      if (window.P12BattleView && window.P12BattleView.isOpen && window.P12BattleView.isOpen() && BAT && BAT.state) {
-        window.P12BattleView.rerender(BAT.state);
-      }
-      render();
-      return;
-    }
-    var pa = pick('data-pa');
-    if (pa) { pvOpen(pa.getAttribute('data-pa'), pa.getAttribute('data-sub') || ''); return; }
-    var tb = pick('data-p');
-    if (tb && tb.className.indexOf('p12-tab') >= 0) { tab = tb.getAttribute('data-p'); render(); return; }
-    var prest = pick('data-psrest');
-    if (prest) {
-      if (!PS || !psvc) return;
-      var field = prest.getAttribute('data-psrest');
-      try { var nx = PS.restoreSetting(PSS.cfg || PS.settingsOf(null), field); } catch (e) { return; }
-      psSaveCfg(nx, true);
-      return;
-    }
-    var preset = pick('data-pset');
-    if (preset && preset.getAttribute('data-pset') === 'restore') {
-      if (!PS || !psvc) return;
-      psSaveCfg(PS.settingsOf(null), true);
-      return;
-    }
-    var ed = pick('data-pedit');
-    if (ed) { psOpenEdit(+ed.getAttribute('data-pedit') || 0); return; }
-    var psave = pick('data-psave');
-    if (psave) {
-      var how = psave.getAttribute('data-psave');
-      if (how === 'link') { var inp = pv && pv.querySelector('[data-purl]'); psSaveLink(inp ? inp.value.trim() : ''); return; }
-      if (how === 'restore') { psRestore(); return; }
-    }
-    var beast = pick('data-beast');
-    if (beast) { selBeast = +beast.getAttribute('data-beast') || 0; render(); return; }
-    var day = pick('data-day');
-    if (day) { var nd = +day.getAttribute('data-day'); calSel = calSel === nd ? 0 : nd; render(); return; }
-    var cm = pick('data-cm');
-    if (cm) {
-      var dir = +cm.getAttribute('data-cm');
-      if (!dir) { calY = 0; calM = 0; calSel = 0; }
-      else {
-        var now = sceneDate(), y = calY || (now ? now.y : 2000), m = (calM || (now ? now.m : 1)) + dir;
-        if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
-        calY = y; calM = m; calSel = 0;
-      }
-      render();
-    }
-  });
-  onE(box, 'input', function (ev) {
-    var tag = ev.target && ev.target.tagName;
-    var psk2 = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pset');
-    if (!psk2 || tag !== 'TEXTAREA' || !PS || !psvc) return;
-    var cur2 = PSS.cfg || PS.settingsOf(null), nx2 = PS.settingsOf(cur2);
-    nx2[psk2] = ev.target.value;
-    psSaveCfg(nx2, false);
-  });
-  onE(box, 'change', function (ev) {
-    if (tplScope !== scope()) return staleFloor();
-    if (!H.allowFloor(ev.target)) return;
-    if (ev.target && ev.target.getAttribute && ev.target.hasAttribute && ev.target.hasAttribute('data-pfile')) {
-      psUpload(ev.target.files && ev.target.files[0]);
-      return;
-    }
-    var psk = ev.target.getAttribute && ev.target.getAttribute('data-pset');
-    if (psk) {
-      if (!PS || !psvc) return;
-      if (psk === 'restore') { psSaveCfg(PS.settingsOf(null), true); return; }
-      var cur = PSS.cfg || PS.settingsOf(null);
-      var next = PS.settingsOf(cur);
-      var v = ev.target.value;
-      if (psk === 'key') { if (v) next.key = v; }
-      else if (psk === 'removalKey') { if (v) next.removalKey = v; }
-      else if (psk === 'url' || psk === 'removalUrl' || psk === 'artists' || psk === 'positive' || psk === 'negative') next[psk] = v;
-      else if (psk === 'provider' || psk === 'background' || psk === 'size') next[psk] = v;
-      psSaveCfg(next, true);
-      return;
-    }
-    var k = ev.target.getAttribute('data-k');
-    if (k === 'n' || k === 'cool') { cfg[k] = Math.max(0, parseInt(ev.target.value, 10) || 0); save('cfg', cfg); render(); }
-  });
-  // 点抽屉和表盘以外的地方收起
   var outside = function (ev) {
     if (pvName && pv && !pv.contains(ev.target) && !(ev.target.closest && ev.target.closest('[data-pa]'))) pvClose();
-    if (!cfg.open || el.contains(ev.target)) return;
-    cfg.open = false; save('cfg', cfg); render();
+
   };
   try { document.addEventListener('pointerdown', outside, true); } catch (e) {}
-  window.addEventListener('resize', place);
+
 
   // ---------- 对战：读 [对战建立] → 开页面 → 本地打完 → 战报填进输入框 ----------
   // state.report is canonical. Keep the old top-level report as a read-only alias,
@@ -8546,13 +8290,20 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (scope() !== batScope || !batReady() || !BAT.state) return;
     if (typeof batEngine.normalizeState === 'function') batEngine.normalizeState(BAT.state);
     var hostBox = batMountHost();
-    if (!hostBox) return;
+    if (!hostBox) {
+      BAT.phase = 'active';
+      batSave();
+      batDot();
+      return;
+    }
     if (batView && batView.isOpen && batView.isOpen() && (!batView.ownerId || batView.ownerId() === 'main:' + String(BAT.key || ''))) return;
     if (hostBox.querySelector('.p12-brief-card.is-battle') && hostBox.getAttribute('data-p12-brief-key') === String(BAT.key || '')) return;
     batDestroyBrief();
     hostBox.innerHTML = '';
     hostBox.setAttribute('data-p12-brief-key', String(BAT.key || ''));
     if (typeof batView.mountBriefing !== 'function') {
+      BAT.phase = 'active';
+      batSave();
       batOpen();
       return;
     }
@@ -8697,17 +8448,30 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     batSave(); batDot();
   };
+  var realInventory = function () {
+    var iv = window.P12InstantVars, tpl = iv && iv.findTemplate && iv.findTemplate(st);
+    var bag = tpl && tpl.variableState && tpl.variableState.bag;
+    return Array.isArray(bag) ? bag : (viewState() || {}).bag || [];
+  };
+  var syncSettlement = function (method, payload) {
+    var result;
+    try {
+      var iv = window.P12InstantVars;
+      result = iv && payload && iv[method](st, viewState(), payload);
+    } catch (e) { result = null; }
+    if (!result || !(result.ok || result.duplicate)) {
+      v3Toast(result && result.reason || (result && result.locked
+        ? '请先开启 RP-Hub UI 模板后再执行即时结算' : '状态同步未生效，已保留本次战报请重试'), false, true);
+      return false;
+    }
+    cacheTemplate();
+    v3Toast(result.duplicate ? result.summary : '✓ ' + result.summary, !result.duplicate);
+    return true;
+  };
   var batOnSend = function (rep) {
-    if (scope() !== batScope || !rep || !window.P12BattleParse) return;
-    if (BAT.msgIndex != null && !H.isLatestFloor(BAT.msgIndex)) {
-      return staleFloor();
-    }
-    if (window.P12InstantVars) {
-      try {
-        var bSync = window.P12InstantVars.syncBattleResult(st, viewState(), rep);
-        if (bSync && bSync.ok) v3Toast(bSync.duplicate ? bSync.summary : '✓ ' + bSync.summary, !bSync.duplicate);
-      } catch (e) {}
-    }
+    if (scope() !== batScope || !rep || !window.P12BattleParse) return false;
+    if (BAT.msgIndex != null && !H.isLatestFloor(BAT.msgIndex)) return staleFloor();
+    if (!syncSettlement('syncBattleResult', rep)) return false;
     var text = window.P12BattleParse.toReport(rep);
     batFillUserAction(text);
     BAT.phase = 'submitted';
@@ -8830,7 +8594,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     }
     var team = batTeamList();
     if (!team.length) return;
-    var bag = (viewState() && viewState().bag) || [];
+    var bag = realInventory();
     var ctx = batContextOpts(m.content);
     var state = batEngine.init(parsed.spec, team, { bag: bag, enableGritQte: true, difficulty: ctx.difficulty, weather: ctx.weather });
     BAT = batRecord({
@@ -8861,25 +8625,16 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     // 强制设置最新属性克制表，确保电→地面=0、电→机械=2 等倍率生效
     try { batReady(); } catch (e) {}
     // 优先使用野外引擎账本中真实的剩余背包（同一枚契约球不跨多场野战重复刷满！）
-    var bagMap = {};
+    var bagMap = Object.create(null);
     var addItem = function (name, qty) {
       if (!name) return;
       var q = qty == null ? 1 : Number(qty);
       if (!Number.isFinite(q) || q <= 0) return;
       bagMap[name] = (bagMap[name] || 0) + q;
     };
-    if (spec && Array.isArray(spec.bag) && spec.bag.length) {
-      spec.bag.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
-    } else {
-      var srcReal = (wildCtx && Array.isArray(wildCtx.realBag)) ? wildCtx.realBag : ((viewState() || {}).bag || []);
-      if (Array.isArray(srcReal)) srcReal.forEach(function (it) { if (it && it.name) addItem(it.name, it.qty); });
-      if (Array.isArray(runBag)) runBag.forEach(function (it) { if (it && it.name && !bagMap[it.name]) addItem(it.name, it.qty); });
-      else if (runBag && typeof runBag === 'object') {
-        Object.keys(runBag).forEach(function (k) {
-          if (!bagMap[k]) addItem(k, runBag[k]);
-        });
-      }
-    }
+    if (Array.isArray(runBag)) runBag.forEach(function (it) { if (it) addItem(it.name, it.qty); });
+    else if (runBag && typeof runBag === 'object') Object.keys(runBag).forEach(function (k) { addItem(k, runBag[k]); });
+    else realInventory().forEach(function (it) { if (it) addItem(it.name, it.qty); });
     var bagArr = Object.keys(bagMap).map(function (k) { return { name: k, qty: bagMap[k] }; });
     var ctx = batContextOpts('');
     var state = null;
@@ -8919,13 +8674,14 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         doneCb({ paused: true, battleState: snapCopy });
         return;
       }
-      finish();
+      return finish();
     };
     var finish = function () {
       if (finished || origin !== scope()) return;
-      finished = true;
-      if (!state.over) E.act(state, { kind: 'surrender' });
+      if (!state.over) return false;
       var rep = state.report || (typeof E.report === 'function' ? E.report(state) : null);
+      if (wildCtx && wildCtx.submitReport && wildCtx.submitReport(rep) === false) return false;
+      finished = true;
       cleanupDom();
       var hpList = (team || []).map(function (m) { return m.hp; });
       var fatList = (team || []).map(function (m) { return m.fatigue || 0; });
@@ -8986,7 +8742,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         if (finished || state.over || origin !== scope()) return;
         E.act(state, action);
         if (state.over) state.report = E.report(state);
-        if (wildCtx && typeof wildCtx.onStateTick === 'function' && !state.over) {
+        if (wildCtx && typeof wildCtx.onStateTick === 'function') {
           try { wildCtx.onStateTick(JSON.parse(JSON.stringify(state))); } catch (e) {}
         }
         view.rerender(state);
@@ -9087,52 +8843,53 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     var vs = typeof viewState === 'function' ? viewState() : null;
     var team = vs && Array.isArray(vs.team) ? vs.team : [];
     var origin = scope();
-    for (var i = 0; i < folds.length; i++) {
-      let d = folds[i];
-      var mounted = d.getAttribute('data-p12-tame-mounted');
-      var nextHost = d.nextElementSibling && d.nextElementSibling.className === 'p12-tame-host' ? d.nextElementSibling : null;
-      if (mounted === origin && nextHost) continue;
+    const mountTameFloor = function (d, i) {
+      let mounted = d.getAttribute('data-p12-tame-mounted');
+      let nextHost = d.nextElementSibling && d.nextElementSibling.className === 'p12-tame-host' ? d.nextElementSibling : null;
+      if (mounted === origin && nextHost) return;
       if (nextHost) nextHost.remove();
-      var raw = d.querySelector('.wt-raw');
-      if (!raw) continue;
-      var spec = null;
+      let raw = d.querySelector('.wt-raw');
+      if (!raw) return;
+      let spec = null;
       try { spec = parseTaggedJson(rawTextNoStyle(raw), '[安抚建立]', '[/安抚建立]'); }
-      catch (e) { continue; }
-      if (!spec || typeof spec !== 'object') continue;
-      var host = document.createElement('div');
+      catch (e) { return; }
+      if (!spec || typeof spec !== 'object') return;
+      let host = document.createElement('div');
       host.className = 'p12-tame-host';
       d.insertAdjacentElement('afterend', host);
-      var tg = (spec['目标'] && typeof spec['目标'] === 'object')
+      let tg = (spec['目标'] && typeof spec['目标'] === 'object')
         ? spec['目标']
         : ((spec.target && typeof spec.target === 'object') ? spec.target : spec);
-      var key = 'tame:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(tg['物种'] || tg.species || tg.name || '');
+      let key = 'tame:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(tg['物种'] || tg.species || tg.name || '');
       try {
-        var retT = window.P12WildView.mountTame(host, spec, {
+        let retT = window.P12WildView.mountTame(host, spec, {
           team: team,
-          bag: (vs && vs.bag) || [],
+          bag: realInventory(),
           saveKey: LS + key,
-          onEscalationBattle: function (bSpec) {
-            if (origin !== scope() || !H.allowFloor(d)) return;
+          onEscalationBattle: function (bSpec, tame, persist) {
+            if (origin !== scope() || !H.allowFloor(d) || tame.submitted) return false;
+            let snapshotBattle = function (snap) { tame.battleState = snap; persist(); };
             wildBattle(bSpec, function (res) {
-              if (!res || res.paused) return;
-              var E = window.P12BattleEngine;
-              var sumTxt = '[安抚转战结果]' + JSON.stringify({
-                '对象': String(tg['物种'] || tg.species || tg.name || '野生异兽'),
-                '结果': res.result || (res.won ? '胜' : '退'),
-                '捕获': res.captured || null
-              }) + '[/安抚转战结果]';
-              batFillUserAction(sumTxt);
-              v3Toast('⚔️ 安抚转战结果已填入输入框', false);
-            }, team, (vs && vs.bag) || [], { hostEl: host });
+              if (res && res.paused) snapshotBattle(res.battleState);
+            }, team, realInventory(), {
+              hostEl: host, savedState: tame.battleState, onStateTick: snapshotBattle,
+              submitReport: function (rep) {
+                if (origin !== scope() || !H.allowFloor(d) || !rep || !window.P12BattleParse) return false;
+                let report = Object.assign({}, rep);
+                report.道具 = (tame.usedItems || []).concat(rep.道具 || []);
+                delete report.bagDelta;
+                if (!syncSettlement('syncBattleResult', report)) return false;
+                batFillUserAction(window.P12BattleParse.toReport(report));
+                tame.submitted = true;
+                delete tame.battleState;
+                persist();
+                return true;
+              }
+            });
           },
           onFinish: function (capsule, payload) {
             if (origin !== scope() || !H.allowFloor(d)) return false;
-            if (window.P12InstantVars && typeof window.P12InstantVars.syncTameResult === 'function' && payload) {
-              try {
-                var tSync = window.P12InstantVars.syncTameResult(st, viewState(), payload);
-                if (tSync && tSync.ok) v3Toast(tSync.duplicate ? tSync.summary : '✓ ' + tSync.summary, !tSync.duplicate);
-              } catch (e) {}
-            }
+            if (!syncSettlement('syncTameResult', payload)) return false;
             if (typeof fillInput === 'function') fillInput(capsule);
             return true;
           }
@@ -9146,7 +8903,8 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         host.remove();
         d.removeAttribute('data-p12-tame-mounted');
       }
-    }
+    };
+    Array.prototype.forEach.call(folds, mountTameFloor);
   };
   var wildPaint = function () {
     if (st && st.isGenerating) return;
@@ -9155,45 +8913,55 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (!ensureWildLib(function () { wildPaint(); tamePaint(); })) return;
     var vs = typeof viewState === 'function' ? viewState() : null;
     var team = vs && Array.isArray(vs.team) ? vs.team : [];
-    var scene = (vs && vs.scene) || {};
+    var scene = (vs && vs.scene && (vs.scene.time || vs.scene.slot || vs.scene.place))
+      ? vs.scene
+      : ((H.state && H.state.scene) || (vs && vs.scene) || {});
     var month = +scene.m || +(String(scene.time || '').match(/[-年/](\d{1,2})[-月/]/) || [])[1];
     var season = month >= 1 && month <= 12 ? SEASON_OF(month) : null;
     var origin = scope();
-    for (var i = 0; i < folds.length; i++) {
-      let d = folds[i];
-      var mounted = d.getAttribute('data-p12-wild-mounted');
-      var nextHost = d.nextElementSibling && d.nextElementSibling.className === 'p12-wild-host' ? d.nextElementSibling : null;
-      if (mounted === origin && nextHost) continue;
+    const mountWildFloor = function (d, i) {
+      let mounted = d.getAttribute('data-p12-wild-mounted');
+      let nextHost = d.nextElementSibling && d.nextElementSibling.className === 'p12-wild-host' ? d.nextElementSibling : null;
+      if (mounted === origin && nextHost) return;
       if (nextHost) nextHost.remove();
-      var raw = d.querySelector('.wt-raw');
-      if (!raw) continue;
-      var spec = null;
+      let raw = d.querySelector('.wt-raw');
+      if (!raw) return;
+      let spec = null;
       try { spec = parseTaggedJson(rawTextNoStyle(raw), '[野外探索]', '[/野外探索]'); }
-      catch (e) { continue; }
-      if (!spec || typeof spec !== 'object') continue;
-      var host = document.createElement('div');
+      catch (e) { return; }
+      if (!spec || typeof spec !== 'object') return;
+      let host = document.createElement('div');
       host.className = 'p12-wild-host';
       d.insertAdjacentElement('afterend', host);
-      var key = 'wild:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(spec['区域'] || spec.area || '');
-      var saveKey = LS + key;
-      var phaseKey = saveKey + ':phase';
-      var wildPhase = 'briefing';
+      let key = 'wild:' + origin + ':' + foldMsgId(d, i) + ':' + hash32(JSON.stringify(spec)) + ':' + String(spec['区域'] || spec.area || '');
+      let saveKey = LS + key;
+      let phaseKey = saveKey + ':phase';
+      let wildPhase = 'briefing';
       try {
-        var savedPhase = localStorage.getItem(phaseKey);
+        let savedPhase = localStorage.getItem(phaseKey);
         if (savedPhase === 'active' || savedPhase === 'dismissed' || savedPhase === 'briefing') wildPhase = savedPhase;
         else {
-          var savedRunRaw = localStorage.getItem(saveKey);
+          let savedRunRaw = localStorage.getItem(saveKey);
           if (savedRunRaw) {
-            var sr = JSON.parse(savedRunRaw);
+            let sr = JSON.parse(savedRunRaw);
             if (sr && ((Array.isArray(sr.visited) && sr.visited.length > 1) || sr.over || sr.pendingEncounter)) wildPhase = 'active';
           }
         }
       } catch (e) {}
-      var realBag = (vs && Array.isArray(vs.bag)) ? vs.bag : [];
-      var mountFullWild = function (enterOpts) {
+      const realBag = realInventory();
+      let briefing = null;
+      const destroyBriefing = function () {
+        if (!briefing) return;
+        const old = briefing;
+        briefing = null;
+        activeViews.wilds = activeViews.wilds.filter(function (item) { return item !== old; });
+        if (old.destroy) old.destroy();
+      };
+      let mountFullWild = function (enterOpts) {
+        destroyBriefing();
         try { localStorage.setItem(phaseKey, 'active'); } catch (e) {}
         host.innerHTML = '';
-        var instW = window.P12WildView.mountWild(host, spec, {
+        let instW = window.P12WildView.mountWild(host, spec, {
           team: team, season: season, slot: scene.slot || scene.seg,
           realBag: realBag,
           fullscreen: !!(enterOpts && enterOpts.fullscreen),
@@ -9204,12 +8972,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
           saveKey: saveKey,
           onFinish: function (capsule, payload) {
             if (origin !== scope() || !H.allowFloor(d)) return false;
-            if (window.P12InstantVars && payload) {
-              try {
-                var wSync = window.P12InstantVars.syncWildResult(st, viewState(), payload);
-                if (wSync && wSync.ok) v3Toast(wSync.duplicate ? wSync.summary : '✓ ' + wSync.summary, !wSync.duplicate);
-              } catch (e) {}
-            }
+            if (!syncSettlement('syncWildResult', payload)) return false;
             if (typeof fillInput === 'function') fillInput(capsule);
             return true;
           }
@@ -9217,32 +8980,36 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         if (instW) activeViews.wilds.push(Object.assign({ host: host }, instW));
         return instW;
       };
-      var mountDismissBar = function (zoneName) {
+      let mountDismissBar = function (zoneName) {
+        destroyBriefing();
         try { localStorage.setItem(phaseKey, 'dismissed'); } catch (e) {}
-        host.innerHTML = '<div class="p12-battle-reopen"><span>⏸ 已暂缓深入「' + esc(zoneName || spec['区域'] || '野外区域') + '」（折返行动已填入输入框）</span><button type="button">重新进入探索</button></div>';
-        var btn = host.querySelector('button');
+        host.innerHTML = '<div class="p12-wild-reopen"><span>⏸ 已暂缓深入「' + esc(zoneName || spec['区域'] || '野外区域') + '」（折返行动已填入输入框）</span><button type="button">重新进入探索</button></div>';
+        let btn = host.querySelector('button');
         if (btn) btn.onclick = function () { mountFullWild({ fullscreen: false }); };
       };
       try {
-        var retW = null;
+        let retW = null;
         if (wildPhase === 'dismissed') {
           mountDismissBar(spec['区域'] || spec.area || '野外区域');
           retW = true;
         } else if (wildPhase === 'briefing' && typeof window.P12WildView.mountWildBriefing === 'function') {
-          var instB = window.P12WildView.mountWildBriefing(host, spec, {
+          let instB = window.P12WildView.mountWildBriefing(host, spec, {
             team: team, season: season, slot: scene.slot || scene.seg,
             realBag: realBag, saveKey: saveKey,
             onEnter: function (run, enterOpts) {
               mountFullWild(enterOpts);
             },
             onDismiss: function (run) {
-              var zn = (run && run.zone) || spec['区域'] || spec.area || '前方野外';
+              let zn = (run && run.zone) || spec['区域'] || spec.area || '前方野外';
               batFillUserAction('我权衡片刻后暂不深入「' + zn + '」，在边缘留意了一阵风向与动静便带着伙伴折返。');
               v3Toast('⏸ 已填入折返行动，可随时点「重新进入探索」展开沙盘', false);
               mountDismissBar(zn);
             }
           });
-          if (instB) activeViews.wilds.push(Object.assign({ host: host }, instB));
+          if (instB) {
+            briefing = Object.assign({ host: host }, instB);
+            activeViews.wilds.push(briefing);
+          }
           retW = instB;
         } else {
           retW = mountFullWild({ fullscreen: false });
@@ -9254,7 +9021,8 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
         host.remove();
         d.removeAttribute('data-p12-wild-mounted');
       }
-    }
+    };
+    Array.prototype.forEach.call(folds, mountWildFloor);
   };
   if (typeof H !== 'undefined' && H) {
     H.wild = Object.assign(H.wild || {}, { paint: wildPaint, paintTame: tamePaint });
@@ -9283,7 +9051,9 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     var tpl = iv.findTemplate(st);
     var inline = iv.getHostStatus(st).readyToWrite && tpl && /wt-terminal-root/.test(tpl.htmlTemplate);
     try {
-      if (inline) document.documentElement.setAttribute('data-p12-clean-ui', '1');
+      var active = document.querySelector('[data-p12-s4b-active="1"]') ||
+        (UIS.ready && uiScopeOk(UIS.scope) && UIS.fields && UIS.fields.name);
+      if (inline && active) document.documentElement.setAttribute('data-p12-clean-ui', '1');
       else document.documentElement.removeAttribute('data-p12-clean-ui');
     } catch (e) {}
     var rows = document.querySelectorAll('[data-role="assistant"]');
@@ -9350,7 +9120,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (window.P12ProseTier && typeof window.P12ProseTier.applyProseTier === 'function') {
       try { window.P12ProseTier.applyProseTier(st); } catch (e) {}
     }
-    paintDial();
+
     try { syncTerminal(); } catch (e) { H.terminalErr = String(e); }
     if (cfg.open && uiDirty) { uiDirty = false; render(); }
     if (cfg.open && rec && rec !== before) render();
@@ -9361,13 +9131,13 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     if (pstore) psCfgQueue.catch(function () {}).then(function () { return pstore.close(); }).catch(function () {});
     clearInterval(timer);
     if (window.fetch === wrapped) window.fetch = origFetch;
-    window.removeEventListener('resize', place);
+
     try { document.removeEventListener('pointerdown', outside, true); } catch (e) {}
     try { document.removeEventListener('click', onSayOrEvoClick, true); } catch (e) {}
     H.pendingRoll = null;
     try { if (window.P12ProseV7 && typeof window.P12ProseV7.detachHook === 'function') window.P12ProseV7.detachHook(H); } catch (e) {}
     try { window.removeEventListener('p12-ui-state', uiEvent); window.removeEventListener('message', uiEvent); } catch (e) {}
-    clearTimeout(flashTimer);
+
     clearTimeout(v3ToastTimer);
     try { batDestroyBrief(); } catch (e) {}
     try { if (window.P12BattleView && typeof window.P12BattleView.close === 'function') window.P12BattleView.close(); } catch (e) {}
@@ -9385,7 +9155,7 @@ span.p12-dlg.is-empty:not(.wt-story *){background:#eef8ff;display:inline-flex;al
     try { var ts = document.getElementById('p12-toast'); if (ts) ts.remove(); } catch (e) {}
     var fallback = document.getElementById('p12-s4b-fallback'); if (fallback) fallback.remove();
     try { document.documentElement.removeAttribute('data-p12-clean-ui'); } catch (e) {}
-    el.remove(); css.remove();
+    pv.remove();
     H.stoppedBy = why;
     delete window.__p12hook;
   };
