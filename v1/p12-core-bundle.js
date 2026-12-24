@@ -4072,6 +4072,549 @@ window.__p12S4BProseLocked=true;
 })(typeof window !== 'undefined' ? window : this);
 
 ;
+(function (root) {
+  'use strict';
+
+  const SCHEMA = 'world-tamer-full-save-v2';
+  const TEMPLATE = 'p12-status-bar';
+  const FREEZE = 'rphub-image-freeze::';
+  const VAULT = 'RPHubImageVaultV1';
+  const COLON = '__SCOPE_COLON__', PIPE = '__SCOPE_PIPE__';
+  const INVALID = '存档文件格式无效或已损坏，请确认选择的是本卡导出的完整存档 (.json) 或 RP-Local 聊天记录 (.jsonl)。';
+  const LEGACY = '该文件是旧版轻量数值存档（不含聊天记录）。请回到旧版本卡的手环「赛历 → 终端设置」点击「导出完整存档」重新导出后再导入。';
+  const NOTE = '.jsonl 不含远端生图固定表与卡内自定义外链';
+  const HOST_UNAVAILABLE = '未检测到当前角色卡会话，无法读写存档';
+  const IMPORT_FAILED = '完整读档失败，已自动回滚保留原有进度，请检查存档文件或稍后重试';
+  const TRANSIENT = ['uiTemplateBlocks', 'shouldAnimate', 'skipReveal', 'isEditing_Message', 'editMessageContent', 'editMessageHeight'];
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const list = x => Array.isArray(x) ? x : [];
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const invalid = () => { throw new Error(INVALID); };
+  const requireWrite = result => { if (result === false) throw new Error(IMPORT_FAILED); };
+  const templateOf = arr => list(arr).find(t => t?.id === TEMPLATE)
+    || list(arr).find(t => t?.id === 'p12-current-status-v1') || list(arr)[0];
+
+  function getHostCtx(win = root) {
+    const el = win.document?.querySelector('#app');
+    const app = el?.__vue_app__;
+    const st = app?._container?._vnode?.component?.setupState || el?._vnode?.component?.setupState
+      || app?._instance?.setupState || el?.__vueParentComponent?.setupState;
+    const char = st?.currentCharacter;
+    if (!char || !(char.uuid || char.name)) throw new Error(HOST_UNAVAILABLE);
+    const branchId = st.currentStoryBranch?.id || 'main';
+    const id = char.uuid || char.name || 'card';
+    const hostScope = win.RPHubStoryBranchUtils?.getStoryBranchScopeId?.(char.uuid, branchId)
+      || win.RPHubStoryBranches?.getStoryBranchScopeId?.(char.uuid, branchId)
+      || (branchId === 'main' ? id : id + '::' + branchId);
+    return { win, st, char, branchId, hostScope, colonScope: id + ':' + branchId, pipeScope: id + '|' + branchId };
+  }
+
+  // Keep the original encoding and order of unrelated parameters (some URLs are signed).
+  function stripUrlToken(url) {
+    if (typeof url !== 'string' || !/^https?:\/\/[^/?#\\]/i.test(url) || /[\s<>"'\x00-\x1f\\]/.test(url)) return '';
+    try {
+      if (typeof URL === 'function' && !new URL(url).hostname) return '';
+    } catch (_) { return ''; }
+    const [path, query, hash] = /^([^?#]*)(?:\?([^#]*))?(.*)$/.exec(url).slice(1);
+    if (!query) return url;
+    const keep = query.split('&').filter(part => {
+      try { return !/^(token|key|api_key|apikey)$/i.test(decodeURIComponent(part.split('=', 1)[0])); }
+      catch (_) { return false; }
+    }).join('&');
+    return path + (keep ? '?' + keep : '') + hash;
+  }
+
+  // Rebuild untrusted objects instead of merging them into a Vue proxy.
+  function clean(value, key = '', links = false) {
+    if (/(?:url|uri|src|href)$/i.test(key) && typeof value !== 'string') return undefined;
+    if (typeof value === 'string') {
+      if (/^\s*(data|blob|javascript):/i.test(value)) return undefined;
+      if (links || /(?:url|uri|src|href)$/i.test(key) || /^https?:\/\//i.test(value)) {
+        return stripUrlToken(value) || undefined;
+      }
+      return value;
+    }
+    if (Array.isArray(value)) return value.map(x => clean(x, '', links)).filter(x => x !== undefined);
+    if (!record(value)) return value;
+    const result = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (/^(?:__proto__|prototype|constructor|api_?key|token|customCelesteUrl)$/i.test(k)) continue;
+      if (key === 'wardrobe' && record(v)) {
+        const { customUrl, ...outfit } = v;
+        result[k] = clean(outfit);
+        continue;
+      }
+      const item = clean(v, k, links || /^(?:beastCustomArt|customArt)$/i.test(k));
+      if (item !== undefined) result[k] = item;
+    }
+    return result;
+  }
+
+  function cleanChat(chat) {
+    if (!Array.isArray(chat) || !chat.length) invalid();
+    return chat.map(message => {
+      if (!record(message) || typeof message.role !== 'string') invalid();
+      const copy = { ...message };
+      for (const key of TRANSIENT) delete copy[key];
+      // Prose and reasoning are opaque. Neither is a URL field.
+      const { content, reasoning, generatedImages, ...rest } = copy;
+      const out = clean(rest);
+      if (content !== undefined) out.content = typeof content === 'string' ? content : clean(content);
+      if (reasoning !== undefined) out.reasoning = typeof reasoning === 'string' ? reasoning : clean(reasoning);
+      if (Array.isArray(generatedImages)) {
+        // Array indices are image positions. Removing a hole would move all later images.
+        const images = generatedImages.map(image => {
+          if (typeof image === 'string') return stripUrlToken(image) || null;
+          if (!record(image)) return null;
+          const { key, ...fields } = image;
+          const item = clean(fields);
+          return item.imageUrl || typeof item.tag === 'string' ? item : null;
+        });
+        while (images.length && images[images.length - 1] == null) images.pop();
+        out.generatedImages = images;
+      }
+      return out;
+    });
+  }
+
+  function freezeTable(table, chat) {
+    const ids = chat && new Set(chat.filter(m => m.id != null).map(m => String(m.id)));
+    const rows = [];
+    for (const [key, item] of Object.entries(table || {})) {
+      const match = /^m:(.+)#\d+$/.exec(key);
+      if (!match || (ids && !ids.has(match[1]))) continue;
+      const url = stripUrlToken(item?.url);
+      if (!url) continue;
+      rows.push([key, { tag: typeof item.tag === 'string' ? item.tag : '', url, ts: Number(item.ts) || 0 }]);
+    }
+    return Object.fromEntries(rows.sort((a, b) => b[1].ts - a[1].ts).slice(0, 1000));
+  }
+
+  // Upstream reuses a result only at the same array position with an exact tag match.
+  // RP-Local looks it up by message ID instead. Populate both before Vue can hydrate.
+  function prepareImageReplay(ctx, data) {
+    const { win, st } = ctx;
+    const lookup = win.RPHubCardUtils?.findUnprotectedMatches;
+    const pattern = win.RPHubUtils?.getImageTagRegex;
+    const local = typeof win.RPHubStorage?.replaceMemoryScopeList === 'function';
+    for (const message of data.chat) {
+      if (message.role !== 'assistant') continue;
+      const images = list(message.generatedImages);
+      if (local && message.id != null) {
+        images.forEach((image, i) => {
+          if (!image?.imageUrl || typeof image.tag !== 'string') return;
+          const key = 'm:' + message.id + '#' + i;
+          data.imageFreeze[key] ??= { tag: image.tag, url: image.imageUrl, ts: Number(image.ts) || 0 };
+        });
+      }
+      if (typeof lookup !== 'function' || typeof pattern !== 'function' || !/image###/i.test(message.content)) continue;
+      const matches = lookup(String(message.content), pattern());
+      matches.forEach((match, index) => {
+        const tag = match[1], saved = images[index], frozen = data.imageFreeze['m:' + message.id + '#' + index];
+        if (saved?.tag === tag && (saved.imageUrl || saved.id)) return;
+        const imageUrl = frozen?.tag === tag ? frozen.url : saved?.tag == null && (saved?.imageUrl || saved);
+        const entry = { tag, size: st.settings?.imageSize, status: imageUrl ? 'done' : 'failed' };
+        // A missing historical asset must not become a new paid generation request.
+        if (typeof imageUrl === 'string' && imageUrl) entry.imageUrl = imageUrl;
+        images[index] = entry;
+      });
+      if (images.length) message.generatedImages = images;
+    }
+    data.imageFreeze = freezeTable(data.imageFreeze, data.chat);
+  }
+
+  function cleanArt(source) {
+    const art = { species: {}, beasts: {}, contacts: {} };
+    for (const k of Object.keys(art)) {
+      const limit = k === 'species' ? 200 : k === 'contacts' ? 5 : Infinity;
+      if (!record(source?.[k])) continue;
+      let n = 0;
+      for (const [name, raw] of Object.entries(source[k])) {
+        const url = stripUrlToken(raw);
+        if (!name.trim() || name in Object.prototype || !url || raw.length > 2048) continue;
+        art[k][name] = url;
+        if (++n === limit) break;
+      }
+    }
+    return art;
+  }
+
+  function readObject(raw) {
+    try { const v = JSON.parse(raw); return record(v) ? v : {}; } catch (_) { return {}; }
+  }
+
+  // Only scoped card keys may cross the file boundary. Wild runs also have a suffix.
+  function portableKey(key, ctx) {
+    if (typeof key !== 'string') return null;
+    const prefix = /^(?:p12hook:[^:]+:|p12_(?:hero_cfg|pm|custom_art|read|ui_prefs):)/.exec(key)?.[0];
+    if (!prefix) return null;
+    const rest = key.slice(prefix.length);
+    for (const [scope, marker] of [[ctx.colonScope, COLON], [ctx.pipeScope, PIPE]]) {
+      if (rest === scope || rest.startsWith(scope + ':')) {
+        return prefix + marker + rest.slice(scope.length);
+      }
+    }
+    return null;
+  }
+
+  function scopedEntries(ctx) {
+    const ls = ctx.win.localStorage, entries = new Map();
+    for (let i = 0; i < (ls?.length || 0); ++i) {
+      const key = ls.key(i);
+      if (portableKey(key, ctx)) entries.set(key, ls.getItem(key));
+    }
+    return entries;
+  }
+
+  function cleanLocalValue(raw, key) {
+    let value = raw, json = typeof raw !== 'string';
+    if (!json) {
+      try { value = JSON.parse(raw); json = true; } catch (_) {}
+    }
+    if (key.startsWith('p12_custom_art:')) {
+      value = { v: 1, ...cleanArt(value), updatedAt: Number(value?.updatedAt) || 0 };
+      json = true;
+    } else {
+      value = clean(value, key.startsWith('p12hook:tamerFull:') ? 'url' : '');
+    }
+    if (value === undefined) return undefined;
+    return json ? JSON.stringify(value) : value;
+  }
+
+  function localSnapshot(ctx) {
+    const result = {};
+    for (const [key, raw] of scopedEntries(ctx)) {
+      result[portableKey(key, ctx)] = raw;
+    }
+    return result;
+  }
+
+  function summaryOf(state, fallback = {}) {
+    const team = state.team ?? state.squad ?? fallback.squad;
+    return {
+      name: state.name ?? state.trainerName ?? fallback.name ?? '',
+      gender: state.gender ?? state.sex ?? fallback.gender ?? '',
+      location: state.location ?? state.scene?.place ?? fallback.location ?? '',
+      time: state.time ?? state.scene?.time ?? fallback.time ?? '',
+      funds: state.funds ?? state.fundsNum ?? fallback.funds ?? '',
+      badges: state.badges ?? fallback.badges ?? '',
+      squad: list(team).filter(record).map(b => ({
+        name: b.name || b.nick || b.species || '', nick: b.nick || '', species: b.species || '',
+        level: b.level ?? '', stage: b.stage ?? ''
+      }))
+    };
+  }
+
+  function normalize(obj) {
+    if (obj?.schema !== SCHEMA) invalid();
+    const chat = cleanChat(obj.chat);
+    const tpl = obj.uiTemplate || {};
+    if ((tpl.variableState != null && !record(tpl.variableState)) ||
+        (tpl.changeLog != null && !Array.isArray(tpl.changeLog)) ||
+        (obj.memories != null && !Array.isArray(obj.memories))) invalid();
+    const uiTemplate = { id: TEMPLATE, variableState: clean(tpl.variableState || {}), changeLog: clean(tpl.changeLog || []) };
+    const memories = clean(list(obj.memories));
+    const imageFreeze = freezeTable(obj.imageFreeze, chat);
+    const local = {};
+    for (const [key, raw] of Object.entries(obj.local || {})) {
+      if (portableKey(key, { colonScope: COLON, pipeScope: PIPE }) !== key) continue;
+      const value = cleanLocalValue(raw, key);
+      if (value !== undefined) local[key] = value;
+    }
+    const customArt = cleanArt(obj.customArt ?? readObject(local['p12_custom_art:' + PIPE] || local['p12_custom_art:' + COLON]));
+    const info = clean(obj.meta || {});
+    const summary = summaryOf(uiTemplate.variableState, { ...info, name: info.trainerName, ...clean(obj.summary || {}) });
+    const meta = {
+      ...info, messageCount: chat.length, assistantFloors: chat.filter(m => m.role === 'assistant').length,
+      memoryCount: memories.length, imageFreezeCount: Object.keys(imageFreeze).length,
+      trainerName: summary.name, location: summary.location, time: summary.time,
+      funds: summary.funds, badges: summary.badges, squadCount: summary.squad.length
+    };
+    return { schema: SCHEMA, version: obj.version || '0.1.239', exportedAt: obj.exportedAt, meta, summary,
+      chat, uiTemplate, memories, imageFreeze, local, customArt };
+  }
+
+  async function exportFullSave({ win = root } = {}) {
+    const ctx = getHostCtx(win);
+    const { st, char, branchId, hostScope, colonScope, pipeScope } = ctx;
+    const tpl = templateOf(st.activeUiTemplates) || templateOf(char.uiTemplates) || {};
+    const snapshot = normalize({
+      schema: SCHEMA, version: '0.1.239', exportedAt: new Date().toISOString(),
+      meta: { cardName: char.name || '', oldUuid: char.uuid || '', oldBranchId: branchId,
+        oldHostScope: hostScope, oldColonScope: colonScope, oldPipeScope: pipeScope },
+      chat: st.chatHistory, uiTemplate: tpl, memories: list(st.classicMemories),
+      imageFreeze: readObject(win.localStorage?.getItem(FREEZE + hostScope)),
+      local: localSnapshot(ctx), customArt: win.P12CustomArt?.exportScope()
+    });
+    let saved;
+    try { saved = await win.RPHubStorage?.getScopedStoredValue?.('classic_memories', hostScope); } catch (_) {}
+    if (Array.isArray(saved)) {
+      snapshot.memories = clean(saved);
+      snapshot.meta.memoryCount = saved.length;
+    }
+    return snapshot;
+  }
+
+  async function downloadFullSave(opts = {}) {
+    const win = opts.win || root, data = await exportFullSave(opts);
+    const d = new Date(data.exportedAt), pad = n => String(n).padStart(2, '0');
+    const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+    const name = String(data.meta.trainerName || data.meta.cardName).replace(/[\\/:*?"<>|\x00-\x1f]/g, '_');
+    const link = win.document.createElement('a');
+    const url = win.URL.createObjectURL(new win.Blob([JSON.stringify(data)], { type: 'application/json' }));
+    try {
+      link.download = '世界驯兽师-完整存档-' + name + '-' + stamp + '.json';
+      link.href = url;
+      win.document.body.appendChild(link);
+      link.click();
+    } finally {
+      link.remove();
+      win.setTimeout(() => win.URL.revokeObjectURL(url), 1000);
+    }
+    return data;
+  }
+
+  function fromJsonl(lines) {
+    const [manifest, ...branches] = lines.map(line => JSON.parse(line));
+    if (manifest?.type !== 'rp-hub-branch-chat') invalid();
+    const id = manifest.activeBranchId || 'main';
+    const tpl = templateOf(manifest.uiVariables?.templates) || manifest.uiVariables || {};
+    const chat = branches.find(b => b?.branchId === id)?.messages;
+    const memories = manifest.memory?.branches?.[id]?.classicMemories || [];
+    return { schema: SCHEMA, sourceFormat: 'rp-local-jsonl', chat, memories, exportedAt: manifest.exportedAt,
+      meta: { oldBranchId: id, cardName: manifest.characterName || '', oldUuid: manifest.memory?.characterUuid || '' },
+      uiTemplate: { variableState: tpl.currentVariableState, changeLog: tpl.changeLog } };
+  }
+
+  function parseSaveFile(rawText, fileName) {
+    try {
+      const raw = rawText.trim();
+      let obj;
+      try { obj = JSON.parse(raw); } catch (_) { obj = fromJsonl(raw.split(/\r?\n/).filter(s => s.trim())); }
+      if (!Array.isArray(obj?.chat) && (/^world-tamer-.*save.*v1$/i.test(obj?.schema) ||
+          obj?.schema === 'world-tamer-v1' || (obj?.version === 1 && (obj?.summary || obj?.variableState)))) {
+        return { ok: false, error: LEGACY };
+      }
+      const jsonl = obj?.sourceFormat === 'rp-local-jsonl';
+      const data = normalize(obj);
+      if (jsonl) data.sourceFormat = 'rp-local-jsonl';
+      const { trainerName, location, time, funds, badges, messageCount, assistantFloors, memoryCount, imageFreezeCount } = data.meta;
+      const customArtCount = Object.values(data.customArt).reduce((n, map) => n + Object.keys(map).length, 0);
+      return { ok: true, format: jsonl ? data.sourceFormat : SCHEMA, data, preview: {
+        trainerName, location, time, funds, badges, messageCount, assistantFloors, memoryCount,
+        imageFreezeCount, customArtCount, squad: data.summary.squad, notes: jsonl ? [NOTE] : []
+      } };
+    } catch (_) { return { ok: false, error: INVALID }; }
+  }
+
+  function restoreLocal(ctx, data, undo) {
+    const { win, hostScope, colonScope, pipeScope } = ctx;
+    const ls = win.localStorage;
+    if (!ls) return;
+    const previous = scopedEntries(ctx);
+    const freezeKey = FREEZE + hostScope;
+    const before = ls.getItem(freezeKey);
+    undo.push(() => {
+      for (const key of scopedEntries(ctx).keys()) ls.removeItem(key);
+      if (before == null) ls.removeItem(freezeKey);
+      else ls.setItem(freezeKey, before);
+      for (const [key, value] of previous) ls.setItem(key, value);
+    });
+    for (const key of previous.keys()) ls.removeItem(key);
+    for (const [key, value] of Object.entries(data.local)) {
+      const target = key.replace(/__SCOPE_(COLON|PIPE)__/, (_, kind) => kind === 'PIPE' ? pipeScope : colonScope);
+      if (portableKey(target, ctx) === key) ls.setItem(target, value);
+    }
+    if (Object.keys(data.imageFreeze).length) {
+      const merged = freezeTable({ ...readObject(before), ...data.imageFreeze });
+      ls.setItem(freezeKey, JSON.stringify(merged));
+    }
+    if (win.P12CustomArt?.importScope) {
+      requireWrite(win.P12CustomArt.importScope(data.customArt, pipeScope));
+    } else {
+      ls.setItem('p12_custom_art:' + pipeScope, JSON.stringify({ v: 1, ...data.customArt, updatedAt: Date.now() }));
+    }
+  }
+
+  // No version request. Abort creation on browsers without indexedDB.databases().
+  async function copyVault(ctx, oldScope) {
+    const { win, hostScope, char } = ctx;
+    if (typeof oldScope !== 'string' || !oldScope || oldScope === hostScope) return 0;
+    try {
+      const idb = win.indexedDB;
+      if (!idb || (idb.databases && !(await idb.databases()).some(db => db.name === VAULT))) return 0;
+      const source = oldScope + '::', target = hostScope + '::';
+      return await new Promise(resolve => {
+        const request = idb.open(VAULT);
+        let db, done = false;
+        function finish(count) {
+          done = true;
+          db?.close();
+          resolve(count);
+        }
+        request.onblocked = request.onerror = () => finish(0);
+        request.onupgradeneeded = () => { request.transaction.abort(); finish(0); };
+        request.onsuccess = () => {
+          db = request.result;
+          let tx;
+          try {
+            if (done || !db.objectStoreNames.contains('images')) return finish(0);
+            tx = db.transaction('images', 'readwrite');
+            const store = tx.objectStore('images');
+            const range = win.IDBKeyRange?.bound(source, source + '\uffff');
+            const cursor = store.openCursor(range);
+            let count = 0;
+            tx.oncomplete = () => finish(count);
+            tx.onabort = tx.onerror = () => finish(0);
+            cursor.onsuccess = () => {
+              try {
+                const c = cursor.result;
+                if (!c) return;
+                const row = c.value;
+                if (typeof row?.k === 'string' && row.k.startsWith(source) &&
+                    !(target.startsWith(source) && row.k.startsWith(target))) {
+                  store.put({ ...row, k: target + row.k.slice(source.length), owner: char.uuid });
+                  ++count;
+                }
+                c.continue();
+              } catch (_) { tx.abort(); }
+            };
+          } catch (_) { tx?.abort(); finish(0); }
+        };
+      });
+    } catch (_) { return 0; }
+  }
+
+  function replaceArray(st, key, values, undo) {
+    const original = st[key];
+    if (!Array.isArray(original)) {
+      undo.push(() => { st[key] = original; });
+      st[key] = values.slice();
+      return;
+    }
+    const previous = original.slice();
+    function replace(rows) {
+      original.splice(0);
+      for (let i = 0; i < rows.length; i += 4096) original.push(...rows.slice(i, i + 4096));
+    }
+    undo.push(() => replace(previous));
+    replace(values);
+  }
+
+  function setField(obj, key, value, undo) {
+    const before = obj[key];
+    undo.push(() => { obj[key] = before; });
+    obj[key] = value;
+  }
+
+  function restoreRuntime(ctx, data, undo) {
+    const { st, char, win } = ctx;
+    const active = templateOf(st.activeUiTemplates);
+    if (!char.uiTemplates?.length && active) setField(char, 'uiTemplates', [{ ...active }], undo);
+    const cardTpl = templateOf(char.uiTemplates);
+    for (const tpl of new Set([cardTpl, active].filter(Boolean))) {
+      setField(tpl, 'variableState', clone(data.uiTemplate.variableState), undo);
+      setField(tpl, 'changeLog', clone(data.uiTemplate.changeLog), undo);
+    }
+    const entry = list(st.characters).find(c => c === char || (char.uuid && c?.uuid === char.uuid));
+    if (entry && entry !== char) setField(entry, 'uiTemplates', char.uiTemplates, undo);
+    const messages = data.chat.slice();
+    const last = messages[messages.length - 1];
+    const render = win.RPHubUiTemplateUtils?.renderUiTemplateHtml;
+    if (last.role === 'assistant' && typeof render === 'function' && (active || cardTpl)) {
+      const blocks = { top: [], bottom: [], updatedAt: Date.now() };
+      for (const tpl of (active ? st.activeUiTemplates : char.uiTemplates)) {
+        if (!tpl || tpl.enabled === false) continue;
+        try {
+          const html = render({ ...tpl, variableState: clone(tpl.variableState || {}) });
+          if (html) blocks[tpl.placement === 'top' ? 'top' : 'bottom'].push(html);
+        } catch (_) { /* The host can rebuild lazy blocks from the restored template. */ }
+      }
+      if (blocks.top.length || blocks.bottom.length) messages[messages.length - 1] = { ...last, uiTemplateBlocks: blocks };
+    }
+    replaceArray(st, 'chatHistory', messages, undo);
+    replaceArray(st, 'classicMemories', data.memories, undo);
+  }
+
+  async function persist(ctx, data, previous, undo) {
+    const { st, win, hostScope, char } = ctx, storage = win.RPHubStorage;
+    if (!storage) {
+      if (typeof st.saveData !== 'function') throw new Error(HOST_UNAVAILABLE);
+      requireWrite(await st.saveData());
+      return;
+    }
+    const writeChat = rows => storage.setScopedStoredValue('chat', hostScope, rows);
+    const writeMemory = rows => typeof storage.replaceMemoryScopeList === 'function'
+      ? storage.replaceMemoryScopeList(hostScope, rows)
+      : storage.setScopedStoredValue('classic_memories', hostScope, rows);
+    const writeLibrary = rows => typeof storage.saveCharacterLibrary === 'function'
+      ? storage.saveCharacterLibrary(rows) : storage.setStoredValue('characters', rows);
+    requireWrite(await writeChat(data.chat));
+    undo.push(() => writeChat(previous.chat));
+    requireWrite(await writeMemory(data.memories));
+    undo.push(() => writeMemory(previous.memories));
+    requireWrite(await writeLibrary(st.characters));
+    undo.push(() => writeLibrary(previous.library));
+    const stored = await storage.getScopedStoredValue('chat', hostScope);
+    if (!Array.isArray(stored) || stored.length !== data.chat.length) throw new Error(IMPORT_FAILED);
+    if (typeof storage.setWritesPaused === 'function') storage.setWritesPaused(true);
+    else storage.pauseWrites?.();
+  }
+
+  const importing = new WeakSet();
+  async function importFullSave(parsedOrRaw, { win = root, reload = true } = {}) {
+    const parsed = typeof parsedOrRaw === 'string' ? parseSaveFile(parsedOrRaw) : parsedOrRaw;
+    if (parsed?.ok === false) return { ok: false, error: parsed.error === LEGACY ? LEGACY : INVALID };
+    if (importing.has(win)) return { ok: false, error: IMPORT_FAILED };
+    importing.add(win);
+    const undo = [];
+    try {
+      const data = normalize(parsed?.ok === true ? parsed.data : parsed);
+      const ctx = getHostCtx(win);
+      const { st, char, hostScope } = ctx;
+      const storage = win.RPHubStorage;
+      if (storage && !char.uuid) throw new Error(HOST_UNAVAILABLE);
+      const previous = {};
+      if (storage) {
+        previous.chat = clone(list(st.chatHistory));
+        // Never replace the host's entire character library with a single card.
+        if (!list(st.characters).length) {
+          const library = await storage.getStoredValue?.('characters');
+          if (!list(library).length) throw new Error(HOST_UNAVAILABLE);
+          setField(st, 'characters', library, undo);
+        }
+        if (!st.characters.some(c => c?.uuid === char.uuid)) throw new Error(HOST_UNAVAILABLE);
+        previous.library = st.characters.map(c =>
+          c?.uuid === char.uuid ? { ...c, uiTemplates: clone(c.uiTemplates || []) } : c);
+        previous.memories = list(await storage.getScopedStoredValue('classic_memories', hostScope) ?? st.classicMemories);
+        if (getHostCtx(win).hostScope !== hostScope) throw new Error(IMPORT_FAILED);
+      }
+      prepareImageReplay(ctx, data);
+      const vaultMigrated = await copyVault(ctx, data.meta.oldHostScope);
+      if (getHostCtx(win).hostScope !== hostScope) throw new Error(IMPORT_FAILED);
+      restoreRuntime(ctx, data, undo);
+      restoreLocal(ctx, data, undo);
+      await persist(ctx, data, previous, undo);
+      undo.length = 0;
+      if (reload !== false) win.location.reload();
+      return { ok: true, vaultMigrated };
+    } catch (error) {
+      for (const revert of undo.reverse()) {
+        try { await revert(); } catch (_) { /* Continue restoring the other stores. */ }
+      }
+      return { ok: false, error: [INVALID, HOST_UNAVAILABLE].includes(error?.message) ? error.message : IMPORT_FAILED };
+    } finally {
+      importing.delete(win);
+    }
+  }
+
+  const api = { getHostCtx, stripUrlToken, exportFullSave, downloadFullSave, parseSaveFile, importFullSave,
+    isImporting: () => importing.has(root) };
+  root.P12SaveManager = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 // 契约之城 · 卡内钩子（v0.7.3 · 手环照总监母版）
 // 跑在 RP-Hub 主页面里（由正则输出的 iframe 塞进来）。只在当前角色卡名字含「契约之城」时工作，
 // 换别的卡立刻卸载：恢复原 fetch、移除悬浮窗。
@@ -4093,7 +4636,7 @@ window.__p12HookBoot = function () {
   var VER = 'v0.8.0';
   if (window.__p12hook && window.__p12hook.alive) return;
   var root = document.querySelector('#app');
-  var component = root && ((root._vnode && root._vnode.component) || (root.__vue_app__ && root.__vue_app__._instance) || root.__vueParentComponent);
+  var component = root && (root.__vue_app__?._container?._vnode?.component || root._vnode?.component || root.__vue_app__?._instance || root.__vueParentComponent);
   var st = component && component.setupState;
   if (!st) return;
   var onCard = function () {
@@ -4700,6 +5243,7 @@ window.__p12HookBoot = function () {
     return false;
   };
   var uiEvent = function (ev) {
+    if (window.P12SaveManager?.isImporting?.()) return;
     var d = ev && ev.detail;
     if (d && typeof d === 'object' && (d.version != null || d.fields)) { uiAdopt(d, 'event'); return; }
     var m = ev && ev.data;
@@ -4792,7 +5336,7 @@ window.__p12HookBoot = function () {
   var activeViews = { batBrief: null, wilds: [], tames: [] };
   var notifyArtRefresh = function () {
     try {
-      if (window.P12BattleView && typeof window.P12BattleView.refreshArtwork === 'function') window.P12BattleView.refreshArtwork();
+      (batView || window.P12BattleView)?.refreshArtwork?.();
     } catch (e) {}
     try {
       if (activeViews.batBrief && typeof activeViews.batBrief.refreshArtwork === 'function') activeViews.batBrief.refreshArtwork();
@@ -4815,7 +5359,7 @@ window.__p12HookBoot = function () {
     });
     SPR.map = m; SPR.at = Date.now(); SPR.cachedUrl = sprUrl(); SPR.err = '';
     try { save(SPR.key, { url: SPR.cachedUrl, at: SPR.at, items: m }); } catch (e) {}
-    if (n > 0) notifyArtRefresh();
+    if (n > 0) broadcastArtRefresh();
     return n > 0;
   };
   // 属性位／对战／图鉴取异兽：普通字符串直接返回；普通人类返回 null（防 [object Object]）；人形异兽（如 AI 娘带 creature 字段）返回其异兽立绘，并支持别名查找。
@@ -4857,6 +5401,224 @@ window.__p12HookBoot = function () {
     } catch (e) {}
     return {};
   };
+  // Prose also calls the wardrobe directly. Install the same policy for both paths.
+  var wardrobe = window.P12Wardrobe;
+  if (wardrobe && !wardrobe.__p12OfficialOnly) {
+    window.P12Wardrobe = Object.assign({}, wardrobe, {
+      __p12OfficialOnly: true,
+      resolveEffective: function (name, kind, opts) {
+        var who = wardrobe.findChar(name), cfg = opts && opts.cfg;
+        if (!who || !cfg) return wardrobe.resolveEffective(name, kind, opts);
+        var bucket = cfg.wardrobe && cfg.wardrobe[who.id];
+        var safe = Object.assign({}, cfg, { customCelesteUrl: '' });
+        if (bucket) {
+          safe.wardrobe = Object.assign({}, cfg.wardrobe);
+          safe.wardrobe[who.id] = Object.assign({}, bucket, { customUrl: '', customCelesteUrl: '' });
+        }
+        return wardrobe.resolveEffective(name, kind, Object.assign({}, opts, { cfg: safe }));
+      }
+    });
+  }
+  var officialPerson = function (k) {
+    if (!k || !SPR.map) return null;
+    var v = Object.prototype.hasOwnProperty.call(SPR.map, k) ? SPR.map[k] : null;
+    if (sprIsPerson(v)) return v;
+    return Object.values(SPR.map).find(function (it) {
+      return sprIsPerson(it) && it.alias && it.alias.indexOf(k) >= 0;
+    }) || null;
+  };
+
+  function broadcastArtRefresh() {
+    uiDirty = true;
+    notifyArtRefresh();
+    try {
+      if (window.P12ProseV7?.refresh) window.P12ProseV7.refresh();
+      else if (typeof prosePaint === 'function') prosePaint();
+      // Older prose builds refresh already-mounted wardrobe images only.
+      document.querySelectorAll('img[data-p12-av-who]').forEach(function (img) {
+        var who = img.dataset.p12AvWho;
+        if (!who || window.P12Wardrobe?.findChar(who)) return;
+        var url = avatarOf(who, '', 'head')?.url;
+        if (url) img.src = url;
+        else img.removeAttribute('src');
+      });
+    } catch (_) {}
+    function signal(target) {
+      try {
+        target.dispatchEvent(new target.CustomEvent('p12-custom-art-changed', { detail: { scope: uiWant()[0] } }));
+      } catch (_) {}
+    }
+    signal(window);
+    document.querySelectorAll?.('iframe').forEach(function (frame) { signal(frame.contentWindow); });
+  }
+
+  var customArt = window.P12CustomArt = (function () {
+    var MAX_SPECIES = 200, MAX_CONTACTS = 5;
+    var prefix = 'p12_custom_art:';
+    var own = function (map, key) { return Object.prototype.hasOwnProperty.call(map, key); };
+    function isValidArtUrl(url) {
+      if (typeof url !== 'string' || url.length > 2048 || !/^https?:\/\/[^/?#\\]/i.test(url) ||
+          /[\s<>"'\x00-\x1f\\]/.test(url)) return false;
+      try { return typeof URL !== 'function' || !!new URL(url).hostname; } catch (_) { return false; }
+    }
+    function hasOfficialSpecies(name) { return !!sprGet(name); }
+    function hasOfficialPerson(name) {
+      var k = sprName(name);
+      return !!(window.P12Wardrobe?.findChar(k) || officialPerson(k));
+    }
+    function read(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (_) { return {}; }
+    }
+    function openingContacts() {
+      var names = new Set();
+      function add(value) {
+        var name = sprName(typeof value === 'string' ? value : value?.name);
+        if (name && name !== '未填写') names.add(name);
+      }
+      // Only the registration message is authoritative. Later dialogue and favor lists are not.
+      var opening = (st.chatHistory || []).find(function (m) { return m?.role === 'user'; });
+      var text = String(opening?.content || '');
+      var pattern = /\[旧识(?:\d+)?(?:\]|[|｜])\s*([^\r\n|｜\]]+)/g, match;
+      while ((match = pattern.exec(text))) add(match[1]);
+      if (!opening || !text.includes('[旧识')) {
+        var reg = read('wt_reg_form_v1');
+        var cfg = readNpcWardrobeCfg();
+        var contacts = cfg.contacts || (uiScopeOk(reg.scope) && reg.contacts);
+        if (Array.isArray(contacts)) contacts.forEach(add);
+      }
+      return names;
+    }
+    function validKey(key) {
+      return !!key && !(key in Object.prototype) && !/[\x00-\x1f]/.test(key);
+    }
+    function sanitize(obj) {
+      var data = { v: 1, species: {}, beasts: {}, contacts: {}, updatedAt: Number(obj?.updatedAt) || 0 };
+      for (var group of ['species', 'beasts', 'contacts']) {
+        var map = obj?.[group];
+        if (!map || typeof map !== 'object' || Array.isArray(map)) continue;
+        var count = 0;
+        for (var key of Object.keys(map)) {
+          var name = sprName(key);
+          if (!validKey(name) || !isValidArtUrl(map[key])) continue;
+          data[group][name] = map[key];
+          count++;
+          if ((group === 'species' && count >= MAX_SPECIES) || (group === 'contacts' && count >= MAX_CONTACTS)) break;
+        }
+      }
+      return data;
+    }
+    // A single redraw can look up hundreds of images. Reparse only when the stored
+    // string or scope changes, including edits made by a same-origin iframe.
+    var cachedKey, cachedRaw, cachedData;
+    function snapshot(target) {
+      var key = prefix + (target || uiWant()[0]), raw;
+      try { raw = localStorage.getItem(key); } catch (_) { return sanitize(null); }
+      if (key !== cachedKey || raw !== cachedRaw) {
+        var parsed;
+        try { parsed = JSON.parse(raw); } catch (_) {}
+        cachedData = sanitize(parsed);
+        cachedKey = key;
+        cachedRaw = raw;
+      }
+      return cachedData;
+    }
+    function getAll(target) {
+      var data = snapshot(target);
+      return { ...data, species: { ...data.species }, beasts: { ...data.beasts }, contacts: { ...data.contacts } };
+    }
+    function write(data, target) {
+      data.updatedAt = Date.now();
+      try { localStorage.setItem(prefix + target, JSON.stringify(data)); } catch (_) { return false; }
+      if (target === uiWant()[0]) broadcastArtRefresh();
+      return true;
+    }
+    function change(group, key, url, remove) {
+      var name = sprName(key), target = uiWant()[0];
+      if (!validKey(name) || (!remove && !isValidArtUrl(url))) return false;
+      var data = getAll(target), map = data[group];
+      if (remove) {
+        delete map[name];
+        if (group === 'beasts') {
+          for (var sk of uiWant()) {
+            var k = 'p12_hero_cfg:' + sk, cfg = read(k);
+            if (cfg.beastCustomArt && own(cfg.beastCustomArt, name)) {
+              delete cfg.beastCustomArt[name];
+              try { localStorage.setItem(k, JSON.stringify(cfg)); } catch (_) { return false; }
+            }
+          }
+        }
+      } else {
+        if (group === 'species' && (hasOfficialSpecies(name) || (!own(map, name) && Object.keys(map).length >= MAX_SPECIES))) return false;
+        if (group === 'contacts' && (hasOfficialPerson(name) || !openingContacts().has(name) ||
+            (!own(map, name) && Object.keys(map).length >= MAX_CONTACTS))) return false;
+        map[name] = url;
+      }
+      return write(data, target);
+    }
+    function resolveSpecies(name) {
+      var key = sprName(name);
+      if (!validKey(key) || hasOfficialSpecies(key)) return null;
+      return snapshot().species[key] || null;
+    }
+    function resolveContact(name) {
+      var key = sprName(name);
+      if (!validKey(key)) return null;
+      var url = snapshot().contacts[key];
+      return url && !hasOfficialPerson(key) && openingContacts().has(key) ? url : null;
+    }
+    function resolveBeastIndividual(owned) {
+      if (!owned) return null;
+      psSyncScope();
+      var key = psKeyOf(owned), species = sprName(owned.species);
+      var beasts = snapshot().beasts, legacy = readNpcWardrobeCfg().beastCustomArt || {};
+      var keys = [sprName(key), species];
+      for (var map of [beasts, legacy]) {
+        for (var k of keys) {
+          if (!validKey(k) || !own(map, k)) continue;
+          var url = typeof map[k] === 'string' ? map[k] : map[k]?.url;
+          if (isValidArtUrl(url)) return url;
+        }
+      }
+      var cached = PSS.over[key]?.url;
+      return isValidArtUrl(cached) ? cached : null;
+    }
+    function resolveBeast(species, owned) {
+      var key = sprName(species);
+      return resolveBeastIndividual(owned) || sprGet(key) || (validKey(key) && snapshot().species[key]) || null;
+    }
+    function exportScope() {
+      var data = getAll();
+      var legacy = readNpcWardrobeCfg().beastCustomArt || {};
+      for (var key of Object.keys(legacy)) {
+        var url = typeof legacy[key] === 'string' ? legacy[key] : legacy[key]?.url;
+        if (validKey(key) && !own(data.beasts, key) && isValidArtUrl(url)) data.beasts[key] = url;
+      }
+      for (var name of Object.keys(data.contacts)) if (!resolveContact(name)) delete data.contacts[name];
+      for (var sp of Object.keys(data.species)) if (hasOfficialSpecies(sp)) delete data.species[sp];
+      return { species: data.species, beasts: data.beasts, contacts: data.contacts };
+    }
+    function importScope(obj, target) {
+      target = target || uiWant()[0];
+      var data = sanitize(obj);
+      for (var sp of Object.keys(data.species)) if (hasOfficialSpecies(sp)) delete data.species[sp];
+      var allowed = target === uiWant()[0] ? openingContacts() : null;
+      for (var name of Object.keys(data.contacts)) {
+        if (hasOfficialPerson(name) || (allowed && !allowed.has(name))) delete data.contacts[name];
+      }
+      return write(data, target);
+    }
+    return {
+      MAX_SPECIES, MAX_CONTACTS, isValidArtUrl, getAll, exportScope, importScope,
+      hasOfficialSpecies, hasOfficialPerson, resolveSpecies, resolveContact, resolveBeast, resolveBeastIndividual,
+      setSpecies: (key, url) => change('species', key, url),
+      setBeast: (key, url) => change('beasts', key, url),
+      setContact: (key, url) => change('contacts', key, url),
+      removeSpecies: key => change('species', key, null, true),
+      removeBeast: key => change('beasts', key, null, true),
+      removeContact: key => change('contacts', key, null, true)
+    };
+  })();
+  var spriteForDisplay = function (name) { return customArt.resolveBeast(name); };
   var readWardrobeOverride = function (name, kd, floorOpts) {
     try {
       var W = window.P12Wardrobe;
@@ -4886,18 +5648,8 @@ window.__p12HookBoot = function () {
     if (!k) return null;
     var ov = readWardrobeOverride(k, kd, floorOpts);
     if (ov) return ov;
-    if (!SPR.map) return null;
-    var v = Object.prototype.hasOwnProperty.call(SPR.map, k) ? SPR.map[k] : null;
-    if (!sprIsPerson(v)) {
-      v = null;
-      Object.keys(SPR.map).some(function (key) {
-        var it = SPR.map[key];
-        if (sprIsPerson(it) && it.alias && it.alias.indexOf(k) >= 0) { v = it; return true; }
-        return false;
-      });
-    }
-    if (!sprIsPerson(v) || typeof v[kd] !== 'string') return null;
-    return v[kd];
+    var v = officialPerson(k);
+    return v ? v[kd] || v.full || v.head || null : customArt.resolveContact(k);
   };
   // 通用头像（路人）：_npc.set[key]，key 缺了退回 unknown，unknown 也没有就 null（占位）。
   var genericGet = function (key, kind) {
@@ -4955,14 +5707,14 @@ window.__p12HookBoot = function () {
   };
   // 队伍卡／图鉴行上的立绘：拿到图就用图，拿不到返回空串，交给母版的占位。
   var sprArt = function (s) {
-    var u = sprGet(s);
+    var u = spriteForDisplay(s);
     if (!u) { SPR.miss++; return ''; }
     SPR.hit++;
     return ' style="background-image:url(\'' + esc(u) + '\')"';
   };
   H.sprites = {
     items: function () { return SPR.map; },
-    boot: sprBoot, refresh: sprRefresh, set: sprSet, get: sprGet, art: sprArt,
+    boot: sprBoot, refresh: sprRefresh, set: sprSet, get: spriteForDisplay, art: sprArt,
     personGet: personGet, genericGet: genericGet, hue: sprHue, hash: sprHash,
     isPerson: sprIsPerson, isGeneric: sprIsGeneric, ok: sprOk,
     url: sprUrl, count: function () { return SPR.map ? Object.keys(SPR.map).length : 0; },
@@ -6382,8 +7134,10 @@ window.__p12HookBoot = function () {
     var art = window.P12CreatureArt;
     if (!art) return [];
     psSyncScope();
-    var custom = owned ? PSS.over[psKeyOf(owned)] : null;
-    return art.candidates(custom, sprGet(species), creatureTypes(species, types), window.P12_SILHOUETTE_ASSETS);
+    var url = customArt.resolveBeastIndividual(owned);
+    var cached = owned && PSS.over[psKeyOf(owned)];
+    var custom = url && (cached?.url === url ? cached : { url: url, mode: 'transparent' });
+    return art.candidates(custom, spriteForDisplay(species), creatureTypes(species, types), window.P12_SILHOUETTE_ASSETS);
   };
   var creatureAttrs = function (species, types, owned) {
     return ' data-p12-creature="' + esc(JSON.stringify(creatureChain(species, types, owned))) + '" data-p12-letter="' + esc(String(species || '?').slice(0, 1)) + '"';
@@ -7256,7 +8010,7 @@ window.__p12HookBoot = function () {
     var s = viewState() || {}, t = dialNow();
     var customFull = load('tamerFull:' + scope(), '');
     var avObj = s.name ? avatarOf(s.name, '', 'head') : null;
-    var avUrl = (typeof sprOkStr === 'function' && sprOkStr(customFull)) ? customFull : (avObj && avObj.url ? avObj.url : '');
+    var avUrl = customArt.isValidArtUrl(customFull) ? customFull : (avObj && avObj.url ? avObj.url : '');
     var badgeIcon = (window.P12_UI_ICONS || {})['association-badge'] || '';
     var litBadges = parseBadgeLit(s.badges);
     var hexHtml = '';
@@ -7632,7 +8386,7 @@ window.__p12HookBoot = function () {
         '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">' + blkArt(toSp, 104, null, evoTypes, toOwned) + '<span style="font-size:13px;font-weight:900;color:#ff6b2b">' + esc(toSp || '新形态') + '</span></div>' +
       '</div>');
       bodyRows.push('<div style="font-size:12px;color:#52607a">' + ['岔路：' + esc(o['岔路'] || '—'), o['Lv'] == null ? null : 'Lv ' + esc(o['Lv']), o['成长'] == null ? null : '成长 ' + esc(o['成长'])].filter(Boolean).join(' ｜ ') + '</div>');
-      if (toSp && !sprGet(toSp) && !(toOwned && PSS.over[psKeyOf(toOwned)])) {
+      if (toSp && !customArt.resolveBeast(toSp, toOwned)) {
         bodyRows.push('<div style="margin-top:8px"><button type="button" data-p12evo-edit="' + esc(evoNick || toSp) + '" data-p12evo-sp="' + esc(toSp) + '" style="border:2px solid #ff6b2b;background:#fff3e6;color:#ff6b2b;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);padding:5px 12px;font:900 12px/1.3 inherit;cursor:pointer">✦ 为新形态「' + esc(toSp) + '」生成或设置立绘</button></div>');
       }
     } else if (kind === '结契') {
@@ -8188,8 +8942,8 @@ window.__p12HookBoot = function () {
         };
       }
       if (!cfgObj) return HERO_OUTFIT_URLS.M06;
-      var cu = String(cfgObj.customHeroUrl || '').trim();
-      if (cu) return cu;
+      var cu = cfgObj.customHeroUrl;
+      if (customArt.isValidArtUrl(cu)) return cu;
       var g = String(cfgObj.gender || cfgObj.heroGender || (regSex === '女' || regSex === 'female' ? 'female' : 'male') || '').trim();
       var isFemale = (g === 'female' || g === '女');
       var id = isFemale ? (cfgObj.heroIdFemale || (reg && reg.heroIdFemale) || 'F06') : (cfgObj.heroIdMale || (reg && reg.heroIdMale) || 'M06');
@@ -8204,7 +8958,7 @@ window.__p12HookBoot = function () {
       if (heroUrl) full = heroUrl;
       else {
         var customFull = load('tamerFull:' + scope(), '');
-        if (typeof sprOkStr === 'function' && sprOkStr(customFull)) full = customFull.trim();
+        if (customArt.isValidArtUrl(customFull)) full = customFull;
         else if (typeof personGet === 'function' && nm) full = personGet(nm, 'full');
       }
     } else if (typeof personGet === 'function' && nm) {
@@ -9035,7 +9789,7 @@ window.__p12HookBoot = function () {
       hook: typeof H !== 'undefined' ? H : null,
       state: typeof viewState === 'function' ? viewState() : null,
       avatarOf: typeof avatarOf === 'function' ? avatarOf : null,
-      sprGet: typeof sprGet === 'function' ? sprGet : null,
+      sprGet: spriteForDisplay,
       spriteNames: function () { return (typeof SPR !== 'undefined' && SPR && SPR.map) ? Object.keys(SPR.map) : []; }
     });
   };
@@ -9098,7 +9852,7 @@ window.__p12HookBoot = function () {
 
   // ---------- 每 800ms 跑一次：换卡就卸载；否则读一次正文（回复没变时不重复解析） ----------
   var timer = setInterval(function () {
-    if (!H.alive) return;
+    if (!H.alive || window.P12SaveManager?.isImporting?.()) return;
     if (!onCard()) { H.stop('换卡'); return; }
     psSyncScope(); // 换分支先清玩家图缓存，避免本轮对战接线读到上一存档。
     if (st.isGenerating) { syncTemplateScope(); batSyncScope(); return; }
@@ -9127,6 +9881,7 @@ window.__p12HookBoot = function () {
   }, 800);
   H.stop = function (why) {
     H.alive = false;
+    if (window.P12CustomArt === customArt) delete window.P12CustomArt;
     psEndEdit(); psDropOverrides();
     if (pstore) psCfgQueue.catch(function () {}).then(function () { return pstore.close(); }).catch(function () {});
     clearInterval(timer);

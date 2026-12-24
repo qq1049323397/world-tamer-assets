@@ -1,12 +1,12 @@
 {
   "version": "v1",
   "repo": "qq1049323397/world-tamer-assets",
-  "builtAt": "2026-12-24T02:58:01.105Z",
+  "builtAt": "2026-12-24T05:10:55.580Z",
   "files": {
     "p12-core-bundle.js": {
-      "bytes": 585742,
-      "sha256": "1b66ef3b9586284efeb691bad66ba2039582b29de719ead38d02fe541e8a9981",
-      "sri": "sha384-xttcngTgBVBWjq1FaZsrQoihHKyCfmX41byIWR1/H7upLaKdpe4A6Yxhlx0oeNZQ"
+      "bytes": 621970,
+      "sha256": "2649f3d5e5af3aacc07722e5f6c00592fe322dfba7e4bb26b637f3df804bac88",
+      "sri": "sha384-NUpg44/q1n7N+bdnw1Cz2TD8K3YaMUYvS5wDJbn2iFcSiyWGFRkjiv0tajv3C6Db"
     },
     "p12-battle-bundle.js": {
       "bytes": 809104,
