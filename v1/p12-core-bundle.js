@@ -492,13 +492,20 @@ window.P12_PROSE_V7_CSS=".p12-story {\n  --font-sans: \"PingFang SC\", \"Hiragin
         // Never turn a named listener, a thought, an inability to speak, or a
         // displayed quotation into its speaker. These guards apply only to fallback.
         var silent=/(?:听完|听到|听见|闻言|听罢|听着|听了|话音刚落|刚说完|说不出|哑口|不吭声|没吭声|默不作声|闭口|心里|心想|心道|暗道|暗忖|默念|回忆|原话|转述|复述|写着|写下|印着|标着|牌上|纸上)/;
+        var endsWithSpeech=new RegExp('(?:'+SPEECH+')[:：]?[ \\t]*$').test(before);
         for(var k=0;k<reg.entries.length;k++){
           var actor=reg.entries[k];
           if(reg.blocked.has(actor.speaker)||reg.blocked.has(actor.displayName))continue;
-          var suffix='',rule=0;
+          var suffix='',rule=0,actorPos=-1;
           var near=after.match(new RegExp('^([\\s\\S]{0,2})'+escape(actor.displayName)+'([\\s\\S]*)$'));
           if(near&&validLead(near[1])){suffix=near[2];rule=4;}
-          else if(before.indexOf(actor.displayName)===0){suffix=before.slice(actor.displayName.length);rule=5;}
+          else if(before.indexOf(actor.displayName)===0){suffix=before.slice(actor.displayName.length);rule=5;actorPos=0;}
+          else if(endsWithSpeech&&(actorPos=before.indexOf(actor.displayName))>0&&actorPos<=28){
+            var leadMod=before.slice(0,actorPos);
+            if(/(?:的|处|边|旁|里|前|后|上|下|[，,、\s])$/.test(leadMod)&&!/(?:对|向|朝|给|和|跟|同|被|让|把|问|看|听|望)$/.test(leadMod)){
+              suffix=before.slice(actorPos+actor.displayName.length);rule=5;
+            }
+          }
           if(!rule||!suffix.trim()||/^(?:甲|乙|丙|丁|\u200b)/.test(suffix))continue;
           if(!soleOk(actor,rule))continue;
           var context=rule===4?suffix.split(/[「“]/)[0]:suffix;
@@ -1883,7 +1890,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
 // S4-B · RP-Hub prose
 (function (root) {
   'use strict';
-  const PROSE_V7_REV = 244;
+  const PROSE_V7_REV = 245;
   if (root.__p12S4BProseLocked && root.P12ProseV7 && Number(root.__p12ProseV7Rev || 0) >= PROSE_V7_REV) return;
   root.__p12ProseV7Rev = PROSE_V7_REV;
   const esc = v => String(v == null ? '' : v).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -2045,11 +2052,21 @@ window.P12_ICONS = window.P12_ICONS || (() => {
     return { name: p?.name || p?.who, tag: p?.tag || p?.note || p?.role };
   }
   function present(story, state) {
-    const raw = story.querySelector('.wt-status .wt-raw')?.textContent;
+    const scopeRoot = story.closest?.('.markdown-body') || story;
+    const raw = scopeRoot.querySelector('.wt-status .wt-raw')?.textContent || story.querySelector('.wt-status .wt-raw')?.textContent;
     const match = raw?.match(/【在场】[：: \t]*([^【\r\n<]*)/);
-    const people = match ? match[1].replace(/[（(][^）)]*[）)]/g, s => s.replace(/[、，,｜|]/g,' ')).split(/[、，,｜|]/)
-      : state?.present || [];
-    return people.map(person).filter(p => p.name && !/^(无|未记录)$/.test(p.name));
+    const fromRaw = match
+      ? match[1].replace(/[（(][^）)]*[）)]/g, s => s.replace(/[、，,｜|]/g,' ')).split(/[、，,｜|]/).map(person)
+      : [];
+    const fromState = Array.isArray(state?.present) ? state.present.map(person) : [];
+    const byName = new Map();
+    for (const p of [...fromRaw, ...fromState]) {
+      if (!p?.name || /^(无|未记录)$/.test(p.name)) continue;
+      const prev = byName.get(p.name);
+      if (!prev) byName.set(p.name, { name: p.name, tag: p.tag || '' });
+      else if (!prev.tag && p.tag) prev.tag = p.tag;
+    }
+    return [...byName.values()];
   }
 
   function scene(el, people, ctx) {
@@ -2138,18 +2155,20 @@ window.P12_ICONS = window.P12_ICONS || (() => {
   }
 
   function scriptDialogueMatch(text, pool, ctx, playerName) {
-    const prefix = text.match(/^\s*([^：:“「\r\n]{1,52})[：:]\s*(?=[“「])/);
+    const prefix = text.match(/^\s*([^：:“「，,。！？!?\r\n]{1,28})[：:]\s*(?=[“「])/);
     if (!prefix) return null;
     const lead = prefix[1].trim();
     for (let n = Math.min(16, lead.length); n > 0; n--) {
       const who = lead.slice(0, n);
       if (playerName && who === playerName) continue;
+      const tail = lead.slice(n).trim();
+      // Only strip true script-style prefixes: "人名：" or "人名（标签）：", never narrative sentences like "塞蕾丝站在你身侧……道：".
+      if (tail && !/^[（(][^）)]{1,18}[）)]$/.test(tail)) continue;
       const known = pool.find(x => x.name === who);
       const avatar = ctx.avatarOf?.(who, known?.tag || '', 'head');
       const isPerson = avatar?.kind === 'person' || avatar?.type === 'person';
       if (!known && !isPerson) continue;
-      const stripLen = lead === who ? prefix[0].length : prefix[0].indexOf(who) + n;
-      return { who, known, avatar, stripLen };
+      return { who, known, avatar, stripLen: prefix[0].length };
     }
     return null;
   }
@@ -2830,7 +2849,7 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       const sentM = clean.match(/^([^。！？!?]{6,30}[。！？!?]?)\s+(.+)$/);
       if (sentM) return { title: sentM[1].replace(/[。！？!?]+$/, '').trim(), copy: sentM[2].trim() };
       if (isLead) {
-        const clauseM = clean.match(/^([^；;，,。！？!?]{8,30})[；;，,]\s*(.{16,})$/);
+        const clauseM = clean.match(/^([^；;，,。！？!?]{8,38})[；;，,]\s*(.{14,})$/);
         if (clauseM) return { title: clauseM[1].replace(/\*\*/g, '').trim(), copy: clauseM[2].trim() };
       }
       return { title: '', copy: clean };
@@ -2884,7 +2903,8 @@ window.P12_ICONS = window.P12_ICONS || (() => {
       </article>
     `;
     const dateFinal = dateStr || String(ctx?.state?.scene?.time || '').split(/\s+/)[0] || '';
-    brand.innerHTML = `<span class="news-emblem" aria-hidden="true">${svg('news')}</span><span class="news-brand-title">每日快讯</span><em>联席早报</em>`;
+    const newsIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5.5Z"/><path d="M18 8h1.5A1.5 1.5 0 0 1 21 9.5V18a2 2 0 0 1-2 2h-3"/><path d="M7.5 8h7"/><path d="M7.5 11.5h4"/><path d="M7.5 15h7"/></svg>`;
+    brand.innerHTML = `<span class="news-emblem" aria-hidden="true">${newsIconSvg}</span><span class="news-brand-title">每日快讯</span><em>联席早报</em>`;
     time.textContent = dateFinal;
     if (!host.querySelector('.news-fold-ind')) {
       time.insertAdjacentHTML('afterend', `<span class="news-fold-ind">${svg('chevron-d')}</span>`);
@@ -4249,11 +4269,11 @@ window.__p12S4BProseLocked=true;
       var lines = String(b[1] || '').split(/\r?\n/);
       for (var i = 0; i < lines.length; i++) {
         var line = lines[i].trim().replace(/^[-*•·\d.、\s]+/, '');
-        var m = line.match(/^([^｜|]{2,36})[｜|]\s*(听闻|标星|在办|进行中|办完|完结)\s*[｜|]\s*(.+)$/);
+        var m = line.match(/^([^｜|]{2,36})[｜|]\s*(听闻|标星|在办|进行中|进行|办完|完结)\s*[｜|]\s*(.+)$/);
         if (!m) continue;
         var st = m[2];
         var kind = (st === '听闻' || st === '标星') ? 'heard'
-          : (st === '在办' || st === '进行中') ? 'active' : 'done';
+          : (st === '在办' || st === '进行中' || st === '进行') ? 'active' : 'done';
         var note = m[3].trim();
         var daysHit = note.match(/剩\s*(\d{1,2})\s*天/);
         var deadlineDays = daysHit ? Math.max(1, Math.min(14, Number(daysHit[1]))) : 4;
