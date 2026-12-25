@@ -4074,28 +4074,26 @@ window.__p12S4BProseLocked=true;
 })(typeof window !== 'undefined' ? window : this);
 
 ;
-// hook/pulse-engine.js — 全球通用「同城动向流（刷到→标星→在办→足迹）」与信号节拍器
+// hook/pulse-engine.js — 纯文字优先的全球「城中传闻簿」与本地精写支线静默投喂引擎（0 额外 API 调用）
 // 职责：
-// 1. 零常驻 Token 消费本地精写支线索引（中国及未来 18 国/拓展 DLC）；
-// 2. 面对冰岛/摩洛哥/秘鲁等未细化国家，支持点击「刷新同城」直连独立 UI 副模型后台生成地道本地动向（无副模型则自动回退跨文化模板）；
-// 3. 精准计算标星倒计时、满期过期、3 天划走冷却、已结案永不重刷黑名单、连续平淡轮数，并按需为「在办」支线做精确世界书原文补注；
-// 4. 全部按存档 scope 隔离存 localStorage（p12_pulse:<pipeScope>），自动随 v2 完整存档跨卡搬家。
+// 1. 绝不额外调用任何付费 API，绝不把文字 RP 变成 UI 点菜任务大厅；
+// 2. 自动同步正文 <progress> 里的「听闻 / 在办 / 办完」，维护固定不漏事的传闻账本（手环仅做纯净辅助查看）；
+// 3. 在中国（及未来 18 国/拓展 DLC）城市游玩时，后台静默每次向主模型递 1 条未遇过的本地精写支线引子，由主模型用文字自然演进剧情，并在玩家纯打字介入时按精确 order 双保险召回世界书全文；
+// 4. 在未建库的国外冷门小国，仅靠极短节奏提醒让主模型顺手结合当地风土用文字自然带出 1 件新动静，并对超期未管传闻自动触发自然落幕提示；
+// 5. 按存档 scope 隔离存 localStorage（p12_pulse:<pipeScope>），随 v2 完整存档跨卡搬家。
 (function (root) {
   'use strict';
 
   var STORAGE_PREFIX = 'p12_pulse:';
-  var MAX_STARRED = 5;
-  var MAX_ACTIVE = 6;
-  var MAX_FEED = 6;
+  var MAX_HEARD = 3;
+  var MAX_ACTIVE = 3;
   var MAX_DONE = 120;
   var MAX_BLOCKED = 200;
-  var DISMISS_COOLDOWN_DAYS = 3;
   var INTIMATE_RE = /独处|亲吻|拥抱|上床|表白|告白|沐浴|洗澡|换睡裙|睡衣|靠进怀里|贴紧|轻吻|枕着/;
   var ACTION_BLOCK_RE = /\[(?:对战建立|野外探索|安抚建立)\]|<(?:委托接取|委托完成)>/;
 
   function str(v) { return String(v == null ? '' : v).trim(); }
-  function clone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (_) { return v; } }
-  function getIndex() { return root.P12_PULSE_INDEX || { items: [], globalTemplates: [] }; }
+  function getIndex() { return root.P12_PULSE_INDEX || { items: [], countries: [] }; }
 
   function parseYmd(s) {
     var m = str(s).match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
@@ -4150,7 +4148,7 @@ window.__p12S4BProseLocked=true;
         weather: parts[4] || '',
       };
     }
-    return { date: '', slot: '', country: '', city: '', place: '', type: '', weather: '' };
+    return { date: '', slot: '', country: '', city: '', segs: [], place: '', type: '', weather: '' };
   }
 
   function parseProgressLines(text) {
@@ -4160,12 +4158,15 @@ window.__p12S4BProseLocked=true;
       var lines = String(b[1] || '').split(/\r?\n/);
       for (var i = 0; i < lines.length; i++) {
         var line = lines[i].trim().replace(/^[-*•·\d.、\s]+/, '');
-        var m = line.match(/^([^｜|]{2,36})[｜|]\s*(标星|听闻|在办|进行中|办完|完结)\s*[｜|]\s*(.+)$/);
+        var m = line.match(/^([^｜|]{2,36})[｜|]\s*(听闻|标星|在办|进行中|办完|完结)\s*[｜|]\s*(.+)$/);
         if (!m) continue;
         var st = m[2];
-        var kind = (st === '标星' || st === '听闻') ? 'starred'
+        var kind = (st === '听闻' || st === '标星') ? 'heard'
           : (st === '在办' || st === '进行中') ? 'active' : 'done';
-        out.push({ title: m[1].trim(), kind: kind, note: m[3].trim() });
+        var note = m[3].trim();
+        var daysHit = note.match(/剩\s*(\d{1,2})\s*天/);
+        var deadlineDays = daysHit ? Math.max(1, Math.min(14, Number(daysHit[1]))) : 4;
+        out.push({ title: m[1].trim(), kind: kind, note: note, deadlineDays: deadlineDays });
       }
     }
     return out;
@@ -4173,16 +4174,16 @@ window.__p12S4BProseLocked=true;
 
   function emptyState() {
     return {
-      v: 1,
-      feed: [],
-      starred: [],
+      v: 2,
+      heard: [],
       active: [],
       done: [],
-      dismissed: {},
       blocked: [],
+      offered: {},
       lastCityKey: '',
       lastSceneDate: '',
       flatTurns: 0,
+      turnCount: 0,
       lastFloorSig: '',
       updatedAt: 0,
     };
@@ -4191,33 +4192,30 @@ window.__p12S4BProseLocked=true;
   function sanitizeItem(it) {
     if (!it || typeof it !== 'object') return null;
     var title = str(it.title).slice(0, 48);
-    var hook = str(it.hook).slice(0, 140);
     if (!title) return null;
-    var ch = ['热帖', '派单', '暗网', '私信'].includes(it.channel) ? it.channel : '热帖';
+    var hook = str(it.progressNote || it.hook || it.note).slice(0, 140);
     return {
       id: str(it.id) || ('p_' + title),
       order: Number.isFinite(Number(it.order)) && Number(it.order) > 0 ? Number(it.order) : 0,
       title: title,
-      channel: ch,
-      hook: hook || ('本地刚传出关于「' + title + '」的新动态。'),
+      hook: hook || ('城里刚传出关于「' + title + '」的动静。'),
       recallKey: str(it.recallKey) || title,
-      progressTag: str(it.progressTag) || (title + '｜'),
       country: str(it.country),
       city: str(it.city),
-      source: str(it.source) || 'index',
-      createdDate: fmtYmd(it.createdDate) || '',
-      starredDate: fmtYmd(it.starredDate) || '',
+      source: str(it.source) || 'story',
+      heardDate: fmtYmd(it.heardDate || it.starredDate || it.createdDate) || '',
       startedDate: fmtYmd(it.startedDate) || '',
-      deadlineDays: Math.max(1, Math.min(14, Number(it.deadlineDays) || 5)),
-      progressNote: str(it.progressNote).slice(0, 120),
+      deadlineDays: Math.max(1, Math.min(14, Number(it.deadlineDays) || 4)),
+      progressNote: str(it.progressNote || it.note || it.hook).slice(0, 120),
     };
   }
 
   function sanitizeState(raw) {
     var base = emptyState();
     if (!raw || typeof raw !== 'object') return base;
-    base.feed = (Array.isArray(raw.feed) ? raw.feed : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_FEED);
-    base.starred = (Array.isArray(raw.starred) ? raw.starred : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_STARRED);
+    // 兼容旧 v1 存档的 starred 字段，平滑迁移到 heard
+    var rawHeard = Array.isArray(raw.heard) ? raw.heard : (Array.isArray(raw.starred) ? raw.starred : []);
+    base.heard = rawHeard.map(sanitizeItem).filter(Boolean).slice(0, MAX_HEARD);
     base.active = (Array.isArray(raw.active) ? raw.active : []).map(sanitizeItem).filter(Boolean).slice(0, MAX_ACTIVE);
     base.done = (Array.isArray(raw.done) ? raw.done : []).filter(function (x) { return x && str(x.title); }).slice(0, MAX_DONE).map(function (x) {
       return {
@@ -4229,16 +4227,17 @@ window.__p12S4BProseLocked=true;
         outcome: str(x.outcome).slice(0, 120),
       };
     });
-    if (raw.dismissed && typeof raw.dismissed === 'object' && !Array.isArray(raw.dismissed)) {
-      Object.keys(raw.dismissed).slice(0, 120).forEach(function (k) {
-        var v = fmtYmd(raw.dismissed[k]) || str(raw.dismissed[k]).slice(0, 16);
-        if (k && v) base.dismissed[k] = v;
+    base.blocked = Array.from(new Set((Array.isArray(raw.blocked) ? raw.blocked : []).map(str).filter(Boolean))).slice(0, MAX_BLOCKED);
+    if (raw.offered && typeof raw.offered === 'object' && !Array.isArray(raw.offered)) {
+      Object.keys(raw.offered).slice(0, 120).forEach(function (k) {
+        var v = Number(raw.offered[k]) || 0;
+        if (k && v > 0) base.offered[k] = v;
       });
     }
-    base.blocked = Array.from(new Set((Array.isArray(raw.blocked) ? raw.blocked : []).map(str).filter(Boolean))).slice(0, MAX_BLOCKED);
     base.lastCityKey = str(raw.lastCityKey);
     base.lastSceneDate = fmtYmd(raw.lastSceneDate) || '';
     base.flatTurns = Math.max(0, Math.min(99, Number(raw.flatTurns) || 0));
+    base.turnCount = Math.max(0, Math.min(9999, Number(raw.turnCount) || 0));
     base.lastFloorSig = str(raw.lastFloorSig);
     base.updatedAt = Number(raw.updatedAt) || 0;
     return base;
@@ -4284,19 +4283,12 @@ window.__p12S4BProseLocked=true;
     }
   }
 
-  function isCooling(state, item, curDate) {
-    var d1 = state.dismissed[item.id] || state.dismissed[item.title];
-    if (!d1) return false;
-    if (!curDate) return true;
-    return diffDays(d1, curDate) < DISMISS_COOLDOWN_DAYS;
-  }
-
   function isTakenOrBlocked(state, item) {
     var t = item.title, id = item.id;
     if (state.blocked.includes(t) || state.blocked.includes(id)) return true;
     if (state.done.some(function (x) { return x.title === t || x.id === id; })) return true;
     if (state.active.some(function (x) { return x.title === t || x.id === id; })) return true;
-    if (state.starred.some(function (x) { return x.title === t || x.id === id; })) return true;
+    if (state.heard.some(function (x) { return x.title === t || x.id === id; })) return true;
     return false;
   }
 
@@ -4306,74 +4298,44 @@ window.__p12S4BProseLocked=true;
     var items = getIndex().items || [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      if (it.title === t || it.recallKey === t || (it.progressTag && it.progressTag.replace(/｜$/, '') === t)) {
-        return it;
-      }
+      if (it.title === t || it.recallKey === t || (it.progressTag && it.progressTag.replace(/｜$/, '') === t)) return it;
+      if (t.length >= 4 && (it.title.includes(t) || t.includes(it.title))) return it;
     }
     return null;
-  }
-
-  function pickLocalIndexItems(state, scene, count, excludeIds) {
-    var idx = getIndex();
-    var all = idx.items || [];
-    var country = scene.country || '';
-    var city = scene.city || '';
-    if (!country || !(idx.countries || []).includes(country)) return [];
-
-    var excl = new Set(excludeIds || []);
-    var segSet = new Set([city].concat(Array.isArray(scene.segs) ? scene.segs : []).filter(Boolean));
-    var exact = [], general = [];
-    for (var i = 0; i < all.length; i++) {
-      var it = all[i];
-      if (it.country !== country) continue;
-      if (excl.has(it.id) || isTakenOrBlocked(state, it) || isCooling(state, it, scene.date)) continue;
-      if (Array.isArray(it.cities) && it.cities.some(function (c) { return segSet.has(c); })) exact.push(it);
-      else if (Array.isArray(it.cities) && it.cities.includes('全国')) general.push(it);
-    }
-
-    var pool = exact.length ? exact : general;
-    // Rotate deterministically + lightly randomize so refreshes surface fresh local stories
-    var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
-    return shuffled.slice(0, count || 4).map(function (it) {
-      return sanitizeItem(Object.assign({}, it, {
-        city: city || (it.cities && it.cities[0]) || '',
-        source: 'index',
-        createdDate: scene.date || '',
-      }));
-    }).filter(Boolean);
-  }
-
-  function buildOfflineTemplates(state, scene, count, excludeTitles) {
-    var tpls = getIndex().globalTemplates || [];
-    var city = scene.city || scene.country || '当地';
-    var excl = new Set(excludeTitles || []);
-    var list = [];
-    for (var i = 0; i < tpls.length; i++) {
-      var tp = tpls[i];
-      var title = String(tp.titleTpl || '').replace(/\{city\}/g, city);
-      var hook = String(tp.hookTpl || '').replace(/\{city\}/g, city);
-      var cand = sanitizeItem({
-        id: 'gt_' + city + '_' + i,
-        title: title,
-        channel: tp.channel,
-        hook: hook,
-        recallKey: title,
-        progressTag: title + '｜',
-        country: scene.country,
-        city: city,
-        source: 'template',
-        createdDate: scene.date || '',
-        deadlineDays: tp.deadlineDays || 5,
-      });
-      if (!cand || excl.has(cand.title) || isTakenOrBlocked(state, cand) || isCooling(state, cand, scene.date)) continue;
-      list.push(cand);
-    }
-    return list.sort(function () { return Math.random() - 0.5; }).slice(0, count || 3);
   }
 
   function hasLocalDlcPool(country) {
     var idx = getIndex();
     return !!country && Array.isArray(idx.countries) && idx.countries.includes(country);
+  }
+
+  // 为后台静默投喂挑 1 条当前城市未出过的本地精写支线（不直接塞 UI，由主模型用文字自然演出来）
+  function pickOneLocalSeed(state, scene) {
+    var idx = getIndex();
+    var all = idx.items || [];
+    var country = scene.country || '';
+    var city = scene.city || '';
+    if (!country || !hasLocalDlcPool(country)) return null;
+
+    var segSet = new Set([city].concat(Array.isArray(scene.segs) ? scene.segs : []).filter(Boolean));
+    var exact = [], general = [];
+    for (var i = 0; i < all.length; i++) {
+      var it = all[i];
+      if (it.country !== country) continue;
+      if (isTakenOrBlocked(state, it)) continue;
+      // 刚递过的 6 轮内不重复硬塞同一条
+      var lastOff = Number(state.offered[it.id] || state.offered[it.title] || 0);
+      if (lastOff && state.turnCount - lastOff < 6) continue;
+      if (Array.isArray(it.cities) && it.cities.some(function (c) { return segSet.has(c); })) exact.push(it);
+      else if (Array.isArray(it.cities) && it.cities.includes('全国')) general.push(it);
+    }
+
+    var pool = exact.length ? exact : general;
+    if (!pool.length) return null;
+    // 优先还没递过的条目
+    var fresh = pool.filter(function (x) { return !state.offered[x.id]; });
+    var list = fresh.length ? fresh : pool;
+    return list[0];
   }
 
   function syncFromHistory(opts) {
@@ -4385,12 +4347,17 @@ window.__p12S4BProseLocked=true;
     var scene = o.scene && o.scene.city ? o.scene : extractLatestScene(history);
     var changed = false;
 
-    // 1. Parse latest assistant floor once per floor signature
+    var asstCount = 0;
     var lastAsst = null;
-    for (var i = history.length - 1; i >= 0; i--) {
-      if (history[i] && history[i].role === 'assistant') { lastAsst = history[i]; break; }
+    for (var i = 0; i < history.length; i++) {
+      if (history[i] && history[i].role === 'assistant') { asstCount++; lastAsst = history[i]; }
     }
-    var floorSig = lastAsst ? (String(lastAsst.id || history.length) + ':' + String(lastAsst.content || '').length) : '';
+    if (asstCount !== state.turnCount) {
+      state.turnCount = asstCount;
+      changed = true;
+    }
+
+    var floorSig = lastAsst ? (String(lastAsst.id || asstCount) + ':' + String(lastAsst.content || '').length) : '';
     if (lastAsst && floorSig !== state.lastFloorSig) {
       var text = String(lastAsst.content || '');
       var parsed = parseProgressLines(text);
@@ -4400,8 +4367,7 @@ window.__p12S4BProseLocked=true;
         var meta = findIndexMatch(ev.title);
         if (ev.kind === 'done') {
           state.active = state.active.filter(function (x) { return x.title !== ev.title; });
-          state.starred = state.starred.filter(function (x) { return x.title !== ev.title; });
-          state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
+          state.heard = state.heard.filter(function (x) { return x.title !== ev.title; });
           if (!state.done.some(function (x) { return x.title === ev.title; })) {
             state.done.unshift({
               id: meta ? meta.id : ('p_' + ev.title),
@@ -4417,11 +4383,11 @@ window.__p12S4BProseLocked=true;
           if (meta && !state.blocked.includes(meta.id)) state.blocked.unshift(meta.id);
           state.blocked = state.blocked.slice(0, MAX_BLOCKED);
         } else if (ev.kind === 'active') {
-          state.starred = state.starred.filter(function (x) { return x.title !== ev.title; });
-          state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
+          state.heard = state.heard.filter(function (x) { return x.title !== ev.title; });
           var cur = state.active.find(function (x) { return x.title === ev.title; });
           if (cur) {
             cur.progressNote = ev.note;
+            if (!cur.order && meta && meta.order) cur.order = meta.order;
           } else {
             state.active.unshift(sanitizeItem(Object.assign({}, meta || {}, {
               id: meta ? meta.id : ('p_' + ev.title),
@@ -4435,27 +4401,28 @@ window.__p12S4BProseLocked=true;
             })));
             state.active = state.active.slice(0, MAX_ACTIVE);
           }
-        } else if (ev.kind === 'starred') {
+        } else if (ev.kind === 'heard') {
           var exists = state.active.some(function (x) { return x.title === ev.title; })
             || state.done.some(function (x) { return x.title === ev.title; })
             || state.blocked.includes(ev.title);
           if (!exists) {
-            var old = state.starred.find(function (x) { return x.title === ev.title; });
+            var old = state.heard.find(function (x) { return x.title === ev.title; });
             if (old) {
               if (ev.note) old.progressNote = ev.note;
+              if (!old.order && meta && meta.order) old.order = meta.order;
             } else {
-              state.feed = state.feed.filter(function (x) { return x.title !== ev.title; });
-              state.starred.unshift(sanitizeItem(Object.assign({}, meta || {}, {
+              state.heard.unshift(sanitizeItem(Object.assign({}, meta || {}, {
                 id: meta ? meta.id : ('p_' + ev.title),
                 title: ev.title,
                 hook: (meta && meta.hook) || ev.note,
                 country: scene.country || (meta && meta.country) || '',
                 city: scene.city || '',
-                starredDate: scene.date || '',
+                heardDate: scene.date || '',
+                deadlineDays: ev.deadlineDays || (meta && meta.deadlineDays) || 4,
                 progressNote: ev.note,
                 source: meta ? 'index' : 'story',
               })));
-              state.starred = state.starred.slice(0, MAX_STARRED);
+              state.heard = state.heard.slice(0, MAX_HEARD);
             }
           }
         }
@@ -4464,19 +4431,8 @@ window.__p12S4BProseLocked=true;
       state.flatTurns = hadAction ? 0 : Math.min(20, (state.flatTurns || 0) + 1);
       state.lastFloorSig = floorSig;
       if (scene.date) state.lastSceneDate = scene.date;
-      changed = true;
-    }
-
-    // 2. Populate or rotate city feed when entering a new city or feed is empty
-    var cityKey = (scene.country || '') + '|' + (scene.city || '');
-    if (cityKey !== '|' && (cityKey !== state.lastCityKey || !state.feed.length)) {
-      var localPicks = pickLocalIndexItems(state, scene, 4, []);
-      if (localPicks.length) {
-        state.feed = localPicks;
-      } else if (cityKey !== state.lastCityKey || !state.feed.length) {
-        state.feed = buildOfflineTemplates(state, scene, 3, []);
-      }
-      state.lastCityKey = cityKey;
+      var cityKey = (scene.country || '') + '|' + (scene.city || '');
+      if (cityKey !== '|') state.lastCityKey = cityKey;
       changed = true;
     }
 
@@ -4484,237 +4440,37 @@ window.__p12S4BProseLocked=true;
     return state;
   }
 
-  function mutate(scope, win, fn) {
-    var st = readState(scope, win);
-    var res = fn(st);
-    if (res !== false) writeState(scope, st, win);
-    return { ok: res !== false, state: st, extra: res };
-  }
-
-  function star(idOrTitle, opts) {
-    var o = opts || {};
-    return mutate(o.scope, o.win, function (st) {
-      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
-      if (!item) return false;
-      if (st.starred.length >= MAX_STARRED) return false;
-      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
-      item.starredDate = fmtYmd(o.date) || st.lastSceneDate || '';
-      st.starred.unshift(item);
-      return item;
-    });
-  }
-
-  function unstar(idOrTitle, opts) {
-    var o = opts || {};
-    return mutate(o.scope, o.win, function (st) {
-      var item = st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
-      if (!item) return false;
-      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
-      if (st.feed.length < MAX_FEED) st.feed.unshift(item);
-      return item;
-    });
-  }
-
-  function dismiss(idOrTitle, opts) {
-    var o = opts || {};
-    return mutate(o.scope, o.win, function (st) {
-      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
-        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
-      if (!item) return false;
-      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
-      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
-      var d = fmtYmd(o.date) || st.lastSceneDate || '2026-01-01';
-      st.dismissed[item.id] = d;
-      st.dismissed[item.title] = d;
-      return item;
-    });
-  }
-
-  function take(idOrTitle, opts) {
-    var o = opts || {};
-    return mutate(o.scope, o.win, function (st) {
-      var item = st.feed.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
-        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
-        || st.active.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
-      if (!item) return false;
-      st.feed = st.feed.filter(function (x) { return x.id !== item.id; });
-      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
-      if (!st.active.some(function (x) { return x.id === item.id || x.title === item.title; })) {
-        item.startedDate = fmtYmd(o.date) || st.lastSceneDate || '';
-        st.active.unshift(item);
-        st.active = st.active.slice(0, MAX_ACTIVE);
-      }
-      st.flatTurns = 0;
-      return item;
-    });
-  }
-
   function complete(idOrTitle, outcome, opts) {
     var o = opts || {};
-    return mutate(o.scope, o.win, function (st) {
-      var item = st.active.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
-        || st.starred.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
-      if (!item) return false;
-      st.active = st.active.filter(function (x) { return x.id !== item.id; });
-      st.starred = st.starred.filter(function (x) { return x.id !== item.id; });
-      if (!st.done.some(function (x) { return x.title === item.title; })) {
-        st.done.unshift({
-          id: item.id,
-          title: item.title,
-          date: fmtYmd(o.date) || st.lastSceneDate || '',
-          country: item.country || '',
-          city: item.city || '',
-          outcome: str(outcome) || '已在剧情中了结并收录足迹。',
-        });
-        st.done = st.done.slice(0, MAX_DONE);
-      }
-      if (!st.blocked.includes(item.title)) st.blocked.unshift(item.title);
-      if (!st.blocked.includes(item.id)) st.blocked.unshift(item.id);
-      st.blocked = st.blocked.slice(0, MAX_BLOCKED);
-      return item;
-    });
-  }
-
-  function readAuxApiConfig(win) {
-    var w = resolveHost(win);
-    try {
-      var st = w.document && w.document.getElementById('app')?.__vue_app__?._container?._vnode?.component?.setupState;
-      var s = st?.settings || {};
-      var url = str(s.uiTemplateApiUrl);
-      var key = str(s.uiTemplateApiKey);
-      var model = str(s.uiTemplateModel);
-      if (url && key && model) return { url: url, key: key, model: model, kind: 'aux' };
-      // Fallback: if user uses main API on same endpoint without separate aux URL
-      var mUrl = str(s.apiUrl), mKey = str(s.apiKey), mModel = str(s.uiTemplateModel || s.model);
-      if (mUrl && mKey && mModel) return { url: mUrl, key: mKey, model: mModel, kind: 'main-fallback' };
-    } catch (_) {}
-    return null;
-  }
-
-  function extractJsonArray(rawText) {
-    var s = String(rawText || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-    var fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    if (fence) s = fence[1].trim();
-    var a = s.indexOf('['), b = s.lastIndexOf(']');
-    if (a < 0 || b <= a) return null;
-    try {
-      var arr = JSON.parse(s.slice(a, b + 1));
-      return Array.isArray(arr) ? arr : null;
-    } catch (_) {
-      return null;
+    var w = resolveHost(o.win);
+    var sc = o.scope || resolveScope(w);
+    var st = readState(sc, w);
+    var item = st.active.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; })
+      || st.heard.find(function (x) { return x.id === idOrTitle || x.title === idOrTitle; });
+    if (!item) return { ok: false, state: st };
+    st.active = st.active.filter(function (x) { return x.id !== item.id; });
+    st.heard = st.heard.filter(function (x) { return x.id !== item.id; });
+    if (!st.done.some(function (x) { return x.title === item.title; })) {
+      st.done.unshift({
+        id: item.id,
+        title: item.title,
+        date: fmtYmd(o.date) || st.lastSceneDate || '',
+        country: item.country || '',
+        city: item.city || '',
+        outcome: str(outcome) || '已了结并记入足迹。',
+      });
+      st.done = st.done.slice(0, MAX_DONE);
     }
-  }
-
-  async function refreshCity(opts) {
-    var o = opts || {};
-    var win = resolveHost(o.win);
-    var scope = o.scope || resolveScope(win);
-    var state = readState(scope, win);
-    var scene = o.scene || { country: '', city: '', date: state.lastSceneDate, weather: '' };
-    if (!scene.city && state.lastCityKey) {
-      var sp = state.lastCityKey.split('|');
-      scene = Object.assign({ country: sp[0] || '', city: sp[1] || '', date: state.lastSceneDate, weather: '' }, scene);
-    }
-
-    // 1. If in a DLC/core country with remaining indexed local quests, rotate from local index (0 API cost!)
-    var curIds = state.feed.map(function (x) { return x.id; });
-    if (!o.forceAi && hasLocalDlcPool(scene.country)) {
-      var freshLocal = pickLocalIndexItems(state, scene, 4, curIds);
-      if (!freshLocal.length) freshLocal = pickLocalIndexItems(state, scene, 4, []);
-      if (freshLocal.length) {
-        state.feed = freshLocal;
-        writeState(scope, state, win);
-        return { ok: true, mode: 'index', items: freshLocal };
-      }
-    }
-
-    // 2. For non-DLC / niche countries (e.g., Morocco, Peru, Iceland) or exhausted pools, call lightweight UI aux model
-    var api = o.apiConfig || readAuxApiConfig(win);
-    var fetchFn = o.fetchFn || (typeof win.fetch === 'function' ? win.fetch.bind(win) : null);
-    if (api && fetchFn && (scene.city || scene.country)) {
-      try {
-        var endpoint = api.url.replace(/\/+$/, '');
-        if (!/\/chat\/completions$/i.test(endpoint)) {
-          endpoint = /\/v1$/i.test(endpoint) ? (endpoint + '/chat/completions') : (endpoint + '/v1/chat/completions');
-        }
-        var avoid = state.blocked.concat(state.feed.map(function (x) { return x.title; })).slice(0, 20).join('、') || '无';
-        var sysPrompt = '[P12_PULSE_GEN] 你是现代异兽世界（2026年，全球通用货币联元¥）的同城动态生成器。只输出严格 JSON 数组（不要任何解释文字或 Markdown 之外的内容），恰好 3 条与当前国家/城市真实气候、地理、产业、建筑、饮食民俗与本土异兽生态高度契合的现代同城动向（分别覆盖 热帖 / 派单 / 暗网或私信）。严禁照搬中国地名或茶馆包子铺等异国词，严禁与避重名单重复，严禁含系统术语。每项格式：{"title":"8-16字吸睛标题","channel":"热帖|派单|暗网|私信","hook":"32-64字现代口吻不剧透引子，写具体地点与悬念或联元报酬","deadlineDays":3}';
-        var userPrompt = '当前地点：' + [scene.country, scene.city, scene.place].filter(Boolean).join(' · ')
-          + '\n日期天气：' + [scene.date || '2026-03-01', scene.weather || '当地当季常态'].join(' · ')
-          + '\n主角近况：' + str(o.trainerHint || '初到当地的自由驯兽师')
-          + '\n避重名单：' + avoid;
-
-        var tryModels = [api.model];
-        if (/helium/i.test(api.model) && !tryModels.includes('[次][抗截断]gemini-4-hydrogen-high')) {
-          tryModels.push('[次][抗截断]gemini-4-hydrogen-high');
-        }
-        var usedModel = api.model, arr = null;
-        for (var mi = 0; mi < tryModels.length; mi++) {
-          var curModel = tryModels[mi];
-          var res = await fetchFn(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + api.key,
-            },
-            body: JSON.stringify({
-              model: curModel,
-              temperature: 0.85,
-              max_tokens: 4096,
-              messages: [
-                { role: 'system', content: sysPrompt },
-                { role: 'user', content: userPrompt },
-              ],
-            }),
-          });
-          if (res && res.ok) {
-            var data = await res.json();
-            var content = data?.choices?.[0]?.message?.content || '';
-            var parsedArr = extractJsonArray(content);
-            if (parsedArr && parsedArr.length) { arr = parsedArr; usedModel = curModel; break; }
-          }
-        }
-        if (arr && arr.length) {
-          var nowTs = Date.now().toString(36);
-          var generated = arr.slice(0, 4).map(function (raw, idx) {
-            return sanitizeItem({
-              id: 'ai_' + nowTs + '_' + idx,
-              title: raw.title,
-              channel: raw.channel,
-              hook: raw.hook,
-              recallKey: raw.title,
-              progressTag: str(raw.title) + '｜',
-              country: scene.country,
-              city: scene.city || scene.country,
-              source: 'aux-ai',
-              createdDate: scene.date || '',
-              deadlineDays: raw.deadlineDays || 4,
-            });
-          }).filter(function (x) { return x && !isTakenOrBlocked(state, x); });
-          if (generated.length) {
-            state.feed = generated;
-            state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
-            writeState(scope, state, win);
-            return { ok: true, mode: 'aux-ai', model: usedModel, items: generated };
-          }
-        }
-      } catch (_) {
-        // Fall through gracefully to offline cross-cultural templates
-      }
-    }
-
-    // 3. Offline cross-cultural template fallback
-    var tpls = buildOfflineTemplates(state, scene, 3, state.feed.map(function (x) { return x.title; }));
-    if (!tpls.length) tpls = buildOfflineTemplates(state, scene, 3, []);
-    state.feed = tpls;
-    state.lastCityKey = (scene.country || '') + '|' + (scene.city || '');
-    writeState(scope, state, win);
-    return { ok: true, mode: 'template', items: tpls };
+    if (!st.blocked.includes(item.title)) st.blocked.unshift(item.title);
+    if (!st.blocked.includes(item.id)) st.blocked.unshift(item.id);
+    st.blocked = st.blocked.slice(0, MAX_BLOCKED);
+    writeState(sc, st, w);
+    return { ok: true, state: st, extra: item };
   }
 
   function getDeadlineInfo(item, curDate) {
-    var baseDate = item.starredDate || item.createdDate || '';
-    var total = item.deadlineDays || 5;
+    var baseDate = item.heardDate || '';
+    var total = item.deadlineDays || 4;
     if (!baseDate || !curDate) return { elapsed: 0, left: total, expired: false };
     var elapsed = Math.max(0, diffDays(baseDate, curDate));
     var left = total - elapsed;
@@ -4726,58 +4482,100 @@ window.__p12S4BProseLocked=true;
     var win = resolveHost(o.win);
     var scope = o.scope || resolveScope(win);
     var state = o.state || readState(scope, win);
-    var curDate = fmtYmd(o.date) || state.lastSceneDate || '';
+    var scene = o.scene || {};
+    if (!scene.city && state.lastCityKey) {
+      var sp = state.lastCityKey.split('|');
+      scene = Object.assign({ country: sp[0] || '', city: sp[1] || '', date: state.lastSceneDate }, scene);
+    }
+    var curDate = fmtYmd(o.date || scene.date) || state.lastSceneDate || '';
     var lastUserText = str(o.lastUserText);
     var intimate = INTIMATE_RE.test(lastUserText);
+
+    // 仅在开局第一轮之后（已有游戏场景）才开始后台节拍与静默投喂，避免干扰首轮四幕序章
+    var isOpeningTurn = /【驯兽师登记表】/.test(lastUserText) || (!state.lastSceneDate && !state.lastCityKey);
+    if (isOpeningTurn) return '';
 
     var lines = [];
     if (state.active.length) {
       var actTxt = state.active.slice(0, 3).map(function (x) {
-        return x.title + (x.progressNote ? '（' + x.progressNote.slice(0, 24) + '）' : '');
+        return x.title + (x.progressNote ? '（' + x.progressNote.slice(0, 22) + '）' : '');
       }).join('；');
       lines.push('在办：' + actTxt);
     }
 
     var urgent = [], expired = [];
-    state.starred.forEach(function (x) {
+    state.heard.forEach(function (x) {
       var dl = getDeadlineInfo(x, curDate);
       if (dl.expired) expired.push(x.title);
-      else if (dl.left <= 1) urgent.push(x.title + '(剩' + dl.left + '天)');
+      else urgent.push(x.title + '(剩' + dl.left + '天)');
     });
-    if (expired.length) lines.push('已超期标星（可自然收尾为他人接手/错过）：' + expired.join('、'));
-    if (urgent.length) lines.push('临期标星：' + urgent.join('、'));
+    if (expired.length) lines.push('已过期传闻（玩家未管，顺手一句带过自然落幕并移出）：' + expired.join('、'));
+    if (urgent.length) lines.push('城中传闻：' + urgent.join('；'));
 
-    if (!intimate && state.flatTurns >= 3 && !state.active.length) {
-      var suggest = state.feed[0];
-      lines.push(suggest
-        ? ('节奏提示：近几轮偏平淡，可顺势借同城热帖/路人带出「' + suggest.title + '」（不强迫）')
-        : '节奏提示：近几轮偏平淡，可顺势借同城动态或熟人私信抛 1 个轻钩子（不强迫）');
+    // 静默纯文字投喂：不靠 UI 刷，自然由文字流进故事！
+    if (!intimate && state.heard.length < 2 && state.active.length < 2) {
+      if (hasLocalDlcPool(scene.country)) {
+        var seed = pickOneLocalSeed(state, scene);
+        if (seed) {
+          lines.push('可自然带出本地传闻（借快讯/街坊闲聊/私信顺口融进正文并记为<progress>听闻，剩' + (seed.deadlineDays || 4) + '天，不强迫）：「' + seed.title + '」——' + str(seed.hook).slice(0, 48));
+          if (o.recordOffer !== false) {
+            state.offered[seed.id] = Math.max(1, state.turnCount || 1);
+            state.offered[seed.title] = Math.max(1, state.turnCount || 1);
+            writeState(scope, state, win);
+          }
+        }
+      } else if (state.flatTurns >= 1 || (!state.heard.length && !state.active.length)) {
+        lines.push('节奏轻提醒：若本轮偏日常，可结合当地真实风土在快讯或街面顺手带出 1 件新动静并记为<progress>听闻（剩3-5天，只落1条，不强迫）');
+      }
     }
 
     if (state.blocked.length) {
-      var titlesOnly = state.blocked.filter(function (x) { return !/^q\d+$/.test(x) && !/^ai_/.test(x) && !/^gt_/.test(x); }).slice(0, 6);
+      var titlesOnly = state.blocked.filter(function (x) { return !/^q\d+$/.test(x) && !/^ai_/.test(x) && !/^gt_/.test(x); }).slice(0, 5);
       if (titlesOnly.length) lines.push('已结案不重刷：' + titlesOnly.join('、'));
     }
 
     if (!lines.length) return '';
-    var out = '[同城动向便条]\n' + lines.join('\n');
-    return out.length > 260 ? out.slice(0, 258) + '…' : out;
+    var out = '[同城传闻便条]\n' + lines.join('\n');
+    return out.length > 290 ? out.slice(0, 288) + '…' : out;
+  }
+
+  function textMentionsItem(userText, item) {
+    var u = str(userText);
+    if (!u || !item) return false;
+    var title = str(item.title).replace(/^大事件[·・]/, '');
+    if (title.length >= 2 && u.includes(title)) return true;
+    var rk = str(item.recallKey);
+    if (rk.length >= 2 && u.includes(rk)) return true;
+    // 取标题中连续 2 字滑窗片段（如“冰雕”、“未完”、“界江”）匹配玩家自然口语
+    var clean = title.replace(/[的了在和与·・《》「」\s，。！？、]/g, '');
+    if (clean.length >= 4) {
+      for (var i = 0; i <= clean.length - 2; i++) {
+        var seg = clean.slice(i, i + 2);
+        if (seg.length === 2 && !/^(?:一个|一次|一场|事件|大件|老城|城里|附近)$/.test(seg) && u.includes(seg)) return true;
+      }
+    }
+    return false;
   }
 
   function getActiveWorldbookOrders(opts) {
     var o = opts || {};
     var state = o.state || readState(o.scope, o.win);
+    var userText = str(o.lastUserText);
     var orders = [];
-    state.active.concat(state.starred.slice(0, 2)).forEach(function (x) {
+    // 1. 已在办的本地精写支线：无条件双保险召回原文
+    state.active.forEach(function (x) {
       if (x.order && !orders.includes(x.order)) orders.push(x.order);
+    });
+    // 2. 传闻中的本地精写支线：一旦玩家在文字里顺口提到去打听，立刻双保险召回完整原文！
+    state.heard.forEach(function (x) {
+      if (x.order && !orders.includes(x.order) && textMentionsItem(userText, x)) orders.push(x.order);
     });
     return orders.slice(0, 3);
   }
 
-  function buildTakeActionText(item) {
+  function buildAskText(item) {
     if (!item) return '';
-    var ch = item.channel === '派单' ? '协会派单' : item.channel === '暗网' ? '暗巷消息' : item.channel === '私信' ? '刚收到的私信' : '同城热帖';
-    return '顺着手机' + ch + '里提到的「' + item.title + '」，我过去现场打听看看情况';
+    return '顺着刚才听说的「' + item.title + '」，我过去附近打听一下具体情况';
   }
 
   var api = {
@@ -4789,16 +4587,11 @@ window.__p12S4BProseLocked=true;
     readState: readState,
     writeState: writeState,
     syncFromHistory: syncFromHistory,
-    star: star,
-    unstar: unstar,
-    dismiss: dismiss,
-    take: take,
     complete: complete,
-    refreshCity: refreshCity,
     getDeadlineInfo: getDeadlineInfo,
     buildPromptNote: buildPromptNote,
     getActiveWorldbookOrders: getActiveWorldbookOrders,
-    buildTakeActionText: buildTakeActionText,
+    buildAskText: buildAskText,
   };
 
   root.P12PulseEngine = api;
@@ -7551,9 +7344,8 @@ window.__p12HookBoot = function () {
       if (m.role === 'system') sysText += '\n' + t;
       else if (!userFirst) userFirst = inputText(m, messages).trim();
     }
-    // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}；以及本卡同城动向轻刷新请求
+    // 1. 宿主独立副模型 UI 模板分析请求：user 消息为 {"recentMessages": ...}
     if (/^\{\s*"recentMessages"\s*:/.test(userFirst)) return true;
-    if (/\[P12_PULSE_GEN\]/.test(sysText)) return true;
     // 2. 不含本卡主对话世界书标记，且命中副模型变量分析 / 记忆总结系统指令
     if (/(?:高密度记忆|逐轮总结|第三人称.*记忆|提炼人物档案|故事纪事|二次压缩|对话总结|摘要生成|记忆总结|总结.{0,12}(?:对话|聊天记录)|(?:记忆|对话)摘要)/.test(sysText)) return true;
     var hasMainCard = /运行·输出总契约|运行·状态栏契约|契约之城|World Tamer/.test(sysText);
@@ -7624,9 +7416,9 @@ window.__p12HookBoot = function () {
             var hit = row.trim().match(/^([^\s：:]+)[\s：:]+(.+)$/);
             if (!hit) return;
             present.add(hit[1]);
-            var axes = Array.from(hit[2].matchAll(/([\u4e00-\u9fff]{2,5})\s*[:：]?\s*([+-]?\d+)/g));
+            var axes = Array.from(hit[2].matchAll(/([\u4e00-\u9fff]{2,5})\s*[:：]?\s*(?:([+-]?\d+)|(满溢|∞))/g));
             if (!axes.length) return;
-            var high = axes.some(function (a) { return +a[2] >= (a[1] === '欲望' ? 20 : 30); });
+            var high = axes.some(function (a) { return a[3] ? true : +a[2] >= (a[1] === '欲望' ? 20 : 30); });
             remember(favor, hit[1], high ? hit[1] + ' ' + axes.map(function (a) { return a[0]; }).join(' ') : '');
           });
           continue;
@@ -7675,13 +7467,13 @@ window.__p12HookBoot = function () {
     }
     var changed = false;
     var note = PE.buildPromptNote({ win: window, scope: scope, state: pState, lastUserText: lastUser });
-    if (note && !body.messages.some(function (m) { return msgText(m.content).includes('[同城动向便条]'); })) {
+    if (note && !body.messages.some(function (m) { return msgText(m.content).includes('[同城传闻便条]'); })) {
       appendSystem(body.messages, note);
       rec.pulseNoteChars = note.length;
       changed = true;
     }
-    // 双保险召回：凡在办/重点标星的本地精写支线，若原生请求尚未注入，直接按精确 order 补入全文
-    var orders = PE.getActiveWorldbookOrders({ state: pState });
+    // 双保险召回：凡在办或玩家刚在文字里提起去打听的本地精写支线，若原生请求尚未注入，直接按精确 order 补入全文
+    var orders = PE.getActiveWorldbookOrders({ state: pState, lastUserText: lastUser });
     if (orders.length) {
       var joined = body.messages.map(function (m) { return msgText(m.content); }).join('\n');
       var pool = [].concat(st.worldInfo || [], (st.currentCharacter && st.currentCharacter.worldInfo) || []);
@@ -8539,12 +8331,13 @@ window.__p12HookBoot = function () {
   };
 
   // ④ 人物好感三轴页（解析友情/欲望/仇恨分段条）
+  var isCelesteFavorName = function (n) { return /^(?:塞蕾丝|塞蕾丝·维尔|Celeste|Celeste Vale)$/i.test(String(n || '').trim()); };
   var parseFavorAxes = function (txt) {
     var s = String(txt || ''), axes = [];
     [['友情', '#1da1f2'], ['欲望', '#ec4899'], ['仇恨', '#ef4444']].forEach(function (cfg) {
-      var re = new RegExp(cfg[0] + '\\s*([+-]?\\d+)(?:\\s*[（(]([^）)]+)[）)])?');
+      var re = new RegExp(cfg[0] + '\\s*(?:([+-]?\\d+)(?:\\s*[（(]([^）)]+)[）)])?|(满溢|∞))');
       var m = s.match(re);
-      if (m) axes.push({ label: cfg[0], val: +m[1], tier: m[2] || '', color: cfg[1] });
+      if (m) axes.push({ label: cfg[0], val: m[3] ? 100 : +m[1], overflow: !!m[3], tier: m[2] || (m[3] ? '满溢' : ''), color: cfg[1] });
     });
     return axes;
   };
@@ -8554,6 +8347,12 @@ window.__p12HookBoot = function () {
     var h = '<div class="v7-sec-hd"><span>♥ 羁绊人脉 · 好感档案</span><em>' + fs.length + ' 人</em></div>';
     if (!fs.length) return h + empty('状态栏尚未记录【好感】人物');
     return h + fs.map(function (x) {
+      if (isCelesteFavorName(x.who)) {
+        var cBars = '<div class="v7-axis-row"><span style="min-width:26px">友情</span><div class="v7-axis-segs" style="--ac:#38bdf8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span>∞·满溢</span></div>'
+          + '<div class="v7-axis-row"><span style="min-width:26px">欲望</span><div class="v7-axis-segs" style="--ac:#f472b6"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span>∞·满溢</span></div>'
+          + '<div class="v7-axis-row" style="opacity:.58"><span style="min-width:26px">仇恨</span><div class="v7-axis-segs" style="--ac:#64748b"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>✕·已碎裂</span></div>';
+        return '<div class="v7-card"><div class="v7-card-hd"><b>' + esc(x.who) + '</b><span class="v7-pill">✦ 唯一坐标</span></div>' + cBars + '</div>';
+      }
       var axes = parseFavorAxes(x.text);
       var mainTier = (axes[0] && (axes[0].tier ? axes[0].tier + ' ' + axes[0].val : axes[0].val)) || '';
       var bars = axes.length ? axes.map(function (ax) {
