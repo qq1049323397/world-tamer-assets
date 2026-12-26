@@ -5679,6 +5679,695 @@ window.__p12S4BProseLocked=true;
 })(typeof window === 'undefined' ? globalThis : window);
 
 ;
+// hook/dynamic-lore.js — 卡内动态世界书反写（零额外标签 + 删楼/重Roll/多分支自动回滚）
+//                        + 防剧透白名单定向 1 级递归（Vue.toRaw() 零污染）
+(function (root) {
+  'use strict';
+  var REV = 257;
+  var GEN_PFX = '[动态::';
+  var LS_LOG_PFX = 'p12dl:log:';
+  var LS_SNAP_PFX = 'p12dl:snap:';
+  var LS_ORPHAN = 'p12dl:rec_orphan';
+  var MAX_REC_ENTRIES = 4;
+  var MAX_REC_CHARS = 4500;
+  var MAX_LOG_TURNS = 30;
+
+  // ---------- 基础工具 ----------
+  var toRaw = function (x) {
+    try { return (root.Vue && typeof root.Vue.toRaw === 'function') ? root.Vue.toRaw(x) : x; } catch (e) { return x; }
+  };
+  var clone = function (x) {
+    if (x == null) return x;
+    try { return JSON.parse(JSON.stringify(x)); } catch (e) { return x; }
+  };
+  var hash32 = function (s) {
+    s = String(s || '');
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(36);
+  };
+  var lsGet = function (k, d) {
+    try {
+      if (typeof localStorage === 'undefined') return d;
+      var v = localStorage.getItem(k);
+      return v == null ? d : JSON.parse(v);
+    } catch (e) { return d; }
+  };
+  var lsSet = function (k, v) {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      if (v == null) localStorage.removeItem(k);
+      else localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  };
+  var cleanBody = function (raw) {
+    var s = String(raw == null ? '' : raw);
+    // 优先使用已加载的正文切片器剥除思考段和变量块
+    if (root.P12Status && typeof root.P12Status.body === 'function') {
+      try { s = root.P12Status.body(s); } catch (e) {}
+    } else {
+      var ci = Math.max(s.lastIndexOf('</cot>'), s.lastIndexOf('</think>'));
+      if (ci >= 0) s = s.slice(s.indexOf('>', ci) + 1);
+      var ui = s.indexOf('<ui_template_updates');
+      if (ui >= 0) s = s.slice(0, ui);
+    }
+    // 去掉代码围栏内示例，防止把教学例子当真实正文
+    s = s.replace(/```[\s\S]*?```/g, '');
+    return s;
+  };
+  var msgTextOf = function (m) {
+    if (!m) return '';
+    var c = m.content;
+    if (typeof c === 'string') return c;
+    if (Array.isArray(c)) return c.map(function (p) { return typeof p === 'string' ? p : String(p && (p.text || p.content) || ''); }).join('\n');
+    return String(c || '');
+  };
+  var normName = function (s) {
+    return String(s || '').replace(/^[\s《「【"']+|[\s》」】"']+$/g, '').replace(/\s+/g, ' ').trim();
+  };
+
+  // ---------- 1) 从单楼正文提取可反写的原创设定（零额外标签！） ----------
+  function parseDexBlocks(body) {
+    var out = [];
+    var re = /<图鉴>([\s\S]*?)<\/图鉴>/g;
+    var m;
+    while ((m = re.exec(body)) !== null) {
+      var raw = String(m[1] || '').trim();
+      if (!raw || raw.length < 6) continue;
+      // 形态 A：单行竖线 名称｜属性｜阶段｜一句话生态特征｜发现地：…
+      // 形态 B：多行或含 【名称】/【属性】
+      var firstLine = raw.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean)[0] || '';
+      var segs = firstLine.split(/[｜|]/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var name = '';
+      var attr = '';
+      var stage = '';
+      if (segs.length >= 3) {
+        name = normName(segs[0].replace(/^(?:名称|物种)[：:]\s*/, ''));
+        attr = segs[1].replace(/^属性[：:]\s*/, '');
+        stage = segs[2].replace(/^阶段[：:]\s*/, '');
+      } else {
+        var nm = raw.match(/(?:^|\n)\s*(?:名称|物种)[：:]\s*([^\n｜|]+)/);
+        if (nm) name = normName(nm[1]);
+        var am = raw.match(/属性[：:]\s*([^\n｜|]+)/);
+        if (am) attr = am[1].trim();
+        var sm = raw.match(/阶段[：:]\s*([^\n｜|]+)/);
+        if (sm) stage = sm[1].trim();
+      }
+      if (!name || name.length > 20 || /^(?:名称|物种|待定|未知|\.{2,}|…+)$/.test(name)) continue;
+      out.push({ name: name, attr: attr, stage: stage, raw: raw });
+    }
+    return out;
+  }
+
+  function parseRosterEntries(body) {
+    var map = Object.create(null);
+    var re = /<roster>([\s\S]*?)<\/roster>/gi;
+    var m;
+    while ((m = re.exec(body)) !== null) {
+      var lines = String(m[1] || '').split(/\r?\n/);
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i].trim().replace(/^[-·•*]\s*/, '');
+        if (!ln || ln.length < 4) continue;
+        // 格式如：林掌柜｜42岁·男｜茶铺老板｜... 或 林掌柜（42岁，男）：...
+        var hm = ln.match(/^([^｜|：:（(]{2,12})(?:\s*[｜|：:（(])([\s\S]+)$/);
+        if (!hm) continue;
+        var name = normName(hm[1]);
+        if (!name || /^(?:人物|登记|姓名|备注|无)$/.test(name)) continue;
+        map[name] = ln;
+      }
+    }
+    return map;
+  }
+
+  function parseAffectionNames(body) {
+    var names = new Set();
+    var sm = body.match(/<status>([\s\S]*?)<\/status>/i);
+    if (!sm) return names;
+    var stText = sm[1];
+    var fm = stText.match(/【好感】([\s\S]*?)(?=【|$)/);
+    if (!fm) return names;
+    var lines = fm[1].split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim().replace(/^[-·•*]\s*/, '');
+      if (!ln) continue;
+      var nm = ln.match(/^([^：:｜|（(\s]{2,12})(?=[：:｜|（(\s]|$)/);
+      if (nm) {
+        var who = normName(nm[1]);
+        if (who && who !== '塞蕾丝' && who !== '无' && who !== '暂无') names.add(who);
+      }
+    }
+    return names;
+  }
+
+  // 构建原卡官方索引（只读，不含 [动态:: 条目），避免覆盖或重复反写官方物种/人物
+  function buildOfficialIndex(wi) {
+    var species = new Set();
+    var people = new Set();
+    var cat = root.P12_BATTLE_CATALOG && root.P12_BATTLE_CATALOG.species;
+    if (cat && typeof cat === 'object') {
+      Object.keys(cat).forEach(function (k) { species.add(normName(k)); });
+    }
+    for (var i = 0; i < wi.length; i++) {
+      var e = wi[i];
+      if (!e) continue;
+      var cmt = String(e.comment || '').trim();
+      if (cmt.indexOf(GEN_PFX) === 0) continue;
+      var ord = Number(e.order || e.insertion_order || 0);
+      var cleanCmt = cmt.replace(/^简[·.]/, '').trim();
+      if ((ord >= 5050000 && ord < 5500000) || /【图鉴】/.test(String(e.content || ''))) {
+        if (cleanCmt) species.add(normName(cleanCmt));
+      } else if (ord >= 4000000 && ord < 4700000) {
+        if (cleanCmt) people.add(normName(cleanCmt));
+      }
+    }
+    return { species: species, people: people };
+  }
+
+  function extractDynamicCandidates(chatHistory, wi) {
+    var official = buildOfficialIndex(wi);
+    var rosterByName = Object.create(null);
+    var perTurn = []; // [{ msgId, idx, sig, items: [{kind, name, comment, keys, content, order}] }]
+
+    for (var i = 0; i < chatHistory.length; i++) {
+      var m = chatHistory[i];
+      if (!m || m.role !== 'assistant') continue;
+      var body = cleanBody(msgTextOf(m));
+      if (!body) continue;
+
+      // 累积历史 <roster> 档案，这样玩家哪怕晚两轮才把某路人升格进【好感】，也能取回他最初的档案！
+      var rMap = parseRosterEntries(body);
+      Object.keys(rMap).forEach(function (k) { rosterByName[k] = rMap[k]; });
+
+      var items = [];
+      // 1) 原创异兽 <图鉴>
+      var dexList = parseDexBlocks(body);
+      for (var d = 0; d < dexList.length; d++) {
+        var dx = dexList[d];
+        if (official.species.has(dx.name)) continue; // 官方已有物种绝不重复反写
+        items.push({
+          kind: '原创异兽',
+          name: dx.name,
+          comment: GEN_PFX + '原创异兽] ' + dx.name,
+          order: 5900100,
+          keys: [dx.name],
+          content: '<' + dx.name + '>\n【图鉴】' + dx.raw + '\n（本物种为本局首见原创铁案，后续外貌、属性、阶段与生态须严格沿用，禁吃书改设定。）\n</' + dx.name + '>'
+        });
+      }
+
+      // 2) 玩家升格进【好感】的非官方现造熟人
+      var affSet = parseAffectionNames(body);
+      affSet.forEach(function (who) {
+        if (official.people.has(who)) return;
+        var profile = rosterByName[who];
+        if (!profile) return; // 必须有 <roster> 实据，不凭空捏造
+        items.push({
+          kind: '升格熟人',
+          name: who,
+          comment: GEN_PFX + '升格熟人] ' + who,
+          order: 4900100,
+          keys: [who],
+          content: '<' + who + '>\n【本局升格熟人档案】\n' + profile + '\n（由{{user}}在本局结交升格，后续重逢须延续其身份、外貌、性格与既定渊源。）\n</' + who + '>'
+        });
+      });
+
+      if (items.length) {
+        var msgId = String(m.id || ('idx:' + i));
+        var sig = hash32(JSON.stringify(items.map(function (it) { return [it.comment, it.content]; })));
+        perTurn.push({ msgId: msgId, idx: i, sig: sig, items: items });
+      }
+    }
+    return perTurn;
+  }
+
+  function snapshotDynamicMap(wi) {
+    var map = Object.create(null);
+    for (var i = 0; i < wi.length; i++) {
+      var e = wi[i];
+      var cmt = String(e && e.comment || '');
+      if (cmt.indexOf(GEN_PFX) === 0) map[cmt] = clone(toRaw(e));
+    }
+    return map;
+  }
+
+  function persistWorldInfo(vm, nextWi) {
+    vm.worldInfo = nextWi;
+    try {
+      if (vm.currentCharacter && typeof vm.currentCharacter === 'object') {
+        vm.currentCharacter.worldInfo = nextWi;
+      }
+      if (Array.isArray(vm.characters) && vm.currentCharacter && vm.currentCharacter.id != null) {
+        var ci = vm.characters.findIndex(function (c) { return c && c.id === vm.currentCharacter.id; });
+        if (ci >= 0 && vm.characters[ci]) vm.characters[ci].worldInfo = nextWi;
+      }
+    } catch (e) {}
+  }
+
+  // ---------- 2) 防剧透白名单定向 1 级递归（Vue.toRaw() 零污染） ----------
+  function hasMark(entry, textMark, boolProp) {
+    if (!entry) return false;
+    if (boolProp && entry[boolProp] === true) return true;
+    var s = String(entry.comment || '') + '\n' + String(entry.content || '');
+    return s.indexOf(textMark) >= 0;
+  }
+
+  function isSpeciesTarget(entry) {
+    if (!entry || entry.enabled === false || entry.constant) return false;
+    if (hasMark(entry, '[不可被递归]', 'excludeRecursion')) return false;
+    var cmt = String(entry.comment || '').trim();
+    var ord = Number(entry.order || entry.insertion_order || 0);
+    // 严格物理白名单：仅允许 505~549 段物种图鉴 或 [动态::原创异兽]！
+    // 绝不可能拉起 37xxxxx 支线、13xxxxx 暗线、35/36 池子、30~34 地点、1004 索引！
+    if (cmt.indexOf(GEN_PFX + '原创异兽]') === 0) return true;
+    if (ord >= 5050000 && ord < 5500000 && /【图鉴】/.test(String(entry.content || ''))) return true;
+    return false;
+  }
+
+  function isAllowedSeed(entry, recentUserText) {
+    if (!entry || entry.enabled === false || entry.constant) return false;
+    if (hasMark(entry, '[不向外递归]', 'preventRecursion')) return false;
+    var cmt = String(entry.comment || '').trim();
+    var ord = Number(entry.order || entry.insertion_order || 0);
+    // 1) 在场人物详档（排除 41x/452/465 简档）或 [动态::升格熟人] → 自动 1 级拉起王牌搭档物种图鉴
+    if (cmt.indexOf(GEN_PFX + '升格熟人]') === 0) return true;
+    if ((ord >= 4000000 && ord < 4100000) || (ord >= 4500000 && ord < 4520000) || (ord >= 4600000 && ord < 4650000)) {
+      if (!/^简[·.]/.test(cmt)) return true;
+    }
+    // 2) 基础物种详档仅在近两轮正文明确谈及「进化/蜕变/破境/成长100」时允许 1 级拉出下阶进化形态
+    if (ord >= 5050000 && ord < 5160000 && /进化|蜕变|破境|成长\s*100|成长达到?\s*100/.test(recentUserText)) {
+      return true;
+    }
+    return false;
+  }
+
+  function findFirstKeyMatch(cand, text) {
+    var keys = Array.isArray(cand.keys) ? cand.keys : (Array.isArray(cand.key) ? cand.key : []);
+    var cmt = String(cand.comment || '').trim();
+    if (!keys.length && cmt) keys = [cmt.replace(/^\[动态::[^\]]+\]\s*/, '')];
+    for (var i = 0; i < keys.length; i++) {
+      var k = String(keys[i] || '').trim();
+      if (!k || k.length < 2) continue;
+      if (cand.useRegex || cand.use_regex || (k[0] === '/' && k.lastIndexOf('/') > 0)) {
+        // 物种条目几乎都是裸名；为保性能，只跳过复杂正则仅匹配明确裸名或简短正则
+        var rm = k.match(/^\/([\s\S]+)\/([gimsuy]*)$/);
+        if (rm) {
+          try {
+            var re = new RegExp(rm[1], (rm[2] || '').replace(/g/g, ''));
+            if (re.test(text)) return k;
+          } catch (e) {}
+          continue;
+        }
+      }
+      if (text.indexOf(k) >= 0) return k;
+    }
+    return '';
+  }
+
+  function resolveLayer0Seeds(vm, wi) {
+    // 优先调用 RP-Hub 官方 RPHubContextUtils.resolveWorldInfoEntries，保证与宿主规则 100% 一致
+    var utils = root.RPHubContextUtils;
+    if (utils && typeof utils.resolveWorldInfoEntries === 'function') {
+      try {
+        var rawHist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
+        var msgs = typeof utils.getPostprocessedChatMessages === 'function'
+          ? utils.getPostprocessedChatMessages(rawHist, { includeSystem: false })
+          : rawHist;
+        // 构造浅副本并关闭概率二次掷骰，防止影响宿主状态
+        var copyToOrig = new Map();
+        var copies = [];
+        for (var i = 0; i < wi.length; i++) {
+          var orig = wi[i];
+          if (!orig || orig.enabled === false) continue;
+          var cp = Object.assign({}, toRaw(orig), { useProbability: false });
+          copyToOrig.set(cp, orig);
+          copies.push(cp);
+        }
+        var res = utils.resolveWorldInfoEntries(copies, msgs, vm.worldInfoSettings || {});
+        var out = [];
+        var list = (res && Array.isArray(res.entries)) ? res.entries : [];
+        for (var j = 0; j < list.length; j++) {
+          var origEntry = copyToOrig.get(list[j]);
+          if (origEntry) out.push(origEntry);
+        }
+        return out;
+      } catch (e) {}
+    }
+    // 兜底轻量扫描（单元测试或无 RPHubContextUtils 宿主）
+    var hist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
+    var recent = hist.slice(-4).map(function (m) { return cleanBody(msgTextOf(m)); }).join('\n');
+    var matched = [];
+    for (var k = 0; k < wi.length; k++) {
+      var e = wi[k];
+      if (!e || e.enabled === false) continue;
+      if (e.constant || findFirstKeyMatch(e, recent)) matched.push(e);
+    }
+    return matched;
+  }
+
+  // ---------- 3) 实例控制器（单实例托管、生命周期安全） ----------
+  var state = {
+    mounted: false,
+    vm: null,
+    opts: null,
+    activeRec: [],      // [{ raw, field, prev, name, label }]
+    recPhase: 'idle',   // 'idle' | 'armed' | 'dispatched'
+    lastRecSummary: [],
+    lastScope: '',
+    lastHistIds: [],
+    stops: []
+  };
+
+  function cleanupOrphanTicket(vm) {
+    if (!vm || vm.isGenerating) return;
+    var ticket = lsGet(LS_ORPHAN, null);
+    if (!Array.isArray(ticket) || !ticket.length) return;
+    var wi = Array.isArray(vm.worldInfo) ? vm.worldInfo : [];
+    for (var i = 0; i < ticket.length; i++) {
+      var t = ticket[i];
+      var found = wi.find(function (e) { return e && String(e.comment || '') === t.n; });
+      if (found) {
+        var r = toRaw(found);
+        if (r && r[t.f] !== t.v) r[t.f] = t.v;
+      }
+    }
+    lsSet(LS_ORPHAN, null);
+  }
+
+  function disarmRecursion() {
+    var had = state.activeRec.length > 0;
+    for (var i = state.activeRec.length - 1; i >= 0; i--) {
+      var a = state.activeRec[i];
+      try { a.raw[a.field] = a.prev; } catch (e) {}
+    }
+    state.activeRec = [];
+    if (had) lsSet(LS_ORPHAN, null);
+  }
+
+  function armRecursion(vm) {
+    disarmRecursion();
+    if (!vm || !state.opts) return [];
+    if (typeof state.opts.onCard === 'function' && !state.opts.onCard()) return [];
+    // 若平台未来自带原生递归并已开启，自动让路
+    if (vm.worldInfoSettings && vm.worldInfoSettings.recursiveScan === true) return [];
+    var wi = Array.isArray(vm.worldInfo) ? vm.worldInfo : [];
+    if (!wi.length) return [];
+
+    var seeds = resolveLayer0Seeds(vm, wi);
+    var triggeredSet = new Set(seeds);
+    var hist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
+    var recentText = hist.slice(-2).map(function (m) { return cleanBody(msgTextOf(m)); }).join('\n');
+
+    var allowedSeeds = seeds.filter(function (e) { return isAllowedSeed(e, recentText); });
+    if (!allowedSeeds.length) return [];
+
+    // 收集目标候选（严格仅限物种图鉴白名单）
+    var targetPool = wi.filter(function (cand) {
+      return !triggeredSet.has(cand) && isSpeciesTarget(cand);
+    });
+    if (!targetPool.length) return [];
+
+    var hits = [];
+    var pickedSet = new Set();
+    for (var s = 0; s < allowedSeeds.length; s++) {
+      var seed = allowedSeeds[s];
+      var seedName = String(seed.comment || '').replace(/^\[动态::[^\]]+\]\s*/, '').trim();
+      var seedText = String(seed.content || '');
+      if (!seedText) continue;
+      for (var c = 0; c < targetPool.length; c++) {
+        var cand = targetPool[c];
+        if (pickedSet.has(cand)) continue;
+        var hitKey = findFirstKeyMatch(cand, seedText);
+        if (!hitKey) continue;
+        pickedSet.add(cand);
+        hits.push({
+          entry: cand,
+          key: hitKey,
+          from: seedName,
+          order: Number(cand.order || cand.insertion_order || 0),
+          len: String(cand.content || '').length
+        });
+      }
+    }
+
+    if (!hits.length) return [];
+    // 按 order 优先（珍稀/进化优先），严格遵守条数与字数硬上限，防止爆 Token
+    hits.sort(function (a, b) { return b.order - a.order; });
+    var chosen = [];
+    var usedChars = 0;
+    for (var h = 0; h < hits.length && chosen.length < MAX_REC_ENTRIES; h++) {
+      var item = hits[h];
+      if (usedChars > 0 && usedChars + item.len > MAX_REC_CHARS) continue;
+      chosen.push(item);
+      usedChars += item.len;
+    }
+
+    var ticket = [];
+    for (var k = 0; k < chosen.length; k++) {
+      var ch = chosen[k];
+      var raw = toRaw(ch.entry);
+      if (!raw || raw.constant === true) continue;
+      var label = '🔗 定向递归(1层) · 命中「' + ch.key + '」（由「' + ch.from + '」拉起）';
+      state.activeRec.push({ raw: raw, field: 'constant', prev: !!raw.constant, name: String(raw.comment || ''), label: label });
+      raw.constant = true; // 仅改裸对象，不触发 Vue 存盘！
+      ticket.push({ n: String(raw.comment || ''), f: 'constant', v: false });
+    }
+    if (ticket.length) lsSet(LS_ORPHAN, ticket);
+    state.lastRecSummary = state.activeRec.map(function (a) { return { name: a.name, label: a.label }; });
+    return state.lastRecSummary;
+  }
+
+  function applyDynamicSync(vm) {
+    if (!vm || !state.opts) return { changed: false, count: 0 };
+    if (vm.isGenerating) return { changed: false, skipped: 'generating' };
+    if (typeof state.opts.onCard === 'function' && !state.opts.onCard()) return { changed: false, skipped: 'offCard' };
+    if (typeof state.opts.isImporting === 'function' && state.opts.isImporting()) return { changed: false, skipped: 'importing' };
+
+    var wi = Array.isArray(vm.worldInfo) ? vm.worldInfo : [];
+    var hist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
+    var curScope = (typeof state.opts.scope === 'function' ? String(state.opts.scope() || 'default') : 'default');
+
+    // 分支切换隔离：切分支前保存旧分支的 [动态:: 快照，切换后加载新分支
+    if (state.lastScope && state.lastScope !== curScope) {
+      lsSet(LS_SNAP_PFX + state.lastScope, snapshotDynamicMap(wi));
+      var savedNext = lsGet(LS_SNAP_PFX + curScope, null);
+      if (savedNext && typeof savedNext === 'object') {
+        var stripped = wi.filter(function (e) { return String(e && e.comment || '').indexOf(GEN_PFX) !== 0; });
+        Object.keys(savedNext).forEach(function (k) { stripped.push(clone(savedNext[k])); });
+        persistWorldInfo(vm, stripped);
+        wi = stripped;
+      }
+      state.lastHistIds = [];
+    }
+    state.lastScope = curScope;
+
+    var liveIds = new Set();
+    var curIds = [];
+    for (var i = 0; i < hist.length; i++) {
+      var id = String((hist[i] && hist[i].id) || ('idx:' + i));
+      liveIds.add(id);
+      curIds.push(id);
+    }
+
+    var logKey = LS_LOG_PFX + curScope;
+    var log = lsGet(logKey, []);
+    if (!Array.isArray(log)) log = [];
+
+    // 1) 算出当前聊天记录应有的全量动态候选（幂等真相源，天然支持删楼 + 重Roll + 编辑历史楼层！）
+    var perTurn = extractDynamicCandidates(hist, wi);
+    var desiredByComment = Object.create(null);
+    var desiredOrder = [];
+    for (var t = 0; t < perTurn.length; t++) {
+      var turn = perTurn[t];
+      for (var j = 0; j < turn.items.length; j++) {
+        var it = turn.items[j];
+        if (!desiredByComment[it.comment]) desiredOrder.push(it.comment);
+        desiredByComment[it.comment] = it;
+      }
+    }
+
+    // 2) 检查现有 [动态:: 条目与目标集合是否完全一致；不一致则做精确增量同步 + 记录快照账本
+    var beforeMap = snapshotDynamicMap(wi);
+    var same = Object.keys(beforeMap).length === desiredOrder.length;
+    if (same) {
+      for (var d = 0; d < desiredOrder.length; d++) {
+        var cmtKey = desiredOrder[d];
+        var prev = beforeMap[cmtKey];
+        var want = desiredByComment[cmtKey];
+        if (!prev || prev.content !== want.content || JSON.stringify(prev.keys || []) !== JSON.stringify(want.keys || [])) {
+          same = false;
+          break;
+        }
+      }
+    }
+
+    // 清理已消失楼层的账本记录
+    var filteredLog = log.filter(function (rec) { return rec && liveIds.has(rec.msgId); });
+    if (filteredLog.length !== log.length) lsSet(logKey, filteredLog);
+
+    if (same) {
+      state.lastHistIds = curIds;
+      return { changed: false, count: desiredOrder.length };
+    }
+
+    // 只替换带 [动态:: 前缀的条目，原卡 3,842 条 100% 保持原引用不动！
+    var nextWi = wi.filter(function (e) { return String(e && e.comment || '').indexOf(GEN_PFX) !== 0; });
+    for (var n = 0; n < desiredOrder.length; n++) {
+      var item = desiredByComment[desiredOrder[n]];
+      nextWi.push({
+        comment: item.comment,
+        keys: item.keys.slice(0, 9),
+        content: item.content,
+        enabled: true,
+        scope: 'character',
+        constant: false,
+        position: 'before_char',
+        order: item.order,
+        depth: 0,
+        scanDepth: 2,
+        probability: 100,
+        useProbability: false,
+        useRegex: false
+      });
+    }
+
+    var afterMap = snapshotDynamicMap(nextWi);
+    var changes = [];
+    var allKeys = new Set(Object.keys(beforeMap).concat(Object.keys(afterMap)));
+    allKeys.forEach(function (k) {
+      var b = beforeMap[k] || null;
+      var a = afterMap[k] || null;
+      if (JSON.stringify(b) !== JSON.stringify(a)) changes.push({ comment: k, before: b, after: a });
+    });
+
+    if (changes.length) {
+      persistWorldInfo(vm, nextWi);
+      lsSet(LS_SNAP_PFX + curScope, afterMap);
+      var lastTurn = perTurn.length ? perTurn[perTurn.length - 1] : null;
+      if (lastTurn) {
+        filteredLog.push({ msgId: lastTurn.msgId, idx: lastTurn.idx, sig: lastTurn.sig, changes: changes, at: Date.now() });
+        if (filteredLog.length > MAX_LOG_TURNS) filteredLog = filteredLog.slice(-MAX_LOG_TURNS);
+        lsSet(logKey, filteredLog);
+      }
+    }
+    state.lastHistIds = curIds;
+    return { changed: changes.length > 0, count: desiredOrder.length, changes: changes.length };
+  }
+
+  function unmount() {
+    disarmRecursion();
+    for (var i = 0; i < state.stops.length; i++) {
+      try { if (typeof state.stops[i] === 'function') state.stops[i](); } catch (e) {}
+    }
+    state.stops = [];
+    state.mounted = false;
+    state.vm = null;
+    state.recPhase = 'idle';
+  }
+
+  function mount(vm, opts) {
+    unmount();
+    if (!vm) return false;
+    state.vm = vm;
+    state.opts = opts || {};
+    state.mounted = true;
+    state.recPhase = 'idle';
+
+    // 启动即清扫可能存在的闪退残留票据
+    cleanupOrphanTicket(vm);
+
+    // 挂接 Vue 3 同步 watcher（卡进 isGenerating → resolveWorldInfoEntries → lastTriggeredWorldInfos 黄金时间窗）
+    var V = root.Vue;
+    if (V && typeof V.watch === 'function') {
+      try {
+        state.stops.push(V.watch(function () { return Boolean(vm.isGenerating); }, function (val, old) {
+          if (val && !old) {
+            state.recPhase = 'armed';
+            armRecursion(vm);
+          } else if (!val && old) {
+            disarmRecursion();
+            state.recPhase = 'idle';
+            try { applyDynamicSync(vm); } catch (e) {}
+          }
+        }, { flush: 'sync' }));
+
+        state.stops.push(V.watch(function () { return vm.lastTriggeredWorldInfos; }, function (list) {
+          if (state.recPhase !== 'armed') return;
+          if (Array.isArray(list) && state.activeRec.length) {
+            var labelMap = Object.create(null);
+            for (var i = 0; i < state.activeRec.length; i++) {
+              labelMap[state.activeRec[i].name] = state.activeRec[i].label;
+            }
+            for (var j = 0; j < list.length; j++) {
+              var it = list[j];
+              if (it && labelMap[it.name]) it.triggers = labelMap[it.name];
+            }
+          }
+          disarmRecursion();
+          state.recPhase = 'dispatched';
+        }, { flush: 'sync' }));
+
+        state.stops.push(V.watch(function () { return vm.chatHistory && vm.chatHistory.length; }, function () {
+          if (!vm.isGenerating) {
+            try { applyDynamicSync(vm); } catch (e) {}
+          }
+        }, { flush: 'post' }));
+
+        state.stops.push(V.watch(function () { return vm.currentCharacterIndex; }, function () {
+          disarmRecursion();
+          state.recPhase = 'idle';
+        }, { flush: 'sync' }));
+      } catch (e) {}
+    }
+
+    if (typeof root.addEventListener === 'function') {
+      var onHide = function () { disarmRecursion(); };
+      root.addEventListener('pagehide', onHide);
+      state.stops.push(function () { try { root.removeEventListener('pagehide', onHide); } catch (e) {} });
+    }
+
+    // 初次挂载同步一次现有历史楼层
+    try { applyDynamicSync(vm); } catch (e) {}
+    return true;
+  }
+
+  var api = {
+    REV: REV,
+    GEN_PFX: GEN_PFX,
+    mount: mount,
+    unmount: unmount,
+    sync: function (vm) { return applyDynamicSync(vm || state.vm); },
+    arm: function (vm) { state.recPhase = 'armed'; return armRecursion(vm || state.vm); },
+    disarm: function () { disarmRecursion(); state.recPhase = 'dispatched'; },
+    stats: function () {
+      var wi = (state.vm && Array.isArray(state.vm.worldInfo)) ? state.vm.worldInfo : [];
+      var dyn = wi.filter(function (e) { return e && String(e.comment || '').indexOf(GEN_PFX) === 0; }).map(function (e) { return e.comment; });
+      return {
+        rev: REV,
+        mounted: state.mounted,
+        recPhase: state.recPhase,
+        activeRecCount: state.activeRec.length,
+        lastRec: state.lastRecSummary.slice(),
+        dynamicCount: dyn.length,
+        dynamicEntries: dyn
+      };
+    },
+    _test: {
+      parseDexBlocks: parseDexBlocks,
+      parseRosterEntries: parseRosterEntries,
+      parseAffectionNames: parseAffectionNames,
+      extractDynamicCandidates: extractDynamicCandidates,
+      isSpeciesTarget: isSpeciesTarget,
+      isAllowedSeed: isAllowedSeed
+    }
+  };
+
+  root.P12DynamicLore = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
 // 契约之城 · 卡内钩子（v0.7.3 · 手环照总监母版）
 // 跑在 RP-Hub 主页面里（由正则输出的 iframe 塞进来）。只在当前角色卡名字含「契约之城」时工作，
 // 换别的卡立刻卸载：恢复原 fetch、移除悬浮窗。
@@ -11060,6 +11749,7 @@ window.__p12HookBoot = function () {
       try { window.P12ProseTier.applyProseTier(st); } catch (e) {}
     }
 
+    try { if (window.P12DynamicLore && typeof window.P12DynamicLore.sync === 'function') window.P12DynamicLore.sync(component && component.proxy || st); } catch (e) { H.dynamicLoreErr = String(e); }
     try { syncTerminal(); } catch (e) { H.terminalErr = String(e); }
     if (cfg.open && uiDirty) { uiDirty = false; render(); }
     if (cfg.open && rec && rec !== before) render();
@@ -11112,6 +11802,7 @@ window.__p12HookBoot = function () {
     try { document.removeEventListener('pointerdown', outside, true); } catch (e) {}
     try { document.removeEventListener('click', onSayOrEvoClick, true); } catch (e) {}
     H.pendingRoll = null;
+    try { if (window.P12DynamicLore && typeof window.P12DynamicLore.unmount === 'function') window.P12DynamicLore.unmount(); } catch (e) {}
     try { if (window.P12ProseV7 && typeof window.P12ProseV7.detachHook === 'function') window.P12ProseV7.detachHook(H); } catch (e) {}
     try { window.removeEventListener('p12-ui-state', uiEvent); window.removeEventListener('message', uiEvent); } catch (e) {}
 
@@ -11137,6 +11828,16 @@ window.__p12HookBoot = function () {
     delete window.__p12hook;
   };
 
+  try {
+    if (window.P12DynamicLore && typeof window.P12DynamicLore.mount === 'function') {
+      window.P12DynamicLore.mount((component && component.proxy) || st, {
+        onCard: onCard,
+        scope: scope,
+        isImporting: function () { return !!(window.P12SaveManager && window.P12SaveManager.isImporting && window.P12SaveManager.isImporting()); }
+      });
+      H.dynamicLore = window.P12DynamicLore;
+    }
+  } catch (e) { H.dynamicLoreErr = String(e && e.message || e); }
   try { batLoad(); batReady(); } catch (e) { H.battleErr = String(e && e.message || e); }
   try { sprBoot(); } catch (e) { SPR.err = String(e && e.message || e); }
   try { ingest(); } catch (e) { H.ingestErr = String(e && e.message || e); }
