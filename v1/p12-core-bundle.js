@@ -5683,7 +5683,7 @@ window.__p12S4BProseLocked=true;
 //                        + 防剧透白名单定向 1 级递归（Vue.toRaw() 零污染）
 (function (root) {
   'use strict';
-  var REV = 257;
+  var REV = 258;
   var GEN_PFX = '[动态::';
   var LS_LOG_PFX = 'p12dl:log:';
   var LS_SNAP_PFX = 'p12dl:snap:';
@@ -5945,7 +5945,19 @@ window.__p12S4BProseLocked=true;
     return false;
   }
 
-  function isAllowedSeed(entry, recentUserText) {
+  function hasEvolutionSignal(userText, statusText) {
+    var u = String(userText || '');
+    var s = String(statusText || '');
+    if (/(?:进化成|进化为|蜕变为|破境|成长\s*[：:]?\s*(?:达到?\s*)?100|(?:准备|开始|即将|触发|突破|完成|迎来|进行|帮[^\n。！？!?]{0,6}|让[^\n。！？!?]{0,6}|燃起|闪起|绽放)[^\n。！？!?]{0,6}(?:进化|蜕变))/.test(u)) {
+      return true;
+    }
+    if (/成长\s*[：:]?\s*(?:达到?\s*)?(?:100|满)/.test(s)) {
+      return true;
+    }
+    return false;
+  }
+
+  function isAllowedSeed(entry, evoCtx) {
     if (!entry || entry.enabled === false || entry.constant) return false;
     if (hasMark(entry, '[不向外递归]', 'preventRecursion')) return false;
     var cmt = String(entry.comment || '').trim();
@@ -5955,8 +5967,13 @@ window.__p12S4BProseLocked=true;
     if ((ord >= 4000000 && ord < 4100000) || (ord >= 4500000 && ord < 4520000) || (ord >= 4600000 && ord < 4650000)) {
       if (!/^简[·.]/.test(cmt)) return true;
     }
-    // 2) 基础物种详档仅在近两轮正文明确谈及「进化/蜕变/破境/成长100」时允许 1 级拉出下阶进化形态
-    if (ord >= 5050000 && ord < 5160000 && /进化|蜕变|破境|成长\s*100|成长达到?\s*100/.test(recentUserText)) {
+    // 2) 基础物种详档仅在「最新玩家输入明确表达进化意图」或「最新 <status> 出现成长100」时允许 1 级拉出下阶进化形态
+    //    绝不因助手长正文闲聊提到“进化”而抢占递归名额！
+    var evoOk = false;
+    if (typeof evoCtx === 'boolean') evoOk = evoCtx;
+    else if (typeof evoCtx === 'string') evoOk = hasEvolutionSignal(evoCtx, '');
+    else if (evoCtx && typeof evoCtx === 'object') evoOk = hasEvolutionSignal(evoCtx.userText, evoCtx.statusText);
+    if (ord >= 5050000 && ord < 5160000 && evoOk) {
       return true;
     }
     return false;
@@ -6077,9 +6094,22 @@ window.__p12S4BProseLocked=true;
     var seeds = resolveLayer0Seeds(vm, wi);
     var triggeredSet = new Set(seeds);
     var hist = Array.isArray(vm.chatHistory) ? vm.chatHistory : [];
-    var recentText = hist.slice(-2).map(function (m) { return cleanBody(msgTextOf(m)); }).join('\n');
+    var lastUserText = '';
+    var lastStatusText = '';
+    for (var hi = hist.length - 1; hi >= 0; hi--) {
+      var hm = hist[hi];
+      if (!hm) continue;
+      if (!lastUserText && hm.role === 'user') lastUserText = cleanBody(msgTextOf(hm));
+      if (!lastStatusText && hm.role === 'assistant') {
+        var hb = cleanBody(msgTextOf(hm));
+        var sm = hb.match(/<status>([\s\S]*?)<\/status>/i);
+        if (sm) lastStatusText = sm[1];
+      }
+      if (lastUserText && lastStatusText) break;
+    }
+    var evoOk = hasEvolutionSignal(lastUserText, lastStatusText);
 
-    var allowedSeeds = seeds.filter(function (e) { return isAllowedSeed(e, recentText); });
+    var allowedSeeds = seeds.filter(function (e) { return isAllowedSeed(e, evoOk); });
     if (!allowedSeeds.length) return [];
 
     // 收集目标候选（严格仅限物种图鉴白名单）
@@ -6128,7 +6158,11 @@ window.__p12S4BProseLocked=true;
       var ch = chosen[k];
       var raw = toRaw(ch.entry);
       if (!raw || raw.constant === true) continue;
-      var label = '🔗 定向递归(1层) · 命中「' + ch.key + '」（由「' + ch.from + '」拉起）';
+      var cleanTargetName = String(raw.comment || '').replace(/^\[动态::[^\]]+\]\s*/, '').trim();
+      var displayKey = (ch.key && ch.key[0] === '/' && ch.key.lastIndexOf('/') > 0)
+        ? (cleanTargetName || ch.key)
+        : ch.key;
+      var label = '🔗 定向递归(1层) · 命中「' + displayKey + '」（由「' + ch.from + '」拉起）';
       state.activeRec.push({ raw: raw, field: 'constant', prev: !!raw.constant, name: String(raw.comment || ''), label: label });
       raw.constant = true; // 仅改裸对象，不触发 Vue 存盘！
       ticket.push({ n: String(raw.comment || ''), f: 'constant', v: false });
