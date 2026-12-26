@@ -10230,9 +10230,15 @@ window.__p12HookBoot = function () {
         batSave();
         batDestroyBrief();
         hostBox.innerHTML = '';
+        var isWild = !!(BAT.state && BAT.state.wild);
         var foeNm = (BAT.state && BAT.state.foe && (BAT.state.foe.trainer && BAT.state.foe.trainer !== '野生' ? BAT.state.foe.trainer : (BAT.state.foe.species || BAT.state.foe.nick))) || '对方';
-        batFillUserAction('我抬手示意暂缓动手，先向' + foeNm + '开口交涉沟通，试探来意并寻找和平化解的余地。');
-        v3Toast('💬 已填入交涉行动，可随时点「仍要开战」重开战台', false);
+        if (isWild) {
+          batFillUserAction('我收起敌意放缓动作，先不动手，试着对这只野生' + foeNm + '温和安抚并观察它的反应。');
+          v3Toast('🐾 已填入温和安抚行动，可随时点「仍要开战」重开战台', false);
+        } else {
+          batFillUserAction('我抬手示意暂缓动手，先向' + foeNm + '开口交涉沟通，试探来意并寻找和平化解的余地。');
+          v3Toast('💬 已填入交涉行动，可随时点「仍要开战」重开战台', false);
+        }
         batDot();
       },
       onAvoid: function () {
