@@ -1,17 +1,17 @@
 {
   "version": "v1",
   "repo": "qq1049323397/world-tamer-assets",
-  "builtAt": "2026-12-29T04:48:09.205Z",
+  "builtAt": "2026-12-30T07:30:47.349Z",
   "files": {
     "p12-core-bundle.js": {
-      "bytes": 815343,
-      "sha256": "704fab386a31f348237fe8113ec65634deb09fef9252965b5068b796fa63b479",
-      "sri": "sha384-Z7o+UsFBdqY4Wst4Gk1Z0CuuQTa0+hE9xxKTiYOcnG+tEmI0E8++FcGnYQI3y8XJ"
+      "bytes": 850301,
+      "sha256": "235e610f7a99d38063929c7bff1d475517fed3fd2481e8a2dda67fa526b990b9",
+      "sri": "sha384-5dYBm4jWLJscIfWSns6aAqhoDiGPYKCh0CKDSCbWL1jfJF5pqfwGnQPWrY9wI9zU"
     },
     "p12-battle-bundle.js": {
-      "bytes": 1148633,
-      "sha256": "bab7100dbee7f1853a60f189da741c1d436da7a2b4dac4a802f612d832cbc189",
-      "sri": "sha384-tUjkvQcxtIJnZ+QEO1sGoGnvj7vigtXVU/GgkYEy6IJwuGeetE50r9tejdIZECg8"
+      "bytes": 1192223,
+      "sha256": "75a5491815b06e6eb9bd6e8d290730af181376fa95a72a13ab9316138f6804cd",
+      "sri": "sha384-nHy4tbp0ru92m2oJEvWg3/yyQIlK+s59mBD/LTslrqJ3Z7sQaDgbRHaC9IHorBhN"
     },
     "p12-wild-bundle.js": {
       "bytes": 184799,
