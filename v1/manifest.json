@@ -1,22 +1,42 @@
 {
   "version": "v1",
   "repo": "qq1049323397/world-tamer-assets",
-  "builtAt": "2026-12-31T18:55:33.637Z",
+  "builtAt": "2027-01-02T09:47:58.642Z",
   "files": {
     "p12-core-bundle.js": {
-      "bytes": 949422,
-      "sha256": "f9861461e76b08ab26d2d05ed76c76ac26c0e2b5a4a49226c8213084dd0087b0",
-      "sri": "sha384-WxissQD/jE0NsdGMqKnM759kYuqf2P1AP4+LsqzfgXTC/EhfvowbwBBgW9uHyXM/"
+      "bytes": 1149720,
+      "sha256": "4c9bfbb0ef43ed9a7217b3f1db5e0f066143c00930838af18e74457a80054804",
+      "sri": "sha384-B48xTC5MR7fkCCA5Q4IIbCX5+QAu/gZJJTM7mhhyRzaiXvoBEgPOu/n/BD89a5uq"
     },
     "p12-battle-bundle.js": {
-      "bytes": 1288865,
-      "sha256": "3017d3cca3d1de7c03316c27117a9ead67f9104bee7f7c90d6e152ed22e7bae7",
-      "sri": "sha384-qtryyUQ5J3nXlOAXfxfHHKFHnv3yUX4p/s6n5zBE29Bi6r2+5er0AFoJPmN/jPHx"
+      "bytes": 1523467,
+      "sha256": "4c251d3cd00785bb48832d9985dd55fab106eb6cba6f612cf6bc24e6d1d702af",
+      "sri": "sha384-7gel6SrWAEj2G1d8ViIDl41E7O0vgOGz/+giX9VbzFh2DkhMGzCeJ22fS+niW3Xm"
     },
     "p12-wild-bundle.js": {
-      "bytes": 188293,
-      "sha256": "f875270ac3e82191069df63b10da9c7bdf7712e2b22755d0e1e610871baa0cf9",
-      "sri": "sha384-+AQGgPWp1edqd7rrc8bWJf1iH5mwoy/orl14ltGJhVYOYs84Yy4/ekcGA8e75Q3F"
+      "bytes": 254629,
+      "sha256": "61a8f7d896e73cbd1c786a0f81da722b29af4f95958d65fdb556f0827c9575a0",
+      "sri": "sha384-x8H5AtdViulcvyD15CbRg1ArLCwAYH+0YLSiC7ibdMH8Pqcp32aM/hytAEN6G6Bv"
+    },
+    "p12-panel-bundle.js": {
+      "bytes": 605564,
+      "sha256": "055ba20ae048b70ebf91f744240296c0e7791468dc697c5a9f708542c67d46f6",
+      "sri": "sha384-x1VRtgmfaOuhHxi9aNeuX2x3oLQBSPUYXtpOL7m6kHKTAMu8zTR2pfmEzXulZ12G"
+    },
+    "p12-atlas-bundle.js": {
+      "bytes": 966695,
+      "sha256": "20911b0546abf90e8ca53244a80b3f78abc57f7bac3ab0e16bc2b32cd5632b5b",
+      "sri": "sha384-nSLMJ44WICOPZK2tgJsuxzJWKf/m5lgB8KYoj1BASaARDcAWbBL9+YWPdjUP6KjT"
+    },
+    "p12-tamer-bundle.js": {
+      "bytes": 756722,
+      "sha256": "d533134955ebe80f8ac6548c23c19dcf7ef0832ce771bb0240ae42df77cacd82",
+      "sri": "sha384-7c+nf2yVlN6WM7JV2BWTsbxkOJrbMp0k4H9FrtpSzIC+EDVLi+/xIbxRYRdQDpdV"
+    },
+    "p12-font-bundle.js": {
+      "bytes": 1260317,
+      "sha256": "8be6e780735905bed7ac627e2f257a8912959fe00e4299d7ae52c0c8c6a1a3fe",
+      "sri": "sha384-nmqvC9B/etaj+c/NeQuprg8Ig06iwmzWqHi5iW8DR9PRxo5f8k6gHco3xl7Mkhhx"
     }
   }
 }

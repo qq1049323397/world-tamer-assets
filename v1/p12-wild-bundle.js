@@ -6,7 +6,7 @@ var tag=document.currentScript;if(tag&&tag.dataset.p12Release&&tag.dataset.p12Re
 ;
 if(window.__p12WildLoaded)return;
 ;
-window.P12_WILD_CSS="/* ==========================================================================\r\n   hook/wild/wild.css — S4-B 晴空冰瓷白星轨测绘野外沙盘 & 双轨安抚观测仪\r\n   与 S4-B 手环及战斗台统一视觉母版（晴空冰瓷白玻璃 × 天青 #2FB5EC × 深海蓝字 #0F1E36 × 香槟金 #D9B36C）\r\n   零斜线假雨丝、零黑底大块、全容器流体自适应\r\n   ========================================================================== */\r\n.p12-wild-root {\r\n  --surface: rgba(248, 252, 255, 0.92);\r\n  --surface-solid: #ffffff;\r\n  --surface-soft: rgba(235, 245, 255, 0.92);\r\n  --ink: #0f1e36;\r\n  --ink-2: #475d7a;\r\n  --border: rgba(47, 181, 236, 0.36);\r\n  --border-strong: rgba(23, 105, 194, 0.50);\r\n  --sky: #1769c2;\r\n  --cyan: #2fb5ec;\r\n  --cyan-ice: #bae6fd;\r\n  --mint: #10b981;\r\n  --gold: #d9b36c;\r\n  --gold-bright: #f2d594;\r\n  --coral: #e11d48;\r\n  --hot: #e11d48;\r\n  --cta-grad: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\r\n  --shadow: 0 8px 22px rgba(23, 105, 194, 0.16), inset 0 1px 0 #ffffff;\r\n  --mono: \"DIN Alternate\", \"Bahnschrift\", \"JetBrains Mono\", Consolas, monospace;\r\n  --sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, sans-serif;\r\n  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);\r\n\r\n  position: relative;\r\n  width: 100%;\r\n  max-width: 1180px;\r\n  aspect-ratio: 16 / 9;\r\n  min-height: 500px;\r\n  max-height: 700px;\r\n  margin: 12px auto;\r\n  border-radius: 16px;\r\n  overflow: hidden;\r\n  overflow: clip;\r\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\r\n  background: #eaf4ff;\r\n  color: var(--ink);\r\n  font-family: var(--sans);\r\n  box-shadow: 0 18px 42px rgba(23, 105, 194, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);\r\n  container-type: size;\r\n  isolation: isolate;\r\n  user-select: none;\r\n  box-sizing: border-box;\r\n}\r\n/* 野外沙盘一键全屏承载层（挂于 body，免疫聊天框祖先 transform/clip 裁切） */\r\n.p12-wild-fs-wrap {\r\n  position: fixed;\r\n  inset: 0;\r\n  z-index: 2147483640;\r\n  padding: 12px;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background: rgba(14, 34, 68, 0.42);\r\n  backdrop-filter: blur(8px);\r\n  -webkit-backdrop-filter: blur(8px);\r\n  box-sizing: border-box;\r\n}\r\n.p12-wild-root.is-fullscreen {\r\n  width: 100%;\r\n  height: 100%;\r\n  max-width: min(1600px, 100%);\r\n  max-height: min(940px, 100%);\r\n  aspect-ratio: auto;\r\n  min-height: 0;\r\n  margin: 0;\r\n}\r\n.p12-wild-fs-placeholder {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 12px;\r\n  padding: 12px 16px;\r\n  margin: 10px 0;\r\n  border-radius: 14px;\r\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\r\n  background: linear-gradient(100deg, rgba(240, 249, 255, 0.96), rgba(254, 249, 231, 0.94));\r\n  color: #0f1e36;\r\n  font: 800 13px/1.3 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif;\r\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.12);\r\n}\r\n.p12-wild-fs-placeholder button {\r\n  padding: 6px 14px;\r\n  border-radius: 999px;\r\n  border: 1px solid #d9b36c;\r\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\r\n  color: #0f1e36;\r\n  font: 900 12px/1.2 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n}\r\n@media (max-width: 640px) {\r\n  .p12-wild-fs-wrap { padding: 6px; }\r\n  .p12-wild-root.is-fullscreen {\r\n    height: 100% !important;\r\n    max-height: 100% !important;\r\n    border-radius: 12px;\r\n  }\r\n}\r\n.p12-wild-root *, .p12-wild-root *::before, .p12-wild-root *::after {\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* 1. 实景测绘底图 + 细等高测绘网格（彻底移除斜线假雨丝） */\r\n.p12-wild-bg {\r\n  position: absolute;\r\n  inset: -6px;\r\n  width: calc(100% + 12px);\r\n  height: calc(100% + 12px);\r\n  object-fit: cover;\r\n  z-index: 0;\r\n  pointer-events: none;\r\n  transition: transform 0.42s var(--ease-out), filter 0.45s ease;\r\n}\r\n.p12-wild-root.drawer-open .p12-wild-bg {\r\n  transform: translateX(-14px) scale(1.02);\r\n}\r\n.p12-wild-root.rainy .p12-wild-bg {\r\n  filter: brightness(0.94) saturate(1.08) hue-rotate(4deg);\r\n}\r\n.p12-wild-grid {\r\n  position: absolute;\r\n  inset: 0;\r\n  z-index: 1;\r\n  pointer-events: none;\r\n  opacity: 0.10;\r\n  background-image:\r\n    linear-gradient(to right, #1769c2 1px, transparent 1px),\r\n    linear-gradient(to bottom, #1769c2 1px, transparent 1px);\r\n  background-size: 56px 56px;\r\n}\r\n.p12-wild-rain {\r\n  display: none;\r\n}\r\n\r\n/* 2. 顶部 S4-B 晴空冰瓷白玻璃导航条 */\r\n.p12-wild-top {\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  right: 0;\r\n  z-index: 25;\r\n  padding: 10px 16px 0;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  pointer-events: none;\r\n}\r\n.p12-wild-top > * {\r\n  pointer-events: auto;\r\n}\r\n.p12-w-grp {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n}\r\n.p12-w-btn {\r\n  min-height: 36px;\r\n  padding: 0 13px;\r\n  background: var(--surface);\r\n  backdrop-filter: blur(12px);\r\n  -webkit-backdrop-filter: blur(12px);\r\n  border: 1px solid var(--border-strong);\r\n  border-radius: 10px;\r\n  color: var(--ink);\r\n  cursor: pointer;\r\n  font: 800 12px/1 var(--sans);\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 5px;\r\n  white-space: nowrap;\r\n  box-shadow: var(--shadow);\r\n  transition: border-color 0.16s, background-color 0.16s, transform 0.14s;\r\n}\r\n.p12-w-btn:hover {\r\n  border-color: var(--cyan);\r\n  background: #ffffff;\r\n  transform: translateY(-1px);\r\n}\r\n.p12-w-btn.sun {\r\n  background: var(--cta-grad);\r\n  border-color: var(--gold);\r\n  color: var(--ink);\r\n}\r\n\r\n.p12-w-zone {\r\n  padding: 5px 18px 6px;\r\n  background: var(--surface);\r\n  backdrop-filter: blur(12px);\r\n  -webkit-backdrop-filter: blur(12px);\r\n  border: 1px solid var(--gold);\r\n  border-bottom: 2.5px solid var(--cyan);\r\n  border-radius: 999px;\r\n  text-align: center;\r\n  flex: 0 1 auto;\r\n  min-width: 0;\r\n  max-width: clamp(160px, 28cqw, 260px);\r\n  box-shadow: var(--shadow);\r\n}\r\n.p12-w-zone b {\r\n  display: block;\r\n  font-size: clamp(13.5px, 1.55cqw, 17px);\r\n  font-weight: 900;\r\n  color: var(--ink);\r\n  letter-spacing: 0.04em;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.p12-w-zone small {\r\n  display: block;\r\n  font: 700 10.5px/1.1 var(--mono);\r\n  color: var(--sky);\r\n  margin-top: 2px;\r\n  letter-spacing: 0.04em;\r\n}\r\n\r\n.p12-w-mut {\r\n  min-height: 36px;\r\n  padding: 3px 12px;\r\n  border-radius: 999px;\r\n  background: rgba(254, 249, 231, 0.95);\r\n  border: 1.5px solid var(--gold);\r\n  display: flex;\r\n  flex-direction: column;\r\n  justify-content: center;\r\n  cursor: pointer;\r\n  max-width: clamp(112px, 17cqw, 190px);\r\n  box-shadow: var(--shadow);\r\n  transition: transform 0.14s, border-color 0.16s;\r\n}\r\n.p12-w-mut:hover {\r\n  transform: translateY(-1px);\r\n}\r\n.p12-w-mut b {\r\n  font-size: 11px;\r\n  color: #854d0e;\r\n  font-weight: 900;\r\n  line-height: 1.15;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.p12-w-mut span {\r\n  font-size: 10px;\r\n  color: #92400e;\r\n  font-weight: 700;\r\n  line-height: 1.15;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.p12-wild-root.rainy .p12-w-mut {\r\n  background: rgba(224, 242, 254, 0.96);\r\n  border-color: var(--cyan);\r\n}\r\n.p12-wild-root.rainy .p12-w-mut b,\r\n.p12-wild-root.rainy .p12-w-mut span {\r\n  color: #075985;\r\n}\r\n\r\n/* 3. 顶栏清爽行动力胶囊（彻底不悬在地图上挡节点、绝不爆框） */\r\n.p12-w-ap-pill {\r\n  min-height: 36px;\r\n  padding: 0 12px;\r\n  border-radius: 999px;\r\n  background: rgba(250, 253, 255, 0.96);\r\n  border: 1.5px solid var(--cyan);\r\n  box-shadow: var(--shadow);\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  white-space: nowrap;\r\n}\r\n.p12-w-ap-pill .ap-l {\r\n  font-size: 11px;\r\n  font-weight: 800;\r\n  color: var(--sky);\r\n}\r\n.p12-w-ap-pill .ap-n {\r\n  font: 900 17px/1 var(--mono);\r\n  color: var(--ink);\r\n}\r\n.p12-w-ap-pill .ap-n.low {\r\n  color: var(--hot);\r\n}\r\n\r\n/* 顶部状态提示胶囊（清晰留白，绝不压地图节点） */\r\n.p12-w-toast {\r\n  position: absolute;\r\n  top: 56px;\r\n  left: 50%;\r\n  transform: translateX(-50%);\r\n  z-index: 22;\r\n  background: rgba(248, 252, 255, 0.92);\r\n  backdrop-filter: blur(10px);\r\n  -webkit-backdrop-filter: blur(10px);\r\n  color: var(--ink-2);\r\n  border: 1px solid var(--border);\r\n  border-radius: 999px;\r\n  padding: 4px 14px;\r\n  font-size: 11px;\r\n  font-weight: 800;\r\n  max-width: 72%;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  pointer-events: none;\r\n  box-shadow: 0 4px 12px rgba(23, 105, 194, 0.12);\r\n}\r\n\r\n/* 4. 中央星轨测绘路网 + 充裕留白安全区（top: 90px 绝不撞顶栏/提示条，支持 Pan & Zoom 零漂移） */\r\n.p12-w-viewport {\r\n  position: absolute;\r\n  top: 90px;\r\n  bottom: 62px;\r\n  left: 22px;\r\n  right: 22px;\r\n  z-index: 12;\r\n  overflow: hidden;\r\n  cursor: grab;\r\n  touch-action: pan-y;\r\n  transition: right 0.34s var(--ease-out), left 0.34s var(--ease-out);\r\n}\r\n.p12-w-viewport.is-dragging {\r\n  cursor: grabbing;\r\n  touch-action: none;\r\n}\r\n.p12-wild-root.is-fullscreen .p12-w-viewport {\r\n  touch-action: none;\r\n}\r\n.p12-wild-root.drawer-open .p12-w-viewport {\r\n  right: calc(min(344px, 33cqw) + 26px);\r\n}\r\n.p12-w-board {\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  transform-origin: 0 0;\r\n  will-change: transform;\r\n}\r\n.p12-w-svg {\r\n  position: absolute;\r\n  inset: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n  pointer-events: none;\r\n  overflow: visible;\r\n}\r\n.p12-w-svg path.w-route-flow {\r\n  animation: p12RouteDash 1.8s linear infinite;\r\n}\r\n@keyframes p12RouteDash {\r\n  to { stroke-dashoffset: -36; }\r\n}\r\n\r\n.p12-w-dot {\r\n  position: absolute;\r\n  transform: translate(-50%, -50%);\r\n  width: clamp(18px, 2.1cqw, 23px);\r\n  height: clamp(18px, 2.1cqw, 23px);\r\n  border-radius: 50%;\r\n  background: rgba(255, 255, 255, 0.96);\r\n  border: 2px solid var(--sky);\r\n  display: grid;\r\n  place-items: center;\r\n  cursor: pointer;\r\n  z-index: 14;\r\n  box-shadow: 0 4px 10px rgba(23, 105, 194, 0.24);\r\n  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;\r\n}\r\n.p12-w-dot::after {\r\n  content: \"\";\r\n  width: 6px;\r\n  height: 6px;\r\n  border-radius: 50%;\r\n  background: var(--sky);\r\n}\r\n.p12-w-dot.reachable {\r\n  border-color: var(--gold);\r\n  background: #ffffff;\r\n  box-shadow: 0 0 0 4px rgba(47, 181, 236, 0.34), 0 0 14px rgba(242, 213, 148, 0.78);\r\n  transform: translate(-50%, -50%) scale(1.18);\r\n}\r\n.p12-w-dot.visited {\r\n  border-color: var(--cyan);\r\n  background: #e0f2fe;\r\n}\r\n\r\n.p12-w-node {\r\n  position: absolute;\r\n  transform: translate(-50%, -50%);\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 4px;\r\n  cursor: pointer;\r\n  z-index: 15;\r\n  transition: left 0.4s ease, top 0.4s ease, transform 0.18s var(--ease-out);\r\n}\r\n.p12-w-node:hover {\r\n  transform: translate(-50%, -54%) scale(1.07);\r\n}\r\n.p12-w-node.locked {\r\n  opacity: 0.88;\r\n  filter: saturate(0.75);\r\n}\r\n.p12-w-node.done .p12-w-orb {\r\n  filter: saturate(0.58) brightness(0.95);\r\n}\r\n\r\n.p12-w-orb {\r\n  position: relative;\r\n  width: clamp(44px, 5.2cqw, 60px);\r\n  height: clamp(44px, 5.2cqw, 60px);\r\n  border-radius: 50%;\r\n  padding: 3px;\r\n  background: rgba(255, 255, 255, 0.96);\r\n  border: 2px solid rgba(47, 181, 236, 0.72);\r\n  display: grid;\r\n  place-items: center;\r\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.24);\r\n  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;\r\n}\r\n.p12-w-node.type-boss .p12-w-orb {\r\n  width: clamp(52px, 6.2cqw, 70px);\r\n  height: clamp(52px, 6.2cqw, 70px);\r\n  border-color: var(--gold);\r\n  border-width: 2.5px;\r\n}\r\n.p12-w-orb img {\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: cover;\r\n  border-radius: 50%;\r\n  display: block;\r\n}\r\n.p12-w-node.reachable .p12-w-orb,\r\n.p12-w-node.current .p12-w-orb {\r\n  border-color: var(--gold);\r\n  background: #ffffff;\r\n  animation: p12NodePulse 1.8s ease-in-out infinite;\r\n}\r\n@keyframes p12NodePulse {\r\n  0%, 100% {\r\n    box-shadow: 0 0 0 3px rgba(47, 181, 236, 0.45), 0 0 18px rgba(242, 213, 148, 0.75), 0 8px 20px rgba(23, 105, 194, 0.26);\r\n  }\r\n  50% {\r\n    box-shadow: 0 0 0 8px rgba(47, 181, 236, 0.18), 0 0 28px rgba(242, 213, 148, 0.95), 0 8px 20px rgba(23, 105, 194, 0.26);\r\n  }\r\n}\r\n.p12-w-node.selected .p12-w-orb {\r\n  border-color: var(--sky);\r\n  box-shadow: 0 0 0 4px rgba(47, 181, 236, 0.44), 0 10px 24px rgba(23, 105, 194, 0.30);\r\n  transform: scale(1.08);\r\n}\r\n\r\n.p12-w-chk {\r\n  position: absolute;\r\n  bottom: -2px;\r\n  right: -2px;\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 50%;\r\n  background: var(--mint);\r\n  color: #ffffff;\r\n  font-size: 11px;\r\n  font-weight: 900;\r\n  display: grid;\r\n  place-items: center;\r\n  border: 2px solid #ffffff;\r\n}\r\n.p12-w-clue {\r\n  position: absolute;\r\n  top: -4px;\r\n  right: -4px;\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 50%;\r\n  background: var(--gold-bright);\r\n  color: var(--ink);\r\n  font-size: 11px;\r\n  font-weight: 900;\r\n  display: grid;\r\n  place-items: center;\r\n  border: 1.5px solid #ffffff;\r\n}\r\n.p12-w-cap {\r\n  padding: 2px 9px;\r\n  border-radius: 999px;\r\n  background: rgba(250, 253, 255, 0.95);\r\n  border: 1px solid var(--border-strong);\r\n  color: var(--ink);\r\n  font-size: clamp(10px, 1.1cqw, 11.5px);\r\n  font-weight: 800;\r\n  white-space: nowrap;\r\n  box-shadow: 0 4px 10px rgba(23, 105, 194, 0.18);\r\n}\r\n.p12-w-node.selected .p12-w-cap,\r\n.p12-w-node.current .p12-w-cap {\r\n  background: var(--cta-grad);\r\n  border-color: var(--gold);\r\n  color: var(--ink);\r\n}\r\n\r\n.p12-w-pin {\r\n  position: absolute;\r\n  transform: translate(16px, -50%);\r\n  z-index: 22;\r\n  pointer-events: none;\r\n  transition: left 0.36s var(--ease-out), top 0.36s var(--ease-out);\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 3px;\r\n  animation: p12PinBob 1.8s ease-in-out infinite;\r\n}\r\n.p12-w-pin:not(.is-dot) {\r\n  transform: translate(34px, -50%);\r\n}\r\n.p12-w-pin.flip-left {\r\n  transform: translate(calc(-100% - 16px), -50%);\r\n}\r\n.p12-w-pin.flip-left:not(.is-dot) {\r\n  transform: translate(calc(-100% - 34px), -50%);\r\n}\r\n@keyframes p12PinBob {\r\n  0%, 100% { margin-top: 0; }\r\n  50% { margin-top: -3px; }\r\n}\r\n.p12-w-pin span {\r\n  display: inline-block;\r\n  padding: 2px 8px;\r\n  border-radius: 999px;\r\n  background: var(--cta-grad);\r\n  border: 1.5px solid #ffffff;\r\n  color: var(--ink);\r\n  font: 900 10px/1.2 var(--mono);\r\n  letter-spacing: 0.06em;\r\n  white-space: nowrap;\r\n  box-shadow: 0 4px 12px rgba(23, 105, 194, 0.32);\r\n}\r\n.p12-w-pin svg {\r\n  order: -1;\r\n  width: 12px;\r\n  height: 12px;\r\n  transform: rotate(90deg);\r\n  filter: drop-shadow(0 2px 4px rgba(23, 105, 194, 0.36));\r\n}\r\n.p12-w-pin.flip-left svg {\r\n  order: 1;\r\n  transform: rotate(-90deg);\r\n}\r\n\r\n/* 5. 底部 S4-B 晴空冰瓷白玻璃收获与先导小队栏 */\r\n.p12-wild-bot {\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  bottom: 0;\r\n  min-height: 54px;\r\n  z-index: 26;\r\n  background: rgba(248, 252, 255, 0.94);\r\n  backdrop-filter: blur(12px);\r\n  -webkit-backdrop-filter: blur(12px);\r\n  border-top: 1.5px solid var(--border);\r\n  padding: 7px 16px;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 12px;\r\n  color: var(--ink);\r\n  box-shadow: 0 -4px 16px rgba(23, 105, 194, 0.10);\r\n}\r\n.p12-w-bsec {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  min-width: 0;\r\n}\r\n.p12-w-meta {\r\n  display: inline-flex;\r\n  align-items: baseline;\r\n  gap: 4px;\r\n  padding-right: 10px;\r\n  border-right: 1px solid rgba(23, 105, 194, 0.20);\r\n  flex-shrink: 0;\r\n  white-space: nowrap;\r\n}\r\n.p12-w-meta span {\r\n  font-size: 12px;\r\n  color: var(--ink-2);\r\n  font-weight: 800;\r\n}\r\n.p12-w-meta b {\r\n  font: 900 15px/1 var(--mono);\r\n  color: var(--sky);\r\n}\r\n\r\n.p12-w-loot {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  overflow-x: auto;\r\n  max-width: 46cqw;\r\n  scrollbar-width: none;\r\n}\r\n.p12-w-loot::-webkit-scrollbar { display: none; }\r\n.p12-w-slot {\r\n  min-height: 32px;\r\n  padding: 0 11px;\r\n  border-radius: 999px;\r\n  background: var(--surface-soft);\r\n  border: 1px solid var(--border);\r\n  color: var(--ink);\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  font-size: 11.5px;\r\n  font-weight: 800;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  flex-shrink: 0;\r\n  transition: border-color 0.15s, background-color 0.15s;\r\n}\r\n.p12-w-slot:hover {\r\n  border-color: var(--cyan);\r\n  background: #ffffff;\r\n}\r\n.p12-w-slot.relic {\r\n  background: #fef3c7;\r\n  border-color: var(--gold);\r\n  color: #854d0e;\r\n}\r\n.p12-w-slot.craft {\r\n  background: var(--cta-grad);\r\n  color: var(--ink);\r\n  border-color: var(--gold);\r\n  font-weight: 900;\r\n}\r\n\r\n.p12-w-squad {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 7px;\r\n  overflow-x: auto;\r\n  scrollbar-width: none;\r\n}\r\n.p12-w-squad::-webkit-scrollbar { display: none; }\r\n.p12-w-sq {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 7px;\r\n  padding: 4px 10px 4px 7px;\r\n  background: #ffffff;\r\n  border: 1px solid var(--border);\r\n  border-radius: 10px;\r\n  color: var(--ink);\r\n  cursor: pointer;\r\n  min-width: 84px;\r\n  flex-shrink: 0;\r\n  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;\r\n}\r\n.p12-w-sq.lead {\r\n  border-color: var(--cyan);\r\n  background: #eaf6ff;\r\n  box-shadow: 0 0 0 2px rgba(242, 213, 148, 0.72);\r\n}\r\n.p12-w-sq img.sq-ico {\r\n  width: 30px;\r\n  height: 30px;\r\n  border-radius: 6px;\r\n  object-fit: contain;\r\n  background: #f0f8ff;\r\n  flex: none;\r\n}\r\n.p12-w-sq .sq-info {\r\n  min-width: 58px;\r\n  flex: 1;\r\n}\r\n.p12-w-sq .st {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: baseline;\r\n  font-size: 11px;\r\n  font-weight: 800;\r\n  gap: 5px;\r\n  white-space: nowrap;\r\n  color: var(--ink);\r\n}\r\n.p12-w-sq .st em {\r\n  font: 700 10px/1 var(--mono);\r\n  font-style: normal;\r\n  color: var(--sky);\r\n}\r\n.p12-w-sq.lead .st em {\r\n  color: #854d0e;\r\n}\r\n.p12-w-sq .sh {\r\n  height: 4px;\r\n  background: rgba(15, 30, 54, 0.12);\r\n  border-radius: 99px;\r\n  overflow: hidden;\r\n  margin-top: 3px;\r\n}\r\n.p12-w-sq .sh i {\r\n  display: block;\r\n  height: 100%;\r\n  background: var(--mint);\r\n  border-radius: 99px;\r\n  transition: width 0.25s;\r\n}\r\n.p12-w-sq .sh i.low {\r\n  background: var(--hot);\r\n}\r\n\r\n/* 6. 右侧悬浮圆角 S4-B 晴空冰瓷白详情抽屉 */\r\n.p12-w-drawer {\r\n  position: absolute;\r\n  top: 64px;\r\n  right: 16px;\r\n  bottom: 66px;\r\n  width: min(344px, 33cqw);\r\n  min-width: 278px;\r\n  z-index: 30;\r\n  pointer-events: none;\r\n  padding: 16px 18px;\r\n  border-radius: 16px;\r\n  background: linear-gradient(155deg, rgba(251, 254, 255, 0.96), rgba(235, 246, 255, 0.94));\r\n  backdrop-filter: blur(14px);\r\n  -webkit-backdrop-filter: blur(14px);\r\n  border: 1.5px solid var(--gold);\r\n  box-shadow: 0 18px 40px rgba(23, 105, 194, 0.22), inset 0 1px 0 #ffffff;\r\n  color: var(--ink);\r\n  transform: translateX(14px);\r\n  opacity: 0;\r\n  visibility: hidden;\r\n  transition: transform 0.28s var(--ease-out), opacity 0.22s ease, visibility 0.22s ease;\r\n  display: flex;\r\n  flex-direction: column;\r\n}\r\n.p12-w-drawer.open {\r\n  transform: translateX(0);\r\n  opacity: 1;\r\n  visibility: visible;\r\n  pointer-events: auto;\r\n}\r\n.p12-w-drhd {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 11px;\r\n}\r\n.p12-w-drico {\r\n  width: 46px;\r\n  height: 46px;\r\n  border-radius: 50%;\r\n  border: 2px solid var(--gold);\r\n  background: #eaf4ff;\r\n  object-fit: cover;\r\n  flex-shrink: 0;\r\n}\r\n.p12-w-drtitles {\r\n  min-width: 0;\r\n  flex: 1;\r\n}\r\n.p12-w-drk {\r\n  font: 800 10.5px/1 var(--mono);\r\n  letter-spacing: 0.08em;\r\n  color: var(--sky);\r\n  margin-bottom: 4px;\r\n}\r\n.p12-w-drt {\r\n  margin: 0;\r\n  font-size: 16.5px;\r\n  font-weight: 900;\r\n  line-height: 1.25;\r\n  color: var(--ink);\r\n}\r\n.p12-w-drx {\r\n  margin-left: auto;\r\n  width: 30px;\r\n  height: 30px;\r\n  border-radius: 8px;\r\n  background: #ffffff;\r\n  border: 1px solid var(--border-strong);\r\n  color: var(--ink);\r\n  cursor: pointer;\r\n  font-weight: 900;\r\n  flex-shrink: 0;\r\n  transition: border-color 0.15s, background-color 0.15s;\r\n}\r\n.p12-w-drx:hover {\r\n  border-color: var(--coral);\r\n  background: #ffe4e6;\r\n  color: #9f1239;\r\n}\r\n.p12-w-drln {\r\n  height: 1px;\r\n  margin: 11px 0;\r\n  background: linear-gradient(90deg, rgba(217, 179, 108, 0.72), rgba(47, 181, 236, 0.36) 55%, transparent);\r\n}\r\n.p12-w-drbd {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding-right: 2px;\r\n}\r\n.p12-w-drdesc {\r\n  font-size: 12.5px;\r\n  line-height: 1.62;\r\n  color: var(--ink-2);\r\n  font-weight: 600;\r\n  margin: 0 0 11px;\r\n}\r\n.p12-w-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 6px;\r\n  margin: 0 0 12px;\r\n}\r\n.p12-w-pill {\r\n  padding: 3px 10px;\r\n  border-radius: 999px;\r\n  background: #e0f2fe;\r\n  border: 1px solid var(--border);\r\n  font-size: 11px;\r\n  font-weight: 800;\r\n  color: #075985;\r\n}\r\n\r\n.p12-w-btns {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n.p12-w-act {\r\n  width: 100%;\r\n  min-height: 43px;\r\n  text-align: left;\r\n  padding: 8px 12px;\r\n  border-radius: 10px;\r\n  cursor: pointer;\r\n  background: #ffffff;\r\n  border: 1px solid var(--border-strong);\r\n  color: var(--ink);\r\n  font-family: var(--sans);\r\n  box-shadow: 0 2px 8px rgba(23, 105, 194, 0.08);\r\n  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;\r\n}\r\n.p12-w-act:hover:not(:disabled) {\r\n  background: #f0f9ff;\r\n  border-color: var(--cyan);\r\n  transform: translateY(-1px);\r\n}\r\n.p12-w-act.pri {\r\n  background: var(--cta-grad);\r\n  border: 1.5px solid var(--gold);\r\n  color: var(--ink);\r\n  text-align: center;\r\n  font-weight: 900;\r\n  font-size: 13px;\r\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.20);\r\n}\r\n.p12-w-act:disabled {\r\n  opacity: 0.48;\r\n  cursor: not-allowed;\r\n  transform: none;\r\n}\r\n.p12-w-act strong {\r\n  display: block;\r\n  font-size: 12.5px;\r\n  font-weight: 900;\r\n  color: var(--ink);\r\n}\r\n.p12-w-act span {\r\n  display: block;\r\n  font-size: 11px;\r\n  color: var(--ink-2);\r\n  font-weight: 600;\r\n  margin-top: 2px;\r\n}\r\n\r\n.p12-w-meters {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 8px;\r\n  margin-bottom: 10px;\r\n}\r\n.p12-w-meter {\r\n  background: #ffffff;\r\n  border: 1px solid var(--border);\r\n  border-radius: 10px;\r\n  padding: 7px 9px;\r\n}\r\n.p12-w-mhd {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  font-size: 11px;\r\n  font-weight: 800;\r\n  color: var(--ink);\r\n  margin-bottom: 5px;\r\n}\r\n.p12-w-mtr {\r\n  height: 6px;\r\n  border-radius: 99px;\r\n  background: rgba(15, 30, 54, 0.10);\r\n  overflow: hidden;\r\n}\r\n.p12-w-mtr i {\r\n  display: block;\r\n  height: 100%;\r\n  border-radius: 99px;\r\n  transition: width 0.25s;\r\n}\r\n.p12-w-quote {\r\n  padding: 8px 11px;\r\n  border-radius: 9px;\r\n  background: #eef6ff;\r\n  border: 1px solid var(--border);\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  line-height: 1.55;\r\n  color: var(--ink);\r\n  margin-bottom: 10px;\r\n}\r\n.p12-w-json {\r\n  background: #f4f9ff;\r\n  border: 1px solid var(--border);\r\n  border-radius: 10px;\r\n  color: #075985;\r\n  padding: 10px;\r\n  font: 600 10.5px/1.45 var(--mono);\r\n  overflow: auto;\r\n  max-height: 150px;\r\n  user-select: text;\r\n}\r\n\r\n/* 7. 手机竖屏 / 窄容器（≤700px）紧凑适配，0 横向溢出 */\r\n@container (max-width: 700px) {\r\n  .p12-wild-top {\r\n    flex-wrap: wrap;\r\n    padding: 7px 8px 0;\r\n    justify-content: space-between;\r\n    gap: 5px;\r\n  }\r\n  .p12-w-zone {\r\n    order: -1;\r\n    width: 100%;\r\n    max-width: none;\r\n    padding: 5px 14px 6px;\r\n  }\r\n  .p12-w-mut {\r\n    max-width: 155px;\r\n    min-height: 32px;\r\n    padding: 2px 10px;\r\n  }\r\n  .p12-w-btn {\r\n    min-height: 32px;\r\n    padding: 0 9px;\r\n    font-size: 11px;\r\n  }\r\n  .p12-w-toast {\r\n    top: 86px;\r\n    left: 10px;\r\n    right: 10px;\r\n    transform: none;\r\n    max-width: none;\r\n    font-size: 10.5px;\r\n    padding: 4px 10px;\r\n    text-align: center;\r\n  }\r\n  .p12-w-ap-pill {\r\n    min-height: 32px;\r\n    padding: 0 9px;\r\n    gap: 4px;\r\n  }\r\n  .p12-w-ap-pill .ap-l { font-size: 10.5px; }\r\n  .p12-w-ap-pill .ap-n { font-size: 15px; }\r\n  .p12-wild-root.drawer-open .p12-w-viewport { right: 6px; }\r\n  .p12-w-viewport {\r\n    top: 118px;\r\n    bottom: 54px;\r\n    left: 6px;\r\n    right: 6px;\r\n  }\r\n  .p12-w-orb { width: 42px; height: 42px; }\r\n  .p12-w-node.type-boss .p12-w-orb { width: 48px; height: 48px; }\r\n  .p12-w-cap { font-size: 9.5px; padding: 1px 6px; }\r\n  .p12-wild-bot { min-height: 50px; padding: 6px 8px; gap: 6px; }\r\n  .p12-w-meta { display: none; }\r\n  .p12-w-loot { max-width: 48cqw; }\r\n  .p12-w-sq { min-width: 70px; padding: 3px 8px 3px 6px; }\r\n  .p12-w-sq img.sq-ico { width: 22px; height: 22px; }\r\n  .p12-w-drawer {\r\n    top: auto;\r\n    left: 8px;\r\n    right: 8px;\r\n    bottom: 56px;\r\n    width: auto;\r\n    min-width: 0;\r\n    max-height: 66%;\r\n    transform: translateY(calc(100% + 20px));\r\n    padding: 14px;\r\n  }\r\n  .p12-w-drawer.open { transform: translateY(0); }\r\n}\r\n\r\n/* 超窄手机气泡（≤460px，如 390px 手机内 270~350px 聊天气泡）：紧凑双排顶栏 + 精巧节点，0 溢出 0 撞字 0 截字 */\r\n@container (max-width: 460px) {\r\n  .p12-wild-top {\r\n    padding: 6px 6px 0;\r\n    gap: 4px;\r\n    justify-content: center;\r\n  }\r\n  .p12-w-zone {\r\n    padding: 4px 10px 5px;\r\n  }\r\n  .p12-wild-root .p12-w-zone b { font-size: 12.5px !important; line-height: 1.2 !important; }\r\n  .p12-wild-root .p12-w-zone small { font-size: 9px !important; }\r\n  .p12-w-grp {\r\n    display: contents;\r\n  }\r\n  .p12-wild-root .p12-w-btn {\r\n    min-height: 26px;\r\n    padding: 0 7px;\r\n    font-size: 10.5px !important;\r\n    border-radius: 8px;\r\n  }\r\n  .p12-wild-root .p12-w-mut {\r\n    min-height: 26px;\r\n    padding: 2px 7px;\r\n    max-width: 112px;\r\n  }\r\n  .p12-wild-root .p12-w-mut b { font-size: 10px !important; line-height: 1.1 !important; }\r\n  .p12-wild-root .p12-w-mut span { font-size: 9px !important; line-height: 1.1 !important; }\r\n  .p12-wild-root .p12-w-ap-pill {\r\n    min-height: 26px;\r\n    padding: 0 8px;\r\n    gap: 3px;\r\n  }\r\n  .p12-wild-root .p12-w-ap-pill .ap-l { font-size: 10px !important; }\r\n  .p12-wild-root .p12-w-ap-pill .ap-n { font-size: 13px !important; }\r\n  .p12-w-toast {\r\n    display: none;\r\n  }\r\n  .p12-w-viewport {\r\n    top: 106px;\r\n    bottom: 50px;\r\n    left: 4px;\r\n    right: 4px;\r\n  }\r\n  .p12-w-board {\r\n    width: 96%;\r\n    height: 90%;\r\n  }\r\n  .p12-w-dot { width: 14px; height: 14px; }\r\n  .p12-w-dot::after { width: 5px; height: 5px; }\r\n  .p12-w-orb {\r\n    width: 30px;\r\n    height: 30px;\r\n    padding: 2px;\r\n    border-width: 1.5px;\r\n  }\r\n  .p12-w-node.type-boss .p12-w-orb {\r\n    width: 36px;\r\n    height: 36px;\r\n  }\r\n  .p12-wild-root .p12-w-clue, .p12-wild-root .p12-w-chk {\r\n    width: 14px;\r\n    height: 14px;\r\n    font-size: 9px !important;\r\n  }\r\n  .p12-wild-root .p12-w-node .p12-w-cap {\r\n    font-size: 9px !important;\r\n    line-height: 1.15 !important;\r\n    padding: 1px 4px;\r\n    max-width: none;\r\n  }\r\n  .p12-w-pin {\r\n    transform: translate(11px, -50%);\r\n  }\r\n  .p12-w-pin:not(.is-dot) {\r\n    transform: translate(21px, -50%);\r\n  }\r\n  .p12-w-pin.flip-left {\r\n    transform: translate(calc(-100% - 11px), -50%);\r\n  }\r\n  .p12-w-pin.flip-left:not(.is-dot) {\r\n    transform: translate(calc(-100% - 21px), -50%);\r\n  }\r\n  .p12-wild-root .p12-w-pin span {\r\n    font-size: 8.5px !important;\r\n    padding: 1px 5px;\r\n  }\r\n  .p12-w-pin svg {\r\n    width: 9px;\r\n    height: 9px;\r\n  }\r\n  .p12-wild-root .p12-w-slot, .p12-wild-root .p12-w-sq .st { font-size: 10px !important; }\r\n  .p12-wild-root .p12-w-sq .st em { font-size: 9px !important; }\r\n}\r\n\r\n@media (max-width: 640px) {\r\n  .p12-wild-root {\r\n    aspect-ratio: auto;\r\n    height: clamp(530px, 78vh, 660px);\r\n    max-height: none;\r\n  }\r\n}\r\n\r\n@media (max-height: 460px) {\r\n  .p12-wild-root {\r\n    aspect-ratio: auto;\r\n    min-height: 300px;\r\n    height: calc(100vh - 20px);\r\n    max-height: 420px;\r\n  }\r\n  .p12-w-toast {\r\n    top: 48px;\r\n  }\r\n  .p12-w-viewport {\r\n    top: 76px;\r\n    bottom: 48px;\r\n  }\r\n  .p12-wild-bot {\r\n    min-height: 44px;\r\n    padding: 4px 10px;\r\n  }\r\n}\r\n\r\n/* ==========================================================================\r\n   8. 独立 [安抚建立] S4-B 晴空冰瓷白双轨安抚观测仪（左晴空棱镜舱 × 右冰瓷仪表台）\r\n   ========================================================================== */\r\n.p12-tame-host {\r\n  container-type: inline-size;\r\n  margin: 12px 0;\r\n}\r\n.p12-tame-shell {\r\n  max-width: 960px;\r\n  margin: 0 auto;\r\n  display: grid;\r\n  grid-template-columns: 0.92fr 1.08fr;\r\n  border-radius: 18px;\r\n  overflow: hidden;\r\n  border: 1.5px solid rgba(47, 181, 236, 0.45);\r\n  box-shadow: 0 18px 40px rgba(23, 105, 194, 0.16), inset 0 1px 0 #ffffff;\r\n  background: rgba(248, 252, 255, 0.96);\r\n  color: #0f1e36;\r\n  font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, sans-serif;\r\n}\r\n.p12-tame-holo {\r\n  position: relative;\r\n  min-height: 360px;\r\n  background: radial-gradient(ellipse 80% 70% at 50% 42%, #ffffff 0%, #dff2ff 58%, #c4e6fd 100%);\r\n  border-right: 1px solid rgba(47, 181, 236, 0.28);\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  padding: 24px 18px;\r\n  color: #0f1e36;\r\n  overflow: hidden;\r\n}\r\n.p12-tame-spr {\r\n  position: relative;\r\n  z-index: 3;\r\n  max-height: 205px;\r\n  max-width: 82%;\r\n  object-fit: contain;\r\n  filter: drop-shadow(0 10px 18px rgba(23, 105, 194, 0.26));\r\n  animation: p12TameFloat 2.8s ease-in-out infinite;\r\n}\r\n@keyframes p12TameFloat {\r\n  0%, 100% { transform: translateY(0); }\r\n  50% { transform: translateY(-8px); }\r\n}\r\n.p12-tame-orbit {\r\n  position: relative;\r\n  z-index: 2;\r\n  width: min(210px, 78%);\r\n  height: 32px;\r\n  margin-top: -10px;\r\n  border-radius: 50%;\r\n  border: 1.5px solid rgba(47, 181, 236, 0.68);\r\n  box-shadow: 0 0 22px rgba(47, 181, 236, 0.34), inset 0 0 14px rgba(242, 213, 148, 0.45);\r\n}\r\n.p12-tame-sp {\r\n  margin-top: 16px;\r\n  font-size: 19px;\r\n  font-weight: 900;\r\n  letter-spacing: 0.04em;\r\n  color: #0f1e36;\r\n}\r\n.p12-tame-sub {\r\n  margin-top: 5px;\r\n  font-size: 12px;\r\n  color: #1769c2;\r\n  font-weight: 700;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex-wrap: wrap;\r\n  gap: 6px;\r\n}\r\n.p12-tame-sub img.tame-type-ico {\r\n  width: 17px;\r\n  height: 17px;\r\n  object-fit: contain;\r\n}\r\n\r\n.p12-tame-panel {\r\n  padding: 20px 22px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 12px;\r\n  background: linear-gradient(155deg, rgba(251, 254, 255, 0.98), rgba(237, 247, 255, 0.96));\r\n}\r\n.p12-tame-hd {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n.p12-tame-kicker {\r\n  display: block;\r\n  font-size: 10.5px;\r\n  font-weight: 800;\r\n  letter-spacing: 0.08em;\r\n  color: #0284c7;\r\n}\r\n.p12-tame-title {\r\n  margin: 2px 0 0;\r\n  font-size: clamp(16px, 2.6cqi, 19px);\r\n  font-weight: 900;\r\n  color: #0f1e36;\r\n}\r\n.p12-tame-round {\r\n  padding: 3px 10px;\r\n  border-radius: 999px;\r\n  font-size: 11.5px;\r\n  font-weight: 800;\r\n  background: #e0f2fe;\r\n  color: #1769c2;\r\n  border: 1px solid rgba(47, 181, 236, 0.36);\r\n  white-space: nowrap;\r\n}\r\n.p12-tame-toast {\r\n  padding: 7px 11px;\r\n  border-radius: 9px;\r\n  background: #e0f2fe;\r\n  border: 1px solid rgba(47, 181, 236, 0.42);\r\n  color: #075985;\r\n  font-size: 12px;\r\n  font-weight: 800;\r\n}\r\n.p12-tame-meter {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 5px;\r\n}\r\n.p12-tame-mhd {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  font-size: 12.5px;\r\n  font-weight: 800;\r\n}\r\n.p12-tame-mhd .tm-trust { color: #059669; }\r\n.p12-tame-mhd .tm-alert { color: #d97706; }\r\n.p12-tame-mhd .tm-num {\r\n  font-family: \"DIN Alternate\", \"Bahnschrift\", Consolas, monospace;\r\n  color: #0f1e36;\r\n}\r\n.p12-tame-track {\r\n  height: 10px;\r\n  border-radius: 99px;\r\n  background: #e6f0fb;\r\n  border: 1px solid rgba(23, 105, 194, 0.18);\r\n  overflow: hidden;\r\n}\r\n.p12-tame-track i {\r\n  display: block;\r\n  height: 100%;\r\n  border-radius: 99px;\r\n  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);\r\n}\r\n.p12-tame-quote {\r\n  padding: 10px 13px;\r\n  border-radius: 10px;\r\n  background: #ffffff;\r\n  border: 1px solid rgba(47, 181, 236, 0.32);\r\n  font-size: 12.5px;\r\n  color: #1e3a5f;\r\n  line-height: 1.6;\r\n  font-weight: 600;\r\n}\r\n.p12-tame-logs {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 5px 11px;\r\n  font-size: 11.5px;\r\n  color: #475d7a;\r\n}\r\n.p12-tame-btns {\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 8px;\r\n}\r\n.p12-tame-act {\r\n  min-height: 44px;\r\n  padding: 7px 11px;\r\n  border-radius: 10px;\r\n  border: 1px solid rgba(23, 105, 194, 0.28);\r\n  background: #ffffff;\r\n  color: #0f1e36;\r\n  text-align: left;\r\n  cursor: pointer;\r\n  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;\r\n}\r\n.p12-tame-act:hover:not(:disabled) {\r\n  border-color: #2fb5ec;\r\n  background: #f0f9ff;\r\n  transform: translateY(-1px);\r\n}\r\n.p12-tame-act:disabled {\r\n  opacity: 0.45;\r\n  cursor: not-allowed;\r\n}\r\n.p12-tame-act strong {\r\n  display: block;\r\n  font-size: 12.5px;\r\n  font-weight: 800;\r\n}\r\n.p12-tame-act small {\r\n  display: block;\r\n  font-size: 10.5px;\r\n  color: #526884;\r\n  margin-top: 1px;\r\n}\r\n.p12-tame-act.span2 {\r\n  grid-column: 1 / -1;\r\n  text-align: center;\r\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\r\n  border: 1.5px solid #d9b36c;\r\n  color: #0f1e36;\r\n  font-size: 13px;\r\n  font-weight: 900;\r\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.18);\r\n}\r\n.p12-tame-over {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n@container (max-width: 640px) {\r\n  .p12-tame-shell { grid-template-columns: 1fr; }\r\n  .p12-tame-holo { min-height: 230px; padding: 18px 14px; border-right: 0; border-bottom: 1px solid rgba(47, 181, 236, 0.28); }\r\n  .p12-tame-spr { max-height: 145px; }\r\n  .p12-tame-panel { padding: 16px; }\r\n  .p12-tame-btns { grid-template-columns: 1fr; }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .p12-wild-root *, .p12-tame-shell * {\r\n    animation: none !important;\r\n    transition: none !important;\r\n  }\r\n}\r\n\r\n/* ==========================================================================\r\n   9. 地图缩放控制条、暂挂遭遇恢复条、野外安抚立绘舱、队员整备与行前勘察卡\r\n   ========================================================================== */\r\n.p12-w-zoombar {\r\n  position: absolute;\r\n  right: 16px;\r\n  bottom: 66px;\r\n  z-index: 24;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 4px;\r\n  border-radius: 999px;\r\n  background: rgba(248, 252, 255, 0.94);\r\n  backdrop-filter: blur(10px);\r\n  -webkit-backdrop-filter: blur(10px);\r\n  border: 1px solid var(--border-strong);\r\n  box-shadow: var(--shadow);\r\n  transition: right 0.34s var(--ease-out);\r\n}\r\n.p12-wild-root.drawer-open .p12-w-zoombar {\r\n  right: calc(min(344px, 33cqw) + 28px);\r\n}\r\n.p12-w-zbtn {\r\n  min-width: 28px;\r\n  height: 28px;\r\n  padding: 0 8px;\r\n  border-radius: 999px;\r\n  border: 1px solid rgba(47, 181, 236, 0.34);\r\n  background: #ffffff;\r\n  color: var(--ink);\r\n  font: 800 11.5px/1 var(--mono);\r\n  cursor: pointer;\r\n  transition: background-color 0.14s, border-color 0.14s;\r\n}\r\n.p12-w-zbtn:hover { background: #e0f2fe; border-color: var(--cyan); }\r\n.p12-w-zbtn.is-pct { min-width: 46px; color: var(--sky); }\r\n\r\n.p12-wild-root .p12-w-resume-bar {\r\n  position: absolute;\r\n  left: 14px;\r\n  bottom: 66px;\r\n  top: auto;\r\n  transform: none;\r\n  z-index: 24;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  max-width: calc(100% - 210px);\r\n  padding: 5px 10px 5px 12px;\r\n  border-radius: 999px;\r\n  background: linear-gradient(100deg, rgba(254, 249, 231, 0.98), rgba(224, 242, 254, 0.98));\r\n  border: 1.5px solid var(--gold);\r\n  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.22);\r\n  font-size: 11.5px !important;\r\n  font-weight: 800;\r\n  color: var(--ink);\r\n}\r\n.p12-wild-root .p12-w-resume-bar > span {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n.p12-wild-root .p12-w-resume-bar button {\r\n  padding: 3px 10px;\r\n  border-radius: 999px;\r\n  border: 1px solid var(--gold);\r\n  background: var(--cta-grad);\r\n  color: var(--ink);\r\n  font: 900 11px/1.2 var(--sans) !important;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  flex: none;\r\n}\r\n\r\n.p12-w-slot.is-usable {\r\n  background: #ecfdf5;\r\n  border-color: rgba(16, 185, 129, 0.45);\r\n  color: #065f46;\r\n}\r\n.p12-w-pill-btn {\r\n  padding: 3px 9px;\r\n  border-radius: 999px;\r\n  border: 1px solid var(--border);\r\n  background: #ffffff;\r\n  color: var(--ink);\r\n  font: 800 11px/1.2 var(--sans);\r\n  cursor: pointer;\r\n}\r\n.p12-w-pill-btn.on {\r\n  background: var(--cta-grad);\r\n  border-color: var(--gold);\r\n}\r\n.p12-w-tame-preview {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 11px;\r\n  padding: 9px 11px;\r\n  margin-bottom: 10px;\r\n  border-radius: 12px;\r\n  background: radial-gradient(ellipse 90% 90% at 24% 50%, #ffffff 0%, #e0f2fe 65%, #cdeafe 100%);\r\n  border: 1px solid rgba(47, 181, 236, 0.42);\r\n}\r\n.p12-w-tame-spr {\r\n  width: 66px;\r\n  height: 66px;\r\n  object-fit: contain;\r\n  flex-shrink: 0;\r\n  filter: drop-shadow(0 6px 10px rgba(23, 105, 194, 0.24));\r\n}\r\n.p12-w-tame-meta {\r\n  min-width: 0;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 3px;\r\n}\r\n.p12-w-tame-meta b { font-size: 13.5px; color: var(--ink); font-weight: 900; }\r\n.p12-w-tame-meta small { font-size: 11px; color: var(--ink-2); font-weight: 700; line-height: 1.35; }\r\n.p12-w-legend-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  font-size: 12px;\r\n  line-height: 1.55;\r\n  color: var(--ink);\r\n}\r\n.p12-w-legend-list > div {\r\n  padding: 7px 10px;\r\n  border-radius: 9px;\r\n  background: #f4f9ff;\r\n  border: 1px solid var(--border);\r\n}\r\n\r\n/* 独立安抚搭话伙伴切换条 */\r\n.p12-tame-partners {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 6px;\r\n}\r\n.p12-tp-chip {\r\n  padding: 4px 10px;\r\n  border-radius: 999px;\r\n  border: 1px solid rgba(47, 181, 236, 0.36);\r\n  background: #ffffff;\r\n  color: #0f1e36;\r\n  font-size: 11.5px;\r\n  font-weight: 800;\r\n  cursor: pointer;\r\n}\r\n.p12-tp-chip.is-same { border-color: #10b981; color: #065f46; background: #ecfdf5; }\r\n.p12-tp-chip.on {\r\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\r\n  border-color: #d9b36c;\r\n  color: #0f1e36;\r\n}\r\n\r\n/* 🧭 S4-B 通用行前勘察 / 战前情报确认卡（野外与战斗统一视觉母版，严防宿主字号穿透） */\r\n.p12-brief-card {\r\n  position: relative;\r\n  width: 100%;\r\n  max-width: 1020px;\r\n  margin: 12px auto;\r\n  padding: 16px 18px;\r\n  border-radius: 16px;\r\n  border: 1.5px solid rgba(47, 181, 236, 0.48);\r\n  background: linear-gradient(155deg, rgba(252, 254, 255, 0.98) 0%, rgba(238, 247, 255, 0.96) 100%);\r\n  box-shadow: 0 14px 34px rgba(23, 105, 194, 0.14), inset 0 1px 0 #ffffff;\r\n  color: #0f1e36;\r\n  font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", system-ui, sans-serif;\r\n  box-sizing: border-box;\r\n  container-type: inline-size;\r\n}\r\n.p12-brief-card *, .p12-brief-card *::before, .p12-brief-card *::after { box-sizing: border-box; }\r\n.p12-brief-hd {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  justify-content: space-between;\r\n  gap: 10px;\r\n  flex-wrap: wrap;\r\n  padding-bottom: 10px;\r\n  border-bottom: 1px solid rgba(47, 181, 236, 0.24);\r\n}\r\n.p12-brief-kicker {\r\n  display: block;\r\n  font-size: 10.5px !important;\r\n  font-weight: 900;\r\n  letter-spacing: 0.08em;\r\n  color: #0284c7;\r\n}\r\n.p12-brief-title {\r\n  margin: 2px 0 0 !important;\r\n  font-size: 17px !important;\r\n  font-weight: 900;\r\n  color: #0f1e36;\r\n  line-height: 1.25 !important;\r\n}\r\n.p12-brief-meta {\r\n  display: flex;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  gap: 6px;\r\n}\r\n.p12-brief-pill {\r\n  padding: 4px 10px;\r\n  border-radius: 999px;\r\n  background: #e0f2fe;\r\n  border: 1px solid rgba(47, 181, 236, 0.36);\r\n  color: #075985;\r\n  font-size: 11.5px !important;\r\n  font-weight: 800;\r\n}\r\n.p12-brief-pill.is-ap {\r\n  background: #fef9c3;\r\n  border-color: #d9b36c;\r\n  color: #854d0e;\r\n}\r\n.p12-wb-mutbar {\r\n  margin-top: 10px;\r\n  padding: 8px 12px;\r\n  border-radius: 10px;\r\n  background: rgba(254, 249, 231, 0.92);\r\n  border: 1px solid rgba(217, 179, 108, 0.65);\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 6px 12px;\r\n}\r\n.p12-wb-mutbar b { font-size: 12.5px !important; color: #854d0e; font-weight: 900; }\r\n.p12-wb-mutbar span { font-size: 11.5px !important; color: #92400e; font-weight: 700; }\r\n.p12-brief-cols {\r\n  margin-top: 12px;\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 12px;\r\n}\r\n.p12-brief-sec {\r\n  padding: 11px 12px;\r\n  border-radius: 12px;\r\n  background: rgba(255, 255, 255, 0.88);\r\n  border: 1px solid rgba(47, 181, 236, 0.28);\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n.p12-brief-label {\r\n  font-size: 11.5px !important;\r\n  font-weight: 900;\r\n  color: #1769c2;\r\n}\r\n.p12-wb-mons, .p12-wb-squad {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));\r\n  gap: 7px;\r\n}\r\n.p12-wb-mon, .p12-wb-sq {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 7px;\r\n  padding: 6px 8px;\r\n  border-radius: 10px;\r\n  background: #f6fbff;\r\n  border: 1px solid rgba(47, 181, 236, 0.28);\r\n  text-align: left;\r\n}\r\n.p12-wb-sq { cursor: pointer; transition: border-color 0.14s, transform 0.12s; }\r\n.p12-wb-sq:hover { border-color: #2fb5ec; transform: translateY(-1px); }\r\n.p12-wb-sq.is-lead {\r\n  background: linear-gradient(120deg, #e0f4ff 0%, #fff8e6 100%);\r\n  border-color: #d9b36c;\r\n  box-shadow: 0 0 0 1.5px rgba(217, 179, 108, 0.45);\r\n}\r\n.p12-wb-mimg, .p12-wb-sq img, .p12-wb-sq .sq-dot {\r\n  width: 34px;\r\n  height: 34px;\r\n  border-radius: 8px;\r\n  object-fit: contain;\r\n  background: #ffffff;\r\n  border: 1px solid rgba(47, 181, 236, 0.24);\r\n  display: grid;\r\n  place-items: center;\r\n  flex-shrink: 0;\r\n}\r\n.p12-wb-mimg img { width: 100%; height: 100%; object-fit: contain; }\r\n.p12-wb-minfo, .p12-wb-sq .sq-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }\r\n.p12-wb-minfo b, .p12-wb-sq .sq-t b {\r\n  font-size: 12px !important;\r\n  font-weight: 900;\r\n  color: #0f1e36;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.p12-wb-minfo small, .p12-wb-sq .sq-t small {\r\n  font-size: 10.5px !important;\r\n  color: #475d7a;\r\n  font-weight: 700;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n.p12-wb-chips { display: flex; flex-wrap: wrap; gap: 5px; }\r\n.p12-wb-chip {\r\n  padding: 2px 8px;\r\n  border-radius: 999px;\r\n  background: #ecfdf5;\r\n  border: 1px solid rgba(16, 185, 129, 0.35);\r\n  color: #065f46;\r\n  font-size: 11px !important;\r\n  font-weight: 800;\r\n}\r\n.p12-wb-empty { font-size: 12px !important; color: #526884; }\r\n.p12-brief-actions {\r\n  margin-top: 12px;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n.p12-brief-btn {\r\n  min-height: 38px;\r\n  padding: 0 16px;\r\n  border-radius: 10px;\r\n  border: 1px solid rgba(23, 105, 194, 0.36);\r\n  background: #ffffff;\r\n  color: #0f1e36;\r\n  font-size: 12.5px !important;\r\n  font-weight: 900;\r\n  cursor: pointer;\r\n  transition: transform 0.12s, border-color 0.14s, background-color 0.14s;\r\n}\r\n.p12-brief-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #2fb5ec; background: #f0f9ff; }\r\n.p12-brief-btn:disabled { opacity: 0.45; cursor: not-allowed; }\r\n.p12-brief-btn.is-primary {\r\n  background: linear-gradient(100deg, #2fb5ec 0%, #5ac8f5 46%, #e8c57b 100%);\r\n  border: 1.5px solid #d9b36c;\r\n  color: #0f1e36;\r\n  box-shadow: 0 6px 16px rgba(23, 105, 194, 0.22);\r\n}\r\n.p12-brief-btn.is-ghost {\r\n  margin-left: auto;\r\n  color: #475d7a;\r\n  background: rgba(241, 245, 249, 0.85);\r\n}\r\n@container (max-width: 600px) {\r\n  .p12-brief-cols { grid-template-columns: 1fr; }\r\n  .p12-brief-card { padding: 12px 12px; }\r\n  .p12-brief-btn.is-ghost { margin-left: 0; }\r\n}\r\n@container (max-width: 460px) {\r\n  .p12-w-zoombar { right: 8px; bottom: 56px; padding: 3px; gap: 3px; }\r\n  .p12-wild-root.drawer-open .p12-w-zoombar { right: 8px; }\r\n  .p12-wild-root .p12-w-zbtn { min-width: 24px; height: 24px; padding: 0 6px; font-size: 10px !important; }\r\n  .p12-wild-root .p12-w-zbtn.is-pct { min-width: 38px; }\r\n  .p12-wild-root .p12-w-resume-bar {\r\n    left: 8px;\r\n    right: 8px;\r\n    bottom: 92px;\r\n    max-width: none;\r\n    justify-content: space-between;\r\n    padding: 4px 8px 4px 10px;\r\n    gap: 6px;\r\n    font-size: 10px !important;\r\n  }\r\n  .p12-wild-root .p12-w-resume-bar button {\r\n    padding: 3px 8px;\r\n    font-size: 10px !important;\r\n  }\r\n}\r\n";
+window.P12_WILD_CSS=".p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild{--ice: rgba(250, 253, 255, .95);--soft: #E6F3FD;--white: #fff;--navy: #101827;--navy2: #1B2740;--ink: #0F1E36;--ink2: #475D7A;--blue: #1769C2;--cyan: #2FB5EC;--gold: #D9B36C;--gold2: #FFE9AE;--line: rgba(47, 181, 236, .4);--red: #E5484D;--ok: #10B981;--go: linear-gradient(100deg, #FFE9B4, #F2C14E);--dark: #101827;--edge: rgba(226, 236, 250, .22);--plate: linear-gradient(100deg, rgba(11, 16, 28, .94), rgba(20, 29, 48, .9));--big: var(--pact-big, \"YouSheBiaoTiHei\", \"Smiley Sans Oblique\", \"PingFang SC\", sans-serif);--lab: var(--pact-lab, \"Smiley Sans Oblique\", \"PingFang SC\", sans-serif);--sans: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans SC\", system-ui, sans-serif;font-synthesis: none;color: var(--ink);font: 500 14px/1.55 var(--sans) !important;text-align: left;box-sizing: border-box}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root *,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card *,.p12-brief-card.is-wild.is-wild.is-wild *{box-sizing: border-box}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) :is(p, h3, h4, ul, ol, dl, dd, figure){margin: 0;padding: 0;list-style: none;border: 0;background: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) button{margin: 0;font: inherit !important;color: inherit;cursor: pointer;border-radius: 0;transition: background-color .14s, border-color .14s, translate .14s, filter .14s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .is-letter{display: grid;place-items: center;font: 900 2em/1 var(--big) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wt-type{display: inline-flex;align-items: center;gap: 3px;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wt-type i{display: inline-flex;font-size: 16px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wt-img{display: block;width: 100%;height: 100%;max-width: none;margin: 0;border-radius: 0;object-fit: contain}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root{position: relative;width: 100%;max-width: 1180px;aspect-ratio: 16 / 9;min-height: 500px;max-height: 700px;margin: 12px auto;border-radius: 14px;overflow: hidden;overflow: clip;background: #E0F2FE;container-type: size;isolation: isolate;box-shadow: 0 10px 28px rgba(23, 105, 194, .2), 0 0 0 1px rgba(47, 181, 236, .45)}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen{width: 100%;height: 100%;max-width: min(1600px, 100%);max-height: min(940px, 100%);aspect-ratio: auto;min-height: 0;margin: 0;border-radius: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-bg{position: absolute;inset: -6px;width: calc(100% + 12px);height: calc(100% + 12px);max-width: none;margin: 0;object-fit: cover;z-index: 0;pointer-events: none;transition: transform .42s ease, filter .45s ease}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-wild-bg{transform: translateX(-14px) scale(1.02)}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.rainy .p12-wild-bg{filter: brightness(.88) saturate(.9) hue-rotate(6deg)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-top{position: absolute;inset: 0 0 auto;z-index: 25;padding: 12px 18px 0;display: grid;grid-template-columns: 1fr auto 1fr;align-items: start;gap: 8px;pointer-events: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-top > *{pointer-events: auto}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-grp{display: flex;align-items: center;gap: 8px;min-width: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-grp:last-child{justify-content: flex-end}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zoombar,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-resume-bar{transform: skewX(-10deg);border: 1.5px solid var(--line);background: var(--ice);box-shadow: 0 4px 12px rgba(23, 105, 194, .18)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn{min-height: 38px;padding: 0 17px;border-bottom: 3px solid var(--cyan);font: 700 16px/1 var(--lab) !important;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone{padding: 6px 28px 6px;text-align: center;max-width: 36cqw;min-width: 0;border: 0;background: var(--plate);box-shadow: inset 0 -2px 0 #E7BD66, 0 4px 12px rgba(8, 14, 28, .3);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone b{display: block;letter-spacing: .04em;font: 400 clamp(17px, 2cqw, 25px)/1.25 var(--big) !important;white-space: nowrap;overflow: hidden;text-overflow: ellipsis}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone small{display: block;font: 400 13px/1.3 var(--lab) !important;color: #A9B8CC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut{min-height: 38px;padding: 3px 14px;display: grid;align-content: center;text-align: left;border-color: var(--gold);background: #FFF6DC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut b{font: 700 14px/1.25 var(--lab) !important;color: #7A4A05;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut span{font: 700 12px/1.25 var(--lab) !important;color: #95610E;white-space: nowrap}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.rainy .p12-w-mut{background: #E0F2FE;border-color: var(--cyan)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill{min-height: 38px;padding: 0 15px;display: inline-flex;align-items: center;gap: 8px;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill .ap-l{font: 700 14px/1 var(--lab) !important;color: var(--blue)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill .ap-n{font: 700 25px/1 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill .ap-n.low{color: var(--red)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-toast{position: absolute;top: 70px;left: 50%;transform: translateX(-50%);z-index: 22;max-width: 72%;padding: 4px 16px;border-radius: 99px;background: var(--ice);font: 500 12.5px/1.5 var(--sans) !important;color: var(--ink2);text-align: center;pointer-events: none;box-shadow: 0 3px 10px rgba(23, 105, 194, .14)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-viewport{position: absolute;inset: 104px 22px 76px;z-index: 12;overflow: hidden;cursor: grab;touch-action: pan-y;transition: right .28s ease}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-viewport.is-dragging{cursor: grabbing}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-viewport.is-zoomed{touch-action: none}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen .p12-w-viewport{touch-action: none}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-w-viewport{right: calc(min(368px, 38cqw) + 28px)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-board{position: absolute;inset: 0 auto auto 0;width: 100%;height: 100%;transform-origin: 0 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-svg{position: absolute;inset: 0;width: 100%;height: 100%;max-width: none;pointer-events: none;overflow: visible}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot{position: absolute;transform: translate(-50%, -50%);width: 21px;height: 21px;border-radius: 50%;border: 2px solid var(--blue);background: #fff;cursor: pointer;z-index: 14;box-shadow: 0 3px 9px rgba(23, 105, 194, .26)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot::before{content: \"\";position: absolute;inset: 5px;border-radius: 50%;background: var(--blue)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot::after{content: \"\";position: absolute;inset: -12px;border-radius: 50%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot.visited{background: #E0F2FE;border-color: var(--cyan)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot.reachable{border-color: var(--gold);box-shadow: 0 0 0 5px rgba(47, 181, 236, .36), 0 0 14px rgba(242, 213, 148, .8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node{position: absolute;transform: translate(-50%, -50%);display: grid;justify-items: center;gap: 4px;cursor: pointer;z-index: 15;transition: left .4s ease, top .4s ease, scale .16s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-orb{position: relative;width: clamp(48px, 5.6cqw, 66px);aspect-ratio: 1;padding: 3px;border-radius: 50%;border: 2px solid rgba(47, 181, 236, .75);background: #fff;box-shadow: 0 7px 17px rgba(23, 105, 194, .26);transition: scale .16s, box-shadow .16s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-orb img{display: block;width: 100%;height: 100%;max-width: none;margin: 0;border-radius: 50%;object-fit: cover}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.type-boss .p12-w-orb{width: clamp(56px, 6.8cqw, 80px);border: 3px solid var(--gold)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.locked .p12-w-orb{opacity: .86}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.done .p12-w-orb img{filter: saturate(.45) opacity(.8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.reachable .p12-w-orb{border-color: var(--gold);box-shadow: 0 0 0 5px rgba(47, 181, 236, .38), 0 7px 17px rgba(23, 105, 194, .28);animation: pw-beat 1.5s ease-in-out 5}@keyframes pw-beat{ 50% { box-shadow: 0 0 0 9px rgba(47, 181, 236, .14), 0 7px 17px rgba(23, 105, 194, .28); } }:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.current .p12-w-orb{border-color: var(--gold)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.selected .p12-w-orb{box-shadow: 0 0 0 5px rgba(23, 105, 194, .5);scale: 1.08}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-cap{padding: 0 10px;transform: skewX(-10deg);background: var(--ice);font: 700 13.5px/1.6 var(--lab) !important;white-space: nowrap;box-shadow: 0 2px 7px rgba(23, 105, 194, .2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.reachable .p12-w-cap{background: var(--blue);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.selected .p12-w-cap{background: var(--navy);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-chk{position: absolute;right: -3px;bottom: -3px;width: 21px;height: 21px;border-radius: 50%;background: var(--ok);border: 2px solid #fff;fill: none;stroke: #fff;stroke-width: 2.8;stroke-linecap: round;stroke-linejoin: round}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-clue{position: absolute;right: -4px;top: -4px;display: grid;place-items: center;width: 22px;height: 22px;border-radius: 50%;border: 2px solid #fff;background: #F2B61C;color: #5A3600;font: 700 14px/1 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pin{position: absolute;z-index: 22;transform: translate(-50%, -50%);pointer-events: none;transition: left .36s ease, top .36s ease}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pin:not(.is-dot){transform: translate(calc(-100% - 20px), -50%)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wp-face{display: block;position: relative;width: clamp(48px, 5.6cqw, 66px);aspect-ratio: 1;border-radius: 50%;background: linear-gradient(180deg, #33507E, #101827);box-shadow: 0 5px 14px rgba(8, 14, 28, .45)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wp-face .pact-seal,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-ico .pact-seal{position: absolute;inset: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wp-face > span{position: absolute;inset: 14%;border-radius: 50%;overflow: hidden}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-bot{position: absolute;inset: auto 0 0;min-height: 66px;z-index: 26;padding: 7px 16px;display: flex;align-items: center;justify-content: space-between;gap: 14px;border-top: 2px solid rgba(231, 189, 102, .8);background: linear-gradient(100deg, rgba(11, 16, 28, .97), rgba(22, 31, 50, .96));color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-bsec{display: flex;align-items: center;gap: 10px;min-width: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-meta{flex: none;font: 700 14px/1 var(--lab) !important;color: #BFE0FF}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-meta b{margin-left: 6px;font: 700 22px/1 var(--lab) !important;color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-loot,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-squad{display: flex;align-items: center;gap: 8px;overflow-x: auto;scrollbar-width: none;padding: 2px 5px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-loot{max-width: 46cqw}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-loot::-webkit-scrollbar,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-squad::-webkit-scrollbar{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot{flex: none;padding: 5px 14px;transform: skewX(-10deg);background: rgba(255, 255, 255, .14);border: 1px solid rgba(255, 255, 255, .26);font: 700 14px/1.45 var(--lab) !important;white-space: nowrap;cursor: pointer}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot[aria-disabled=\"true\"]{cursor: default}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot.is-usable{border-color: #4FE6D6}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot.relic{border-color: var(--gold);color: #FFE6A6}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot.craft{background: var(--go);border-color: var(--gold2);color: var(--dark)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq{flex: none;display: flex;align-items: center;gap: 8px;min-width: 124px;padding: 3px 13px 3px 5px;border: 1px solid transparent;background: rgba(255, 255, 255, .07);color: #fff;text-align: left;transform: skewX(-10deg)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq.lead{border-color: #4FE6D6;background: rgba(79, 230, 214, .16)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-ico{position: relative;flex: none;width: 46px;height: 46px;transform: skewX(10deg)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-ico > span{position: absolute;inset: 1px;overflow: hidden}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq.lead .sq-ico > span{inset: 6px;border-radius: 50%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info{flex: 1;min-width: 62px;display: grid;gap: 5px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .st{display: flex;align-items: baseline;justify-content: space-between;gap: 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .st b{font: 700 15.5px/1.1 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .st em{font: 700 13px/1 var(--lab) !important;color: #BFE0FF;font-style: normal}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .sh{display: block;height: 6px;background: rgba(255, 255, 255, .17);overflow: hidden}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .sh i{display: block;height: 100%;background: linear-gradient(90deg, #1FB6E8, #4FE6D6);transition: width .25s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .sh i.warn{background: #FFC84A}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .sq-info .sh i.low{background: #FF5B5B}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zoombar{position: absolute;right: 18px;bottom: 80px;z-index: 24;display: inline-flex;transition: right .28s ease}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-w-zoombar{right: calc(min(368px, 38cqw) + 28px)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zbtn{min-width: 36px;height: 34px;padding: 0 9px;border: 0;border-left: 1px solid var(--line);background: none;font: 700 15px/1 var(--lab) !important;color: var(--blue)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zbtn:first-child{border-left: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zbtn.is-pct{min-width: 56px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-resume-bar{position: absolute;left: 18px;bottom: 80px;z-index: 24;display: flex;align-items: center;gap: 12px;max-width: calc(100% - 240px);padding: 5px 8px 5px 16px;border-left: 5px solid var(--red);font: 700 15px/1.4 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-resume-bar span{overflow: hidden;text-overflow: ellipsis;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-resume-bar button{flex: none;min-height: 34px;padding: 0 16px;border: 0;background: var(--go);color: var(--dark);font: 400 15px/1 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer{position: absolute;top: 70px;right: 18px;bottom: 80px;width: min(368px, 38cqw);min-width: 300px;z-index: 30;display: flex;flex-direction: column;padding: 15px 18px 17px;border-radius: 14px;border: 1.5px solid var(--gold);background: linear-gradient(160deg, rgba(251, 254, 255, .98), rgba(231, 244, 255, .97));box-shadow: 0 16px 36px rgba(13, 50, 100, .3);transform: translateX(22px);opacity: 0;visibility: hidden;pointer-events: none;transition: transform .28s cubic-bezier(.16, 1, .3, 1), opacity .18s, visibility .18s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.open{transform: none;opacity: 1;visibility: visible;pointer-events: auto}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drhd{display: flex;align-items: center;gap: 12px;padding-bottom: 10px;border-bottom: 1.5px solid var(--line)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drico{width: 46px;height: 46px;margin: 0;border-radius: 50%;object-fit: cover;flex: none;box-shadow: 0 3px 9px rgba(23, 105, 194, .3)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drtitles{flex: 1;min-width: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drk{font: 700 13.5px/1.35 var(--lab) !important;color: var(--blue)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drt{margin: 0;font: 900 23px/1.25 var(--big) !important;color: var(--ink)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drx{flex: none;align-self: flex-start;min-width: 52px;min-height: 34px;padding: 0 12px;border: 0;background: #DCE9F5;transform: skewX(-10deg);font: 700 14.5px/1 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drln{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drbd{flex: 1;min-height: 0;margin-top: 12px;overflow-y: auto;overscroll-behavior: contain;scrollbar-width: thin;scrollbar-color: rgba(47, 181, 236, .5) transparent}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drdesc{margin: 0 0 12px;font: 500 14px/1.7 var(--sans) !important;color: #2C405E}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-quote{margin: 0 0 12px;padding: 7px 13px;border-left: 4px solid var(--cyan);background: #E4F2FD;font: 500 13.5px/1.55 var(--sans) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btns{display: grid;gap: 8px;padding: 0 3px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act{width: 100%;min-height: 48px;padding: 7px 18px;transform: skewX(-6deg);border: 1.5px solid var(--line);border-bottom: 3px solid var(--cyan);background: #fff;text-align: left}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act strong{display: block;font: 700 17px/1.3 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act span{display: block;font: 500 12.5px/1.45 var(--sans) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act:is(.pri, .is-bond){background: var(--go);border-color: #D9A63A;color: var(--dark)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act:is(.pri, .is-bond) span{color: #4A3A14}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act:disabled{background: #EAF1F8;border-color: #C9DAE9;color: #6B8099;text-shadow: none;cursor: not-allowed}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act:disabled span{color: #6B8099}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pills{display: flex;flex-wrap: wrap;gap: 7px;margin-bottom: 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pill-btn{min-height: 36px;padding: 0 14px;transform: skewX(-10deg);border: 1.5px solid var(--line);background: #fff;font: 700 14.5px/1.3 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pill-btn.on{border-color: var(--navy);background: var(--navy);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-who{display: grid;grid-template-columns: 108px minmax(0, 1fr);align-items: center;gap: 14px;margin-bottom: 11px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-art{position: relative;aspect-ratio: 1;border-radius: 50%;background: linear-gradient(180deg, #2B72BE, #0D2347)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-art .pact-seal{position: absolute;inset: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-art > span{position: absolute;inset: 13%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-bond{font: 700 18px/1.5 var(--lab) !important;color: #B26B12}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-voice{font: 500 14px/1.65 var(--sans) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-facts{display: grid;grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));gap: 8px 14px;margin-bottom: 12px;padding: 10px 0;border-block: 1px solid var(--line)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-facts dt{font: 700 13px/1.4 var(--lab) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-facts dd{font: 700 20px/1.3 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-guide{display: grid;gap: 9px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-guide div{display: grid;grid-template-columns: 5em minmax(0, 1fr);gap: 8px;padding-top: 9px;border-top: 1px solid var(--line)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-guide div:first-child{border: 0;padding: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-guide dt{font: 700 16px/1.5 var(--lab) !important;color: var(--blue)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-guide dd{font: 500 13.5px/1.6 var(--sans) !important;color: #2C405E}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-mon{display: grid;grid-template-columns: 116px minmax(0, 1fr);align-items: center;gap: 14px;margin-bottom: 10px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-mon .wt-img{height: 116px;filter: drop-shadow(0 6px 6px rgba(13, 50, 100, .25))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-mon p{display: flex;flex-wrap: wrap;gap: 3px 10px;font: 700 15px/1.5 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-log{margin: 10px 0 0;font: 500 13px/1.7 var(--sans) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-log li{padding: 3px 0;border-top: 1px dotted var(--line)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-raw{margin: 8px 0 12px;font: 500 13px/1.6 var(--sans) !important;color: var(--ink2)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wd-raw summary{cursor: pointer}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-json{max-height: 150px;margin: 6px 0 0;padding: 9px;overflow: auto;border-radius: 8px;background: #E4F0FA;font: 500 11.5px/1.5 ui-monospace, Menlo, monospace !important;white-space: pre-wrap;word-break: break-all;user-select: text;-webkit-user-select: text}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card{container-type: inline-size;width: 100%;max-width: 1100px;margin: 14px auto;border-radius: 12px;overflow: hidden;background: linear-gradient(170deg, #141C2E, #0A0F1B);color: #fff;box-shadow: 0 10px 28px rgba(6, 12, 26, .32), 0 0 0 1px rgba(226, 236, 250, .18)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage{--t: 1cqi;position: relative;width: 100%;aspect-ratio: 16 / 8.4;overflow: hidden;isolation: isolate;color: #fff;background: #0B101C;text-shadow: 0 1px 3px rgba(4, 8, 18, .55)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-bg{position: absolute;inset: -3%;width: 106%;height: 106%;max-width: none;margin: 0;object-fit: cover;filter: brightness(.8) saturate(.96)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage.is-lost .tm-bg{filter: saturate(.5) brightness(.56)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-glow{position: absolute;inset: 0;background: radial-gradient(42% 62% at 58% 46%, rgba(210, 255, 246, .42), rgba(210, 255, 246, .14) 52%, transparent 76%), linear-gradient(180deg, rgba(8, 13, 26, .6), transparent 26% 54%, rgba(8, 13, 26, .9))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage:is(.is-tense, .is-rage) .tm-glow{background: radial-gradient(80% 90% at 56% 50%, transparent 46%, rgba(190, 30, 24, .5)), linear-gradient(180deg, rgba(8, 13, 26, .6), transparent 26% 54%, rgba(8, 13, 26, .9))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-beast{position: absolute;left: 58%;bottom: 13%;width: calc(var(--t) * 33);height: calc(var(--t) * 33);margin-left: calc(var(--t) * -16.5);z-index: 2;filter: drop-shadow(0 calc(var(--t) * .8) calc(var(--t) * .9) rgba(6, 20, 48, .36));transform-origin: 50% 100%;translate: calc((1 - var(--tr, 1)) * 30%) calc((1 - var(--tr, 1)) * -13%);scale: calc(.76 + .26 * var(--tr, 1));transition: translate .9s cubic-bezier(.16, 1, .3, 1), opacity .7s, scale .9s cubic-bezier(.16, 1, .3, 1)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage.is-gone .tm-beast{translate: 130% 6%;opacity: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage.is-rage .tm-beast{scale: 1.2;translate: -6% 3%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage:is(.is-lost, .is-rage) .pact-closing .light{opacity: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-ring{position: absolute;left: 54%;bottom: 13%;width: calc(var(--t) * 60);height: calc(var(--t) * 28);margin-left: calc(var(--t) * -30);z-index: 1;pointer-events: none;transform-origin: 50% 90%;translate: calc((1 - var(--tr, 1)) * 16%) calc((1 - var(--tr, 1)) * -15%);scale: calc(.8 + .22 * var(--tr, 1));transition: translate .9s cubic-bezier(.16, 1, .3, 1), scale .9s cubic-bezier(.16, 1, .3, 1)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-ring.is-front{z-index: 4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-ring .pact-orbit{inset: 0;width: 100%;height: 100%;rotate: -5deg}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-man{position: absolute;left: 0;top: 3%;height: min(158%, calc(var(--t) * 83));z-index: 3;animation: tm-in .5s cubic-bezier(.16, 1, .3, 1)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-man img{display: block;height: 100%;width: auto;max-width: none;margin: 0;border-radius: 0;filter: drop-shadow(0 8px 16px rgba(4, 8, 18, .5))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-man.is-turn img{transform: scaleX(-1)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage::after{content: \"\";position: absolute;inset: auto 0 0;height: 17%;z-index: 3;pointer-events: none;background: linear-gradient(rgba(13, 19, 35, 0), rgba(13, 19, 35, .42) 46%, #0D1323)}@keyframes tm-in{ from { translate: -70% 0; opacity: 0; } }:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-side{position: absolute;right: 2.4%;top: 4%;z-index: 5;display: grid;justify-items: end;gap: 7px;max-width: 70%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head{position: absolute;top: 4%;z-index: 5}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head{padding-left: 14px;box-shadow: inset 3px 0 0 #E7BD66}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head{left: 2.4%;display: flex;align-items: baseline;gap: 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head b{font: 400 clamp(19px, calc(var(--t) * 2.6), 32px)/1.3 var(--big) !important;letter-spacing: .06em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head span{font: 400 clamp(14px, calc(var(--t) * 1.6), 19px)/1.4 var(--lab) !important;color: #FFDB94}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate{text-align: right}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate b{display: block;font: 400 clamp(21px, calc(var(--t) * 3), 36px)/1.2 var(--big) !important;letter-spacing: .04em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate p{display: flex;flex-wrap: wrap;justify-content: flex-end;gap: 0 10px;font: 400 clamp(13px, calc(var(--t) * 1.45), 17px)/1.5 var(--lab) !important;color: #DCE7F6}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate .wt-type i{filter: brightness(1.35)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums{display: grid;gap: 6px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums > div{position: relative;display: grid;grid-template-columns: auto auto 1fr;align-items: baseline;gap: 4px 10px;width: calc(var(--t) * 28);min-width: 224px;padding: .35em .9em .6em 1.3em;background: linear-gradient(270deg, rgba(11, 16, 28, .88) 52%, rgba(11, 16, 28, .5) 86%, rgba(11, 16, 28, .1));box-shadow: inset -2px 0 0 #4FE6D6}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums > div.is-red{box-shadow: inset -2px 0 0 #FF7A5C}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums dt{font: 700 clamp(14px, calc(var(--t) * 1.5), 18px)/1.3 var(--lab) !important;color: #A9F5EC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums .is-red dt{color: #FFB8A4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums dd{font: 700 clamp(22px, calc(var(--t) * 2.8), 34px)/1.05 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums small{justify-self: end;font: 700 clamp(12.5px, calc(var(--t) * 1.3), 16px)/1.3 var(--lab) !important;color: #CFD9E8;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-bar{grid-column: 1 / -1;grid-row: 2;position: relative;display: block;height: 6px;background: rgba(226, 236, 250, .18);transform: skewX(-24deg)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-bar u{display: block;height: 100%;background: linear-gradient(90deg, #2FC9C0, #A9F5EC);transition: width .7s cubic-bezier(.16, 1, .3, 1);text-decoration: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .is-red .tm-bar u{background: linear-gradient(90deg, #E5573F, #FFB08A)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-bar b{position: absolute;left: 70%;top: 50%;width: 9px;height: 13px;translate: -50% -50%;background: linear-gradient(115deg, #FFFDF0 50%, #F2B93B 50%);clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-d{position: absolute;right: calc(100% + 8px);top: 0;padding: .05em .55em;background: #4FE6D6;color: #101827;text-shadow: none;font: 400 clamp(19px, calc(var(--t) * 2.3), 28px)/1.3 var(--lab) !important;font-style: normal;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-d.is-bad{background: #FF5B3A;color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-fx{position: absolute;z-index: 5;pointer-events: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toss{width: calc(var(--t) * 6);height: calc(var(--t) * 6);margin: calc(var(--t) * -3) 0 0 calc(var(--t) * -3);display: grid;place-items: center;border-radius: 50%;background: radial-gradient(circle at 40% 34%, #FFF3CF, #F2B93B);box-shadow: 0 4px 10px rgba(5, 18, 44, .4)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toss.is-bait{background: radial-gradient(circle at 40% 34%, #FFE3EC, #FF7FA8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toss svg{width: 64%;height: 64%;fill: none;stroke: #5A3600;stroke-width: 2;stroke-linecap: round;stroke-linejoin: round}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toss.is-bait svg{stroke: #7A1238}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-root .tm-mate,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-mate{left: 2%;bottom: 6%;width: calc(var(--t) * 27);height: calc(var(--t) * 27);max-width: none;margin: 0;object-fit: contain;object-position: 50% 100%;filter: drop-shadow(0 6px 8px rgba(6, 20, 48, .4));z-index: 4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-cure{width: calc(var(--t) * 2.6);height: calc(var(--t) * 2.6);margin-left: calc(var(--t) * -1.3);background: #8CF2C4;clip-path: polygon(36% 0, 64% 0, 64% 36%, 100% 36%, 100% 64%, 64% 64%, 64% 100%, 36% 100%, 36% 64%, 0 64%, 0 36%, 36% 36%);filter: drop-shadow(0 0 5px #2FC48D)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-ripple{aspect-ratio: 1;border-radius: 50%;border: 5px solid #A8F5EE;z-index: 1}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-emo{width: calc(var(--t) * 7);height: calc(var(--t) * 7);display: grid;place-items: center;border-radius: 50% 50% 8% 50%;background: #fff;box-shadow: 0 5px 12px rgba(5, 18, 44, .36);transform-origin: 100% 100%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-emo svg{width: 58%;height: 58%;fill: #FF6F91}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-emo.is-bad svg{fill: #E4452F}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-shard{width: calc(var(--t) * 3.4);height: calc(var(--t) * .9);background: #4FE6D6;border-radius: 9px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-cap{position: absolute;left: 2.4%;right: 2.4%;bottom: 4%;z-index: 5}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-mood{display: inline-block;max-width: 100%;padding: .4em 2.6em .4em 1em;background: linear-gradient(90deg, rgba(11, 16, 28, .82) 62%, transparent);box-shadow: inset 2px 0 0 #4FE6D6;color: #E6EEF9;font: 500 clamp(13.5px, calc(var(--t) * 1.5), 17px)/1.6 var(--sans) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage.is-tense .tm-mood{box-shadow: inset 2px 0 0 #FF7A5C}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toast{display: inline-block;margin-left: 8px;padding: .35em 1.2em;background: var(--go);color: var(--dark);text-shadow: none;font: 400 15px/1.5 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-title{display: block;width: max-content;margin-bottom: 10px;padding-bottom: .12em;font: 400 clamp(36px, calc(var(--t) * 8.4), 98px)/1.08 var(--big) !important;letter-spacing: .08em;white-space: nowrap;color: #FFF3D2;text-shadow: 0 2px 6px rgba(4, 8, 18, .6), 0 0 calc(var(--t) * 2.4) rgba(4, 8, 18, .6);border-bottom: 2px solid transparent;border-image: linear-gradient(90deg, #FFD98A, transparent) 1}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-body{padding: 14px 18px 18px;display: grid;gap: 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-acts{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 10px 14px;padding: 0 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-acts.is-over{grid-template-columns: repeat(auto-fit, minmax(200px, 360px));justify-content: center}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-acts.is-over .p12-w-act{text-align: center}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-acts .p12-w-act{min-height: 64px}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act{transform: none;border: 0;background: rgba(226, 236, 250, .08);box-shadow: inset 0 0 0 1px var(--edge);color: #fff}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act strong,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act strong{font-weight: 400}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act span,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act span{color: #A9B8CC}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act:is(.pri, .is-bond):not(:disabled),:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act:is(.pri, .is-bond):not(:disabled){background: var(--go);box-shadow: none;color: var(--dark)}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act:is(.pri, .is-bond):not(:disabled) span,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act:is(.pri, .is-bond):not(:disabled) span{color: #4A3A14}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act:disabled,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act:disabled{background: rgba(226, 236, 250, .04);color: #7F8EA4}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .p12-w-act:disabled span,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-act:disabled span{color: #7F8EA4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act{transition: translate .18s cubic-bezier(.16, 1, .3, 1), box-shadow .18s}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act:active:not(:disabled){translate: 0 3px}@media (hover: hover){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act:hover:not(:disabled){translate: 0 -4px;box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7)}}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act{display: grid;grid-template-columns: 34px minmax(0, 1fr);align-content: center;column-gap: 12px;padding: 7px 16px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act svg{grid-row: 1 / span 2;align-self: center;width: 34px;height: 34px;fill: none;stroke: #A9F5EC;stroke-width: 1.7;stroke-linecap: round;stroke-linejoin: round}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act.is-bond:not(:disabled){animation: tm-ready 1s ease-in-out 4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act.is-bond:not(:disabled) svg{stroke: var(--dark)}@keyframes tm-ready{ 50% { filter: brightness(1.18); } }:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act span{display: flex;flex-wrap: wrap;align-items: center;gap: 3px 6px;margin-top: 2px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-chip{padding: 0 .6em;background: rgba(79, 230, 214, .2);color: #A9F5EC;line-height: 1.55}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-chip.is-bad{background: rgba(255, 107, 87, .24);color: #FFC2AE}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-chip.is-zero{background: rgba(226, 236, 250, .12);color: #A9B8CC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act :is(em, i){font-style: normal;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act:disabled svg{stroke: #5F6D82}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-quit{justify-self: center;min-height: 36px;padding: 0 20px;border: 0;background: none;color: #A9B8CC;font: 400 15px/1 var(--lab) !important;text-decoration: underline;text-underline-offset: 4px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-tame-partners{display: flex;flex-wrap: wrap;align-items: center;gap: 8px;padding: 0 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-tame-partners > span{margin-right: 4px;font: 400 15px/1.4 var(--lab) !important;color: #A9B8CC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-tame-partners .p12-w-pill-btn{transform: none;border-width: 1px;background: rgba(226, 236, 250, .08);border-color: var(--edge)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-tame-partners .p12-w-pill-btn.on{background: rgba(79, 230, 214, .24);border-color: #4FE6D6}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .wd-log{margin: 0;color: #A9B8CC}.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card .wd-log li{border-color: rgba(226, 236, 250, .18)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wt-next{margin: 0;font: 400 16px/1.6 var(--lab) !important;color: #FFDB94;text-align: center}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene{inset: 10px;width: auto;min-width: 0;padding: 0;overflow: hidden;background: linear-gradient(170deg, #141C2E, #0A0F1B);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-drhd{position: absolute;right: 12px;bottom: 12px;z-index: 8;padding: 0;border: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-drtitles{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-drx{background: rgba(255, 255, 255, .16);color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-drbd{margin: 0;display: flex;flex-direction: column;overflow: hidden auto}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-stage{--t: min(1cqw, 1.62cqh);flex: 1 1 0;min-height: 190px;aspect-ratio: auto}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-beast{left: 53%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-ring{left: 49.500%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-acts{flex: none;padding: 11px 24px 13px;padding-right: 92px;gap: 8px 14px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-acts .p12-w-act{min-height: 50px;padding-block: 5px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .wt-next{padding-top: 10px}.p12-brief-card.is-wild.is-wild.is-wild{container-type: inline-size;width: 100%;max-width: 1100px;margin: 14px auto;border-radius: 12px;overflow: hidden;color: #fff;box-shadow: 0 10px 28px rgba(6, 12, 26, .32), 0 0 0 1px rgba(226, 236, 250, .18)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-paper{position: relative;display: grid;gap: 16px;padding: clamp(14px, 2.4cqi, 24px) 3%;background: linear-gradient(170deg, #141C2E, #0A0F1B);overflow: hidden}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-bg{position: absolute;inset: 0 0 auto;width: 100%;height: clamp(250px, 47cqi, 470px);max-width: none;margin: 0;object-fit: cover;filter: brightness(.74) saturate(.94);-webkit-mask: linear-gradient(#000 52%, transparent);mask: linear-gradient(#000 52%, transparent)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-paper > :not(.wf-bg){position: relative}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-head{display: flex;align-items: flex-start;justify-content: space-between;flex-wrap: wrap;gap: 8px 18px;text-shadow: 0 1px 4px rgba(4, 8, 18, .8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-head h3{margin: 0;padding-left: 14px;box-shadow: inset 3px 0 0 #E7BD66;font: 400 clamp(21px, 3.3cqi, 34px)/1.25 var(--big) !important;letter-spacing: .05em;color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-head span{display: flex;flex-wrap: wrap;gap: 4px 18px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-head i{font: 400 clamp(14px, 1.7cqi, 17px)/1.6 var(--lab) !important;font-style: normal;letter-spacing: .06em;white-space: nowrap;color: #FFDB94}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-mons:only-child{grid-column: 1 / -1}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-main{display: grid;grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);gap: clamp(14px, 2.6cqi, 30px);align-items: end}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-lead{display: grid;grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);align-items: end;gap: 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-stand{position: relative;aspect-ratio: 1;margin: 0 0 4px 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-stand .wt-img{position: absolute;inset: 0;filter: drop-shadow(0 8px 12px rgba(4, 8, 18, .5))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-stand .pact-orbit{left: -9%;bottom: 7%;width: 118%;height: 59%;max-width: none;rotate: -10deg}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-lead > div:last-child{padding: 12px 0 4px 16px;box-shadow: inset 2px 0 0 #4FE6D6;text-shadow: 0 1px 4px rgba(4, 8, 18, .8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-paper h4{margin: 0 0 7px;font: 400 15px/1.4 var(--lab) !important;letter-spacing: .08em;color: #A9B8CC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-lead h4{color: #A9F5EC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-name{display: block;font: 400 clamp(24px, 3.8cqi, 38px)/1.15 var(--big) !important;letter-spacing: .03em}.p12-brief-card.is-wild.is-wild.is-wild .wf-bond{font-weight: 400;color: #FFDB94}.p12-brief-card.is-wild.is-wild.is-wild .wf-voice{color: #E6EEF9}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-tag{margin-top: 5px;font: 400 14.5px/1.5 var(--lab) !important;color: #A9F5EC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-mons{padding: 13px 18px 15px;background: linear-gradient(170deg, rgba(24, 34, 55, .9), rgba(10, 15, 27, .92));box-shadow: inset 0 2px 0 #E7BD66, inset 0 0 0 1px var(--edge)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-mons ul{display: grid;grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));gap: 8px 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-mons li,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip{display: grid;grid-template-columns: 54px minmax(0, 1fr);align-items: center;gap: 10px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-mini{display: block;width: 54px;height: 54px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-nm b{display: block;font: 400 17px/1.25 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-nm small{display: block;font: 500 12.5px/1.45 var(--sans) !important;color: #A9B8CC}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-spec{margin-top: 10px;font: 400 15px/1.5 var(--lab) !important;color: #FFDB94}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-team > div{display: flex;flex-wrap: wrap;gap: 7px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip{min-height: 60px;padding: 3px 18px 3px 9px;border: 0;background: rgba(226, 236, 250, .08);box-shadow: inset 0 0 0 1px var(--edge);color: #fff;text-align: left}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip.is-lead{background: linear-gradient(100deg, rgba(242, 193, 78, .34), rgba(242, 193, 78, .08));box-shadow: inset 3px 0 0 #F2C14E, inset 0 0 0 1px rgba(242, 193, 78, .6)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-rule{padding: 4px 0 4px 14px;box-shadow: inset 2px 0 0 #E7BD66;font: 500 14px/1.6 var(--sans) !important;color: #DCE7F6}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-rule b{margin-right: 12px;font: 400 17px/1.5 var(--lab) !important;color: #FFDB94}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-acts{display: flex;flex-wrap: wrap;gap: 10px;padding: 2px 6px 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn{min-height: 44px;padding: 0 26px;transform: skewX(-12deg);border: 0;background: linear-gradient(180deg, #2A3A5C, #18223A);box-shadow: inset 0 0 0 1px var(--edge);color: #EAF1FB;font: 400 17px/1.2 var(--lab) !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn.is-primary{padding: 0 60px;background: var(--go);box-shadow: none;color: var(--dark);font: 400 20px/1.2 var(--lab) !important;letter-spacing: .12em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn.is-ghost{margin-left: auto;background: none;color: #A9B8CC}@media (hover: hover) and (pointer: fine){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn:hover,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut:hover,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act:not(:disabled):hover,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn:hover,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pill-btn:hover{translate: 0 -2px;filter: brightness(1.05)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node:hover{scale: 1.06}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq:hover{border-color: #fff}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip:not(.is-lead):hover{box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7)}}@container (max-width: 700px){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-top{grid-template-columns: auto minmax(0, 1fr);padding: 8px 12px 0;gap: 7px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone{grid-column: 1 / -1;grid-row: 1;max-width: none;padding: 4px 16px 5px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone small{display: inline;margin-left: 9px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone b{display: inline}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill{min-height: 36px;padding-inline: 11px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn{font-size: 15px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-grp{gap: 6px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-toast{top: 100px;width: max-content;max-width: 90%;padding: 3px 12px;font-size: 12px !important;line-height: 1.3;display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden;pointer-events: none;z-index: 31}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-taming .p12-w-toast{z-index: 22}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen .p12-w-zone{margin-right: 94px}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen [data-w-fs]{position: absolute;top: 8px;right: 12px;display: block;pointer-events: auto}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen .p12-wild-top{z-index: 32}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen.is-taming .p12-wild-top{visibility: hidden}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen.is-taming [data-w-fs]{visibility: visible}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-viewport,.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-w-viewport{inset: 134px 6px 72px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-orb{width: 44px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.type-boss .p12-w-orb{width: 52px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-cap{font-size: 12.5px !important;padding: 0 6px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wp-face{width: 46px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-bsec:first-child{flex: 1;gap: 4px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-bsec:last-child{max-width: 46%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-meta{font-size: 12px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-meta b{margin-left: 3px;font-size: 16px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-slot{padding: 5px 9px;font-size: 12px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-wild-bot{min-height: 62px;padding: 5px 10px;gap: 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-loot{min-width: 0;max-width: none;gap: 5px;overscroll-behavior-x: contain}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq{min-width: 110px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zoombar,.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-w-zoombar{right: 12px;bottom: 70px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-resume-bar{left: 12px;right: 12px;bottom: 112px;max-width: none;justify-content: space-between}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer{inset: auto 8px 68px;width: auto;min-width: 0;max-height: 74%;padding: 13px 15px 15px;transform: translateY(18px)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-main,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-lead{grid-template-columns: minmax(0, 1fr)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-lead{grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-bg{height: 300px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-acts{grid-template-columns: 1fr 1fr;gap: 8px 12px;padding: 0 6px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act{grid-template-columns: 26px minmax(0, 1fr);column-gap: 9px;padding: 6px 11px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act svg{width: 26px;height: 26px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-act strong{font-size: 16px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-body{padding: 12px 10px 16px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene{inset: 6px;max-height: none;padding: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-stage{--t: 1.45cqw;min-height: 260px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-beast{left: 56%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-ring{left: 52%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-stage.is-done{--t: 1.8cqw}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .tm-acts{padding: 10px 14px 46px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-drawer.is-scene .p12-w-drhd{bottom: 7px}}@container (max-width: 560px){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-stage{--t: 1.5cqi;aspect-ratio: 1 / 1.08}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-beast{left: 57%;bottom: 17%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-ring{left: 52%;bottom: 17%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .is-done .tm-plate p{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-man{left: -12%;top: 19%;height: min(112%, calc(var(--t) * 78))}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-side{left: 2.4%;gap: 6px;max-width: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate{max-width: 74%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate p{flex-wrap: nowrap;white-space: nowrap}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate p > span:last-child{overflow: hidden;text-overflow: ellipsis}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums{grid-template-columns: 1fr 1fr;gap: 9px;justify-self: stretch;margin: 0 3px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act{grid-template-columns: 22px minmax(0, 1fr);column-gap: 7px;padding-inline: 9px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act svg{width: 22px;height: 22px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act span{gap: 3px 5px;font-size: 12px !important;letter-spacing: -.02em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act span i{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums small{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums > div{width: auto;min-width: 0;grid-template-columns: auto 1fr;padding: .05em .9em .4em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-nums dd{justify-self: end}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-bar{height: 6px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-d{right: 2.9em;top: 3px;padding-inline: .4em;font-size: 16px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-emo{width: 42px;height: 42px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-toss{width: 34px;height: 34px;margin: -17px 0 0 -17px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-mate{width: 38cqi;height: 38cqi}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-cure{width: 14px;height: 14px;margin-left: -7px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate{padding-inline: 1em}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate p{gap: 0 7px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-plate .wt-type i{font-size: 14px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-head span{display: none}}@container (max-width: 460px){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut span,.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root:not(.is-fullscreen) [data-w-fs]{display: none}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-zone{white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-inline: 8px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-btn,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill{padding-inline: clamp(4px, 1.7cqw, 8px)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut{min-width: 0}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-mut b{overflow: hidden;text-overflow: ellipsis}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-grp,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-ap-pill{gap: 4px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-toast{top: 94px;font-size: 11.5px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-viewport,.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.drawer-open .p12-w-viewport{inset: 132px 4px 68px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-orb{width: 36px;padding: 2px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.type-boss .p12-w-orb{width: 42px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-cap{font-size: 11.5px !important;padding: 0 4px;line-height: 1.4}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node{gap: 2px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-dot{width: 16px;height: 16px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-chk,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-clue{width: 17px;height: 17px;font-size: 11px !important}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wp-face{width: 38px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-pin:not(.is-dot){transform: translate(calc(-50% - 17px), calc(-50% - 19px)) scale(.8)}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-squad{width: 100%}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-sq{flex: 1 0 auto}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-team > div{display: grid;grid-template-columns: 1fr 1fr;gap: 7px 9px;padding: 0 5px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip{grid-template-columns: 40px minmax(0, 1fr);gap: 7px;padding: 3px 8px;min-height: 54px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-chip .wf-mini{width: 40px;height: 40px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .wf-paper{padding: 12px 11px 16px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn{flex: 1 1 40%;padding: 0 12px}:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-brief-btn.is-primary{flex: 1 1 100%}}@container wild-host (max-width: 600px){.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root:not(.is-fullscreen){min-height: min(620px, 82vh)}.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root.is-taming:not(.is-fullscreen){min-height: 624px}}@media (prefers-reduced-motion: reduce){:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .p12-w-node.reachable .p12-w-orb,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-man,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-title,:is(.p12-wild-root.p12-wild-root.p12-wild-root.p12-wild-root,.p12-tame-card.p12-tame-card.p12-tame-card.p12-tame-card,.p12-brief-card.is-wild.is-wild.is-wild) .tm-act{animation: none}}.p12-wild-host.p12-wild-host.p12-wild-host{container: wild-host / inline-size}.p12-tame-host.p12-tame-host.p12-tame-host{container: tame-host / inline-size}.p12-wild-fs-wrap.p12-wild-fs-wrap.p12-wild-fs-wrap{position: fixed;inset: 0;z-index: 2147483640;padding: 12px;display: flex;align-items: center;justify-content: center;background: rgba(8, 20, 44, .86);box-sizing: border-box}.p12-wild-fs-placeholder.p12-wild-fs-placeholder.p12-wild-fs-placeholder,.p12-wild-off.p12-wild-off.p12-wild-off,.p12-wild-reopen.p12-wild-reopen.p12-wild-reopen{display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 8px 14px;margin: 10px 0;padding: 11px 20px;border: 1.5px solid #E7BD66;background: linear-gradient(100deg, #0D2347, #163A70);color: #EAF4FF;font: 600 14px/1.5 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif !important}.p12-wild-fs-placeholder.p12-wild-fs-placeholder.p12-wild-fs-placeholder button,.p12-wild-reopen.p12-wild-reopen.p12-wild-reopen button{min-height: 38px;padding: 0 20px;border: 0;background: linear-gradient(100deg, #2F8FE6, #56BFF2 62%, #F3CF80);color: #fff;font: 600 14px/1.2 \"PingFang SC\", \"Microsoft YaHei UI\", system-ui, sans-serif !important;cursor: pointer;white-space: nowrap}@media (max-width: 640px){.p12-wild-fs-wrap.p12-wild-fs-wrap.p12-wild-fs-wrap{padding: 6px}.p12-wild-root.p12-wild-root.p12-wild-root.is-fullscreen{height: 100%;max-height: 100%}}";
 ;
 // hook/wild/engine.js — WT-v7 野外微肉鸽（随机正交路网 × 4玩法词条）与双轨安抚结契纯函数引擎
 (function (root) {
@@ -17,24 +17,24 @@ window.P12_WILD_CSS="/* ========================================================
 
   var MUTATORS = [
     {
-      id: 'track', icon: '🐾', name: '生态追踪',
-      short: '集齐 2 枚脚印 → 锁定霸主并大幅降警戒',
-      detail: '地图藏有 2 枚发光生态脚印。探索带🐾标记的节点收集脚印，集齐 2 枚后全图霸主自动显形，安抚时初始信任 +25%、警戒 -20%。'
+      id: 'track', icon: '', name: '生态追踪',
+      short: '集齐 2 枚脚印后显示霸主位置，并降低安抚难度',
+      detail: '区域内留有 2 枚脚印，以感叹号标示。集齐后显示霸主位置，安抚霸主时初始信任 +25%，警戒 -20%。'
     },
     {
-      id: 'rain', icon: '🌧️', name: '晴雨骤变',
-      short: '每 2 步切换晴/雨 · 雨天采集 ×2 敌攻 +25%',
-      detail: '区域天气多变，每消耗 2 点行动力在「晴朗 ↔ 骤雨」间切换。雨天采集收获翻倍、安抚更易亲近，但遭遇战敌方攻势提升 25%。'
+      id: 'rain', icon: '', name: '晴雨骤变',
+      short: '每移动 2 步切换天气。雨天采集量翻倍，敌方攻势增强',
+      detail: '每消耗 2 点行动力，天气在晴与雨之间切换。雨天采集量翻倍，投喂提升的信任增加，遭遇战中敌方攻势 +25%。'
     },
     {
-      id: 'greed', icon: '💎', name: '秘宝负重',
-      short: '采集额外 +1 珍稀 · 背包 ≥7 件触发警觉博弈',
-      detail: '资源异常丰饶，采集与奇遇额外多掉 1 件素材！背包总数 ≥7 件时气味会引来警觉（战斗更猛），安全撤离获得「满载而归」高评价。'
+      id: 'greed', icon: '', name: '秘宝负重',
+      short: '采集额外获得 1 件。背包达到 7 件时异兽警觉上升',
+      detail: '该区域物产丰富，采集与奇遇额外获得 1 件。背包达到 7 件及以上时，野生异兽警觉上升，战斗难度提高；携带物资成功撤离时，评价为「满载而归」。'
     },
     {
-      id: 'migrate', icon: '🦌', name: '兽群迁徙',
-      short: '每次移动，野生异兽沿正交路网动态游走！',
-      detail: '野生异兽十分活跃：每次消耗行动力移动，未清理的野生偶遇或领地守卫都会沿相邻过道迁徙 1 格，预判路线去围堵它们吧！'
+      id: 'migrate', icon: '', name: '兽群迁徙',
+      short: '每移动 1 步，野生异兽随之移动 1 格',
+      detail: '野生异兽活动频繁。每次消耗行动力移动时，尚未处理的偶遇与领地守卫会沿相邻路线移动 1 格，可据此规划拦截路线。'
     }
   ];
 
@@ -137,7 +137,7 @@ window.P12_WILD_CSS="/* ========================================================
       var types = Array.isArray(m.types) && m.types.length ? m.types : ['一般'];
       var p = passiveOf(types);
       return {
-        id: 't_' + i, level: m.level ?? m.Lv, exp: m.exp, growth: m.growth, injury: m.injury,
+        id: 't_' + i, entityId: m.entityId ?? m.uuid ?? m.id, level: m.level ?? m.Lv, exp: m.exp, growth: m.growth, injury: m.injury,
         arch: m.arch, form: m.form, tags: m.tags, style: m.style,
         nick: String(m.nick || m['昵称'] || m.species || m['物种'] || ('伙伴' + (i + 1))),
         species: String(m.species || m['物种'] || m.nick || '异兽'),
@@ -424,11 +424,12 @@ window.P12_WILD_CSS="/* ========================================================
       .sort(function (x, y) { return (dist[y.id] || 0) - (dist[x.id] || 0); });
     var bossCell = sorted[0];
 
-    var poolRaw = Array.isArray(spec['候选'] || spec.pool) && (spec['候选'] || spec.pool).length
-      ? (spec['候选'] || spec.pool).map(normSpecies)
-      : DEFAULT_WILD.slice();
+    var candidates = [spec['野生池'], spec['候选'], spec.pool].find(function (p) { return Array.isArray(p) && p.length; });
+    var wildSpecies = function (x) { return normSpecies(typeof x === 'string' ? { species: x.trim() } : x); };
+    var poolRaw = candidates ? candidates.map(wildSpecies) : DEFAULT_WILD.slice();
     var rarePool = poolRaw.filter(function (x) { return x.rarity === '罕见' || x.rarity === '少见'; });
-    var bossMon = rarePool.length ? pick(rarePool, rnd) : pick(poolRaw, rnd);
+    var boss = spec['霸主'] || spec.boss;
+    var bossMon = boss ? wildSpecies(boss) : (rarePool.length ? pick(rarePool, rnd) : pick(poolRaw, rnd));
 
     var specsRaw = Array.isArray(spec['特产'] || spec.specialties) && (spec['特产'] || spec.specialties).length >= 2
       ? (spec['特产'] || spec.specialties).slice(0, 3)
@@ -494,7 +495,7 @@ window.P12_WILD_CSS="/* ========================================================
       }
       return {
         id: cell.id, c: cell.c, r: cell.r, kind: 'icon', type: 'camp', label: '安全营地',
-        title: '背风石坡营地', desc: '干爽隐蔽的临时落脚点，可生火休整全队血量并恢复 2 点行动力！',
+        title: '背风石坡营地', desc: '干爽隐蔽的落脚点，可以生火休息，全队恢复体力，行动力 +2。',
         revealed: rev, clue: false
       };
     });
@@ -520,6 +521,7 @@ window.P12_WILD_CSS="/* ========================================================
     var nTeam = normTeam(team, opts);
     var run = {
       version: 1,
+      wildPool: poolRaw,
       runId: Date.now().toString(36) + '-' + (++runSerial).toString(36),
       seed: opts.seed, season: opts.season || spec['季节'] || spec.season || null,
       zone: String(spec['区域'] || spec.zone || '野外生态区'),
@@ -612,7 +614,7 @@ window.P12_WILD_CSS="/* ========================================================
       run.moves++;
       if (run.mutator.id === 'rain' && run.moves % 2 === 0) {
         run.rainy = !run.rainy;
-        events.push(run.rainy ? '骤雨降临：采集 ×2，野生攻势 +25%' : '雨过天晴，视野恢复晴朗');
+        events.push(run.rainy ? '天气变为雨天：采集量翻倍，敌方攻势增强' : '天气转晴');
       }
       var mig = runMigration(run, mkRng(seed));
       if (mig) events.push('兽群迁徙：「' + mig + '」移动到了相邻路径');
@@ -634,9 +636,9 @@ window.P12_WILD_CSS="/* ========================================================
         run.bossTracked = true;
         var boss = run.nodes.find(function (x) { return x.type === 'boss'; });
         if (boss) boss.revealed = true;
-        note = '集齐 2 枚脚印！深处霸主已自动显形，安抚获大幅加成！';
+        note = '脚印已集齐，霸主位置已标示，安抚难度降低';
       } else {
-        note = '收集到发光脚印（' + run.clues + '/2）';
+        note = '发现脚印（' + run.clues + '/2）';
       }
     }
     return note;
@@ -684,6 +686,7 @@ window.P12_WILD_CSS="/* ========================================================
   }
   function useWildItem(run, itemName, teamId) {
     if (run.over) return { ok:false, reason:'本次探险已结束' };
+    if (run.pendingEncounter && run.pendingEncounter.kind === 'battle') return { ok:false, reason:'遭遇战尚未结束，请在战斗中使用道具' };
     var member = run.team.find(function (m) { return m.id === teamId; });
     var effect = wildItems[itemName];
     if (!member || !Object.hasOwn(wildItems,itemName) || !(run.bag[itemName] > 0)) return { ok:false };
@@ -846,27 +849,39 @@ window.P12_WILD_CSS="/* ========================================================
     '一般': [['撞击', '一般', '轻'], ['猛扑', '一般', '中'], ['舍身冲撞', '一般', '重'], ['警惕蓄势', '一般', '状态']]
   };
 
+  // 「幼年期二」「究极」「完全体·中期」都归到标准写法
+  function stageKey(stage) {
+    var s = String(stage || '');
+    if (/幼/.test(s)) return /Ⅱ|II|二|2/.test(s) ? '幼年期Ⅱ' : /Ⅰ|I|一|1/.test(s) ? '幼年期Ⅰ' : '幼年期';
+    return /究极|神话/.test(s) ? '究极体' : /完全/.test(s) ? '完全体' : /成熟/.test(s) ? '成熟期' : '成长期';
+  }
+  function tierCap(stage) { return { 成长期: 1, 成熟期: 2, 完全体: 3, 究极体: 3 }[stageKey(stage)] || 0; }
+
   function wildLvFor(m, isBoss, seedHint) {
-    if (Number.isFinite(Number(m && m.lv)) && Number(m.lv) > 0) return Math.round(Number(m.lv));
-    var range = STAGE_LV_RANGE[m && m.stage] || [10, 16];
+    var lv = m && m.lv != null ? Number((String(m.lv).match(/\d+(?:\.\d+)?/) || [])[0]) : NaN;
+    if (Number.isFinite(lv) && lv > 0) return Math.round(lv);
+    var range = STAGE_LV_RANGE[stageKey(m && m.stage)] || [10, 16];
     var span = Math.max(1, range[1] - range[0] + 1);
     var offset = Math.abs(Math.floor(Number(seedHint) || 0)) % span;
     return clamp(range[0] + offset + (isBoss ? 4 : 0), 1, 100);
   }
 
+  // 招式按阶段封顶：幼年期只有轻、状态、防守，成长期到中，成熟期到重
   function wildMovesFor(m, isBoss) {
-    if (m && Array.isArray(m.moves) && m.moves.length) return m.moves.slice(0, 4);
+    var cap = tierCap(m && m.stage), order = ['轻', '中', '重', '绝'];
+    if (m && Array.isArray(m.moves) && m.moves.length) return m.moves.slice(0, 4).map(function (x) {
+      var low = function (t) { t = String(t).replace('绝技', '绝'); return order.indexOf(t) > cap ? order[cap] : t; };
+      if (x && typeof x === 'object') return x['档'] == null ? x : Object.assign({}, x, { '档': low(x['档']) });
+      return String(x).replace(/([·・]\s*)(绝技|轻|中|重|绝)(?=\s*[）)]\s*$)/, function (_, dot, t) { return dot + low(t); });
+    });
     var t0 = (m && Array.isArray(m.types) && m.types[0]) || '一般';
     var t1 = (m && Array.isArray(m.types) && m.types[1]) || t0;
     var p0 = TYPE_MOVES[t0] || TYPE_MOVES['一般'];
     var p1 = TYPE_MOVES[t1] || p0;
-    var out = [
-      { '名': p0[0][0], '属性': p0[0][1], '档': p0[0][2] },
-      { '名': p0[1][0], '属性': p0[1][1], '档': p0[1][2] },
-      { '名': p1[isBoss ? 2 : 3][0], '属性': p1[isBoss ? 2 : 3][1], '档': p1[isBoss ? 2 : 3][2] }
-    ];
-    if (isBoss) out.push({ '名': p0[3][0], '属性': p0[3][1], '档': p0[3][2] });
-    return out;
+    var picks = cap < 1 ? (p1 === p0 ? [p0[0], p0[3]] : [p0[0], p1[0], p0[3]])
+      : isBoss ? [p0[0], p0[1], p1[Math.min(2, cap)], p0[3]] : [p0[0], p0[1], p1[3]];
+    return picks.filter(function (x, i) { return picks.findIndex(function (y) { return y[0] === x[0]; }) === i; })
+      .map(function (x) { return { '名': x[0], '属性': x[1], '档': x[2] }; });
   }
 
   // 把肉鸽节点转成 UI-1 真对战台可消费的标准 [对战建立] JSON
@@ -907,7 +922,7 @@ window.P12_WILD_CSS="/* ========================================================
 
   function partnerRecord(b) {
     var nick = b.昵称 || b.异兽 || b.物种;
-    return Object.assign({ 阶段:'成长期', Lv:1, 成长:0, 羁绊:0, 来源:b.方式, 方式:b.来源 }, b, {
+    return Object.assign({ 阶段:'成长期', Lv:1, 成长:0, 羁绊:20, 来源:b.方式, 方式:b.来源 }, b, {
       昵称:nick, 异兽:b.异兽 || nick,
       属性:Array.isArray(b.属性) ? b.属性.slice() : normTypes(b.属性),
       招式:Array.isArray(b.招式) ? b.招式.map(function (m) {
@@ -930,21 +945,47 @@ window.P12_WILD_CSS="/* ========================================================
   }
 
 
+  // 收起还没打完的遭遇战就撤离时，已经受的伤照算。状态取自最后一次存下的战局
+  function pausedLoss(run) {
+    var pe = run && run.pendingEncounter, st = pe && pe.kind === 'battle' && pe.battleState;
+    if (!st || !Array.isArray(st.meTeam)) return null;
+    var out = { species: (st.foe && (st.foe.species || st.foe.nick)) || (byId(run, pe.nodeId) || {}).title || '野生异兽', tamerHurt: st.tamerHurt || '无', rows: [] };
+    st.meTeam.forEach(function (b, i) {
+      if (!b || b.entered === false) return;
+      var hp = clamp(Math.round(Number(b.hp) || 0), 0, 100), level = ['无', '轻伤', '重伤', '濒死'];
+      var hurt = hp < 30 ? '重伤' : hp < 70 ? '轻伤' : '无';
+      if (hurt === '重伤' && st.diffCfg && st.diffCfg.severeInjuryDownstep) hurt = '轻伤';
+      if (level.indexOf(b.injury) > level.indexOf(hurt)) hurt = b.injury;
+      out.rows.push({ index: Number.isInteger(b.sourceIndex) ? b.sourceIndex : i, hp: hp, fatigue: clamp(Math.round(Number(b.fatigue) || 0), 0, 100), injury: hurt });
+    });
+    return out;
+  }
+  // 界面和结算共用：把没打完那场的伤叠到队伍上看，不改动探险本身
+  function currentTeam(run) {
+    var loss = pausedLoss(run);
+    return run.team.map(function (m, i) {
+      var hit = loss && loss.rows.find(function (r) { return r.index === i; });
+      return hit ? Object.assign({}, m, { hp: hit.hp, fatigue: hit.fatigue, injury: hit.injury, inFight: true }) : m;
+    });
+  }
+
   // Snapshot items are cumulative. Only charge the unseen suffix, even across reloads.
   function recordBattleItems(run, nodeId, items) {
-    if (run.over || !byId(run, nodeId) || !Array.isArray(items)) return false;
-    var ledger = run.battleSpent || (run.battleSpent = {});
-    var paid = ledger[nodeId] || [];
-    if (paid.some(function (name, i) { return items[i] !== name; })) return false;
+    var result = { ok: false, deducted: [], missing: [] };
+    if (run.over || !byId(run, nodeId) || !Array.isArray(items)) return result;
+    var paid = (run.battleSpent && run.battleSpent[nodeId]) || [];
+    if (paid.some(function (name, i) { return items[i] !== name; })) return result;
     var due = items.slice(paid.length), counts = new Map();
     for (var name of due) {
       var n = (counts.get(name) || 0) + 1;
-      if (!(run.bag[name] >= n)) return false;
+      if (!Number.isSafeInteger(run.bag[name]) || run.bag[name] < n) result.missing.push(name);
       counts.set(name, n);
     }
+    if (result.missing.length) return result;
     counts.forEach(function (count, item) { addLoot(run, item, -count); });
-    ledger[nodeId] = items.slice();
-    return true;
+    if (!run.battleSpent) run.battleSpent = {};
+    run.battleSpent[nodeId] = items.slice();
+    return { ok: true, deducted: due, missing: [] };
   }
 
   function applyBattleResult(run, nodeId, result) {
@@ -953,10 +994,11 @@ window.P12_WILD_CSS="/* ========================================================
     if (isCleared(run, nodeId)) return { ok: false, duplicate: true, reason: '此节点战果已结算' };
     if (!result) return { ok: false };
     var items = result.usedItems || (run.battleSpent && run.battleSpent[nodeId]) || [];
-    if (result.captured && !items.some(function (name) {
-      return result.captured.球 ? name === result.captured.球 : /契约球/.test(name);
-    })) return { ok: false, reason: '背包对应道具或契约球库存不足' };
-    if (!recordBattleItems(run, nodeId, items)) return { ok: false, reason: '背包对应道具或契约球库存不足' };
+    if ((result.captured && (!Array.isArray(items) || !items.some(function (name) {
+      return /球/.test(name) && !/夺契|长眠/.test(name) && (!result.captured.球 || result.captured.球 === name);
+    }))) || !recordBattleItems(run, nodeId, items).ok) {
+      return { ok: false, reason: '所需道具或契约球库存不足，已取消本次关联发放' };
+    }
     markCleared(run, nodeId);
     bondedRecords(run);
     if (result.tamerHurt && result.tamerHurt !== '无') run.tamerHurt = result.tamerHurt;
@@ -988,7 +1030,7 @@ window.P12_WILD_CSS="/* ========================================================
       });
     }
     if (result && result.captured && result.captured['物种']) {
-      var captured = Object.assign({ 来源:'契约球', 方式:'投球' }, result.captured);
+      var captured = Object.assign({ 来源:'契约球', 方式:'投球', 结契编号:run.runId + ':' + nodeId }, result.captured);
       run.bonded.push(partnerRecord(captured));
       run.highlights.push('在对战中用契约球收服了「' + result.captured['物种'] + '」');
     }
@@ -1100,23 +1142,25 @@ window.P12_WILD_CSS="/* ========================================================
       if (success) {
         tame.over = true;
         tame.outcome = tame.fromBattle ? '打服结契' : '自愿结契';
-        tame.mood = '它轻轻向前一步，把额头抵上了你的掌心——契约共鸣成立！';
-        tame.log.push('伸手邀约缔结契约：成功');
-        if (run && !bondedRecords(run).includes(tame.species)) {
-          run.bonded.push(partnerRecord({ 物种:tame.species, 阶段:tame.stage, 属性:tame.types,
+        tame.mood = '它往前走了一步，把额头抵在你的掌心。契约成立。';
+        tame.log.push('伸手结契，它答应了');
+        // 按每次结契的编号去重：同一种异兽可以结契多只，同一次结契只记一只
+        if (!tame.tameId) tame.tameId = newTameId();
+        if (run && !bondedRecords(run).some(function (b) { return b.结契编号 === tame.tameId; })) {
+          run.bonded.push(partnerRecord({ 结契编号:tame.tameId, 物种:tame.species, 阶段:tame.stage, 属性:tame.types,
             Lv:tame.lv, 招式:tame.moves, 来源:tame.outcome, 方式:tame.outcome }));
           run.highlights.push('通过' + tame.outcome + '与「' + tame.species + '」结契');
         }
         return { ok: true, bonded: true, outcome: tame.outcome };
       } else {
 
-        tame.mood = '它被你的指尖惊了一跳，敏捷地向后跳开半步，戒备心陡增！';
-        tame.log.push('贸然伸手试探：被避开');
+        tame.mood = '时机尚早，它受惊后退半步，戒备更重。';
+        tame.log.push('伸手太早，被它躲开');
       }
     } else if (act === 'calm') {
 
       tame.mood = '你放慢呼吸蹲低身子，它紧绷的脊背明显放松了些许。';
-      tame.log.push('蹲低收声降温');
+      tame.log.push('蹲低身子，放轻声音');
     } else if (act === 'partner') {
       var sameType = lead && lead.types.some(function (t) { return tame.types.indexOf(t) >= 0; });
 
@@ -1125,15 +1169,15 @@ window.P12_WILD_CSS="/* ========================================================
     } else if (act === 'food') {
 
       tame.mood = '它嗅了嗅抛过去的干粮，三口两口吃下，尾巴轻轻摇了起来。';
-      tame.log.push('投喂随身干粮');
+      tame.log.push('喂了随身干粮');
     } else if (act === 'bait') {
 
-      tame.mood = '✨ 夜光甜果饵散发奇异甜香！它彻底卸下防备，哒哒小跑过来靠近你的掌心！';
-      tame.log.push('投喂特制夜光甜果饵');
+      tame.mood = '夜光甜果饵的甜香散开，它放下防备，小跑着凑到你的掌心边。';
+      tame.log.push('喂了夜光甜果饵');
     } else if (act === 'care') {
 
       tame.mood = '你轻柔地递出草药安抚照料，它眼神柔和了下来。';
-      tame.log.push('轻声照料安抚');
+      tame.log.push('替它处理伤口');
     } else return { ok: false };
 
     tame.recentActs = (tame.recentActs || []).concat(act).slice(-4);
@@ -1148,7 +1192,7 @@ window.P12_WILD_CSS="/* ========================================================
     if (tame.alert >= 100) {
       tame.over = true;
       tame.outcome = mod.runaway ? '受惊逃脱' : '激怒转战';
-      tame.mood = mod.runaway ? '警戒爆表！它发出一声短促尖叫，瞬间钻入地形深处消失不见。' : '警戒爆表！它彻底翻脸低吼着扑了上来！';
+      tame.mood = mod.runaway ? '它再也忍不住，短促地叫了一声，钻进深处不见了。' : '它彻底被激怒，低吼着扑了上来！';
       return { ok: true, ended: true, outcome: tame.outcome };
     }
     return { ok: true, ended: false };
@@ -1169,17 +1213,24 @@ window.P12_WILD_CSS="/* ========================================================
       '背包变动': Object.assign({}, run.realDelta || run.lootDelta || {}),
       '战斗成长': Array.isArray(run.expGains) ? run.expGains.slice() : [],
       '生态藏品': run.relics.slice(),
-      '队伍残余': run.team.map(function (m) { return { '昵称': m.nick, '体力': m.hp, '疲劳': m.fatigue }; }),
+      '队伍残余': currentTeam(run).map(function (m) {
+        var row = { '昵称': m.nick, '体力': m.hp, '疲劳': m.fatigue };
+        if (m.inFight) row['伤势'] = m.injury;
+        return row;
+      }),
       '高光': run.highlights.slice(-3)
     };
-    if (run.tamerHurt && run.tamerHurt !== '无') payload['驯兽师挂彩'] = run.tamerHurt;
+    var loss = pausedLoss(run);
+    if (loss) payload['中途撤离'] = '与「' + loss.species + '」的交手没有打完就撤离，伤势按撤离时计算';
+    var hurt = loss && loss.tamerHurt !== '无' ? loss.tamerHurt : run.tamerHurt;
+    if (hurt && hurt !== '无') payload['驯兽师挂彩'] = hurt;
     return { payload: payload, capsule: '[野外结算]' + JSON.stringify(payload) + '[/野外结算]' };
   }
 
   function buildTameSummary(tame) {
     if (!tame.tameId) tame.tameId = newTameId();
     var payload = {
-      '结算ID': 'tame-' + tame.tameId, Lv:tame.lv, '招式':tame.moves || [],
+      '结算ID': 'tame-' + tame.tameId, '结契编号': tame.tameId, Lv:tame.lv, '招式':tame.moves || [],
       '物种': tame.species,
       '阶段': tame.stage,
       '属性': tame.types,
@@ -1216,7 +1267,7 @@ window.P12_WILD_CSS="/* ========================================================
     neighbors: neighbors,
     buildBattleSetup: buildBattleSetup,
     previewTameAction: previewTameAction,
-    recordBattleItems: recordBattleItems,
+    recordBattleItems: recordBattleItems, currentTeam: currentTeam, pausedLoss: pausedLoss, wildMovesFor: wildMovesFor,
     applyBattleResult: applyBattleResult,
     createTame: createTame,
     stepTame: stepTame,
@@ -1229,13 +1280,14 @@ window.P12_WILD_CSS="/* ========================================================
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-// hook/wild/view.js — S4-B 晴空星轨测绘野外沙盘（行前勘察卡 × Pan&Zoom 缩放平移 × 多事件/营地/现场吃药 × 断点续战）与双轨安抚全息观测仪
+// hook/wild/view.js — 野外：出发前的一页、可缩放的路线图、事件和营地、安抚结契。
+// 安抚就是一道正在合拢的光环：信任让光从你这边往前合，外圈的红线是警戒，红线合拢它就会跑掉或者扑上来。
 (function (root) {
   'use strict';
 
   var DEFAULT_CDN_BASE = 'https://fastly.jsdelivr.net/gh/qq1049323397/world-tamer-assets@main/v1';
 
-  // S4-B 晴空冰瓷白星轨迷雾球内联 SVG（与晴空等高线测绘底图和谐融合，并作为节点图标 onerror 兜底）
+  // 还没走到的地方；节点图标打不开时也用它
   var UNKNOWN_SVG_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
       '<defs>' +
@@ -1252,31 +1304,14 @@ window.P12_WILD_CSS="/* ========================================================
     '</svg>'
   );
 
-  // 双轨安抚观测舱在未命中图鉴透明立绘时的星轨异兽全息投影 SVG
-  var HOLO_BEAST_FALLBACK_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
-      '<defs>' +
-        '<radialGradient id="hb" cx="50%" cy="45%" r="52%">' +
-          '<stop offset="0%" stop-color="#7DEAFF" stop-opacity="0.92"/>' +
-          '<stop offset="55%" stop-color="#38BDF8" stop-opacity="0.36"/>' +
-          '<stop offset="100%" stop-color="#0A1D3D" stop-opacity="0"/>' +
-        '</radialGradient>' +
-      '</defs>' +
-      '<circle cx="100" cy="96" r="76" fill="url(#hb)"/>' +
-      '<circle cx="100" cy="96" r="56" fill="none" stroke="#7DEAFF" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="8 6"/>' +
-      '<path d="M100 44 L114 80 L152 84 L122 108 L131 145 L100 124 L69 145 L78 108 L48 84 L86 80 Z" fill="#F2D594" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>' +
-    '</svg>'
-  );
-
   var VALID_WILD_ICONS = { battle: 1, boss: 1, camp: 1, event: 1, gather: 1, merchant: 1, tame: 1 };
 
-  var ICON_KEY = {
-    '一般': 'type-normal', '草': 'type-grass', '火': 'type-fire', '水': 'type-water', '电': 'type-electric',
-    '冰': 'type-ice', '格斗': 'type-fighting', '毒': 'type-poison', '地面': 'type-ground', '飞行': 'type-flying',
-    '超能力': 'type-psychic', '虫': 'type-bug', '岩石': 'type-rock', '幽灵': 'type-ghost', '龙': 'type-dragon',
-    '恶': 'type-dark', '钢': 'type-steel', '妖精': 'type-fairy', '机械': 'type-machine', '侵蚀': 'type-erosion',
-    '噬血': 'type-blood'
-  };
+  // 时段徽章和正文、手环用同一套
+  var dayOf = function (slot) { var P = root.P12Pact; return P && P.dayIcon ? P.dayIcon(P.daypart('', slot)) : ''; };
+  var TERRAIN_NAME = { arena: '室内', street: '城市街道', grass: '草地原野', forest: '森林', lake: '湖岸河边', beach: '海边沙滩', snow: '雪原', rock: '山岩峡谷',
+    desert: '沙漠戈壁', volcano: '火山高温地', night: '夜晚空地', underground: '地下', ruins: '废墟工地', sky: '屋顶高处' };
+  var KIND = { gather: '采集', tame: '偶遇', battle: '守卫', event: '发现', merchant: '货郎', camp: '营地', boss: '霸主' };
+  var RULE_NOTE = '选择已点亮的地点前进，返回已探索地点不消耗行动力';
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -1334,11 +1369,146 @@ window.P12_WILD_CSS="/* ========================================================
     return '';
   }
 
-  function typeIconUrl(t) {
-    var clean = String(t || '').trim().replace(/属性$/, '');
-    var icons = root.P12_UI_ICONS || {};
-    var k = ICON_KEY[clean];
-    return (k && icons[k]) ? String(icons[k]) : '';
+  // ---------- 立绘：和对战共用一套取图，先找物种立绘，没有就按属性和阶段给剪影 ----------
+  var artFn = null;
+  function artChain(b, side) {
+    var a = null;
+    try { a = artFn ? artFn(b.species || b.nick, side || 'me', b) : null; } catch (e) {}
+    if (a && Array.isArray(a.candidates) && a.candidates.length) return a.candidates.map(function (c) { return c.url || c; });
+    var u = (a && a.url) || lookupSpriteUrl(b.species || b.nick);
+    return u ? [u] : [];
+  }
+  function artImg(b, cls, side) {
+    var list = artChain(b, side), letter = String(b.nick || b.species || '?').slice(0, 1);
+    return list.length ? '<img class="' + cls + '" src="' + esc(list[0]) + '" data-w-chain="' + esc(JSON.stringify(list.slice(0, 6))) + '" data-w-letter="' + esc(letter) + '" alt="' + esc(b.nick || b.species || '') + '">' : '<span class="' + cls + ' is-letter">' + esc(letter) + '</span>';
+  }
+  function bindArt(scope) {
+    scope.querySelectorAll('img[data-w-chain]').forEach(function (img) {
+      if (img.__p12w) return; img.__p12w = 1;
+      var list = JSON.parse(img.getAttribute('data-w-chain')), i = 0;
+      img.addEventListener('error', function () {
+        if (++i < list.length) { img.src = list[i]; return; }
+        var t = img.ownerDocument.createElement('span'); t.className = img.className + ' is-letter'; t.textContent = img.getAttribute('data-w-letter'); img.replaceWith(t);
+      });
+    });
+  }
+  // 只改变了的地方：地图上的点、队伍、安抚画面都走这里
+  function put(host, html) { var P = root.P12Pact; if (P && P.morph) P.morph(host, html); else host.innerHTML = html; }
+  // 立绘按看得见的部分放大居中，脚踩在地上
+  function fit(scope, sel) {
+    var P = root.P12Pact; if (!P || !P.artBox) return;
+    scope.querySelectorAll(sel).forEach(function (img) {
+      var src = img.currentSrc || img.src; if (!src || img.__fit === src) return;
+      P.artBox(src, function (b) { if (!img.isConnected || (img.currentSrc || img.src) !== src) return; img.__fit = src; var w = b.r - b.l, h = b.b - b.t, k = Math.max(0.8, Math.min(1.75, Math.min(0.97 / h, 1.16 / w)));
+        img.style.transformOrigin = '50% 100%'; img.style.transform = 'translate(' + ((0.5 - (b.l + b.r) / 2) * k * 100).toFixed(1) + '%,' + ((1 - b.b) * k * 100).toFixed(1) + '%) scale(' + k.toFixed(3) + ')'; });
+    });
+  }
+  function glyphs(types) {
+    var P = root.P12Pact;
+    return (types || ['一般']).map(function (t) { t = String(t).replace(/属性$/, ''); return '<span class="wt-type">' + (P ? '<i style="color:' + P.COLOR[P.typeOf(t)] + '">' + P.glyph(t) + '</i>' : '') + esc(t) + '</span>'; }).join('');
+  }
+  function sealSvg(b) { var P = root.P12Pact; return P ? P.seal({ types: b.types, bond: b.bond, icon: false }) : ''; }
+  function tierName(b) { var P = root.P12Pact; return P ? P.tierName(b.bond) : ''; }
+  function voiceLine(b) {
+    var P = root.P12Pact; if (!P) return '';
+    return P.line(b.nick, b.bond, b.injury && b.injury !== '无' ? 'restHurt' : (b.hp < 35 ? 'restLow' : 'rest'), 1);
+  }
+
+  // ---------- 安抚的画面：它站在那里，光环一点点往前合 ----------
+  var bigWord = function (w) { return '<h3 class="tm-title">' + w + '</h3>'; };
+  function tameScene(t, o) {
+    var P = root.P12Pact, done = !!(t.over && /结契/.test(t.outcome || '')), C = P && P.closing ? P.closing({ trust: t.trust, alert: t.alert, done: done, lost: t.over && !done }) : { back: '', front: '' };
+    var near = t.trust >= 70 || done, lost = t.over && !done, need = Math.max(0, 70 - t.trust), turn = /hero-(?:m07|f08)/i.test(o.man || '') ? ' is-turn' : '';
+    if (P && P.fonts) P.fonts();
+    return '<div class="tm-stage' + (done ? ' is-done' : '') + (lost ? (/激怒/.test(t.outcome || '') ? ' is-rage' : ' is-lost' + (/主动|结束/.test(t.outcome || '') ? '' : ' is-gone')) : '') + (t.alert >= 70 && !t.over ? ' is-tense' : '') + '" style="--tr:' + (done ? 1 : Math.min(100, t.trust) / 100).toFixed(2) + '">' +
+      (o.bg ? '<img class="tm-bg" src="' + esc(o.bg) + '" alt="">' : '') + '<span class="tm-glow"></span>' +
+      '<span class="tm-ring">' + C.back + '</span>' +
+      (o.man && near && !lost ? '<span class="tm-man' + turn + '"><img src="' + esc(o.man) + '" alt=""></span>' : '') +
+      '<figure class="tm-beast">' + artImg(t, 'wt-img', 'foe') + '</figure>' +
+      '<span class="tm-ring is-front">' + C.front + '</span>' +
+      '<header class="tm-head"><b>' + (done ? '结契' : '安抚') + '</b><span>' + esc(t.over ? (done ? '结契成功' : t.outcome || '已结束') : '剩余 ' + o.left + ' 次') + '</span></header>' +
+      '<div class="tm-side"><div class="tm-plate"><b>' + esc(t.species) + '</b><p>' + glyphs(t.types) + '<span>' + esc([t.stage, t.lv ? 'Lv.' + t.lv : '', t.trait].filter(Boolean).join('　')) + '</span></p></div>' +
+      (t.over ? '' : '<dl class="tm-nums"><div><dt>信任</dt><dd>' + t.trust + '</dd><i class="tm-bar"><u style="width:' + Math.min(100, t.trust) + '%"></u><b></b></i><small>' + (need ? '距可结契还需 ' + need : '已满足结契条件') + '</small></div><div class="is-red"><dt>警戒</dt><dd>' + t.alert + '</dd><i class="tm-bar"><u style="width:' + Math.min(100, t.alert) + '%"></u></i><small>达到 100 时' + (t.fromBattle || t.isBoss ? '发起攻击' : '离去') + '</small></div></dl>') + '</div>' +
+      '<div class="tm-cap">' + (done ? bigWord('契约成立') : '') + '<p class="tm-mood">' + esc(t.mood) + '</p>' + (o.toast ? '<p class="tm-toast">' + esc(o.toast) + '</p>' : '') + '</div>' +
+    '</div>';
+  }
+  // 做完一个动作：先看得见你做了什么，再看它怎么反应。信任涨了往你这边挪，警戒涨了往后缩；成了就走一遍契约仪式
+  var EMO = { good: 'M12 20.500C6 16.500 3 13 3 9a4.700 4.700 0 0 1 9-2.200A4.700 4.700 0 0 1 21 9c0 4-3 7.500-9 11.500z', note: 'M9 18a3 2.400 0 1 1-2-2.300V5l11-2v11.500A3 2.400 0 1 1 16 12.200V6.500L9 7.800z', bad: 'M10.200 3h3.600l-.6 11.500h-2.400zM12 17a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z' };
+  function tameMove(scope, was, t, key, lead) {
+    var st = scope.querySelector('.tm-stage'), b = st && st.querySelector('.tm-beast'), P = root.P12Pact;
+    if (!b || !was || !b.animate) return;
+    var ease = 'cubic-bezier(.16,1,.3,1)', W = st.offsetWidth, H = st.offsetHeight, add = function (html) { var d = document.createElement('div'); d.innerHTML = html; var e = d.firstElementChild; e.classList.add('tm-fx'); e.setAttribute('aria-hidden', 'true'); st.appendChild(e); setTimeout(function () { e.remove(); }, 1500); return e; };
+    var R = st.getBoundingClientRect(), k = R.width / W || 1, r = b.getBoundingClientRect(), x = (r.left - R.left + r.width / 2) / k, y = (r.top - R.top) / k, bw = r.width / k, bh = r.height / k;
+    if (t.over) {
+      if (/结契/.test(t.outcome || '') && P && P.rite) {
+        var ok = P.rite(st, { beast: '.tm-beast', man: '.tm-man img', color: '#4FE6D6' }), T = st.querySelector('.tm-title'), M = st.querySelector('.tm-mood');
+        if (ok && T) T.animate([{ scale: '1.14', opacity: 0, letterSpacing: '.42em', transformOrigin: '0 50%' }, { scale: '1', opacity: 1, letterSpacing: '.08em', transformOrigin: '0 50%' }], { duration: 720, delay: P.FLASH + 90, easing: ease, fill: 'backwards' });
+        if (ok && M) M.animate([{ opacity: 0, translate: '-24px 0' }, { opacity: 1, translate: '0 0' }], { duration: 320, delay: P.FLASH + 420, fill: 'backwards' });
+        if (ok) setTimeout(function () { st.animate([{ translate: '0 0' }, { translate: '6px -4px' }, { translate: '-5px 3px' }, { translate: '3px 1px' }, { translate: '0 0' }], { duration: 260 }); }, P.FLASH + 150);
+      } else for (var i = 0; i < 12; i++) { var a = i / 12 * 6.283; add('<i class="tm-shard" style="left:' + x + 'px;top:' + (y + bh * .7) + 'px"></i>').animate([{ transform: 'translate(' + Math.cos(a) * bw * .7 + 'px,' + Math.sin(a) * bw * .22 + 'px) rotate(0)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * bw * 1.25 + 'px,' + (Math.sin(a) * bw * .4 + H * .24) + 'px) rotate(240deg)', opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.2,.6,.6,1)', fill: 'both' }); }
+      return;
+    }
+    var bad = t.alert > was.alert + 4 || t.trust < was.trust, late = { food: 380, bait: 380, partner: 320, care: 200, calm: 160 }[key] || 0;
+    if (key === 'food' || key === 'bait') {
+      var f = add('<span class="tm-toss is-' + key + '"><svg viewBox="0 0 24 24">' + ACT_ICO[key] + '</svg></span>'), x0 = W * .1, y0 = H * .86;
+      f.style.left = x0 + 'px'; f.style.top = y0 + 'px';
+      f.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(' + (x - x0) * .5 + 'px,' + (-H * .5) + 'px) rotate(240deg)', offset: .5, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translate(' + (x - x0) + 'px,' + (y + bh * .55 - y0) + 'px) rotate(430deg) scale(.7)', opacity: 1, offset: .96 }, { transform: 'translate(' + (x - x0) + 'px,' + (y + bh * .55 - y0) + 'px) scale(.2)', opacity: 0 }], { duration: 430, easing: 'cubic-bezier(.2,.7,.5,1)', fill: 'both' });
+    } else if (key === 'partner' && lead && lead.art) {
+      var p = add('<img class="tm-mate" src="' + esc(lead.art) + '" alt="">');
+      p.animate([{ transform: 'translateX(-70%)', opacity: 0 }, { transform: 'translateX(8%) translateY(0)', opacity: 1, offset: .24 }, { transform: 'translateX(12%) translateY(-9%)', offset: .38 }, { transform: 'translateX(14%) translateY(0)', offset: .5 }, { transform: 'translateX(14%) translateY(-6%)', offset: .62 }, { transform: 'translateX(12%) translateY(0)', opacity: 1, offset: .76 }, { transform: 'translateX(-70%)', opacity: 0 }], { duration: 1350, easing: 'ease-out', fill: 'both' });
+    } else if (key === 'care') {
+      for (var c = 0; c < 7; c++) add('<i class="tm-cure" style="left:' + (x + (c / 6 - .5) * bw * .9) + 'px;top:' + (y + bh * (.5 + .3 * Math.abs(Math.sin(c * 2.3)))) + 'px"></i>').animate([{ transform: 'translateY(0) scale(0)', opacity: 1 }, { transform: 'translateY(-' + bh * .2 + 'px) scale(1)', opacity: 1, offset: .4 }, { transform: 'translateY(-' + bh * .46 + 'px) scale(.5)', opacity: 0 }], { duration: 820, delay: c * 55, fill: 'both', easing: 'ease-out' });
+    } else if (key === 'calm') [0, 150].forEach(function (d) { add('<i class="tm-ripple" style="left:' + W * .2 + 'px;top:' + H * .84 + 'px;width:' + W * .9 + 'px"></i>').animate([{ transform: 'translate(-50%,-50%) scale(.05,.02)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1,.3)', opacity: 0 }], { duration: 900, delay: d, easing: 'ease-out', fill: 'both' }); });
+    b.animate(bad ? [{ translate: '0 0' }, { translate: '5% 0', rotate: '2deg', offset: 0.3 }, { translate: '2.5% 0', offset: 0.5 }, { translate: '4% 0', offset: 0.7 }, { translate: '0 0' }]
+      : [{ translate: '0 0' }, { translate: '-2% -7%', scale: '.98 1.04', offset: 0.3 }, { translate: '-2% 0', scale: '1.04 .95', offset: 0.5 }, { translate: '-1% -3%', offset: 0.68 }, { translate: '0 0' }], { duration: 620, delay: late, easing: 'ease-out', composite: 'add' });
+    add('<span class="tm-emo' + (bad ? ' is-bad' : '') + '" style="left:' + (x - bw * .34) + 'px;top:' + Math.max(y + bh * .16, Math.max(W * .07, 42) * 1.12 + 4) + 'px"><svg viewBox="0 0 24 24"><path d="' + EMO[bad ? 'bad' : t.trust - was.trust >= 12 ? 'good' : 'note'] + '"/></svg></span>').animate([{ transform: 'translate(-50%,-60%) scale(0) rotate(-16deg)', opacity: 0 }, { transform: 'translate(-50%,-100%) scale(1.15) rotate(5deg)', opacity: 1, offset: .2 }, { transform: 'translate(-50%,-100%) scale(1)', opacity: 1, offset: .32 }, { transform: 'translate(-50%,-104%) scale(1)', opacity: 1, offset: .82 }, { transform: 'translate(-50%,-130%) scale(.7)', opacity: 0 }], { duration: 1250, delay: late + 60, easing: 'ease-out', fill: 'both' });
+    // 读数旁边跳一下变了多少
+    Array.prototype.forEach.call(st.querySelectorAll('.tm-nums > div'), function (row, n) {
+      var d = n ? t.alert - was.alert : t.trust - was.trust; if (!d) return;
+      var e = document.createElement('em'); e.className = 'tm-d' + ((n ? d > 0 : d < 0) ? ' is-bad' : ''); e.textContent = (d > 0 ? '+' : '−') + Math.abs(d); row.appendChild(e);
+      e.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .2 }, { transform: 'translateY(0)', opacity: 1, offset: .75 }, { transform: 'translateY(-70%)', opacity: 0 }], { duration: 1200, delay: late, easing: 'ease-out', fill: 'both' }); setTimeout(function () { e.remove(); }, 1700);
+    });
+  }
+  // 去打招呼的那只，用它自己的立绘露个脸
+  function mateOf(m) { var a = null; try { a = m && artFn ? artFn(m.species || m.nick, 'me', m) : null; } catch (e) {} return a && a.url ? { art: a.url } : null; }
+  // 刚结契：羁绊从 20 开始，下一段能换来什么
+  function tameNext(t) {
+    var P = root.P12Pact, next = P && /结契/.test(t.outcome || '') ? P.nextStep(20) : null;
+    return next ? '<p class="wt-next">初始羁绊 20。达到 ' + next.at + ' 后' + esc(next.text) + '。</p>' : '';
+  }
+  // 信任往上、警戒往下是好事，用青色；反过来用红色
+  function tameChips(E, t, key, run) {
+    var txt = esc(tameEffect(E, t, key, run)), weak = /（.*）/.test(txt);
+    return txt.replace(/（.*）/, '').split('　').map(function (x) {
+      var n = parseInt((/[+-]?\d+$/.exec(x) || ['0'])[0], 10), good = /信任/.test(x) ? n > 0 : n < 0;
+      return '<em class="tm-chip' + (n === 0 ? ' is-zero' : good ? '' : ' is-bad') + '">' + x.replace('-', '−') + '</em>';
+    }).join('') + (weak ? '<i>重复行动，效果降低</i>' : '');
+  }
+  function tameEffect(E, t, act, run) {
+    var pv = typeof E.previewTameAction === 'function' ? E.previewTameAction(t, act, run) : null;
+    if (!pv) return '';
+    var sign = function (n) { return (n > 0 ? '+' : '') + n; };
+    return '信任 ' + sign(pv.trustDelta) + '　警戒 ' + sign(pv.alertDelta) + (pv.decayed ? '（重复行动，效果降低）' : '');
+  }
+  var ACT_ICO = {
+    calm: '<path d="M7 20h10M9 20v-5l3-3 3 3v5M12 8.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>', partner: '<path d="M7.500 11a2 2.300 0 1 0 0-4.600 2 2.300 0 0 0 0 4.600zM16.500 11a2 2.300 0 1 0 0-4.600 2 2.300 0 0 0 0 4.600zM12 20c-3.500 0-5.500-1.600-5.500-3.800 0-2 2.700-4.200 5.500-4.200s5.500 2.200 5.500 4.200c0 2.200-2 3.800-5.500 3.800z"/>',
+    food: '<path d="M12 4a8 8 0 1 0 8 8c-1.600.5-3-.4-3.200-2-1.700.3-3.200-1-2.900-2.800C12.500 7 11.500 5.600 12 4zM9 11h.01M9.500 15.500h.01M14 15h.01"/>', bait: '<path d="M12 8c-4-2.500-7 .5-7 4.500S8 20.500 12 20.500s7-4 7-8-3-7-7-4.500zM12 8c0-2 1-4 3.500-4.500"/>',
+    care: '<path d="M8.500 4.500l11 11a3.300 3.300 0 0 1-4.600 4.600l-11-11a3.300 3.300 0 0 1 4.600-4.600zM10 14l4-4"/>', bond: '<path d="M6 12V7.500a1.500 1.500 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v6.500l1.300-2a1.600 1.600 0 0 1 2.700 1.700L16 18.500c-.9 1.600-2.400 2.500-4.500 2.500C8 21 6 18.800 6 15.500z"/>'
+  };
+  // attr 是按钮上的属性名，地图里和单独的安抚共用这一组动作
+  function tameActs(E, t, run, lead, attr, cls) {
+    var food = run.bag['随身干粮'] || 0, bait = run.bag['夜光甜果饵'] || 0;
+    var act = function (key, title, off, note) { return '<button type="button" class="' + cls + ' tm-act' + (key === 'bond' ? ' is-bond' : '') + '"' + (off ? ' disabled' : '') + ' ' + attr + '="' + key + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ACT_ICO[key] + '</svg><strong>' + title + '</strong><span>' + (off && key === 'partner' ? '' : note || off ? '<em>' + esc(note || '数量不足') + '</em>' : tameChips(E, t, key, run)) + '</span></button>'; };
+    return act('calm', '放低姿态') + act('partner', esc(lead ? lead.nick : '伙伴') + '上前交流', !lead) + act('care', '处理伤势') + act('food', '投喂干粮×' + food, !food) + act('bait', '投喂甜果饵×' + bait, !bait) +
+      act('bond', '结契', t.trust < 70, t.trust >= 85 ? '必定成功' : (t.trust >= 70 ? (t.trust - t.alert * 0.35 >= 55 ? '成功率高' : '警戒偏高，存在风险') : '需信任 70'));
+  }
+
+  function validateLead(run) {
+    if (!Array.isArray(run.team)) run.team = [];
+    if (run.leadId == null || !run.team.some(function (m) { return m.id === run.leadId; })) {
+      run.leadId = run.team[0]?.id || null;
+    }
+    return run;
   }
 
   function loadOrCreateRun(E, spec, opts) {
@@ -1353,19 +1523,19 @@ window.P12_WILD_CSS="/* ========================================================
     if (!run || !Array.isArray(run.nodes)) {
       run = E.createRun(spec, opts.team || [], {
         season: opts.season, slot: opts.slot, seed: opts.seed,
-        mutatorId: opts.mutatorId, realBag: opts.realBag
+        mutatorId: opts.mutatorId, realBag: opts.realBag, allowEmptyTeam: opts.allowEmptyTeam
       });
       if (saveKey) {
         try { localStorage.setItem(saveKey, JSON.stringify(run)); } catch (e) {}
       }
     }
-    return run;
+    return validateLead(run);
   }
 
-  // ---------- 🧭 野外行前勘察确认卡（仿《晓之夜歌》叙事呼吸感，共享同一份 run） ----------
+  // ---------- 出发之前（和地图共用同一份存档） ----------
   function mountWildBriefing(hostEl, spec, opts) {
     ensureStyle();
-    opts = opts || {};
+    opts = opts || {}; artFn = opts.artOf || artFn;
     var E = root.P12WildEngine;
     if (!E) return null;
     var run = loadOrCreateRun(E, spec, opts);
@@ -1375,69 +1545,41 @@ window.P12_WILD_CSS="/* ========================================================
       try { localStorage.setItem(saveKey, JSON.stringify(run)); } catch (e) {}
     };
 
-    var rawPool = Array.isArray(spec && (spec['候选'] || spec.pool)) && (spec['候选'] || spec.pool).length
+    var rawPool = Array.isArray(run.wildPool) ? run.wildPool : Array.isArray(spec && (spec['候选'] || spec.pool)) && (spec['候选'] || spec.pool).length
       ? (spec['候选'] || spec.pool).map(function (x) { return typeof E.normSpecies === 'function' ? E.normSpecies(x) : x; })
       : [];
 
     var disposed = false;
     function renderBrief() {
       if (disposed) return;
-      var monsHtml = rawPool.slice(0, 6).map(function (m) {
-        var sp = m.species || m['物种'] || '未知异兽';
-        var u = lookupSpriteUrl(sp);
-        var types = Array.isArray(m.types) ? m.types : ['一般'];
-        return '<div class="p12-wb-mon">' +
-          '<div class="p12-wb-mimg">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(sp) + '" />' : '<span>🐾</span>') + '</div>' +
-          '<div class="p12-wb-minfo"><b>' + esc(sp) + '</b><small>' + esc(types.join('/')) + ' · ' + esc(m.rarity || '常见') + '</small></div>' +
-        '</div>';
-      }).join('') || '<div class="p12-wb-empty">前方生态信号尚未探明，踏入后逐步揭晓。</div>';
-
-      var squadHtml = (run.team || []).map(function (m) {
-        var isLead = m.id === run.leadId;
-        var spr = lookupSpriteUrl(m.species || m.nick);
-        return '<button type="button" class="p12-wb-sq' + (isLead ? ' is-lead' : '') + '" data-wb-lead="' + esc(m.id) + '">' +
-          (spr ? '<img src="' + esc(spr) + '" alt="" />' : '<span class="sq-dot">🐾</span>') +
-          '<div class="sq-t"><b>' + (isLead ? '★ ' : '') + esc(m.nick) + '</b><small>' + esc(m.tag || '') + ' · HP ' + m.hp + '%</small></div>' +
-        '</button>';
+      var P = root.P12Pact, team = run.team, lead = team.find(function (m) { return m.id === run.leadId; });
+      var mons = rawPool.slice(0, 6).map(function (m) {
+        var b = { species: m.species || m['物种'] || '未知异兽', types: Array.isArray(m.types) ? m.types : ['一般'], stage: m.stage || m['阶段'] };
+        return '<li><span class="wf-mini">' + artImg(b, 'wt-img', 'foe') + '</span><span class="wf-nm"><b>' + esc(b.species) + '</b><small>' + esc([b.types.join('、'), m.rarity || '常见'].join('　')) + '</small></span></li>';
       }).join('');
-
-      var specsTags = (run.specialties || []).map(function (sp) {
-        return '<span class="p12-wb-chip">🌿 ' + esc(sp) + '</span>';
-      }).join('');
-
       hostEl.innerHTML =
-        '<div class="p12-brief-card is-wild">' +
-          '<div class="p12-brief-hd">' +
-            '<div class="p12-brief-title-grp">' +
-              '<span class="p12-brief-kicker">EXPEDITION // 野外行前勘察</span>' +
-              '<h3 class="p12-brief-title">' + esc(run.zone) + '</h3>' +
-            '</div>' +
-            '<div class="p12-brief-meta">' +
-              '<span class="p12-brief-pill">' + esc(String(run.terrain || 'FIELD').toUpperCase()) + ' · ' + esc(run.slot || '白天') + '</span>' +
-              '<span class="p12-brief-pill is-ap">✦ 行动力 ' + esc(run.ap) + '</span>' +
-            '</div>' +
+        '<div class="p12-brief-card is-wild"><div class="wf-paper">' + ((root.P12_TERRAIN_ASSETS || {})[run.terrain] ? '<img class="wf-bg" src="' + esc(root.P12_TERRAIN_ASSETS[run.terrain]) + '" alt="">' : '') +
+          '<header class="wf-head"><h3>' + esc(run.zone) + '</h3><span><i>' + esc(TERRAIN_NAME[run.terrain] || '野外') + '</i><i>' + dayOf(run.slot) + esc(run.slot || '白天') + '</i><i>行动力 ' + esc(run.ap) + '</i></span></header>' +
+          '<div class="wf-main">' +
+            (lead ? '<section class="wf-lead"><div class="wf-stand">' + (P && P.orbit ? P.orbit({ bond: lead.bond }).back : '') + artImg(lead, 'wt-img') + (P && P.orbit ? P.orbit({ bond: lead.bond }).front : '') + '</div>' +
+              '<div><h4>先导伙伴</h4><b class="wf-name">' + esc(lead.nick) + '</b><p class="wf-bond">羁绊 ' + Math.round(lead.bond || 0) + '　' + esc(tierName(lead)) + '</p><p class="wf-voice">' + esc(voiceLine(lead)) + '</p>' +
+              (lead.tag ? '<p class="wf-tag">先导效果：' + esc(lead.tag) + '</p>' : '') + '</div></section>' : '') +
+            '<section class="wf-mons"><h4>可能遭遇</h4>' + (mons ? '<ul>' + mons + '</ul>' : '<p>暂无该区域的异兽情报。</p>') +
+              ((run.specialties || []).length ? '<p class="wf-spec">特产：' + esc(run.specialties.join('、')) + '</p>' : '') + '</section>' +
           '</div>' +
-          '<div class="p12-wb-mutbar">' +
-            '<b>' + esc(run.mutator.icon + ' 本局玩法：' + run.mutator.name) + '</b>' +
-            '<span>' + esc(run.mutator.short) + '</span>' +
+          (team.length > 1 ? '<div class="wf-team"><h4>更换先导</h4><div>' + team.map(function (m) {
+            var on = m.id === lead.id;
+            return '<button type="button" class="wf-chip' + (on ? ' is-lead' : '') + '" data-wb-lead="' + esc(m.id) + '" aria-pressed="' + on + '"><span class="wf-mini">' + artImg(m, 'wt-img') + '</span><span class="wf-nm"><b>' + esc(m.nick) + '</b><small>体力 ' + m.hp + '%' + (m.tag ? '　' + esc(m.tag) : '') + '</small></span></button>';
+          }).join('') + '</div></div>' : '') +
+          '<p class="wf-rule"><b>' + esc(run.mutator.name) + '</b>' + esc(run.mutator.short) + '</p>' +
+          '<div class="wf-acts">' +
+            '<button type="button" class="p12-brief-btn is-primary" data-wb-act="enter">出发</button>' +
+            '<button type="button" class="p12-brief-btn" data-wb-act="enter-fs">全屏出发</button>' +
+            '<button type="button" class="p12-brief-btn is-ghost" data-wb-act="dismiss">暂不进入</button>' +
           '</div>' +
-          '<div class="p12-brief-cols">' +
-            '<div class="p12-brief-sec">' +
-              '<div class="p12-brief-label">栖息异兽线索与本区特产</div>' +
-              '<div class="p12-wb-mons">' + monsHtml + '</div>' +
-              (specsTags ? '<div class="p12-wb-chips">' + specsTags + '</div>' : '') +
-            '</div>' +
-            '<div class="p12-brief-sec">' +
-              '<div class="p12-brief-label">我方先导小队（点选切换带路先导）</div>' +
-              '<div class="p12-wb-squad">' + squadHtml + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="p12-brief-actions">' +
-            '<button type="button" class="p12-brief-btn is-primary" data-wb-act="enter">🗺️ 确认出发探索</button>' +
-            '<button type="button" class="p12-brief-btn" data-wb-act="enter-fs">⛶ 全屏出发</button>' +
-            '<button type="button" class="p12-brief-btn is-ghost" data-wb-act="dismiss">⏸ 暂不深入</button>' +
-          '</div>' +
-        '</div>';
+        '</div></div>';
+      if (root.P12Pact && root.P12Pact.fonts) root.P12Pact.fonts();
+      bindArt(hostEl);
     }
 
     var onClick = function (ev) {
@@ -1473,20 +1615,21 @@ window.P12_WILD_CSS="/* ========================================================
     };
   }
 
-  // ---------- 🗺️ 正式野外微肉鸽测绘沙盘（含 Pan & Zoom、AP 路线预估、现场吃药、断点续战） ----------
+  // ---------- 路线图 ----------
   function mountWild(hostEl, spec, opts) {
     ensureStyle();
-    opts = opts || {};
+    opts = opts || {}; artFn = opts.artOf || artFn;
     var E = root.P12WildEngine;
     if (!E) {
-      hostEl.innerHTML = '<div style="padding:14px;border-radius:12px;border:1.5px solid rgba(56,189,248,.45);background:#0a1a36;color:#f4f9ff;">野外引擎未就绪</div>';
+      hostEl.innerHTML = '<div class="p12-wild-off">野外模块未载入，请刷新页面后重试</div>';
       return null;
     }
 
     var saveKey = opts.saveKey || null;
-    var run = opts.run && Array.isArray(opts.run.nodes) ? opts.run : loadOrCreateRun(E, spec, opts);
+    var run = opts.run && Array.isArray(opts.run.nodes) ? validateLead(opts.run) : loadOrCreateRun(E, spec, opts);
 
     function persist() {
+      if (opts.saveSession) return opts.saveSession(run);
       if (!saveKey) return;
       try { localStorage.setItem(saveKey, JSON.stringify(run)); } catch (e) {}
     }
@@ -1515,39 +1658,33 @@ window.P12_WILD_CSS="/* ========================================================
     hostEl.innerHTML =
       '<div class="p12-wild-root">' +
         '<img class="p12-wild-bg" src="' + esc(bgSrc) + '" alt="野外测绘地形" />' +
-        '<div class="p12-wild-grid" aria-hidden="true"></div>' +
-        '<div class="p12-wild-rain" aria-hidden="true"></div>' +
         '<div class="p12-wild-top">' +
           '<div class="p12-w-grp">' +
-            '<button type="button" class="p12-w-btn" data-w-exit>⎋ 撤离结算</button>' +
-            (opts.allowReroll ? '<button type="button" class="p12-w-btn sun" data-w-reroll>🎲 换新局</button>' : '') +
+            '<button type="button" class="p12-w-btn" data-w-exit>撤离</button>' +
+            (opts.allowReroll ? '<button type="button" class="p12-w-btn sun" data-w-reroll>重新生成</button>' : '') +
           '</div>' +
           '<div class="p12-w-zone"><b data-w-zname></b><small data-w-zsub></small></div>' +
           '<div class="p12-w-grp">' +
-            '<div class="p12-w-mut" data-w-mut><b data-w-mt></b><span data-w-ms></span></div>' +
-            '<div class="p12-w-ap-pill" aria-label="行动力" title="探索新节点耗 1 点，折返已探明节点 0 消耗">' +
-              '<span class="ap-l">✦ 行动力</span><strong class="ap-n" data-w-ap>6</strong>' +
-            '</div>' +
-            '<button type="button" class="p12-w-btn" data-w-craft>🧪 调配</button>' +
-            '<button type="button" class="p12-w-btn" data-w-fs aria-pressed="false" title="切换全屏">⛶ 全屏</button>' +
+            '<button type="button" class="p12-w-mut" data-w-mut><b data-w-mt></b><span data-w-ms></span></button>' +
+            '<div class="p12-w-ap-pill" title="前往新地点消耗 1 点，返回已探索地点不消耗"><span class="ap-l">行动力</span><strong class="ap-n" data-w-ap>6</strong></div>' +
+            '<button type="button" class="p12-w-btn" data-w-craft>调配</button>' +
+            '<button type="button" class="p12-w-btn" data-w-fs aria-pressed="false">全屏</button>' +
           '</div>' +
         '</div>' +
-        '<div class="p12-w-toast" data-w-toast>点击相连发光节点自由探索 · 拖拽可平移 · 折返 0 耗</div>' +
+        '<div class="p12-w-toast" data-w-toast>' + RULE_NOTE + '</div>' +
         '<div class="p12-w-resume-bar" data-w-resume-bar style="display:none"></div>' +
         '<div class="p12-w-viewport" data-w-vp>' +
           '<div class="p12-w-board" data-w-board>' +
             '<svg class="p12-w-svg" data-w-svg viewBox="0 0 1000 500" preserveAspectRatio="none"></svg>' +
             '<div data-w-nodes></div>' +
-            '<div class="p12-w-pin" data-w-pin><span>TAMER</span>' +
-              '<svg viewBox="0 0 24 20" aria-hidden="true"><polygon points="12,19 2,2 22,2" fill="#7DEAFF" stroke="#0D2042" stroke-width="2"/></svg>' +
-            '</div>' +
+            '<div class="p12-w-pin" data-w-pin><span class="wp-face" data-w-face></span></div>' +
           '</div>' +
         '</div>' +
         '<div class="p12-w-zoombar" data-w-zoombar>' +
           '<button type="button" class="p12-w-zbtn" data-w-zoom="in" title="放大地图">＋</button>' +
-          '<button type="button" class="p12-w-zbtn is-pct" data-w-zoom="reset" data-w-zpct title="复位地图视角">100%</button>' +
+          '<button type="button" class="p12-w-zbtn is-pct" data-w-zoom="reset" data-w-zpct title="重置地图视角">100%</button>' +
           '<button type="button" class="p12-w-zbtn" data-w-zoom="out" title="缩小地图">－</button>' +
-          '<button type="button" class="p12-w-zbtn" data-w-legend="1" title="查看地图图例与玩法说明">图例</button>' +
+          '<button type="button" class="p12-w-zbtn" data-w-legend="1" title="玩法说明">说明</button>' +
         '</div>' +
         '<div class="p12-wild-bot">' +
           '<div class="p12-w-bsec"><div class="p12-w-meta"><span>收获</span><b data-w-bcnt>0</b></div><div class="p12-w-loot" data-w-loot></div></div>' +
@@ -1557,7 +1694,7 @@ window.P12_WILD_CSS="/* ========================================================
           '<div class="p12-w-drhd">' +
             '<img class="p12-w-drico" data-w-drico src="' + esc(iconSrc('gather')) + '" alt="" />' +
             '<div class="p12-w-drtitles"><div class="p12-w-drk" data-w-drk></div><h3 class="p12-w-drt" data-w-drt></h3></div>' +
-            '<button type="button" class="p12-w-drx" data-w-drx aria-label="关闭详情">✕</button>' +
+            '<button type="button" class="p12-w-drx" data-w-drx>关闭</button>' +
           '</div>' +
           '<div class="p12-w-drln"></div>' +
           '<div class="p12-w-drbd" data-w-drbd></div>' +
@@ -1601,6 +1738,7 @@ window.P12_WILD_CSS="/* ========================================================
       cam.raf = 0;
       if (!boardEl || destroyed) return;
       clampCam();
+      vpEl.classList.toggle('is-zoomed', cam.zoom > cam.min);
       boardEl.style.transform = 'translate3d(' + cam.x.toFixed(1) + 'px,' + cam.y.toFixed(1) + 'px,0) scale(' + cam.zoom.toFixed(3) + ')';
       var pctEl = q('[data-w-zpct]');
       if (pctEl) pctEl.textContent = Math.round(cam.zoom * 100) + '%';
@@ -1693,6 +1831,7 @@ window.P12_WILD_CSS="/* ========================================================
         return;
       }
       if (dragState && dragState.id === ev.pointerId) {
+        if (ev.pointerType === 'touch' && !wildFs && cam.zoom <= cam.min) return;
         var dx = ev.clientX - dragState.startX;
         var dy = ev.clientY - dragState.startY;
         if (!dragState.moved && Math.hypot(dx, dy) >= dragState.thresh) {
@@ -1760,7 +1899,7 @@ window.P12_WILD_CSS="/* ========================================================
         if (!wildFsPlaceholder) {
           wildFsPlaceholder = doc.createElement('div');
           wildFsPlaceholder.className = 'p12-wild-fs-placeholder';
-          wildFsPlaceholder.innerHTML = '<span>🗺️ 野外沙盘全屏探索中</span><button type="button">退出全屏回到聊天框</button>';
+          wildFsPlaceholder.innerHTML = '<span>野外探索正在全屏进行</span><button type="button">退出全屏</button>';
           wildFsPlaceholder.querySelector('button').addEventListener('click', function () { setWildFs(false); });
         }
         wildFsWrap.appendChild(box);
@@ -1775,9 +1914,10 @@ window.P12_WILD_CSS="/* ========================================================
         wildFs = false;
       }
       if (fsBtn) {
-        fsBtn.textContent = wildFs ? '🗗 退出' : '⛶ 全屏';
+        fsBtn.textContent = wildFs ? '退出全屏' : '全屏';
+        fsBtn.setAttribute('aria-label', fsBtn.textContent);
         fsBtn.setAttribute('aria-pressed', String(wildFs));
-        fsBtn.title = wildFs ? '退出全屏回到聊天框' : '全屏展开野外沙盘';
+        fsBtn.title = wildFs ? '退出全屏' : '全屏展开';
       }
       setTimeout(resetCamera, 40);
       return wildFs;
@@ -1815,6 +1955,7 @@ window.P12_WILD_CSS="/* ========================================================
       var imgs = box.querySelectorAll('[data-w-nodes] img');
       for (var i = 0; i < imgs.length; i++) {
         (function (img) {
+          if (img.__p12fb) return; img.__p12fb = 1;
           img.addEventListener('error', function () {
             if (img.src !== UNKNOWN_SVG_URI) img.src = UNKNOWN_SVG_URI;
           });
@@ -1830,6 +1971,9 @@ window.P12_WILD_CSS="/* ========================================================
       q('[data-w-drk]').textContent = kicker;
       q('[data-w-drt]').textContent = title;
       q('[data-w-drbd]').innerHTML = html;
+      q('[data-w-dr]').classList.remove('is-scene'); box.classList.remove('is-taming');
+      bindArt(q('[data-w-drbd]'));
+      q('[data-w-drbd]').scrollTop = 0;
       q('[data-w-dr]').classList.add('open');
       box.classList.add('drawer-open');
       setTimeout(scheduleCam, 60);
@@ -1840,7 +1984,7 @@ window.P12_WILD_CSS="/* ========================================================
       // 注意：若存在进行中的遭遇（野战暂停或待继续安抚），不销毁 pendingEncounter，允许随时点击顶栏恢复！
       activeBattle = null;
       q('[data-w-dr]').classList.remove('open');
-      box.classList.remove('drawer-open');
+      box.classList.remove('drawer-open', 'is-taming');
       renderResumeBar();
       renderMap();
       setTimeout(scheduleCam, 60);
@@ -1850,62 +1994,59 @@ window.P12_WILD_CSS="/* ========================================================
       var bar = q('[data-w-resume-bar]');
       if (!bar) return;
       var pe = run.pendingEncounter;
-      if (!pe || !pe.nodeId || run.over || (pe.kind !== 'tame' && run.cleared.indexOf(pe.nodeId) >= 0)) {
+      if (!pe || !pe.nodeId || run.over || run.settledPendingDelivery || (pe.kind !== 'tame' && run.cleared.indexOf(pe.nodeId) >= 0)) {
         bar.style.display = 'none';
         bar.innerHTML = '';
         return;
       }
       var n = E.byId(run, pe.nodeId);
       if (!n) { bar.style.display = 'none'; return; }
-      var lbl = pe.kind === 'tame' ? ('✨ 有未完成的定心安抚：' + (pe.tame && pe.tame.species || n.title))
-        : ('⚔️ 有暂停中的遭遇战：' + (n.mon && n.mon.species || n.title));
+      var lbl = pe.kind === 'tame' ? ((pe.tame && pe.tame.species || n.title) + ' 等待继续')
+        : ('和 ' + (n.mon && n.mon.species || n.title) + ' 的战斗已暂停');
       bar.style.display = 'flex';
-      bar.innerHTML = '<span>' + esc(lbl) + '</span><button type="button" data-w-resume-enc="1">继续处理 ›</button>';
+      bar.innerHTML = '<span>' + esc(lbl) + '</span><button type="button" data-w-resume-enc="1"' + (pe.kind === 'battle' && !run.team.length ? ' disabled' : '') + '>继续</button>';
     }
 
     function renderHud() {
       box.classList.toggle('rainy', !!run.rainy);
       q('[data-w-zname]').textContent = run.zone;
-      q('[data-w-zsub]').textContent = String(run.terrain || 'FIELD').toUpperCase() + ' · ' + (run.slot || '观测区');
-      q('[data-w-mt]').textContent = run.mutator.icon + ' ' + run.mutator.name;
-      if (run.mutator.id === 'track') q('[data-w-ms]').textContent = run.bossTracked ? '✓ 已锁定霸主' : ('脚印 ' + run.clues + '/2');
-      else if (run.mutator.id === 'rain') q('[data-w-ms]').textContent = run.rainy ? '骤雨 · 采集×2' : '晴朗观测';
+      q('[data-w-zsub]').innerHTML = esc(TERRAIN_NAME[run.terrain] || '野外') + (run.slot ? '　' + dayOf(run.slot) + esc(run.slot) : '');
+      q('[data-w-mt]').textContent = run.mutator.name;
+      if (run.mutator.id === 'track') q('[data-w-ms]').textContent = run.bossTracked ? '霸主位置已确认' : ('脚印 ' + run.clues + '/2');
+      else if (run.mutator.id === 'rain') q('[data-w-ms]').textContent = run.rainy ? '雨天：采集量翻倍' : '晴';
       else if (run.mutator.id === 'greed') q('[data-w-ms]').textContent = '背包 ' + E.bagTotal(run) + '/7';
-      else q('[data-w-ms]').textContent = run.mutator.short;
+      else q('[data-w-ms]').textContent = '异兽会移动';
 
       var apEl = q('[data-w-ap]');
       apEl.textContent = run.ap;
       apEl.classList.toggle('low', run.ap <= 2);
 
       var lootHtml = '';
-      if (E.canCraftBait(run)) lootHtml += '<div class="p12-w-slot craft" data-w-craft>✨ 可合甜果饵</div>';
-      run.relics.forEach(function (r) { lootHtml += '<div class="p12-w-slot relic">🏅 ' + esc(r) + '</div>'; });
+      if (E.canCraftBait(run)) lootHtml += '<div class="p12-w-slot craft" data-w-craft>可调配甜果饵</div>';
+      run.relics.forEach(function (r) { lootHtml += '<div class="p12-w-slot relic">' + esc(r) + '</div>'; });
       Object.keys(run.bag).forEach(function (k) {
         if (run.bag[k] > 0) {
           var isHealItem = /回复喷雾|随身干粮|状态清解剂/.test(k);
-          lootHtml += '<div class="p12-w-slot' + (isHealItem ? ' is-usable' : '') + '" ' + (isHealItem ? ('data-w-bagitem="' + esc(k) + '" title="点击可现场给队员使用"') : 'data-w-craft') + '>' + esc(k) + ' ×' + run.bag[k] + '</div>';
+          var usable = isHealItem && run.team.length > 0;
+          var action = usable ? 'data-w-bagitem="' + esc(k) + '" title="对伙伴使用"' : isHealItem ? 'aria-disabled="true"' : 'data-w-craft';
+          lootHtml += '<div class="p12-w-slot' + (usable ? ' is-usable' : '') + '" ' + action + '>' + esc(k) + ' ×' + run.bag[k] + '</div>';
         }
       });
-      q('[data-w-loot]').innerHTML = lootHtml;
+      put(q('[data-w-loot]'), lootHtml);
       q('[data-w-bcnt]').textContent = E.bagTotal(run);
 
-      q('[data-w-squad]').innerHTML = run.team.map(function (m) {
+      var squad = E.currentTeam(run);
+      put(q('[data-w-squad]'), squad.map(function (m) {
         var isLead = m.id === run.leadId;
-        var spr = lookupSpriteUrl(m.species || m.nick);
-        return '<div class="p12-w-sq ' + (isLead ? 'lead' : '') + '" data-w-member="' + esc(m.id) + '" title="点击查看队员状态、切换先导或现场补给">' +
-          (spr ? '<img class="sq-ico" src="' + esc(spr) + '" alt="' + esc(m.nick) + '" />' : '') +
-          '<div class="sq-info">' +
-            '<div class="st"><span>' + esc((isLead ? '先导 · ' : '') + m.nick) + '</span><em>' + m.hp + '%</em></div>' +
-            '<div class="sh"><i class="' + (m.hp < 45 ? 'low' : '') + '" style="width:' + m.hp + '%"></i></div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-      var sqImgs = box.querySelectorAll('.p12-w-sq img.sq-ico');
-      for (var i = 0; i < sqImgs.length; i++) {
-        (function (im) {
-          im.addEventListener('error', function () { im.style.display = 'none'; });
-        })(sqImgs[i]);
-      }
+        return '<button type="button" class="p12-w-sq' + (isLead ? ' lead' : '') + '" data-key="' + esc(m.id) + '" data-w-member="' + esc(m.id) + '" title="查看状态、使用道具，或设为先导">' +
+          '<span class="sq-ico">' + (isLead ? sealSvg(m) : '') + '<span>' + artImg(m, 'wt-img') + '</span></span>' +
+          '<span class="sq-info"><span class="st"><b>' + esc(m.nick) + '</b><em>' + m.hp + '%</em></span><span class="sh"><i class="' + (m.hp < 35 ? 'low' : (m.hp < 60 ? 'warn' : '')) + '" style="width:' + m.hp + '%"></i></span></span>' +
+        '</button>';
+      }).join(''));
+      var leadNow = squad.find(function (m) { return m.id === run.leadId; }), face = q('[data-w-face]');
+      if (!leadNow) { face.removeAttribute('data-k'); face.innerHTML = ''; }
+      if (leadNow && face.getAttribute('data-k') !== leadNow.id) { face.setAttribute('data-k', leadNow.id); face.innerHTML = sealSvg(leadNow) + '<span>' + artImg(leadNow, 'wt-img') + '</span>'; }
+      bindArt(box);
       renderResumeBar();
       persist();
     }
@@ -1930,13 +2071,12 @@ window.P12_WILD_CSS="/* ========================================================
         var ek = e[0] < e[1] ? (e[0] + '|' + e[1]) : (e[1] + '|' + e[0]);
         var inPreview = !!routeEdgeSet[ek];
         var dAttr = 'M' + x1 + ',' + y1 + ' Q' + mxOff + ',' + my + ' ' + x2 + ',' + y2;
-        svg += '<path d="' + dAttr + '" fill="none" stroke="' + (inPreview ? 'rgba(47,181,236,0.52)' : 'rgba(23,105,194,0.28)') + '" stroke-width="' + (inPreview ? 8 : (near || lit ? 7 : 4.5)) + '" stroke-linecap="round" />';
-        var col = inPreview ? '#0EA5E9' : (lit ? '#D97706' : (near ? '#0284C7' : 'rgba(71,93,122,0.58)'));
-        var cls = (near || inPreview) ? ' class="w-route-flow"' : '';
+        svg += '<path d="' + dAttr + '" fill="none" stroke="' + (inPreview ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.72)') + '" stroke-width="' + (inPreview ? 8 : (near || lit ? 7 : 4.5)) + '" stroke-linecap="round" />';
+        var col = inPreview ? '#0EA5E9' : (lit ? '#D98A06' : (near ? '#0284C7' : 'rgba(71,93,122,0.58)'));
         var dash = (lit && !inPreview) ? '' : 'stroke-dasharray="9 7"';
-        svg += '<path' + cls + ' d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (inPreview ? 4 : (near || lit ? 3.2 : 2)) + '" ' + dash + ' stroke-linecap="round" />';
+        svg += '<path d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (inPreview ? 4 : (near || lit ? 3.2 : 2)) + '" ' + dash + ' stroke-linecap="round" />';
       });
-      q('[data-w-svg]').innerHTML = svg;
+      put(q('[data-w-svg]'), svg);
 
       var html = '';
       run.nodes.forEach(function (n) {
@@ -1949,19 +2089,19 @@ window.P12_WILD_CSS="/* ========================================================
         var isCur = run.curId === n.id;
 
         if (n.kind === 'dot') {
-          html += '<div class="p12-w-dot ' + (isReach ? 'reachable ' : '') + (isVis ? 'visited' : '') + '" style="left:' + left + ';top:' + top + '" data-w-nid="' + esc(n.id) + '"></div>';
+          html += '<div class="p12-w-dot ' + (isReach ? 'reachable ' : '') + (isVis ? 'visited' : '') + '" style="left:' + left + ';top:' + top + '" data-key="' + esc(n.id) + '" data-w-nid="' + esc(n.id) + '"></div>';
         } else {
           var ik = n.revealed ? n.type : 'unknown';
-          var cap = n.revealed ? n.label : '未探明';
+          var cap = n.revealed ? (KIND[n.type] || n.label) : '';
           var cls = 'p12-w-node type-' + esc(n.type) + (isReach ? ' reachable' : (!isVis ? ' locked' : '')) + (isCur ? ' current' : '') + (isDone ? ' done' : '') + (isSel ? ' selected' : '');
-          html += '<div class="' + cls + '" style="left:' + left + ';top:' + top + '" data-w-nid="' + esc(n.id) + '">' +
-            '<div class="p12-w-orb"><img src="' + esc(iconSrc(ik)) + '" alt="' + esc(cap) + '" />' +
+          html += '<div class="' + cls + '" style="left:' + left + ';top:' + top + '" data-key="' + esc(n.id) + '" data-w-nid="' + esc(n.id) + '">' +
+            '<div class="p12-w-orb"><img src="' + esc(iconSrc(ik)) + '" alt="' + esc(cap || '未探索') + '" />' +
               (n.clue && !isDone ? '<span class="p12-w-clue">!</span>' : '') +
-              (isDone ? '<span class="p12-w-chk">✓</span>' : '') +
-            '</div><div class="p12-w-cap">' + esc(cap) + '</div></div>';
+              (isDone ? '<svg class="p12-w-chk" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500 8.500 15 16 6"/></svg>' : '') +
+            '</div>' + (cap ? '<div class="p12-w-cap">' + esc(cap) + '</div>' : '') + '</div>';
         }
       });
-      q('[data-w-nodes]').innerHTML = html;
+      put(q('[data-w-nodes]'), html);
       bindNodeImgFallbacks();
 
       var cur = E.byId(run, run.curId);
@@ -1977,7 +2117,7 @@ window.P12_WILD_CSS="/* ========================================================
     function checkAutoEnd() {
       if (destroyed || run.over || run.ap > 0) return;
       if (run.pendingEncounter && run.pendingEncounter.nodeId) return;
-      setToast('行动力耗尽，正在汇总本次探险收获…');
+      setToast('行动力已用尽，请选择撤离');
       clearTimeout(autoEndTimer);
       autoEndTimer = setTimeout(function () {
         if (destroyed || run.over || run.ap > 0) return;
@@ -1986,51 +2126,38 @@ window.P12_WILD_CSS="/* ========================================================
       }, 380);
     }
 
-    // ---------- 队员整备与野外现场吃药抽屉 ----------
+    // ---------- 看伙伴的状况、用药、换谁带路 ----------
     function openSquadCareDrawer(memberId, highlightItem) {
-      var m = (run.team || []).find(function (x) { return x.id === memberId; }) || run.team[0];
+      var squad = E.currentTeam(run), m = squad.find(function (x) { return x.id === memberId; }) || squad[0];
       if (!m) return;
       var isLead = m.id === run.leadId;
-      var spr = lookupSpriteUrl(m.species || m.nick);
       var usable = ['回复喷雾', '高效回复喷雾', '随身干粮', '状态清解剂'].filter(function (k) { return (run.bag[k] || 0) > 0; });
-      var memberTabs = run.team.map(function (tm) {
-        return '<button type="button" class="p12-w-pill-btn' + (tm.id === m.id ? ' on' : '') + '" data-w-member="' + esc(tm.id) + '">' + esc(tm.nick) + ' ' + tm.hp + '%</button>';
-      }).join('');
-      var itemBtns = usable.length ? usable.map(function (it) {
-        var desc = it === '回复喷雾' ? 'HP +35% · 疲劳 -10'
-          : (it === '高效回复喷雾' ? 'HP +65% · 疲劳 -20'
-          : (it === '状态清解剂' ? '解除轻伤 · 疲劳 -15' : 'HP +15% · 疲劳 -15 · 羁绊 +1'));
-        var canUse = typeof E.useWildItem === 'function';
-        return '<button type="button" class="p12-w-act' + (highlightItem === it ? ' pri' : '') + '" ' + (canUse ? '' : 'disabled') + ' data-w-useitem="' + esc(it) + ':' + esc(m.id) + '">' +
-          '<strong>💊 使用「' + esc(it) + '」（剩 ' + (run.bag[it] || 0) + '）</strong><span>' + esc(desc) + '</span></button>';
-      }).join('') : '<div class="p12-w-quote">背包暂无可用回复品，可在采集点、事件或营地补充。</div>';
-
-      openDrawer('camp', 'SQUAD // 队员整备与现场补给', m.nick + ' · ' + m.stage,
-        '<div class="p12-w-pills" style="margin-bottom:8px">' + memberTabs + '</div>' +
-        '<div class="p12-w-tame-preview">' +
-          (spr ? '<img class="p12-w-tame-spr" src="' + esc(spr) + '" alt="' + esc(m.nick) + '" />' : '') +
-          '<div class="p12-w-tame-meta">' +
-            '<b>' + esc(m.nick) + (isLead ? '（当前先导）' : '') + '</b>' +
-            '<small>被动：' + esc(m.tag || '平衡协作') + ' ｜ 伤势：' + esc(m.injury || '无') + '</small>' +
-            '<small>HP ' + m.hp + '% ｜ 疲劳 ' + (m.fatigue || 0) + '% ｜ 羁绊 ' + (m.bond || 0) + '</small>' +
-          '</div>' +
-        '</div>' +
-        '<div class="p12-w-btns">' +
-          (!isLead ? '<button type="button" class="p12-w-act pri" data-w-setlead="' + esc(m.id) + '"><strong>★ 设为当前先导搭档</strong><span>激活野外被动：' + esc(m.tag || '探索支援') + '</span></button>' : '') +
-          itemBtns +
-        '</div>');
+      var items = usable.length ? usable.map(function (it) {
+        var desc = it === '回复喷雾' ? '体力 +35%，疲劳 -10' : (it === '高效回复喷雾' ? '体力 +65%，疲劳 -20' : (it === '状态清解剂' ? '治疗轻伤，疲劳 -15' : '体力 +15%，疲劳 -15，羁绊 +1'));
+        return '<button type="button" class="p12-w-act' + (highlightItem === it ? ' pri' : '') + '"' + (typeof E.useWildItem === 'function' ? '' : ' disabled') + ' data-w-useitem="' + esc(it) + ':' + esc(m.id) + '"><strong>用' + esc(it) + '（' + (run.bag[it] || 0) + '）</strong><span>' + esc(desc) + '</span></button>';
+      }).join('') : '<p class="p12-w-drdesc">背包中没有可用的药品，可在采集点与营地补充。</p>';
+      openDrawer('', '伙伴', m.nick,
+        (squad.length > 1 ? '<div class="p12-w-pills">' + squad.map(function (tm) { return '<button type="button" class="p12-w-pill-btn' + (tm.id === m.id ? ' on' : '') + '" data-w-member="' + esc(tm.id) + '">' + esc(tm.nick) + ' ' + tm.hp + '%</button>'; }).join('') + '</div>' : '') +
+        '<div class="wd-who"><div class="wf-art">' + sealSvg(m) + '<span>' + artImg(m, 'wt-img') + '</span></div><div><p class="wf-bond">羁绊 ' + Math.round(m.bond || 0) + '　' + esc(tierName(m)) + '</p><p class="wf-voice">' + esc(voiceLine(m)) + '</p></div></div>' +
+        '<dl class="wd-facts"><div><dt>体力</dt><dd>' + m.hp + '%</dd></div><div><dt>疲劳</dt><dd>' + (m.fatigue || 0) + '</dd></div><div><dt>伤势</dt><dd>' + esc(m.injury || '无') + '</dd></div>' + (m.tag ? '<div><dt>先导效果</dt><dd>' + esc(m.tag) + '</dd></div>' : '') + '</dl>' +
+        '<div class="p12-w-btns">' + (!isLead ? '<button type="button" class="p12-w-act pri" data-w-setlead="' + esc(m.id) + '"><strong>让' + esc(m.nick) + '带路</strong></button>' : '') + items + '</div>');
     }
 
     function openLegendDrawer() {
-      openDrawer('event', 'GUIDE // 星轨测绘说明', '野外微肉鸽图例与操作',
-        '<div class="p12-w-legend-list">' +
-          '<div><b>🔍 缩放与拖拽</b>：按住地图拖拽平移；全屏或按住 Ctrl 滚轮缩放，手机支持双指捏合，右下角可一键复位。</div>' +
-          '<div><b>✦ 行动力</b>：踏入未探明新格耗 1 点 AP；已探明节点免费折返（0 耗）。</div>' +
-          '<div><b>🌿 生态采集</b>：收获当地特产，两份不同特产可在顶栏「🧪 调配」合成夜光甜果饵。</div>' +
-          '<div><b>🐾 野生偶遇 / ⚔️ 领地守卫</b>：和平安抚结契，或原地拉起真对战台；打服后可顺势结契，中途点收起仅暂停绝不认输！</div>' +
-          '<div><b>⛺ 安全营地</b>：提供生火休整 / 实战特训 / 高处侦察三选一抉择。</div>' +
-          '<div><b>👑 深处霸主</b>：盘踞最深处的强敌；「生态追踪」集齐 2 枚脚印后可解锁战前和平安抚路线！</div>' +
-        '</div>');
+      var row = function (k, t) { return '<div><dt>' + k + '</dt><dd>' + t + '</dd></div>'; };
+      openDrawer('', '说明', '野外探索说明', '<dl class="wd-guide">' +
+        row('移动', '前往新地点消耗 1 点行动力，返回已探索地点不消耗。行动力用尽后需撤离。') +
+        row('看地图', '拖动以平移，双指或滚轮缩放，点击百分比恢复默认大小。') +
+        row('采集', '获得当地特产。两种特产各 1 份，可通过「调配」制成夜光甜果饵。') +
+        row('偶遇', '通过安抚提升信任。信任达到 70 可结契，警戒达到 100 时异兽会离去或发起攻击。') +
+        row('领地守卫', '触发战斗。获胜后守卫信服，更易结契。中途收起战斗界面仅为暂停，不计为认输。') +
+        row('营地', '可选择休息、训练或侦察其中一项。') +
+        row('霸主', '位于区域最深处。「生态追踪」集齐 2 枚脚印后，可选择直接接近，不触发战斗。') + '</dl>');
+    }
+
+    function requiresTeam(n) {
+      return !run.team.length && run.cleared.indexOf(n.id) < 0 &&
+        (n.type === 'battle' || (n.type === 'boss' && !run.bossTracked));
     }
 
     function openPreview(n) {
@@ -2044,53 +2171,31 @@ window.P12_WILD_CSS="/* ========================================================
       focusNode(n);
 
       var routeNote = (route && route.reachable && !isReach && n.id !== run.curId)
-        ? ('<div class="p12-w-quote"><span>🧭 最短路线预估（含已探明 0 耗）</span><b>共需 ' + route.cost + ' AP' + (route.cost <= run.ap ? ' ✓ 可达' : ' · 行动力不足') + '</b></div>')
-        : '';
+        ? '<p class="p12-w-quote">前往该处至少需要 ' + route.cost + ' 点行动力' + (route.cost <= run.ap ? '，行动力充足' : '，行动力不足') + '</p>' : '';
 
       if (!n.revealed) {
-        openDrawer('unknown', 'SIGNAL // UNCHARTED', '雾海未探明区',
-          '<p class="p12-w-drdesc">前方被地形水雾遮蔽，推进至相邻航线节点时将自动显形。</p>' +
-          routeNote +
-          '<div class="p12-w-pills"><span class="p12-w-pill">消耗 ' + cost + ' AP</span><span class="p12-w-pill">随机生态信号</span></div>' +
-          '<div class="p12-w-btns">' +
-            (isReach
-              ? '<button type="button" class="p12-w-act pri" ' + (run.ap >= cost ? '' : 'disabled') + ' data-w-go="' + esc(n.id) + '">✦ 消耗 ' + cost + ' 行动力踏入探明</button>'
-              : '<button type="button" class="p12-w-act" disabled><strong>尚未抵达相邻路径</strong><span>请沿蓝色高亮预估航迹推进</span></button>') +
-          '</div>');
+        openDrawer('unknown', '未探索', '前方未知',
+          '<p class="p12-w-drdesc">抵达后可查看该地点内容。</p>' + routeNote +
+          '<div class="p12-w-btns">' + (isReach
+            ? '<button type="button" class="p12-w-act pri"' + (run.ap >= cost && !requiresTeam(n) ? '' : ' disabled') + ' data-w-go="' + esc(n.id) + '"><strong>' + (run.ap >= cost ? '前往查看' : '行动力不足') + '</strong><span>消耗 ' + cost + ' 点行动力</span></button>'
+            : '<button type="button" class="p12-w-act" disabled><strong>暂不可达</strong><span>需沿已连通的路线逐步前进</span></button>') + '</div>');
         return;
       }
 
       var curPending = (n.id === run.curId && !isDone && n.kind === 'icon');
-      var pills = '<div class="p12-w-pills">' +
-        (n.mon && n.mon.stage ? '<span class="p12-w-pill">' + esc(n.mon.stage) + '</span>' : '') +
-        (n.mon && Array.isArray(n.mon.types) ? '<span class="p12-w-pill">' + esc(n.mon.types.join('/')) + '</span>' : '') +
-        '<span class="p12-w-pill">' + (isDone ? '已完成 · 折返 0 AP' : ('消耗 ' + cost + ' AP')) + '</span>' +
-      '</div>';
-      openDrawer(n.type, 'NODE // ' + String(n.type || '').toUpperCase(), n.title || n.label,
+      openDrawer(n.type, isDone ? '已探索' : (KIND[n.type] || '这里'), n.title || n.label,
+        (n.mon ? '<div class="wd-mon">' + artImg(n.mon, 'wt-img', 'foe') + '<p>' + glyphs(n.mon.types) + '<span>' + esc(n.mon.stage || '') + '</span></p></div>' : '') +
         '<p class="p12-w-drdesc">' + esc(n.desc || '') + '</p>' +
-        (n.clue && !isDone ? '<div class="p12-w-quote"><span>🐾 发现发光脚印 · 生态追踪</span><b>' + (run.clues || 0) + '/2</b></div>' : '') +
-        routeNote +
-        pills +
+        (n.clue && !isDone ? '<p class="p12-w-quote">此处留有脚印（已收集 ' + (run.clues || 0) + '/2）</p>' : '') + routeNote +
         '<div class="p12-w-btns">' +
-          (curPending
-            ? '<button type="button" class="p12-w-act pri" data-w-trigger="' + esc(n.id) + '">✦ 继续处理当前节点</button>'
+          (curPending ? '<button type="button" class="p12-w-act pri" data-w-trigger="' + esc(n.id) + '"' + (requiresTeam(n) ? ' disabled' : '') + '><strong>继续</strong></button>'
             : (isReach
-              ? (isDone
-                  ? '<button type="button" class="p12-w-act" data-w-go="' + esc(n.id) + '"><strong>👣 免费折返（0 行动力）</strong><span>已探明区域可自由折返</span></button>'
-                  : '<button type="button" class="p12-w-act pri" ' + (run.ap >= cost ? '' : 'disabled') + ' data-w-go="' + esc(n.id) + '">' + (run.ap >= cost ? '✦ 前往并探索（耗 ' + cost + ' 行动力）' : '行动力不足 · 请撤离结算') + '</button>')
-              : '<button type="button" class="p12-w-act" disabled><strong>' + (n.id === run.curId ? '当前正位于此节点' : '未直接相连') + '</strong><span>点击相邻发光节点沿高亮路线推进</span></button>')) +
+              ? '<button type="button" class="p12-w-act' + (isDone ? '' : ' pri') + '"' + (run.ap >= cost && !requiresTeam(n) ? '' : ' disabled') + ' data-w-go="' + esc(n.id) + '"><strong>' + (isDone ? '返回' : (run.ap >= cost ? '前往' : '行动力不足')) + '</strong><span>' + (cost ? '消耗 ' + cost + ' 点行动力' : '不消耗行动力') + '</span></button>'
+              : '<button type="button" class="p12-w-act" disabled><strong>' + (n.id === run.curId ? '当前位置' : '暂不可达') + '</strong>' + (n.id === run.curId ? '' : '<span>需沿已连通的路线逐步前进</span>') + '</button>')) +
         '</div>');
     }
 
-    function previewHint(t, act, lead) {
-      if (typeof E.previewTameAction !== 'function') return '';
-      var pv = E.previewTameAction(t, act, run);
-      if (!pv) return '';
-      var td = pv.trustDelta >= 0 ? ('+' + pv.trustDelta) : String(pv.trustDelta);
-      var ad = pv.alertDelta > 0 ? ('+' + pv.alertDelta) : String(pv.alertDelta);
-      return '预计信任 ' + td + ' · 警戒 ' + ad + (pv.decayed ? '（连续重复已衰减）' : '');
-    }
-
+    var tameSeen = {}, lastTact = '';
     function drawTameDrawer(nodeId) {
       var t = activeTame;
       if (!t) return;
@@ -2098,87 +2203,70 @@ window.P12_WILD_CSS="/* ========================================================
       persist();
       renderResumeBar();
       var lead = run.team.find(function (m) { return m.id === run.leadId; });
-      var foodN = run.bag['随身干粮'] || 0, baitN = run.bag['夜光甜果饵'] || 0;
-      var sprUrl = lookupSpriteUrl(t.species) || HOLO_BEAST_FALLBACK_URI;
-      var remRounds = Math.max(0, (t.maxRounds || 6) - (t.round || 1) + 1);
-      var canEscalate = t.over && t.outcome === '激怒转战';
-
-      openDrawer('tame', 'BOND // ' + t.trait + ' · 剩余 ' + remRounds + ' 轮', t.species + ' · ' + t.stage,
-        '<div class="p12-w-tame-preview">' +
-          '<img class="p12-w-tame-spr" src="' + esc(sprUrl) + '" alt="' + esc(t.species) + '" />' +
-          '<div class="p12-w-tame-meta">' +
-            '<b>' + esc(t.species) + (t.lv ? (' · Lv.' + t.lv) : '') + '</b>' +
-            '<small>' + esc((t.types || ['一般']).join(' / ')) + ' · ' + esc(t.trait) + '</small>' +
-            '<small>当前先导：' + esc(lead ? lead.nick : '搭档') + '</small>' +
-          '</div>' +
-        '</div>' +
-        '<div class="p12-w-meters">' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#059669">✦ 信任（≥70% 结契）</span><span>' + t.trust + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.trust + '%;background:linear-gradient(90deg,#10b981,#38bdf8)"></i></div></div>' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span style="color:#e11d48">⚠ 警戒（100% 逃/战）</span><span>' + t.alert + '%</span></div><div class="p12-w-mtr"><i style="width:' + t.alert + '%;background:linear-gradient(90deg,#f59e0b,#f43f5e)"></i></div></div>' +
-        '</div>' +
-        '<div class="p12-w-quote">' + esc(t.mood) + '</div>' +
-        (t.over
-          ? '<div class="p12-w-btns">' +
-              (canEscalate ? '<button type="button" class="p12-w-act pri" data-w-tame-fight="' + esc(nodeId) + '">⚔️ 它已激怒扑来！立刻迎战</button>' : '') +
-              '<button type="button" class="p12-w-act' + (canEscalate ? '' : ' pri') + '" data-w-tame-done="' + esc(nodeId) + '">✓ 确认结果（' + esc(t.outcome) + '）</button>' +
-            '</div>'
-          : '<div class="p12-w-btns">' +
-              '<button type="button" class="p12-w-act" data-w-tact="calm"><strong>🧎 蹲低收声</strong><span>' + esc(previewHint(t, 'calm', lead) || '降低警戒、温和拉近距离') + '</span></button>' +
-              '<button type="button" class="p12-w-act" data-w-tact="partner"><strong>🐾 派先导「' + esc(lead ? lead.nick : '搭档') + '」搭话</strong><span>' + esc(previewHint(t, 'partner', lead) || '同属性搭档额外加分') + '</span></button>' +
-              '<button type="button" class="p12-w-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-w-tact="food"><strong>🍖 投喂随身干粮（剩 ' + foodN + '）</strong><span>' + esc(previewHint(t, 'food', lead) || '稳定拉升信任') + '</span></button>' +
-              '<button type="button" class="p12-w-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-w-tact="bait"><strong>✨ 投喂「夜光甜果饵」（剩 ' + baitN + '）</strong><span>' + esc(previewHint(t, 'bait', lead) || '大幅增信降警') + '</span></button>' +
-              '<button type="button" class="p12-w-act" data-w-tact="care"><strong>🩹 轻声照料安抚</strong><span>' + esc(previewHint(t, 'care', lead) || '温和缓解戒备，对「受伤戒备」奇效') + '</span></button>' +
-              '<button type="button" class="p12-w-act pri" ' + (t.trust >= 70 ? '' : 'disabled') + ' data-w-tact="bond">' + (t.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '✦ 信任达 70% 解锁伸手结契') + '</button>' +
-            '</div>'));
+      var left = Math.max(0, (t.maxRounds || 6) - (t.round || 1) + 1);
+      var canEscalate = run.team.length && t.over && t.outcome === '激怒转战';
+      var was = t === tameSeen.t ? tameSeen.v : null, done = /结契/.test(t.outcome || '');
+      var html = tameScene(t, { bg: opts.bg || (root.P12_TERRAIN_ASSETS || {})[run.terrain], man: opts.heroArt, left: left }) +
+        (t.over ? tameNext(t) : '') +
+        '<div class="tm-acts' + (t.over ? ' is-over' : '') + '">' + (t.over
+          ? (canEscalate ? '<button type="button" class="p12-w-act pri" data-w-tame-fight="' + esc(nodeId) + '"><strong>迎战</strong></button>' : '') + '<button type="button" class="p12-w-act' + (canEscalate ? '' : ' pri') + '" data-w-tame-done="' + esc(nodeId) + '"><strong>' + (done ? '与它同行' : '继续前进') + '</strong></button>'
+          : tameActs(E, t, run, lead, 'data-w-tact', 'p12-w-act')) + '</div>';
+      if (was && q('[data-w-dr]').classList.contains('is-scene')) { put(q('[data-w-drbd]'), html); bindArt(q('[data-w-drbd]')); }
+      else openDrawer('', '', '', html);
+      q('[data-w-dr]').classList.add('is-scene'); box.classList.add('is-taming');
+      fit(q('[data-w-drbd]'), '.tm-beast img');
+      tameMove(q('[data-w-drbd]'), was, t, lastTact, mateOf(lead));
+      lastTact = '';
+      tameSeen = { t: t, v: { trust: t.trust, alert: t.alert } };
     }
 
     function drawFallbackBattle(node) {
       var b = activeBattle;
       var lead = run.team.find(function (m) { return m.id === run.leadId; });
       var pct = Math.max(0, Math.round(b.hp / b.max * 100));
-      openDrawer(node.type, 'COMBAT // 野外交锋', b.name,
-        '<div class="p12-w-meters">' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>敌方</span><span>' + b.hp + '/' + b.max + '</span></div><div class="p12-w-mtr"><i style="width:' + pct + '%;background:#fb7185"></i></div></div>' +
-          '<div class="p12-w-meter"><div class="p12-w-mhd"><span>' + esc(lead.nick) + '</span><span>' + lead.hp + '/100</span></div><div class="p12-w-mtr"><i style="width:' + lead.hp + '%;background:#10b981"></i></div></div>' +
-        '</div>' +
-        '<div class="p12-w-quote">⚔️ ' + esc(b.msg) + '</div>' +
+      openDrawer(node.type, '对战', b.name,
+        '<p class="p12-w-drdesc">' + esc(b.msg) + '</p>' +
+        '<dl class="wd-facts"><div><dt>对方</dt><dd>' + pct + '%</dd></div><div><dt>' + esc(lead.nick) + '</dt><dd>' + lead.hp + '%</dd></div></dl>' +
         '<div class="p12-w-btns">' +
-          '<button type="button" class="p12-w-act" data-w-bact="heavy"><strong>⚡ 强攻压制</strong><span>高伤害，承受反击</span></button>' +
-          '<button type="button" class="p12-w-act" data-w-bact="safe"><strong>🛡️ 稳守牵制</strong><span>中伤害，轻反击</span></button>' +
-          (b.hp <= b.max * 0.45 ? '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(node.id) + '">🤝 敌方已露怯！顺势伸手缔结契约</button>' : '') +
+          '<button type="button" class="p12-w-act" data-w-bact="heavy"><strong>猛攻</strong><span>伤害较高，承受的反击较重</span></button>' +
+          '<button type="button" class="p12-w-act" data-w-bact="safe"><strong>稳守</strong><span>伤害中等，承受的反击较轻</span></button>' +
+          (b.hp <= b.max * 0.45 ? '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(node.id) + '"><strong>目标动摇，尝试结契</strong></button>' : '') +
         '</div>');
     }
 
     function saveCombat(n, snap) {
-      if (!snap || !E.recordBattleItems(run, n.id, snap.items || [])) return false;
+      if (!snap || destroyed || run.over || run.settledPendingDelivery) return false;
+      E.recordBattleItems(run, n.id, snap.items || []);
       run.pendingEncounter = { nodeId: n.id, kind: 'battle', battleState: snap };
       persist();
       return true;
     }
 
     function launchWildCombat(n, savedBattleState) {
+      if (destroyed || run.over || run.settledPendingDelivery || !run.team.length) return;
       var pending = run.pendingEncounter;
       if (pending && pending.nodeId !== n.id) return;
       if (pending && pending.kind === 'battle') savedBattleState = pending.battleState;
-      if (savedBattleState && !saveCombat(n, savedBattleState)) return setToast('背包对应道具或契约球库存不足，操作未生效');
+      if (savedBattleState) saveCombat(n, savedBattleState);
       var launch = opts.onBattle || opts.launchBattle;
       if (typeof launch === 'function') {
         var bSpec = E.buildBattleSetup(run, n);
         run.pendingEncounter = { nodeId: n.id, kind: 'battle', battleState: savedBattleState || null };
         persist();
         renderResumeBar();
-        setToast('⚔️ 正在拉起 S4-B 全息对战台…');
+        setToast('目标进入战斗姿态');
         launch(bSpec, function (res) {
+          if (destroyed || run.over || run.settledPendingDelivery) return false;
           // 若是玩家中途点「收起」暂停，保留战斗进度，绝不判负也不清节点！
           if (res && res.paused) {
-            if (!saveCombat(n, res.battleState)) return setToast('背包对应道具或契约球库存不足，操作未生效');
+            saveCombat(n, res.battleState);
             closeDrawer();
             renderHud();
-            setToast('⏸ 遭遇战已暂停，可随时点击下方恢复继续交锋');
+            setToast('战斗已暂停，可随时继续');
             return;
           }
           var ar = E.applyBattleResult(run, n.id, res);
-          if (!ar.ok) { setToast(ar.reason || '探索结算同步失败，请稍后重试'); return false; }
+          if (!ar.ok) { setToast(ar.reason || '战果记录失败，请重试'); return false; }
           run.pendingEncounter = null;
           persist();
           renderHud();
@@ -2186,26 +2274,22 @@ window.P12_WILD_CSS="/* ========================================================
           if (ar.captured) {
             playSfx('bondOk');
             var capName = (res && res.captured && (res.captured['物种'] || res.captured['异兽'])) || (n.mon ? n.mon.species : n.title);
-            openDrawer(n.type, 'CAPTURED // 契约球收服成功', capName + ' 已收入契约球',
-              '<p class="p12-w-drdesc">✦ 契约球闪烁定格！你已在战斗中成功收服「' + esc(capName) + '」，战利品「' + esc(ar.loot) + '」也已同步入袋。</p>' +
-              '<div class="p12-w-btns">' +
-                '<button type="button" class="p12-w-act pri" data-w-clear="' + esc(n.id) + '"><strong>✦ 收好新伙伴与战利品，继续探索</strong></button>' +
-              '</div>');
+            openDrawer('', '新的伙伴', capName,
+              '<p class="p12-w-drdesc">结契成功，' + esc(capName) + ' 成为你的伙伴。同时获得「' + esc(ar.loot) + '」。</p>' +
+              '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-clear="' + esc(n.id) + '"><strong>与它同行</strong></button></div>');
           } else if (ar.won) {
             playSfx('gather');
-            openDrawer(n.type, 'VICTORY // 战果同步', (n.mon ? n.mon.species : n.title) + ' 被打服',
-              '<p class="p12-w-drdesc">战斗胜利！战利品「' + esc(ar.loot) + '」已实时入袋。现在可顺势伸手缔结契约，或继续推进地图。</p>' +
+            openDrawer(n.type, '战斗胜利', (n.mon ? n.mon.species : n.title) + ' 已信服',
+              '<p class="p12-w-drdesc">目标没有逃离，仍在注视着你。获得「' + esc(ar.loot) + '」。</p>' +
               '<div class="p12-w-btns">' +
-                '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(n.id) + '">✦ 趁它被打服，进入定心结契</button>' +
-                '<button type="button" class="p12-w-act" data-w-clear="' + esc(n.id) + '"><strong>➡️ 收好战利品，继续探索</strong></button>' +
+                '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(n.id) + '"><strong>接近并尝试结契</strong></button>' +
+                '<button type="button" class="p12-w-act" data-w-clear="' + esc(n.id) + '"><strong>放归，继续前进</strong></button>' +
               '</div>');
           } else {
             playSfx('tameBad');
-            openDrawer(n.type, 'AFTER // 遭遇收尾', (n.mon ? n.mon.species : n.title) + ' 脱身离去',
-              '<p class="p12-w-drdesc">本次交锋已按战果同步我方损耗与经验（' + esc((res && res.result) || '撤退') + '）。可点底栏队员及时使用回复喷雾休整。</p>' +
-              '<div class="p12-w-btns">' +
-                '<button type="button" class="p12-w-act pri" data-w-clear="' + esc(n.id) + '"><strong>➡️ 整备队伍，继续探索</strong></button>' +
-              '</div>');
+            openDrawer(n.type, '对战结束', (n.mon ? n.mon.species : n.title) + ' 已离去',
+              '<p class="p12-w-drdesc">结果：' + esc((res && res.result) || '撤退') + '。伤势与经验已记录，可在下方选择伙伴使用药品。</p>' +
+              '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-clear="' + esc(n.id) + '"><strong>继续前进</strong></button></div>');
           }
         }, run.team, run.bag, {
           hostEl: hostEl,
@@ -2221,7 +2305,7 @@ window.P12_WILD_CSS="/* ========================================================
         });
       } else {
         var isBoss = n.type === 'boss';
-        activeBattle = { node: n, name: n.title, hp: isBoss ? 110 : 80, max: isBoss ? 110 : 80, msg: '敌方摆出迎战架势！' };
+        activeBattle = { node: n, name: n.title, hp: isBoss ? 110 : 80, max: isBoss ? 110 : 80, msg: '目标进入战斗姿态。' };
         drawFallbackBattle(n);
       }
     }
@@ -2234,15 +2318,15 @@ window.P12_WILD_CSS="/* ========================================================
         if (pending.tame) { activeTame = pending.tame; return drawTameDrawer(n.id); }
       }
       if (n.type === 'gather') {
-        openDrawer('gather', 'GATHER // 采集', n.title,
+        openDrawer('gather', '采集', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
-          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-gather="' + esc(n.id) + '">✦ 采摘并收入即时背包</button></div>');
+          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-gather="' + esc(n.id) + '"><strong>收入背包</strong></button></div>');
       } else if (n.type === 'event') {
         var choices = Array.isArray(n.eventChoices) && n.eventChoices.length ? n.eventChoices : [
-          { key: 'lamp', title: '🔦 带走「荧光驱虫灯」（藏品）', desc: '本趟生效：后续安抚初始警戒 -15%' },
-          { key: 'box', title: '🎒 翻找补给箱', desc: '即时获得当地特产与回复喷雾' }
+          { key: 'lamp', title: '带走「荧光驱虫灯」', desc: '本次探索中，安抚的初始警戒 -15%' },
+          { key: 'box', title: '打开补给箱', desc: '获得特产与回复喷雾' }
         ];
-        openDrawer('event', 'ENCOUNTER // 奇遇抉择', n.title,
+        openDrawer('event', '发现', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
           '<div class="p12-w-btns">' +
             choices.map(function (c) {
@@ -2251,67 +2335,74 @@ window.P12_WILD_CSS="/* ========================================================
           '</div>');
       } else if (n.type === 'merchant') {
         var offers = Array.isArray(n.shopOffers) && n.shopOffers.length ? n.shopOffers : [
-          { idx: 0, costItem: run.specialties[0], costQty: 1, giveItem: '夜光甜果饵', giveQty: 1, desc: '现场难得的特制诱饵' }
+          { idx: 0, costItem: run.specialties[0], costQty: 1, giveItem: '夜光甜果饵', giveQty: 1, desc: '稀有的特制诱饵' }
         ];
         var offerBtns = offers.map(function (of, oi) {
           var have = run.bag[of.costItem] || 0;
           var ok = have >= (of.costQty || 1);
           var giveTxt = of.giveRelic ? ('藏品「' + of.giveRelic + '」') : ('「' + of.giveItem + '」×' + (of.giveQty || 1));
           return '<button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-shop="' + oi + ':' + esc(n.id) + '">' +
-            '<strong>' + (ok ? ('✦ ' + esc(of.costItem) + ' ×' + (of.costQty || 1) + ' → 换' + esc(giveTxt)) : ('缺少 ' + esc(of.costItem) + '（现有 ' + have + '）')) + '</strong>' +
+            '<strong>' + (ok ? (esc(of.costItem) + ' ×' + (of.costQty || 1) + ' 换 ' + esc(giveTxt)) : (esc(of.costItem) + '数量不足（持有  ' + have + '）')) + '</strong>' +
             '<span>' + esc(of.desc || '') + '</span></button>';
         }).join('');
-        openDrawer('merchant', 'MERCHANT // 野外货郎', n.title,
+        openDrawer('merchant', '货郎', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
           '<div class="p12-w-btns">' +
             offerBtns +
-            '<button type="button" class="p12-w-act" data-w-shop="skip:' + esc(n.id) + '"><strong>➡️ 谢绝离开</strong><span>继续探索</span></button>' +
+            '<button type="button" class="p12-w-act" data-w-shop="skip:' + esc(n.id) + '"><strong>结束交易</strong></button>' +
           '</div>');
       } else if (n.type === 'camp') {
-        openDrawer('camp', 'CAMP // 营地三选一', n.title,
+        openDrawer('camp', '营地　选择一项', n.title,
           '<p class="p12-w-drdesc">' + esc(n.desc) + '</p>' +
           '<div class="p12-w-btns">' +
-            '<button type="button" class="p12-w-act pri" data-w-camp="rest:' + esc(n.id) + '"><strong>🔥 生火休整</strong><span>全队 HP +30 · 疲劳 -12 · 行动力 +2</span></button>' +
-            '<button type="button" class="p12-w-act" data-w-camp="train:' + esc(n.id) + '"><strong>⚔️ 实战特训</strong><span>全队成长 +2 · 先导羁绊 +3 · 行动力 +1</span></button>' +
-            '<button type="button" class="p12-w-act" data-w-camp="scout:' + esc(n.id) + '"><strong>🔭 高处侦察</strong><span>揭开全图 3 格迷雾 · 行动力 +2</span></button>' +
+            '<button type="button" class="p12-w-act pri" data-w-camp="rest:' + esc(n.id) + '"><strong>生火休息</strong><span>全队体力 +30，疲劳 -12，行动力 +2</span></button>' +
+            '<button type="button" class="p12-w-act" data-w-camp="train:' + esc(n.id) + '"' + (run.team.length ? '' : ' disabled') + '><strong>一起训练</strong><span>全队成长 +2，带路的伙伴羁绊 +3，行动力 +1</span></button>' +
+            '<button type="button" class="p12-w-act" data-w-camp="scout:' + esc(n.id) + '"><strong>登高侦察</strong><span>揭示 3 处未探索地点，行动力 +2</span></button>' +
           '</div>');
       } else if (n.type === 'tame') {
         activeTame = E.createTame(Object.assign({ isBoss: false }, n.mon || {}), run);
         drawTameDrawer(n.id);
       } else if (n.type === 'boss' && run.bossTracked) {
         // 生态追踪集齐 2 枚脚印后，霸主节点解锁战前和平靠近安抚分支！
-        var bSpr = lookupSpriteUrl(n.mon && n.mon.species) || HOLO_BEAST_FALLBACK_URI;
-        openDrawer('boss', 'TRACKED BOSS // 霸主已锁定', n.title,
-          '<div class="p12-w-tame-preview">' +
-            '<img class="p12-w-tame-spr" src="' + esc(bSpr) + '" alt="' + esc(n.title) + '" />' +
-            '<div class="p12-w-tame-meta"><b>' + esc(n.title) + '</b><small>🐾 已集齐 2 枚脚印：可选择直接交锋，或凭线索和平靠近（初始信任 +25% / 警戒 -20%）！</small></div>' +
-          '</div>' +
+        openDrawer('', '霸主', n.title,
+          (n.mon ? '<div class="wd-mon">' + artImg(n.mon, 'wt-img', 'foe') + '<p>' + glyphs(n.mon.types) + '<span>' + esc(n.mon.stage || '') + '</span></p></div>' : '') +
+          '<p class="p12-w-drdesc">你们循着脚印抵达此处，霸主尚未显露敌意。</p>' +
           '<div class="p12-w-btns">' +
-            '<button type="button" class="p12-w-act pri" data-w-boss-tame="' + esc(n.id) + '"><strong>✨ 凭脚印线索和平靠近安抚</strong><span>享受生态追踪高额信任加成，免战结契</span></button>' +
-            '<button type="button" class="p12-w-act" data-w-boss-fight="' + esc(n.id) + '"><strong>⚔️ 正面迎战深处霸主</strong><span>拉起 S4-B 全息对战台</span></button>' +
+            '<button type="button" class="p12-w-act pri" data-w-boss-tame="' + esc(n.id) + '"><strong>悄然接近</strong><span>初始信任 +25%，警戒 -20%</span></button>' +
+            '<button type="button" class="p12-w-act" data-w-boss-fight="' + esc(n.id) + '"' + (run.team.length ? '' : ' disabled') + '><strong>正面迎战</strong></button>' +
           '</div>');
       } else if (n.type === 'battle' || n.type === 'boss') {
         launchWildCombat(n);
       }
     }
 
+    function lockDelivery() {
+      clearTimeout(autoEndTimer);
+      renderResumeBar();
+      box.querySelectorAll('[data-w-nodes],[data-w-loot],[data-w-squad],[data-w-craft],[data-w-reroll]').forEach(function (el) {
+        el.inert = true;
+      });
+    }
+
     function openSummary() {
-      var sum = E.buildWildSummary(run);
-      openDrawer('boss', 'SUMMARY // 仅耗 1 轮 AI', '野外探索结算',
-        '<p class="p12-w-drdesc">点击下方按钮即可把整趟探险结果填入聊天框，AI 将立刻续写高光回程剧情：</p>' +
-        '<pre class="p12-w-json">' + esc(sum.capsule) + '</pre>' +
-        '<div class="p12-w-btns" style="margin-top:10px">' +
-          '<button type="button" class="p12-w-act pri" data-w-send ' + (run.over ? 'disabled' : '') + '>' + (run.over ? '✓ 已填入输入框' : '✦ 填入输入框并结束探险') + '</button>' +
-        '</div>');
+      var sum = run.settledPendingDelivery || E.buildWildSummary(run);
+      openDrawer('', '撤离', '结束本次探索',
+        '<p class="p12-w-drdesc">以下内容将写入输入框，发送后继续推进返程剧情。</p>' +
+        '<dl class="wd-facts"><div><dt>走过</dt><dd>' + run.visited.length + ' 处</dd></div><div><dt>收获</dt><dd>' + E.bagTotal(run) + ' 件</dd></div><div><dt>新伙伴</dt><dd>' + (run.bonded || []).length + '</dd></div></dl>' +
+        ((run.highlights || []).length ? '<ul class="wd-log">' + run.highlights.slice(-6).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+        '<details class="wd-raw"><summary>查看写入内容</summary><pre class="p12-w-json">' + esc(sum.capsule) + '</pre></details>' +
+        '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" data-w-send' + (run.over ? ' disabled' : '') + '><strong>' + (run.over ? '已写入输入框' : '写入输入框并返回') + '</strong></button></div>');
     }
 
     box.addEventListener('click', function (ev) {
+      if (destroyed) return;
       if (suppressNextClick) { suppressNextClick = false; return; }
       var el = ev.target.closest('[data-w-nid],[data-w-go],[data-w-trigger],[data-w-member],[data-w-setlead],[data-w-useitem],[data-w-bagitem],[data-w-exit],[data-w-reroll],[data-w-mut],[data-w-craft],[data-w-fs],[data-w-zoom],[data-w-legend],[data-w-resume-enc],[data-w-boss-tame],[data-w-boss-fight],[data-w-tame-fight],[data-w-drx],[data-w-gather],[data-w-ev],[data-w-shop],[data-w-camp],[data-w-tact],[data-w-tame-done],[data-w-bact],[data-w-btotame],[data-w-clear],[data-w-send],[data-w-docraft]');
       if (!el) {
         if (ev.target.closest('[data-w-vp]') && !ev.target.closest('[data-w-nid]')) closeDrawer();
         return;
       }
+      if (el.disabled) return;
       if (el.hasAttribute('data-w-drx')) { closeDrawer(); return; }
       if (el.hasAttribute('data-w-fs')) { setWildFs(!wildFs); return; }
       if (el.hasAttribute('data-w-zoom')) {
@@ -2324,35 +2415,40 @@ window.P12_WILD_CSS="/* ========================================================
       if (el.hasAttribute('data-w-legend')) { openLegendDrawer(); return; }
       if (el.hasAttribute('data-w-exit')) { openSummary(); return; }
       if (el.hasAttribute('data-w-send')) {
-        if (run.over) { setToast('本次探险已结算，无需重复发送'); return; }
-        var s = E.buildWildSummary(run);
-        var okSend = typeof opts.onFinish === 'function' ? opts.onFinish(s.capsule, s.payload) : true;
+        if (run.over) { setToast('本次探索已写入'); return; }
+        var s = run.settledPendingDelivery || E.buildWildSummary(run);
+        var okSend = typeof opts.onFinish === 'function' ? opts.onFinish(s.capsule, s.payload, run, function () {
+          persist();
+          lockDelivery();
+        }) : true;
         if (okSend === false) return;
+        delete run.settledPendingDelivery;
         run.over = true;
         run.pendingEncounter = null;
         persist();
         renderHud();
         renderMap();
         playSfx('bondOk');
-        setToast('✓ 结算胶囊已填入输入框！');
+        setToast('已写入输入框');
         closeDrawer();
         if (wildFs) setWildFs(false);
         return;
       }
+      if (run.settledPendingDelivery) return;
       if (el.hasAttribute('data-w-reroll')) {
         if (run.over || run.pendingEncounter || Object.values(run.realDelta || {}).some(function (n) { return n < 0; })) return;
-        run = E.createRun(spec, opts.team || [], { season: opts.season, slot: opts.slot, avoidMutator: run.mutator.id, realBag: opts.realBag });
+        run = E.createRun(spec, opts.team || [], { season: opts.season, slot: opts.slot, avoidMutator: run.mutator.id, realBag: opts.realBag, allowEmptyTeam: opts.allowEmptyTeam });
         closeDrawer(); resetCamera(); renderHud(); renderMap();
-        setToast('🎲 已重新生成随机路网与玩法：【' + run.mutator.name + '】');
+        setToast('已重新生成区域：' + run.mutator.name);
         return;
       }
       if (el.hasAttribute('data-w-mut')) {
-        openDrawer('event', 'MUTATOR // 本局规则', run.mutator.icon + ' ' + run.mutator.name,
+        openDrawer('', '本次探索规则', run.mutator.name,
           '<p class="p12-w-drdesc">' + esc(run.mutator.detail) + '</p>');
         return;
       }
       if (run.over) {
-        setToast('本次探险已结算结束，可点击「撤离结算」再次查看结果');
+        setToast('本次探索已结束，点击「撤离」可再次查看结算');
         return;
       }
       if (el.hasAttribute('data-w-resume-enc')) {
@@ -2375,7 +2471,7 @@ window.P12_WILD_CSS="/* ========================================================
         var rl = E.setLead(run, el.getAttribute('data-w-setlead'));
         if (rl.ok) {
           playSfx('move');
-          setToast('切换先导：' + rl.lead.nick + '（' + rl.lead.tag + '）');
+          setToast('现在由' + rl.lead.nick + '带路' + (rl.lead.tag ? '：' + rl.lead.tag : ''));
           renderHud(); renderMap();
           openSquadCareDrawer(rl.lead.id);
         }
@@ -2387,7 +2483,7 @@ window.P12_WILD_CSS="/* ========================================================
           var ur = E.useWildItem(run, uiParts[0], uiParts[1]);
           if (ur && ur.ok) {
             playSfx('heal');
-            setToast('💊 ' + ur.note);
+            setToast(ur.note);
             renderHud();
             openSquadCareDrawer(uiParts[1]);
           } else {
@@ -2399,13 +2495,13 @@ window.P12_WILD_CSS="/* ========================================================
       if (el.hasAttribute('data-w-craft')) {
         var sp = run.specialties;
         var ok = E.canCraftBait(run);
-        openDrawer('gather', 'CRAFT // 野外调配', '现场合成诱饵',
-          '<div class="p12-w-quote"><span>🧪 ' + esc(sp[0]) + ' ×1 + ' + esc(sp[1]) + ' ×1 → 夜光甜果饵</span></div>' +
-          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-docraft>' + (ok ? '✦ 立即合成「夜光甜果饵」' : '材料不足') + '</button></div>');
+        openDrawer('gather', '调配', '夜光甜果饵',
+          '<p class="p12-w-drdesc">要 ' + esc(sp[0]) + ' 和 ' + esc(sp[1]) + ' 各 1 份。投喂野生异兽，信任提升幅度最大。</p>' +
+          '<div class="p12-w-btns"><button type="button" class="p12-w-act pri" ' + (ok ? '' : 'disabled') + ' data-w-docraft><strong>' + (ok ? '制作 1 份' : '材料不够') + '</strong></button></div>');
         return;
       }
       if (el.hasAttribute('data-w-docraft')) {
-        if (E.craftBait(run).ok) { playSfx('craft'); setToast('✨ 合成成功！「夜光甜果饵」已实时入袋！'); renderHud(); closeDrawer(); }
+        if (E.craftBait(run).ok) { playSfx('craft'); setToast('已制成夜光甜果饵 ×1'); renderHud(); closeDrawer(); }
         return;
       }
       if (el.hasAttribute('data-w-nid')) {
@@ -2462,7 +2558,7 @@ window.P12_WILD_CSS="/* ========================================================
       if (el.hasAttribute('data-w-gather')) {
         var gr = E.resolveGather(run, el.getAttribute('data-w-gather'));
         playSfx(gr.note && /脚印/.test(gr.note) ? 'clue' : 'gather');
-        setToast(gr.note || ('🌿 收获 ' + gr.items.join('、') + ' 各×' + gr.qty));
+        setToast(gr.note || ('获得 ' + gr.items.join('、') + '，各 ' + gr.qty + ' 份'));
         renderHud(); closeDrawer(); checkAutoEnd();
         return;
       }
@@ -2470,7 +2566,7 @@ window.P12_WILD_CSS="/* ========================================================
         var parts = el.getAttribute('data-w-ev').split(':');
         var er = E.resolveEvent(run, parts[1], parts[0]);
         playSfx(er.note && /脚印/.test(er.note) ? 'clue' : 'gather');
-        setToast(er.note || '✨ 奇遇收获已入账');
+        setToast(er.note || '已获得');
         renderHud(); closeDrawer(); checkAutoEnd();
         return;
       }
@@ -2479,7 +2575,7 @@ window.P12_WILD_CSS="/* ========================================================
         var arg = sp2[0] === 'skip' ? false : Number(sp2[0]);
         var mr = E.resolveMerchant(run, sp2[1], arg);
         playSfx(arg === false ? 'move' : 'craft');
-        setToast((mr && mr.note) || (arg === false ? '已离开货郎摊' : '✨ 交易完成！'));
+        setToast((mr && mr.note) || (arg === false ? '交易结束' : '兑换完成'));
         renderHud(); closeDrawer(); checkAutoEnd();
         return;
       }
@@ -2489,7 +2585,7 @@ window.P12_WILD_CSS="/* ========================================================
         var cid = cp.length >= 2 ? cp[1] : cp[0];
         var cr = E.resolveCamp(run, cid, mode);
         playSfx(mode === 'scout' ? 'reveal' : 'heal');
-        setToast((cr && cr.note) || (mode === 'train' ? '⚔️ 实战特训完成！' : (mode === 'scout' ? '🔭 高处侦察揭开了附近迷雾！' : '⛺ 休整完成：全队回血 +30，行动力 +2！')));
+        setToast((cr && cr.note) || (mode === 'train' ? '训练完成' : (mode === 'scout' ? '已揭示附近地点' : '休息完成，全队体力 +30，行动力 +2')));
         renderHud(); renderMap(); closeDrawer();
         return;
       }
@@ -2504,14 +2600,14 @@ window.P12_WILD_CSS="/* ========================================================
         if (activeBattle.hp <= 0) {
           var ar = E.applyBattleResult(run, activeBattle.node.id, { won: true });
           renderHud();
-          openDrawer(activeBattle.node.type, 'VICTORY // 战利品入袋', activeBattle.name + ' 认输',
-            '<p class="p12-w-drdesc">战斗收尾！获得「' + esc(ar.loot) + '」。你可以趁它被打服顺势缔结契约，或继续探索。</p>' +
+          openDrawer(activeBattle.node.type, '战斗胜利', activeBattle.name + ' 已信服',
+            '<p class="p12-w-drdesc">目标没有逃离，仍在注视着你。获得「' + esc(ar.loot) + '」。</p>' +
             '<div class="p12-w-btns">' +
-              '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(activeBattle.node.id) + '">✦ 趁它被打服，进入定心结契</button>' +
-              '<button type="button" class="p12-w-act" data-w-clear="' + esc(activeBattle.node.id) + '"><strong>➡️ 收好战利品，继续探索</strong></button>' +
+              '<button type="button" class="p12-w-act pri" data-w-btotame="' + esc(activeBattle.node.id) + '"><strong>接近并尝试结契</strong></button>' +
+              '<button type="button" class="p12-w-act" data-w-clear="' + esc(activeBattle.node.id) + '"><strong>放归，继续前进</strong></button>' +
             '</div>');
         } else {
-          activeBattle.msg = lead.nick + '打出 ' + dmg + ' 伤害，受反击 ' + taken + '。';
+          activeBattle.msg = lead.nick + '打出 ' + dmg + ' 点伤害，承受 ' + taken + ' 点。';
           drawFallbackBattle(activeBattle.node);
         }
         return;
@@ -2531,7 +2627,8 @@ window.P12_WILD_CSS="/* ========================================================
       }
       if (el.hasAttribute('data-w-tact') && activeTame) {
         var curN = E.byId(run, (run.pendingEncounter && run.pendingEncounter.nodeId) || run.curId);
-        var tr = E.stepTame(activeTame, el.getAttribute('data-w-tact'), run);
+        lastTact = el.getAttribute('data-w-tact');
+        var tr = E.stepTame(activeTame, lastTact, run);
         if (tr && tr.bonded) playSfx('bondOk');
         else if (tr && tr.ended) playSfx('tameBad');
         else playSfx('tameGood');
@@ -2560,6 +2657,7 @@ window.P12_WILD_CSS="/* ========================================================
     }
 
     renderHud(); renderMap(); resetCamera();
+    if (run.settledPendingDelivery) { lockDelivery(); openSummary(); }
     if (opts.fullscreen) setWildFs(true);
     return {
       getRun: function () { return run; },
@@ -2574,13 +2672,13 @@ window.P12_WILD_CSS="/* ========================================================
     };
   }
 
-  // ---------- ✨ 独立 [安抚建立] S4-B 双轨观测仪（支持切换搭话伙伴 + 行动预测 + 激怒转战联动） ----------
+  // ---------- 正文里单独出现的安抚 ----------
   function mountTame(hostEl, spec, opts) {
     ensureStyle();
-    opts = opts || {};
+    opts = opts || {}; artFn = opts.artOf || artFn;
     var E = root.P12WildEngine;
     if (!E) {
-      hostEl.innerHTML = '<div style="padding:14px;border-radius:12px;border:1.5px solid rgba(56,189,248,.45);background:#0a1a36;color:#f4f9ff;">安抚引擎未就绪</div>';
+      hostEl.innerHTML = '<div class="p12-wild-off">安抚模块未载入，请刷新页面后重试</div>';
       return null;
     }
     spec = spec && typeof spec === 'object' ? spec : {};
@@ -2601,7 +2699,7 @@ window.P12_WILD_CSS="/* ========================================================
       habit: target['习性'] || target.habit || target.hint || spec.hint || '它正谨慎地打量你的动作。'
     };
     var team = typeof E.normTeam === 'function'
-      ? E.normTeam(opts.team)
+      ? E.normTeam(opts.team || [], { allowEmptyTeam: opts.allowEmptyTeam })
       : (Array.isArray(opts.team) ? opts.team : []).map(function (b, i) {
           var nick = (b && (b.nick || b['昵称'] || b.species || b['物种'] || b.name)) || ('搭档' + (i + 1));
           var types = Array.isArray(b && b.types) ? b.types : (Array.isArray(b && b['属性']) ? b['属性'] : ['一般']);
@@ -2615,7 +2713,7 @@ window.P12_WILD_CSS="/* ========================================================
     }
     var fakeRun = {
       team: team,
-      leadId: team[0] ? team[0].id : '',
+      leadId: team[0]?.id || null,
       bag: fakeBag,
       relics: [],
       bonded: [],
@@ -2624,19 +2722,16 @@ window.P12_WILD_CSS="/* ========================================================
     };
     var saveKey = opts.saveKey || null;
     var tame = null;
-    if (saveKey) {
-      try {
-        var raw = localStorage.getItem(saveKey);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.tame && parsed.tame.species) {
-            tame = parsed.tame;
-            if (parsed.bag) fakeRun.bag = parsed.bag;
-            if (parsed.leadId) fakeRun.leadId = parsed.leadId;
-          }
-        }
-      } catch (e) {}
+    var parsed = opts.savedSession;
+    if (parsed === undefined && saveKey) {
+      try { parsed = JSON.parse(localStorage.getItem(saveKey)); } catch (e) {}
     }
+    if (parsed && parsed.tame && parsed.tame.species) {
+      tame = parsed.tame;
+      if (parsed.bag) fakeRun.bag = parsed.bag;
+      if (parsed.leadId) fakeRun.leadId = parsed.leadId;
+    }
+    validateLead(fakeRun);
     if (!tame) {
       tame = E.createTame(normSpec, fakeRun);
       if (typeof target.trust === 'number' && Number.isFinite(target.trust)) tame.trust = Math.max(0, Math.min(100, target.trust));
@@ -2645,10 +2740,13 @@ window.P12_WILD_CSS="/* ========================================================
     }
     var toastMsg = '';
     var toastTimer = null;
+    if (opts.heroArt) new root.Image().src = opts.heroArt;
 
     function persist() {
+      var snapshot = { tame: tame, bag: fakeRun.bag, leadId: fakeRun.leadId };
+      if (opts.saveSession) return opts.saveSession(snapshot);
       if (!saveKey) return;
-      try { localStorage.setItem(saveKey, JSON.stringify({ tame: tame, bag: fakeRun.bag, leadId: fakeRun.leadId })); } catch (e) {}
+      try { localStorage.setItem(saveKey, JSON.stringify(snapshot)); } catch (e) {}
     }
     function showToast(msg) {
       toastMsg = msg;
@@ -2656,92 +2754,34 @@ window.P12_WILD_CSS="/* ========================================================
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { toastMsg = ''; render(); }, 2200);
     }
-    function tameHint(act) {
-      if (typeof E.previewTameAction !== 'function') return '';
-      var pv = E.previewTameAction(tame, act, fakeRun);
-      if (!pv) return '';
-      var td = pv.trustDelta >= 0 ? ('+' + pv.trustDelta) : String(pv.trustDelta);
-      var ad = pv.alertDelta > 0 ? ('+' + pv.alertDelta) : String(pv.alertDelta);
-      return '信任 ' + td + ' · 警戒 ' + ad + (pv.decayed ? '（重复衰减）' : '');
-    }
-
     function render() {
-      var lead = team.find(function (m) { return m.id === fakeRun.leadId; }) || team[0] || { nick: '先导搭档', types: [] };
-      var foodN = fakeRun.bag['随身干粮'] || 0;
-      var baitN = fakeRun.bag['夜光甜果饵'] || 0;
-      var sum = E.buildTameSummary(tame);
-      var sprUrl = lookupSpriteUrl(tame.species) || HOLO_BEAST_FALLBACK_URI;
-      var typeIconsHtml = (tame.types || []).map(function (tp) {
-        var u = typeIconUrl(tp);
-        return u ? '<img class="tame-type-ico" src="' + esc(u) + '" alt="' + esc(tp) + '" />' : '';
-      }).join('');
-      var rem = Math.max(0, (tame.maxRounds || 6) - (tame.round || 1) + 1);
-      var statusText = tame.over ? (tame.outcome || '已结束') : (tame.trust >= 70 ? ('可结契 · 剩 ' + rem + ' 轮') : ('第 ' + tame.round + '/' + (tame.maxRounds || 6) + ' 回合'));
-      var partnerPicker = team.length > 1 ? '<div class="p12-tame-partners">' + team.map(function (m) {
-        var same = (m.types || []).some(function (tp) { return (tame.types || []).indexOf(tp) >= 0; });
-        return '<button type="button" class="p12-tp-chip' + (m.id === lead.id ? ' on' : '') + (same ? ' is-same' : '') + '" data-tame-lead="' + esc(m.id) + '">' + esc(m.nick) + (same ? ' · 同系+10' : '') + '</button>';
-      }).join('') + '</div>' : '';
-      var canEscalate = !tame.submitted && tame.over && tame.outcome === '激怒转战' && typeof opts.onEscalationBattle === 'function';
-
-      hostEl.innerHTML =
-        '<div class="p12-tame-shell p12-tame-card">' +
-          '<div class="p12-tame-holo">' +
-            '<img class="p12-tame-spr" src="' + esc(sprUrl) + '" alt="' + esc(tame.species) + '" />' +
-            '<div class="p12-tame-orbit" aria-hidden="true"></div>' +
-            '<strong class="p12-tame-sp">' + esc(tame.species) + (tame.lv ? (' · Lv.' + esc(tame.lv)) : '') + '</strong>' +
-            '<div class="p12-tame-sub">' +
-              typeIconsHtml +
-              '<span>' + esc((tame.types || ['一般']).join(' / ')) + ' · ' + esc(tame.stage) + ' · ' + esc(tame.trait) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="p12-tame-panel">' +
-            '<div class="p12-tame-hd">' +
-              '<div><span class="p12-tame-kicker">BOND // 定心结契 · 双轨观测</span>' +
-              '<h4 class="p12-tame-title">' + esc(tame.species) + ' · ' + esc(tame.stage) + '</h4></div>' +
-              '<span class="p12-tame-round">' + esc(statusText) + '</span>' +
-            '</div>' +
-            (toastMsg ? '<div class="p12-tame-toast">' + esc(toastMsg) + '</div>' : '') +
-            '<div class="p12-tame-meter">' +
-              '<div class="p12-tame-mhd"><span class="tm-trust">信任度（≥70% 解锁缔结）</span><b class="tm-num">' + tame.trust + '%</b></div>' +
-              '<div class="p12-tame-track"><i style="width:' + tame.trust + '%;background:linear-gradient(90deg,#10B981,#38BDF8)"></i></div>' +
-            '</div>' +
-            '<div class="p12-tame-meter">' +
-              '<div class="p12-tame-mhd"><span class="tm-alert">警戒值（100% 逃/战）</span><b class="tm-num">' + tame.alert + '%</b></div>' +
-              '<div class="p12-tame-track"><i style="width:' + tame.alert + '%;background:linear-gradient(90deg,#F59E0B,#F43F5E)"></i></div>' +
-            '</div>' +
-            '<div class="p12-tame-quote">' + esc(tame.mood) + '</div>' +
-            partnerPicker +
-            (tame.log.length ? '<div class="p12-tame-logs">' + tame.log.slice(-3).map(function (l) { return '<span>• ' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
+      var lead = team.find(function (m) { return m.id === fakeRun.leadId; });
+      var left = Math.max(0, (tame.maxRounds || 6) - (tame.round || 1) + 1);
+      var canEscalate = team.length && !tame.submitted && !tame.settledPendingDelivery && tame.over && tame.outcome === '激怒转战' && typeof opts.onEscalationBattle === 'function';
+      put(hostEl,
+        '<div class="p12-tame-card">' + tameScene(tame, { bg: opts.bg, man: opts.heroArt, left: left, toast: toastMsg }) +
+          '<div class="tm-body">' +
+            (tame.over ? tameNext(tame) : '') +
+            (!tame.over && team.length > 1 ? '<div class="p12-tame-partners"><span>派出伙伴</span>' + team.map(function (m) {
+              var same = (m.types || []).some(function (tp) { return (tame.types || []).indexOf(tp) >= 0; });
+              return '<button type="button" class="p12-w-pill-btn' + (m.id === lead.id ? ' on' : '') + '" data-tame-lead="' + esc(m.id) + '">' + esc(m.nick) + (same ? '（属性一致，信任额外 +10）' : '') + '</button>';
+            }).join('') + '</div>' : '') +
             (tame.over
-              ? '<div class="p12-tame-over">' +
-                  '<strong>结果：' + esc(tame.outcome) + '</strong>' +
-                  (canEscalate ? '<button type="button" class="p12-tame-act span2" data-tame-escalate>⚔️ 它已激怒扑来！立刻进入战斗台</button>' : '') +
-                  '<button type="button" class="p12-tame-act span2" data-tame-send ' + (tame.submitted || tame.battleState ? 'disabled' : '') + '>' + (tame.submitted ? '✓ 结算已填入待发区域' : '✦ 写入安抚结算胶囊') + '</button>' +
-                '</div>'
-              : '<div class="p12-tame-btns p12-tame-acts">' +
-                  '<button type="button" class="p12-tame-act" data-tame-act="calm"><strong>蹲低收声</strong><small>' + esc(tameHint('calm') || '放缓动作降温降警') + '</small></button>' +
-                  '<button type="button" class="p12-tame-act" data-tame-act="partner"><strong>派「' + esc(lead.nick) + '」搭话</strong><small>' + esc(tameHint('partner') || '同属性亲和额外加分') + '</small></button>' +
-                  '<button type="button" class="p12-tame-act" ' + (foodN > 0 ? '' : 'disabled') + ' data-tame-act="food"><strong>随身干粮（剩 ' + foodN + '）</strong><small>' + esc(tameHint('food') || '稳步提升信任') + '</small></button>' +
-                  '<button type="button" class="p12-tame-act" ' + (baitN > 0 ? '' : 'disabled') + ' data-tame-act="bait"><strong>夜光甜果饵（剩 ' + baitN + '）</strong><small>' + esc(tameHint('bait') || '大幅增信降警') + '</small></button>' +
-                  '<button type="button" class="p12-tame-act" data-tame-act="care"><strong>轻声照料安抚</strong><small>' + esc(tameHint('care') || '温和缓解戒备') + '</small></button>' +
-                  '<button type="button" class="p12-tame-act" data-tame-send><strong>结束并写入胶囊</strong><small>当前：' + esc(sum.payload['结果']) + '</small></button>' +
-                  '<button type="button" class="p12-tame-act span2" ' + (tame.trust >= 70 ? '' : 'disabled') + ' data-tame-act="bond">' + (tame.trust >= 70 ? '✦ 伸手邀约缔结契约！' : '伸手邀约缔结契约（需信任 ≥70%）') + '</button>' +
-                '</div>') +
-          '</div>' +
-        '</div>';
-
-      var holoImg = hostEl.querySelector('.p12-tame-spr');
-      if (holoImg) {
-        holoImg.addEventListener('error', function () {
-          if (holoImg.src !== HOLO_BEAST_FALLBACK_URI) holoImg.src = HOLO_BEAST_FALLBACK_URI;
-        });
-      }
+              ? '<div class="tm-acts is-over">' + (canEscalate ? '<button type="button" class="p12-w-act pri" data-tame-escalate><strong>迎战</strong></button>' : '') +
+                  '<button type="button" class="p12-w-act' + (canEscalate ? '' : ' pri') + '" data-tame-send' + (tame.submitted || (tame.battleState && !tame.settledPendingDelivery) ? ' disabled' : '') + '><strong>' + (tame.submitted ? '已写入输入框' : '写入输入框，继续剧情') + '</strong></button></div>'
+              : '<div class="tm-acts">' + tameActs(E, tame, fakeRun, lead, 'data-tame-act', 'p12-w-act') + '</div><button type="button" class="tm-quit" data-tame-send>结束安抚</button>') +
+            (tame.log.length ? '<ol class="wd-log">' + tame.log.slice(-3).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>' : '') +
+          '</div></div>');
+      bindArt(hostEl);
+      fit(hostEl, '.tm-beast img');
     }
 
     var onTameClick = function (ev) {
+      if ((tame.settledPendingDelivery || tame.submitted) && !ev.target.closest('[data-tame-send]')) return;
       var leadChip = ev.target.closest('[data-tame-lead]');
       if (leadChip) {
         fakeRun.leadId = leadChip.getAttribute('data-tame-lead');
+        validateLead(fakeRun);
         persist();
         playSfx('move');
         render();
@@ -2749,7 +2789,8 @@ window.P12_WILD_CSS="/* ========================================================
       }
       var actBtn = ev.target.closest('[data-tame-act]');
       if (actBtn) {
-        var r = E.stepTame(tame, actBtn.getAttribute('data-tame-act'), fakeRun);
+        if (actBtn.disabled) return;
+        var was = { trust: tame.trust, alert: tame.alert }, r = E.stepTame(tame, actBtn.getAttribute('data-tame-act'), fakeRun);
         persist();
         if (r && !r.ok && r.reason) showToast(r.reason);
         else {
@@ -2757,11 +2798,12 @@ window.P12_WILD_CSS="/* ========================================================
           else if (r && r.ended) playSfx('tameBad');
           else playSfx('tameGood');
           render();
+          tameMove(hostEl, was, tame, actBtn.getAttribute('data-tame-act'), mateOf(team.find(function (m) { return m.id === fakeRun.leadId; })));
         }
         return;
       }
       if (ev.target.closest('[data-tame-escalate]') && typeof opts.onEscalationBattle === 'function') {
-        if (tame.submitted || tame.outcome !== '激怒转战') return;
+        if (!team.length || tame.submitted || tame.outcome !== '激怒转战') return;
         var field = spec.场地 || spec.field || {};
         var foe = {
           物种: tame.species, 昵称: target.昵称 || target.nick || tame.species,
@@ -2774,19 +2816,26 @@ window.P12_WILD_CSS="/* ========================================================
         return;
       }
       if (ev.target.closest('[data-tame-send]')) {
-        if (tame.battleState) return;
-        if (tame.submitted) { showToast('安抚结算已填入，无需重复发送'); return; }
+        if (tame.battleState && !tame.settledPendingDelivery) return;
+        if (tame.submitted) { showToast('已写入'); return; }
         var preview = Object.assign({}, tame, { over: true, outcome: tame.outcome || '主动结束安抚' });
-        var s = E.buildTameSummary(preview);
-        var ok = typeof opts.onFinish === 'function' ? opts.onFinish(s.capsule, s.payload) : true;
+        var s = tame.settledPendingDelivery || E.buildTameSummary(preview);
+        var ok = typeof opts.onFinish === 'function' ? opts.onFinish(s.capsule, s.payload, tame, function () {
+          tame.over = true;
+          tame.outcome = preview.outcome;
+          persist();
+          render();
+        }) : true;
         if (ok === false) return;
+        delete tame.settledPendingDelivery;
+        delete tame.battleState;
         tame.over = true;
         tame.submitted = true;
         tame.outcome = preview.outcome;
         persist();
         playSfx('bondOk');
         render();
-        showToast('✓ 安抚结算已加入待发区域');
+        showToast('已写入输入框');
       }
     };
 
